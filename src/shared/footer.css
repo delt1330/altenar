@@ -34,12 +34,14 @@ html[data-premium] [data-shared-footer] [data-name='footer__links'] :is(p,a,butt
 html[data-premium] [data-shared-footer] [data-name='footer__compliance']{display:contents!important}
 html[data-premium] [data-shared-footer] [data-name='footer__compliance']>p{grid-area:legal;width:min(100%,400px);font:400 12px/20px Inter,sans-serif!important;color:rgba(255,255,255,.55)!important;position:relative}
 html[data-premium] [data-shared-footer] [data-name='footer__logos-row']{grid-area:logos;display:flex!important;flex-direction:column;align-items:flex-start;gap:32px;width:auto;position:relative}
-html[data-premium] [data-shared-footer] [data-name='footer__bottom']{grid-area:bottom;display:flex!important;flex-direction:column-reverse;align-items:flex-start;gap:29px;padding:0;border:0!important;position:relative}
-html[data-premium] [data-shared-footer] [data-name='footer__bottom']>p{font:400 16px/1.4 Inter,sans-serif!important;color:#08b4ff!important}
+html[data-premium] [data-shared-footer] [data-name='footer__bottom']{grid-area:bottom;display:flex!important;flex-direction:column;align-items:flex-start;gap:20px;padding:0;border:0!important;position:relative}
+/* Copyright reads as a footer link row, Altenar's Policies as a column heading (same type as footer__nav). */
+html[data-premium] [data-shared-footer] [data-name='footer__bottom']>p{font:400 14px/20px Inter,Arial,sans-serif!important;letter-spacing:-.28px!important;color:#fff!important}
+html[data-premium] [data-shared-footer] [data-name='footer__bottom']>div p{font:300 14px/1.2 'JetBrains Mono',monospace!important;color:#06b1ff!important;-webkit-text-fill-color:#06b1ff!important;letter-spacing:.28px;text-transform:uppercase}
 @media(max-width:950px){html[data-premium] [data-shared-footer]{grid-template-columns:1fr 1fr;grid-template-areas:'brand logos' 'legal nav' 'bottom nav';gap:40px}}
 @media(max-width:620px){html[data-premium] [data-shared-footer]{grid-template-columns:1fr;grid-template-areas:'brand' 'nav' 'legal' 'logos' 'bottom';gap:36px}html[data-premium] [data-shared-footer] [data-name='footer__nav']{gap:32px}html[data-premium] [data-shared-footer] [data-name='footer__logos-row']{flex-direction:row;flex-wrap:wrap;gap:24px}}
 html[data-premium] [data-shared-footer] [data-name='footer__column']>p{-webkit-text-fill-color:#06b1ff!important}
-html[data-premium] [data-shared-footer] [data-name='footer__bottom']>p{-webkit-text-fill-color:#08b4ff!important}
+html[data-premium] [data-shared-footer] [data-name='footer__bottom']>p{-webkit-text-fill-color:#fff!important}
 
 /* The supplied backdrop belongs behind the contact form, ending at the footer. */
 html[data-premium] .premium-footer-underlay{position:relative;overflow:visible}
