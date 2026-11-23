@@ -69,7 +69,7 @@ function mountBurger(nav:HTMLElement,onClose:()=>void){
 // Scrolling down slides the island away; any upward scroll brings it back.
 // It stays visible near the top, while focused, and while a menu is open
 // (opening one is an explicit request to see it).
-const NARROW_RANGE=400;
+const NARROW_RANGE=800;
 function mountScrollHide(nav:HTMLElement,onHide:()=>void){
   let last=window.scrollY,hidden=false,frame=0;
   const set=(hide:boolean)=>{if(hide===hidden)return;hidden=hide;nav.classList.toggle('glow-nav-hidden',hide);if(hide)onHide();};
