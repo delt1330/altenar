@@ -74,6 +74,8 @@ function mountScrollHide(nav:HTMLElement,onHide:()=>void){
   const set=(hide:boolean)=>{if(hide===hidden)return;hidden=hide;nav.classList.toggle('glow-nav-hidden',hide);if(hide)onHide();};
   const update=()=>{
     frame=0;const y=Math.max(0,window.scrollY),delta=y-last;
+    // Wide at the very top, narrowing with the first 120px of scroll (the range where the island never hides).
+    nav.style.setProperty('--nav-wide',String(Math.round((1-Math.min(1,y/120))*1000)/1000));
     if(y<120||nav.contains(document.activeElement))set(false);
     else if(delta>6)set(true);
     else if(delta<-6)set(false);
@@ -81,6 +83,6 @@ function mountScrollHide(nav:HTMLElement,onHide:()=>void){
   };
   const scroll=()=>{if(!frame)frame=requestAnimationFrame(update);};
   const focus=()=>set(false);
-  window.addEventListener('scroll',scroll,{passive:true});nav.addEventListener('focusin',focus);
-  return()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',scroll);nav.removeEventListener('focusin',focus);nav.classList.remove('glow-nav-hidden');};
+  update();window.addEventListener('scroll',scroll,{passive:true});nav.addEventListener('focusin',focus);
+  return()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',scroll);nav.removeEventListener('focusin',focus);nav.classList.remove('glow-nav-hidden');nav.style.removeProperty('--nav-wide');};
 }
