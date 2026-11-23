@@ -69,17 +69,18 @@ function mountBurger(nav:HTMLElement,onClose:()=>void){
 // Scrolling down slides the island away; any upward scroll brings it back.
 // It stays visible near the top, while focused, and while a menu is open
 // (opening one is an explicit request to see it).
+const NARROW_RANGE=400;
 function mountScrollHide(nav:HTMLElement,onHide:()=>void){
   let last=window.scrollY,hidden=false,frame=0;
   const set=(hide:boolean)=>{if(hide===hidden)return;hidden=hide;nav.classList.toggle('glow-nav-hidden',hide);if(hide)onHide();};
   const update=()=>{
     frame=0;const y=Math.max(0,window.scrollY),delta=y-last;
-    // Wide at the very top, narrowing with the first 120px of scroll (the range where the island never hides).
-    nav.style.setProperty('--nav-wide',String(Math.round((1-Math.min(1,y/120))*1000)/1000));
-    if(y<120||nav.contains(document.activeElement))set(false);
+    // Wide at the very top, narrowing over the first NARROW_RANGE px of scroll; the island never hides inside that range.
+    nav.style.setProperty('--nav-wide',String(Math.round((1-Math.min(1,y/NARROW_RANGE))*1000)/1000));
+    if(y<NARROW_RANGE||nav.contains(document.activeElement))set(false);
     else if(delta>6)set(true);
     else if(delta<-6)set(false);
-    if(Math.abs(delta)>6||y<120)last=y;
+    if(Math.abs(delta)>6||y<NARROW_RANGE)last=y;
   };
   const scroll=()=>{if(!frame)frame=requestAnimationFrame(update);};
   const focus=()=>set(false);
