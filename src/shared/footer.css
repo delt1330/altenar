@@ -50,3 +50,12 @@ html[data-premium] .premium-footer-underlay{position:relative;overflow:visible}
 html[data-premium] .premium-footer-transition{position:absolute;bottom:100%;left:0;right:0;height:clamp(620px,65vw,900px);background-position:center bottom;z-index:0;pointer-events:none}
 /* Blend the top of the contact backdrop into the existing page background. */
 html[data-premium] .premium-footer-transition{mask-image:linear-gradient(to bottom,transparent 0%,#000 24%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 24%)}
+/* Bottom row follows the sitemap grid: copyright spans columns 1–3, Altenar's Policies starts column 4, socials end column 5.
+   Below 1400px columns 4–5 are too narrow for Policies + socials, so the flex row stays. */
+@media(min-width:1400px){
+html[data-premium] [data-shared-footer] [data-name='footer__bottom']{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:30px;align-items:center}
+html[data-premium] [data-shared-footer] .premium-footer-legal{display:contents}
+html[data-premium] [data-shared-footer] .premium-footer-legal>p{grid-column:1/4}
+html[data-premium] [data-shared-footer] .premium-footer-legal>div{grid-column:4;justify-self:start}
+html[data-premium] [data-shared-footer] .premium-footer-socials{grid-column:5;justify-self:end}
+}
