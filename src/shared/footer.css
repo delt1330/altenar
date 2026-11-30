@@ -30,7 +30,7 @@ html[data-premium] [data-shared-footer] [data-name='footer__links']{display:flex
 html[data-premium] [data-shared-footer] [data-name='footer__links'] :is(p,a,button){font:400 16px/1.4 Inter,sans-serif!important;letter-spacing:-.32px;text-transform:none!important;color:#fff!important;-webkit-text-fill-color:currentColor!important;text-decoration:none;margin:0}
 html[data-premium] [data-shared-footer] [data-name='footer__links']>:is(:hover,:focus-visible){color:#4eff83!important}
 html[data-premium] [data-shared-footer] [data-name='footer__bottom']{grid-area:bottom;display:flex!important;flex-direction:row;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin-top:64px;padding:24px 0 0!important;border:0!important;border-top:1px solid rgba(255,255,255,.1)!important;position:relative;min-width:0;width:100%}
-html[data-premium] [data-shared-footer] .premium-footer-legal{display:flex;align-items:center;gap:16px 126px;flex-wrap:wrap;min-width:0}
+html[data-premium] [data-shared-footer] .premium-footer-legal{display:flex;align-items:center;gap:16px 30px;flex-wrap:wrap;min-width:0}
 html[data-premium] [data-shared-footer] .premium-footer-legal>p{font:300 14px/1.2 'JetBrains Mono',monospace!important;letter-spacing:0!important;text-transform:uppercase!important;color:#08b4ff!important;-webkit-text-fill-color:#08b4ff!important;white-space:normal!important;margin:0}
 html[data-premium] [data-shared-footer] .premium-footer-legal>div p{font:400 16px/1.4 Inter,Arial,sans-serif!important;letter-spacing:-.32px!important;text-transform:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 html[data-premium] [data-shared-footer] .premium-footer-legal :is([data-name='button-text__track'],[data-name='button-text__fill']){display:none!important}
@@ -45,17 +45,20 @@ html[data-premium] [data-shared-footer]>[data-name='Vector']{display:none!import
 @media(max-width:1080px){html[data-premium] [data-shared-footer] [data-name='footer__nav']{grid-template-columns:repeat(3,minmax(0,1fr))}html[data-premium] [data-shared-footer] .premium-footer-wordmark{width:100%;margin-bottom:80px}html[data-premium] [data-shared-footer] .premium-footer-legal{gap:16px 48px}}
 @media(max-width:620px){html[data-premium] [data-shared-footer]{padding:64px 20px 48px!important}html[data-premium] [data-shared-footer] .premium-footer-wordmark{margin-bottom:56px}html[data-premium] [data-shared-footer] [data-name='footer__nav']{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px}html[data-premium] [data-shared-footer] [data-name='footer__bottom']{flex-direction:column;align-items:flex-start;margin-top:48px}html[data-premium] [data-shared-footer] .premium-footer-legal{flex-direction:column;align-items:flex-start;gap:16px}html[data-premium] [data-shared-footer] .premium-footer-socials{gap:8px}}
 
+html[data-premium] .premium-footer-transition{height:clamp(260px,38vw,520px);background:center bottom/cover no-repeat;mix-blend-mode:screen;pointer-events:none}
+/* The 2.4 MB artwork is requested only once the footer is near (footer.ts sets data-bg-ready). */
+html[data-premium] .premium-footer-transition[data-bg-ready]{background-image:url('/shared/footer-background.webp')}
 /* The supplied backdrop belongs behind the contact form, ending at the footer. */
 html[data-premium] .premium-footer-underlay{position:relative;overflow:visible}
 html[data-premium] .premium-footer-transition{position:absolute;bottom:100%;left:0;right:0;height:clamp(620px,65vw,900px);background-position:center bottom;z-index:0;pointer-events:none}
 /* Blend the top of the contact backdrop into the existing page background. */
 html[data-premium] .premium-footer-transition{mask-image:linear-gradient(to bottom,transparent 0%,#000 24%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 24%)}
-/* Bottom row follows the sitemap grid: copyright spans columns 1–3, Altenar's Policies starts column 4, socials end column 5.
-   Below 1400px columns 4–5 are too narrow for Policies + socials, so the flex row stays. */
-@media(min-width:1400px){
+/* Bottom row follows the sitemap grid: copyright spans columns 1–2, Altenar's Policies starts column 3
+   (Managed Services), socials end column 5. Below 1180px the copyright no longer fits two columns, so the flex row stays. */
+@media(min-width:1180px){
 html[data-premium] [data-shared-footer] [data-name='footer__bottom']{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:30px;align-items:center}
 html[data-premium] [data-shared-footer] .premium-footer-legal{display:contents}
-html[data-premium] [data-shared-footer] .premium-footer-legal>p{grid-column:1/4}
-html[data-premium] [data-shared-footer] .premium-footer-legal>div{grid-column:4;justify-self:start}
-html[data-premium] [data-shared-footer] .premium-footer-socials{grid-column:5;justify-self:end}
+html[data-premium] [data-shared-footer] .premium-footer-legal>p{grid-column:1/3;white-space:nowrap!important}
+html[data-premium] [data-shared-footer] .premium-footer-legal>div{grid-column:3;justify-self:start}
+html[data-premium] [data-shared-footer] .premium-footer-socials{grid-column:4/6;justify-self:end}
 }
