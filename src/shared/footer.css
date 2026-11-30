@@ -23,6 +23,9 @@ html[data-altenar-glow] [data-shared-footer] [data-name='footer__bottom']{border
 html[data-premium] [data-shared-footer]{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-areas:'mark' 'nav' 'bottom' 'logos' 'legal';justify-items:stretch;align-items:start;row-gap:0;padding:112px clamp(24px,5vw,72px) 60px!important;background:transparent!important;border-top:1px solid rgba(255,255,255,.08)!important;overflow:hidden}
 html[data-premium] [data-shared-footer] .premium-footer-wordmark{grid-area:mark;justify-self:center;width:72.84%;margin-bottom:121px;position:relative}
 html[data-premium] [data-shared-footer] .premium-footer-wordmark svg{display:block;width:100%;height:auto;overflow:visible}
+/* Letter fill matches the menu island: black 20% over a 20px backdrop blur, cut to the letter shapes. */
+html[data-premium] [data-shared-footer] .premium-footer-wordmark::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.2);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);-webkit-mask:url('/shared/footer/wordmark-mask.svg') 0 0/100% 100% no-repeat;mask:url('/shared/footer/wordmark-mask.svg') 0 0/100% 100% no-repeat;pointer-events:none}
+html[data-premium] [data-shared-footer] .premium-footer-wordmark svg{position:relative}
 /* Comet on the letter outlines, styled after the menu's load glow (hero-motion.css): a 1px line on the same inner
    band as the outline (letter mask), long blue tail ramping to cyan and a white head, plus a soft blurred halo.
    One stream per letter (outer contour only); each path has pathLength=1 and --wm-p moves it once around. */
