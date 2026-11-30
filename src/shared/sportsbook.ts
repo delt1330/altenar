@@ -4,6 +4,7 @@ import {createContactSection} from './contact';
 import {createFaqItem} from './faq';
 import {mountSplitButtons} from './split-button';
 import './controls.css';
+import './sportsbook-feature-icons.css';
 import {mountNavigation} from './navigation';
 import './navigation.css';
 import './typography.css';

@@ -1,0 +1,30 @@
+/* Turnkey Features Overview: icons without the grey pad, 36×36, filled with the site text gradient (blue → cyan, as .premium-metric).
+   Material Symbols Rounded (fill), Apache 2.0 — public/shared/feature-icons/. The bundle re-renders tabs,
+   so the icon is swapped in CSS by data-icon-name: the original Phosphor artwork is hidden and the new
+   glyph is painted as a gradient through a mask. */
+html[data-turnkey-product] .tp-main .tp-feature-tile svg.tp-soft-icon[data-icon-name$='-feature']{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex:0 0 36px!important;background:linear-gradient(89deg,#018dff,#0bdaff);-webkit-mask:var(--feature-icon) center/contain no-repeat;mask:var(--feature-icon) center/contain no-repeat}
+html[data-turnkey-product] .tp-main .tp-feature-tile svg.tp-soft-icon[data-icon-name$='-feature']>*{display:none}
+.tp-feature-tile svg[data-icon-name='builder-feature']{--feature-icon:url('/shared/feature-icons/builder.svg')}
+.tp-feature-tile svg[data-icon-name='specials-feature']{--feature-icon:url('/shared/feature-icons/specials.svg')}
+.tp-feature-tile svg[data-icon-name='acceptance-feature']{--feature-icon:url('/shared/feature-icons/acceptance.svg')}
+.tp-feature-tile svg[data-icon-name='odds-feature']{--feature-icon:url('/shared/feature-icons/odds.svg')}
+.tp-feature-tile svg[data-icon-name='tags-feature']{--feature-icon:url('/shared/feature-icons/tags.svg')}
+.tp-feature-tile svg[data-icon-name='cashout-feature']{--feature-icon:url('/shared/feature-icons/cashout.svg')}
+.tp-feature-tile svg[data-icon-name='micro-feature']{--feature-icon:url('/shared/feature-icons/micro.svg')}
+.tp-feature-tile svg[data-icon-name='streaming-feature']{--feature-icon:url('/shared/feature-icons/streaming.svg')}
+.tp-feature-tile svg[data-icon-name='tracker-feature']{--feature-icon:url('/shared/feature-icons/tracker.svg')}
+.tp-feature-tile svg[data-icon-name='virtual-feature']{--feature-icon:url('/shared/feature-icons/virtual.svg')}
+.tp-feature-tile svg[data-icon-name='freeplay-feature']{--feature-icon:url('/shared/feature-icons/freeplay.svg')}
+.tp-feature-tile svg[data-icon-name='tournament-feature']{--feature-icon:url('/shared/feature-icons/tournament.svg')}
+.tp-feature-tile svg[data-icon-name='early-feature']{--feature-icon:url('/shared/feature-icons/early.svg')}
+.tp-feature-tile svg[data-icon-name='boredraw-feature']{--feature-icon:url('/shared/feature-icons/boredraw.svg')}
+.tp-feature-tile svg[data-icon-name='winnings-feature']{--feature-icon:url('/shared/feature-icons/winnings.svg')}
+.tp-feature-tile svg[data-icon-name='multiple-feature']{--feature-icon:url('/shared/feature-icons/multiple.svg')}
+.tp-feature-tile svg[data-icon-name='rewards-feature']{--feature-icon:url('/shared/feature-icons/rewards.svg')}
+.tp-feature-tile svg[data-icon-name='riskfree-feature']{--feature-icon:url('/shared/feature-icons/riskfree.svg')}
+.tp-feature-tile svg[data-icon-name='management-feature']{--feature-icon:url('/shared/feature-icons/management.svg')}
+.tp-feature-tile svg[data-icon-name='trading-feature']{--feature-icon:url('/shared/feature-icons/trading.svg')}
+.tp-feature-tile svg[data-icon-name='profiling-feature']{--feature-icon:url('/shared/feature-icons/profiling.svg')}
+.tp-feature-tile svg[data-icon-name='growth-feature']{--feature-icon:url('/shared/feature-icons/growth.svg')}
+.tp-feature-tile svg[data-icon-name='newmarket-feature']{--feature-icon:url('/shared/feature-icons/newmarket.svg')}
+.tp-feature-tile svg[data-icon-name='casino-feature']{--feature-icon:url('/shared/feature-icons/casino.svg')}
