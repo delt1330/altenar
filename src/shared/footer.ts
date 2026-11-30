@@ -2,6 +2,7 @@ import {byName as $} from './dom';
 import './footer.css';
 import {whenNear} from './when-near';
 import {turnkeyProductUrl} from './routes';
+import wordmarkSvg from './footer-wordmark.svg?raw';
 
 // Sitemap shared by Home and Turnkey (Figma footer--sitemap-bleed). Pages keep their own markup slot;
 // mountFooter replaces the columns and the bottom row so both pages render the same footer.
@@ -58,6 +59,11 @@ export function mountFooter(footer: HTMLElement, assetRoot='/premium-media/foote
   const nav=$('footer__nav',footer);if(nav)buildSitemap(nav);
   const bottom=$('footer__bottom',footer);if(bottom)buildBottom(bottom);
   const wordmark=el('div','premium-footer-wordmark');wordmark.setAttribute('aria-hidden','true');
-  const word=el('img');word.src='/shared/footer/wordmark.svg';word.alt='';word.width=944;word.height=150;wordmark.append(word);
+  wordmark.innerHTML=wordmarkSvg;
   footer.prepend(wordmark);
+  // Light runs once around every letter outline each time the wordmark scrolls into view (same comet as the menu on load).
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(!entry.isIntersecting){wordmark.removeAttribute('data-comet');return;}
+    void wordmark.offsetWidth;wordmark.setAttribute('data-comet','');
+  }),{threshold:.6}).observe(wordmark);
 }
