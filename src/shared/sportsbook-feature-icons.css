@@ -34,3 +34,7 @@ html[data-turnkey-product] .tp-main .tp-proof svg.tp-soft-icon:is([data-icon-nam
 .tp-proof svg[data-icon-name='regulated']{--feature-icon:url('/shared/feature-icons/regulated.svg')}
 .tp-proof svg[data-icon-name='difference']{--feature-icon:url('/shared/feature-icons/difference.svg')}
 .tp-proof svg[data-icon-name='support']{--feature-icon:url('/shared/feature-icons/support.svg')}
+/* Features Overview tabs: the divider runs the full width of the panel content (as the reference), tabs stay centred,
+   the active underline sits on the divider. */
+html[data-turnkey-product] .tp-main .tp-feature-shell .tp-feature-tabs{width:100%!important;margin-left:0!important;margin-right:0!important;justify-content:center}
+html[data-turnkey-product] .tp-main .tp-feature-shell .tp-feature-tabs>button{margin-bottom:-1px}
