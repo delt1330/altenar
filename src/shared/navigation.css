@@ -136,3 +136,28 @@ html[data-premium][data-altenar-glow] .premium-page>[data-shared-navigation].glo
  html[data-premium][data-altenar-glow] [data-shared-navigation] [data-name='navbar__cta']{padding-inline:12px}
  .glow-nav-burger{width:40px;height:40px;flex-basis:40px}
 }
+
+/* Solutions mega menu (Figma 8095:24466): Managed services list + four solution cards, 1108px panel, 24px padding, 40px gap. */
+html[data-premium][data-altenar-glow] .glow-mega-menu{display:flex!important;align-items:flex-start;gap:40px;width:min(1108px,calc(100vw - 40px))!important;padding:24px;max-height:none;overflow:visible}
+html[data-premium][data-altenar-glow] .glow-mega-menu[hidden]{display:none!important}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-label{font-size:12px!important;line-height:1.2!important;margin:0;text-box:trim-both cap alphabetic}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-services{flex:0 0 182px;display:flex;flex-direction:column;gap:5px;padding:0}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-services .glow-mega-label{margin-bottom:38px}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-services button{font-weight:500!important;line-height:1.2!important}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-solutions{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:32px}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-cards{display:grid;grid-template-columns:repeat(4,minmax(0,200px));gap:12px}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card{position:relative;display:flex;flex-direction:column;gap:24px;height:270px;width:auto;margin:0;padding:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#fff;text-align:left;transition:background-color .3s ease,border-color .3s ease}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card__text{display:flex;flex-direction:column;gap:12px}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card__title{font:500 14px/1.2 Inter,Arial,sans-serif!important;color:#fff;text-box:trim-both cap alphabetic}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card__sub{min-height:23px;font:500 12px/1.2 Inter,Arial,sans-serif!important;color:rgba(255,255,255,.5);text-box:trim-both cap alphabetic}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card__art{position:relative;display:block;width:165px;max-width:100%;height:132px;margin:0 auto}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card__art img{position:absolute;left:-3.26%;top:-17.07%;width:104.65%;height:130.08%;max-width:none;object-fit:contain;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card__cta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;color:rgba(255,255,255,.32);transition:color .3s ease}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card__cta>span{font:400 12px/1.2 'JetBrains Mono',monospace!important;letter-spacing:.24px!important;text-transform:uppercase!important;color:inherit;-webkit-text-fill-color:currentColor}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card__cta svg{flex:none;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+/* Hover: card lightens, the art lifts a little, See solution turns white and its arrow moves along X (as site buttons). */
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card:is(:hover,:focus-visible){background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.24);outline:none}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card:is(:hover,:focus-visible) .glow-mega-card__art img{transform:translateY(-6px) scale(1.05)}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card:is(:hover,:focus-visible) .glow-mega-card__cta{color:#fff}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card:is(:hover,:focus-visible) .glow-mega-card__cta svg{transform:translateX(4px)}
+@media(prefers-reduced-motion:reduce){html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card *{transition:none!important}}
