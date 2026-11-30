@@ -28,3 +28,9 @@ html[data-turnkey-product] .tp-main .tp-feature-tile svg.tp-soft-icon[data-icon-
 .tp-feature-tile svg[data-icon-name='growth-feature']{--feature-icon:url('/shared/feature-icons/growth.svg')}
 .tp-feature-tile svg[data-icon-name='newmarket-feature']{--feature-icon:url('/shared/feature-icons/newmarket.svg')}
 .tp-feature-tile svg[data-icon-name='casino-feature']{--feature-icon:url('/shared/feature-icons/casino.svg')}
+/* Hero proof row (regulated / difference / support): same treatment as Features Overview. */
+html[data-turnkey-product] .tp-main .tp-proof svg.tp-soft-icon:is([data-icon-name='regulated'],[data-icon-name='difference'],[data-icon-name='support']){width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex:0 0 36px!important;background:linear-gradient(89deg,#018dff,#0bdaff);-webkit-mask:var(--feature-icon) center/contain no-repeat;mask:var(--feature-icon) center/contain no-repeat}
+html[data-turnkey-product] .tp-main .tp-proof svg.tp-soft-icon:is([data-icon-name='regulated'],[data-icon-name='difference'],[data-icon-name='support'])>*{display:none}
+.tp-proof svg[data-icon-name='regulated']{--feature-icon:url('/shared/feature-icons/regulated.svg')}
+.tp-proof svg[data-icon-name='difference']{--feature-icon:url('/shared/feature-icons/difference.svg')}
+.tp-proof svg[data-icon-name='support']{--feature-icon:url('/shared/feature-icons/support.svg')}
