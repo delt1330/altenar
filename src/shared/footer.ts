@@ -1,6 +1,47 @@
 import {byName as $} from './dom';
 import './footer.css';
 import {whenNear} from './when-near';
+import {turnkeyProductUrl} from './routes';
+
+// Sitemap shared by Home and Turnkey (Figma footer--sitemap-bleed). Pages keep their own markup slot;
+// mountFooter replaces the columns and the bottom row so both pages render the same footer.
+const SITEMAP:[string,string[]][]=[
+  ['Solutions',['Turnkey Sportsbook','Retail / Landbased','White Label']],
+  ['Products',['Sportsbook Front-End API','Sportsbook Front-End Widgets Library','Native Mobile App','SSBT Monitoring Software','iGaming Platform (AGP)']],
+  ['Managed Services',['Integration','Migration','Implementation','Business Support','Risk & Trading','Client Success','Security']],
+  ['Resources',['Clients & Cases','Blog','Events']],
+  ['Company',['About Us','Territories of Expertise','Gambling Licences','Press & Media','Careers']],
+];
+const SOCIALS:[string,string][]=[['LinkedIn','linkedin'],['X','x'],['Facebook','facebook'],['Telegram','telegram'],['Reddit','reddit'],['Instagram','instagram'],['YouTube','youtube']];
+const el=<K extends keyof HTMLElementTagNameMap>(tag:K,cls?:string,text?:string)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text)node.textContent=text;return node;};
+
+function buildSitemap(nav:HTMLElement){
+  nav.replaceChildren(...SITEMAP.map(([title,links])=>{
+    const column=el('div');column.dataset.name='footer__column';
+    const list=el('div');list.dataset.name='footer__links';
+    list.append(...links.map(label=>{
+      if(label==='Turnkey Sportsbook'){const a=el('a',undefined,label);a.href=turnkeyProductUrl;return a;}
+      return el('p',undefined,label);
+    }));
+    column.append(el('p',undefined,title),list);
+    return column;
+  }));
+}
+
+function buildBottom(bottom:HTMLElement){
+  const copyright=bottom.querySelector(':scope > p');
+  const policies=bottom.querySelector(':scope > :not(p)');
+  const legal=el('div','premium-footer-legal');
+  if(copyright)legal.append(copyright);
+  if(policies)legal.append(policies);
+  const socials=el('ul','premium-footer-socials');
+  socials.append(...SOCIALS.map(([label,icon])=>{
+    const item=el('li'),link=el('a');link.href='#';link.setAttribute('aria-label',label);
+    const img=el('img');img.src=`/shared/footer/${icon}.svg`;img.alt='';img.width=21;img.height=21;
+    link.append(img);item.append(link);return item;
+  }));
+  bottom.replaceChildren(legal,socials);
+}
 
 // Navigation and compliance content come from the page's footer slot.
 export function mountFooter(footer: HTMLElement, assetRoot='/premium-media/footer-logos/'){
@@ -14,12 +55,9 @@ export function mountFooter(footer: HTMLElement, assetRoot='/premium-media/foote
   const logoFiles=['logo.png','logo-1.png','Mask Container.png','logo-2.png','Mask Container-1.png','logo-3.png','logo-4.png','logo-5.png','logo-6.png','logo-7.png','logo-8.png'];
   const dimensions=[[141,60],[311,60],[305,60],[60,60],[225,60],[63,60],[121,60],[85,60],[60,60],[229,60],[283,60]];
   const row=$('footer__logos-row',footer)!;row.replaceChildren(...logoFiles.map((file,i)=>{const img=document.createElement('img');img.src=assetRoot+file;img.alt=logoNames[i];img.width=dimensions[i][0]/2;img.height=30;img.style.width=`${dimensions[i][0]/2}px`;img.style.height='30px';return img;}));
-  const legal = $('footer__compliance',footer)?.querySelector<HTMLElement>(':scope > p');
-  if (legal) {
-    legal.textContent = (legal.textContent || '').replace(/\s+(?=Under no circumstances|Altenar is licensed and regulated by the Malta Gaming Authority|The following entity holds a Type2 B2B licence|Altenar is licensed and regulated by the Romanian National Office|Altenar Technologies Limited is licensed and regulated in Great Britain|The following entity holds a combined remote operating license)/g, '\n\n');
-  }
-  const background=document.createElement('div');background.className='premium-footer-background';background.setAttribute('aria-hidden','true');
-  footer.prepend(background);
-  const brand = document.createElement('a'); brand.className='premium-footer-brand'; brand.href=import.meta.env.BASE_URL; brand.setAttribute('aria-label','Altenar Home');
-  const logo=document.createElement('img'); logo.src='/premium-media/logo-on-dark.svg'; logo.alt='Altenar'; brand.append(logo); footer.append(brand);
+  const nav=$('footer__nav',footer);if(nav)buildSitemap(nav);
+  const bottom=$('footer__bottom',footer);if(bottom)buildBottom(bottom);
+  const wordmark=el('div','premium-footer-wordmark');wordmark.setAttribute('aria-hidden','true');
+  const word=el('img');word.src='/shared/footer/wordmark.svg';word.alt='';word.width=944;word.height=150;wordmark.append(word);
+  footer.prepend(wordmark);
 }

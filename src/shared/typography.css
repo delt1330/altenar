@@ -32,7 +32,7 @@
   --ui-type-form-note: 400 16px/1.4 var(--ui-sans);
   --ui-type-button: 400 14px/normal var(--ui-mono);
   --ui-type-next: 400 16px/normal var(--ui-mono);
-  --ui-type-footer-link: 400 14px/1.4 var(--ui-sans);
+  --ui-type-footer-link: 400 16px/1.4 var(--ui-sans);
   --ui-type-menu: 300 14px/20px var(--ui-sans);
   --ui-type-nav: 400 14px/20px var(--ui-mono);
 }

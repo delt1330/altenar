@@ -18,37 +18,35 @@ html[data-altenar-glow] .premium-footer-underlay>.premium-footer{position:relati
 
 html[data-altenar-glow] [data-shared-footer]{background:transparent!important}
 html[data-altenar-glow] [data-shared-footer] [data-name='footer__bottom']{border-top:.7px solid rgba(255,255,255,.2)!important}
-/* Shared footer layout: brand and legal copy, navigation, and regulators. */
-html[data-premium] [data-shared-footer]{display:grid!important;grid-template-columns:minmax(260px,445px) minmax(360px,496px) minmax(130px,155px);grid-template-areas:'brand nav logos' 'legal nav logos' 'bottom nav logos';grid-template-rows:auto 1fr auto;justify-content:space-between;align-items:start;column-gap:clamp(36px,5vw,80px);row-gap:48px;padding:72px clamp(24px,5vw,72px)!important;background:transparent!important;overflow:hidden}
-html[data-premium] [data-shared-footer] .premium-footer-background{background:#03080e!important}
-html[data-premium] .premium-footer-transition{height:clamp(260px,38vw,520px);background:center bottom/cover no-repeat;mix-blend-mode:screen;pointer-events:none}
-/* The 2.4 MB artwork is requested only once the footer is near (footer.ts sets data-bg-ready). */
-html[data-premium] .premium-footer-transition[data-bg-ready]{background-image:url('/shared/footer-background.webp')}
-html[data-premium] [data-shared-footer] .premium-footer-brand{grid-area:brand;display:block;width:258px;max-width:100%;position:relative}
-html[data-premium] [data-shared-footer] .premium-footer-brand img{display:block;width:100%;height:auto}
-html[data-premium] [data-shared-footer] [data-name='footer__nav']{grid-area:nav;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 80px;width:100%;position:relative}
+/* Shared footer layout (Figma footer--sitemap-bleed): wordmark, five sitemap columns, bottom row, regulators, legal copy.
+   No own fill: the page's dynamic background shows through. */
+html[data-premium] [data-shared-footer]{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-areas:'mark' 'nav' 'bottom' 'logos' 'legal';justify-items:stretch;align-items:start;row-gap:0;padding:112px clamp(24px,5vw,72px) 60px!important;background:transparent!important;border-top:1px solid rgba(255,255,255,.08)!important;overflow:hidden}
+html[data-premium] [data-shared-footer] .premium-footer-wordmark{grid-area:mark;justify-self:center;width:72.84%;margin-bottom:121px;position:relative}
+html[data-premium] [data-shared-footer] .premium-footer-wordmark img{display:block;width:100%;height:auto}
+html[data-premium] [data-shared-footer] [data-name='footer__nav']{grid-area:nav;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:50px 30px;width:100%;position:relative}
 html[data-premium] [data-shared-footer] [data-name='footer__column']{display:flex!important;flex-direction:column;gap:32px;min-width:0}
-html[data-premium] [data-shared-footer] [data-name='footer__column']>p{font:400 12px/1.2 'JetBrains Mono',monospace!important;color:#06b1ff!important;letter-spacing:.24px;text-transform:uppercase}
-html[data-premium] [data-shared-footer] [data-name='footer__links']{display:flex!important;flex-direction:column;gap:20px}
-html[data-premium] [data-shared-footer] [data-name='footer__links'] :is(p,a,button){font:500 14px/20px Inter,sans-serif!important;letter-spacing:0;text-transform:none!important;color:#fff!important}
+html[data-premium] [data-shared-footer] [data-name='footer__column']>p{font:500 16px/1.2 'JetBrains Mono',monospace!important;color:#08b4ff!important;-webkit-text-fill-color:#08b4ff!important;letter-spacing:0;text-transform:uppercase;margin:0;text-box:trim-both cap alphabetic}
+html[data-premium] [data-shared-footer] [data-name='footer__links']{display:flex!important;flex-direction:column;align-items:flex-start;gap:17px}
+html[data-premium] [data-shared-footer] [data-name='footer__links'] :is(p,a,button){font:400 16px/1.4 Inter,sans-serif!important;letter-spacing:-.32px;text-transform:none!important;color:#fff!important;-webkit-text-fill-color:currentColor!important;text-decoration:none;margin:0}
+html[data-premium] [data-shared-footer] [data-name='footer__links']>:is(:hover,:focus-visible){color:#4eff83!important}
+html[data-premium] [data-shared-footer] [data-name='footer__bottom']{grid-area:bottom;display:flex!important;flex-direction:row;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin-top:64px;padding:24px 0 0!important;border:0!important;border-top:1px solid rgba(255,255,255,.1)!important;position:relative;min-width:0;width:100%}
+html[data-premium] [data-shared-footer] .premium-footer-legal{display:flex;align-items:center;gap:16px 126px;flex-wrap:wrap;min-width:0}
+html[data-premium] [data-shared-footer] .premium-footer-legal>p{font:300 14px/1.2 'JetBrains Mono',monospace!important;letter-spacing:0!important;text-transform:uppercase!important;color:#08b4ff!important;-webkit-text-fill-color:#08b4ff!important;white-space:normal!important;margin:0}
+html[data-premium] [data-shared-footer] .premium-footer-legal>div p{font:400 16px/1.4 Inter,Arial,sans-serif!important;letter-spacing:-.32px!important;text-transform:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html[data-premium] [data-shared-footer] .premium-footer-legal :is([data-name='button-text__track'],[data-name='button-text__fill']){display:none!important}
+html[data-premium] [data-shared-footer] .premium-footer-socials{display:flex;align-items:center;gap:15px;margin:0;padding:0;list-style:none}
+html[data-premium] [data-shared-footer] .premium-footer-socials a{display:grid;place-items:center;width:32px;height:32px;transition:opacity .2s}
+html[data-premium] [data-shared-footer] .premium-footer-socials a:is(:hover,:focus-visible){opacity:.6}
+html[data-premium] [data-shared-footer] .premium-footer-socials img{display:block;width:21.33px;height:21.33px}
 html[data-premium] [data-shared-footer] [data-name='footer__compliance']{display:contents!important}
-html[data-premium] [data-shared-footer] [data-name='footer__compliance']>p{grid-area:legal;width:min(100%,400px);font:400 12px/20px Inter,sans-serif!important;color:rgba(255,255,255,.55)!important;position:relative}
-html[data-premium] [data-shared-footer] [data-name='footer__logos-row']{grid-area:logos;display:flex!important;flex-direction:column;align-items:flex-start;gap:32px;width:auto;position:relative}
-html[data-premium] [data-shared-footer] [data-name='footer__bottom']{grid-area:bottom;display:flex!important;flex-direction:column;align-items:flex-start;gap:32px;padding:0;border:0!important;position:relative}
-/* Copyright is set as a column heading, Altenar's Policies as a link row (same type as footer__nav); no underline. */
-html[data-premium] [data-shared-footer] [data-name='footer__bottom']>p{font:300 14px/1.2 'JetBrains Mono',monospace!important;letter-spacing:.28px!important;text-transform:uppercase!important;color:#06b1ff!important}
-html[data-premium] [data-shared-footer] [data-name='footer__bottom']>div p{font:400 14px/20px Inter,Arial,sans-serif!important;letter-spacing:-.28px!important;text-transform:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html[data-premium] [data-shared-footer] [data-name='footer__bottom'] :is([data-name='button-text__track'],[data-name='button-text__fill']){display:none!important}
-@media(max-width:950px){html[data-premium] [data-shared-footer]{grid-template-columns:1fr 1fr;grid-template-areas:'brand logos' 'legal nav' 'bottom nav';gap:40px}}
-@media(max-width:620px){html[data-premium] [data-shared-footer]{grid-template-columns:1fr;grid-template-areas:'brand' 'nav' 'legal' 'logos' 'bottom';gap:36px}html[data-premium] [data-shared-footer] [data-name='footer__nav']{gap:32px}html[data-premium] [data-shared-footer] [data-name='footer__logos-row']{flex-direction:row;flex-wrap:wrap;gap:24px}}
-html[data-premium] [data-shared-footer] [data-name='footer__column']>p{-webkit-text-fill-color:#06b1ff!important}
-html[data-premium] [data-shared-footer] [data-name='footer__bottom']>p{-webkit-text-fill-color:#06b1ff!important}
+html[data-premium] [data-shared-footer] [data-name='footer__logos-row']{grid-area:logos;display:flex!important;flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:24px 32px;width:100%;margin-top:50px;opacity:.5;position:relative}
+html[data-premium] [data-shared-footer] [data-name='footer__compliance']>p{grid-area:legal;width:100%;margin-top:30px;font:400 14px/20px Inter,sans-serif!important;letter-spacing:-.28px;color:rgba(255,255,255,.5)!important;-webkit-text-fill-color:rgba(255,255,255,.5)!important;white-space:normal!important;position:relative}
+html[data-premium] [data-shared-footer]>[data-name='Vector']{display:none!important}
+@media(max-width:1080px){html[data-premium] [data-shared-footer] [data-name='footer__nav']{grid-template-columns:repeat(3,minmax(0,1fr))}html[data-premium] [data-shared-footer] .premium-footer-wordmark{width:100%;margin-bottom:80px}html[data-premium] [data-shared-footer] .premium-footer-legal{gap:16px 48px}}
+@media(max-width:620px){html[data-premium] [data-shared-footer]{padding:64px 20px 48px!important}html[data-premium] [data-shared-footer] .premium-footer-wordmark{margin-bottom:56px}html[data-premium] [data-shared-footer] [data-name='footer__nav']{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px}html[data-premium] [data-shared-footer] [data-name='footer__bottom']{flex-direction:column;align-items:flex-start;margin-top:48px}html[data-premium] [data-shared-footer] .premium-footer-legal{flex-direction:column;align-items:flex-start;gap:16px}html[data-premium] [data-shared-footer] .premium-footer-socials{gap:8px}}
 
 /* The supplied backdrop belongs behind the contact form, ending at the footer. */
 html[data-premium] .premium-footer-underlay{position:relative;overflow:visible}
 html[data-premium] .premium-footer-transition{position:absolute;bottom:100%;left:0;right:0;height:clamp(620px,65vw,900px);background-position:center bottom;z-index:0;pointer-events:none}
-html[data-premium] [data-shared-footer] [data-name='footer__compliance']>p{white-space:pre-line!important}
-html[data-premium] [data-shared-footer] [data-name='footer__bottom']{min-width:0;width:100%;max-width:100%;overflow:visible}
-html[data-premium] [data-shared-footer] [data-name='footer__bottom']>p{white-space:normal!important;overflow-wrap:break-word;max-width:100%;min-width:0;width:auto!important}
 /* Blend the top of the contact backdrop into the existing page background. */
 html[data-premium] .premium-footer-transition{mask-image:linear-gradient(to bottom,transparent 0%,#000 24%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 24%)}
