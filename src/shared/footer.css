@@ -23,21 +23,17 @@ html[data-altenar-glow] [data-shared-footer] [data-name='footer__bottom']{border
 html[data-premium] [data-shared-footer]{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-areas:'mark' 'nav' 'bottom' 'logos' 'legal';justify-items:stretch;align-items:start;row-gap:0;padding:112px clamp(24px,5vw,72px) 60px!important;background:transparent!important;border-top:1px solid rgba(255,255,255,.08)!important;overflow:hidden}
 html[data-premium] [data-shared-footer] .premium-footer-wordmark{grid-area:mark;justify-self:center;width:72.84%;margin-bottom:121px;position:relative}
 html[data-premium] [data-shared-footer] .premium-footer-wordmark svg{display:block;width:100%;height:auto;overflow:visible}
-/* Comet on the letter outlines, styled after the menu's load glow (hero-motion.css): one stream per letter
-   (outer contour only), its tail built from dashes that get shorter and brighter toward the white head.
-   Each letter path has pathLength=1; --wm-p moves the stream once around it. */
+/* Comet on the letter outlines, styled after the menu's load glow (hero-motion.css): a 1px line on the same inner
+   band as the outline (letter mask), long blue tail ramping to cyan and a white head, plus a soft blurred halo.
+   One stream per letter (outer contour only); each path has pathLength=1 and --wm-p moves it once around. */
 @property --wm-p{syntax:'<number>';inherits:true;initial-value:0}
-html[data-premium] [data-shared-footer] .wm-comet{opacity:0;--wm-len:.2;stroke-width:1.5px}
-html[data-premium] [data-shared-footer] .wm-comet use{vector-effect:non-scaling-stroke;stroke-dasharray:calc(var(--wm-len) * var(--k)) calc(1 - var(--wm-len) * var(--k));stroke-dashoffset:calc(var(--wm-len) * (var(--k) - 1) - var(--wm-p))}
-html[data-premium] [data-shared-footer] .wm-comet__halo{--k:.7;stroke:#0bdaff;stroke-width:5px;filter:blur(4px);opacity:.5}
-html[data-premium] [data-shared-footer] .wm-comet__t1{--k:1;stroke:rgba(1,141,255,.22)}
-html[data-premium] [data-shared-footer] .wm-comet__t2{--k:.7;stroke:rgba(1,141,255,.35)}
-html[data-premium] [data-shared-footer] .wm-comet__t3{--k:.45;stroke:rgba(11,218,255,.5)}
-html[data-premium] [data-shared-footer] .wm-comet__t4{--k:.22;stroke:#0bdaff}
-html[data-premium] [data-shared-footer] .wm-comet__tip{--k:.05;stroke:#fff}
+html[data-premium] [data-shared-footer] .wm-comet{opacity:0;--wm-len:.4}
+html[data-premium] [data-shared-footer] .wm-comet use{vector-effect:non-scaling-stroke;stroke-width:2px;stroke-dasharray:calc(var(--wm-len) * var(--k)) calc(1 - var(--wm-len) * var(--k));stroke-dashoffset:calc(var(--wm-len) * (var(--k) - 1) - var(--wm-p))}
+html[data-premium] [data-shared-footer] .wm-comet__halo use{stroke-width:4px}
+html[data-premium] [data-shared-footer] .wm-comet__halo{filter:blur(5px)}
 html[data-premium] [data-shared-footer] .premium-footer-wordmark[data-comet] .wm-comet{animation:wm-comet-fade 3.2s ease both,wm-comet-run 3.2s cubic-bezier(.45,0,.55,1) both}
 @keyframes wm-comet-run{from{--wm-p:0}to{--wm-p:1}}
-@keyframes wm-comet-fade{0%{opacity:0}15%{opacity:1}80%{opacity:1}100%{opacity:0}}
+@keyframes wm-comet-fade{0%{opacity:0}18%{opacity:1}78%{opacity:1}100%{opacity:0}}
 html[data-premium] [data-shared-footer] [data-name='footer__nav']{grid-area:nav;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:50px 30px;width:100%;position:relative}
 html[data-premium] [data-shared-footer] [data-name='footer__column']{display:flex!important;flex-direction:column;gap:32px;min-width:0}
 html[data-premium] [data-shared-footer] [data-name='footer__column']>p{font:500 16px/1.2 'JetBrains Mono',monospace!important;color:#08b4ff!important;-webkit-text-fill-color:#08b4ff!important;letter-spacing:0;text-transform:uppercase;margin:0;text-box:trim-both cap alphabetic}
