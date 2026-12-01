@@ -173,7 +173,7 @@ function Page(){
           eyebrow="NATIVE MOBILE APP"
           lead="The sportsbook experience" accent="players never close"
           body="Combining the performance of a native mobile app with the capabilities of a premium sportsbook platform ensures your brand can always be at hand when bettors decide to engage."
-          ctas={[{label:'Unlock more value from mobile',target:CONTACT,primary:true},{label:'See the app in action',target:STEPS}]}
+          ctas={[{label:'Book a demo',target:CONTACT,primary:true}]}
           art={'Hero illustration, no tile\nPhones with the sportsbook interface'}
         />
         {LAYOUT>=6?<Intro text={STATEMENT}/>:<Statement text={STATEMENT}/>}
