@@ -29,6 +29,8 @@
 | Home: точка входа | `index.html` → `src/premium/main.ts` → `src/main.tsx` |
 | Home: секции и анимации | `src/premium/` (glow-тема в `src/premium/glow/`); базовые модули в `src/`: `sections.ts`, `morph.ts`, `rollover.ts`, `video.ts`, `*-motion.ts` |
 | Turnkey: точка входа | `Sportsbook/index.html` → `src/shared/sportsbook.ts` (адаптер к общим модулям) и готовые бандлы в `public/_turnkey/`. Исходников Turnkey нет |
+| Mobile App: точка входа | `Mobile-app/index.html` → `src/mobile-app/main.tsx`. Собрана из исходников на классах Turnkey (`tp-*`, `rd-*`) и его стилях `turnkey-polish-*.css` |
+| Блоки продуктовых страниц | `src/product/`: `blocks.tsx` (Hero, Statement, Steps, CardRows, BackdropCards, Split, Closing, заглушки иллюстраций), `kit.ts` (фон, шаги по скроллу, появления), `kit.css` (только то, чего нет в Turnkey). Меню и футер — `SiteNavbar` и `SiteFooter` из `src/Design.tsx` |
 | Общие компоненты | `src/shared/`: типографика, меню, кнопки, стрелки, FAQ, Contact, Footer. Описание — [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md) |
 | Глобус | `public/shared/globe.js` и `globe.css` (рендерер Mappo) |
 | Данные | `src/*.json`, `src/premium/*.json`, корневые `*-map.json`, `country-popup-data.json` |

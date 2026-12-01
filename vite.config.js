@@ -10,6 +10,7 @@ export default defineConfig({
     rolldownOptions: {input: [
       fileURLToPath(new URL('./index.html', import.meta.url)),
       fileURLToPath(new URL('./Sportsbook/index.html', import.meta.url)),
+      fileURLToPath(new URL('./Mobile-app/index.html', import.meta.url)),
     ]},
   },
   esbuild: {jsx: 'automatic'},

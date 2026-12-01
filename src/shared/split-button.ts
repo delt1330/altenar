@@ -100,3 +100,20 @@ function accentSeam(root:HTMLElement,label:HTMLElement,art:SVGSVGElement,id:stri
   fit();const observer=new ResizeObserver(fit);observer.observe(label);
   return {dispose:()=>{observer.disconnect();defs.remove();}};
 }
+
+/**
+ * Turns the exported Figma split buttons into stateful controls: the plate, cap and
+ * arrow take their colours from CSS variables (controls.css, interactions rules)
+ * instead of baked images. Run before mountSplitButtons.
+ */
+export function prepareSplitButtons(scope: ParentNode = document){
+  const part=(name:string,root:ParentNode)=>root.querySelector<HTMLElement>(`[data-name="${name}"]`);
+  scope.querySelectorAll<HTMLElement>('[data-name="button-split__label"]').forEach(label=>{
+    const root=label.parentElement!,plate=part('button__plate',label),cap=part('button__cap',label)?.querySelector<HTMLElement>(':scope > div'),arrow=part('button-split__arrow',root);
+    const original=plate?getComputedStyle(plate).backgroundColor:'';
+    root.classList.add('split-button');root.dataset.premiumSplit='true';root.dataset.buttonStyle=original==='rgb(255, 255, 255)'?'white':original==='rgb(26, 44, 66)'?'navy':'secondary';
+    if(plate)plate.style.backgroundColor='var(--button-label)';
+    const img=cap?.querySelector('img');if(cap&&img){cap.style.maskImage=`url("${img.getAttribute('src')}")`;cap.style.maskSize='100% 100%';cap.style.backgroundColor='var(--button-label)';img.style.visibility='hidden';}
+    const arrowShape=arrow?.querySelector<HTMLImageElement>(':scope > img');if(arrow&&arrowShape){arrow.style.setProperty('--arrow-shape',`url("${arrowShape.getAttribute('src')}")`);arrowShape.style.visibility='hidden';}
+  });
+}

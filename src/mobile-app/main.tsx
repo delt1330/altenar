@@ -1,0 +1,162 @@
+// Native Mobile App product page. Copy is the approved text from Notion
+// («ТЗ копирайтинг Mobile App»), unchanged; only its grouping is ours.
+// Group headings marked `draft` are not in the approved text yet.
+import React,{useLayoutEffect} from 'react';
+import {createRoot} from 'react-dom/client';
+import {SiteNavbar,SiteFooter,SectionContact} from '../Design';
+import {Hero,Statement,Steps,CardRows,BackdropCards,Split,Closing} from '../product/blocks';
+import {prepareNavbar,mountPageGlow,mountHeroBackdrop,mountScrollSteps,mountRisingCards,mountEntrances} from '../product/kit';
+import {softenBorders} from '../shared/border-opacity';
+import {mountFooter} from '../shared/footer';
+import {mountSplitButtons,prepareSplitButtons} from '../shared/split-button';
+import {mountNavigation} from '../shared/navigation';
+import {mountMonoType} from '../shared/mono-type';
+import {mountCornerSmoothing} from '../shared/corner-smoothing';
+import {mountContactDock} from '../shared/contact-dock';
+import {mountReview} from '../review';
+import '../shared/controls.css';
+import '../shared/navigation.css';
+import '../shared/typography.css';
+import '../shared/responsive.css';
+import '../shared/sportsbook-local-cards.css';
+import '../shared/sportsbook-platform.css';
+
+const CONTACT='#contact-sales',STEPS='#player-experience';
+
+function Page(){
+  useLayoutEffect(()=>{
+    const root=document.querySelector<HTMLElement>('.premium-page')!;
+    const nav=root.querySelector<HTMLElement>('[data-name="navbar--sketch-a"]')!,footer=root.querySelector<HTMLElement>('[data-name="footer--window"]')!;
+    const main=root.querySelector<HTMLElement>('.tp-main')!,hero=main.querySelector<HTMLElement>('.tp-hero')!;
+    main.nextElementSibling!.id=CONTACT.slice(1);
+    prepareNavbar(nav);
+    mountFooter(footer);
+    const background=mountPageGlow();
+    mountHeroBackdrop(hero,background);
+    mountNavigation();
+
+    // Buttons: Home's split button, Turnkey's hero look; the first of each row is the gradient primary.
+    const go=(selector:string)=>document.querySelector(selector)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+    prepareSplitButtons(root);
+    root.querySelectorAll<HTMLElement>('.pp-cta').forEach(slot=>{
+      const button=slot.firstElementChild as HTMLElement;
+      button.removeAttribute('id');button.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+      button.classList.add('tp-original-cta');if(slot.dataset.primary)button.classList.add('premium-primary');else button.dataset.splitVariant='light';
+      button.setAttribute('role','button');button.tabIndex=0;
+      const run=()=>go(slot.dataset.target!);
+      button.addEventListener('click',run);
+      button.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});
+    });
+    root.querySelector(CONTACT)?.querySelectorAll<HTMLElement>('[data-name="button-split__label"]').forEach(label=>label.parentElement!.classList.add('premium-primary'));
+    nav.querySelectorAll<HTMLElement>('[data-name="navbar__cta"]').forEach(cta=>{cta.setAttribute('role','button');cta.tabIndex=0;cta.addEventListener('click',()=>go(CONTACT));});
+
+    main.querySelectorAll<HTMLElement>('.rd-tools').forEach(mountScrollSteps);
+    main.querySelectorAll<HTMLElement>('.pp-backdrop .tp-disclosure-list').forEach(mountRisingCards);
+    mountEntrances(main);
+    mountMonoType();mountCornerSmoothing();softenBorders();mountReview();
+    document.fonts.ready.then(()=>{mountSplitButtons();mountContactDock();document.documentElement.classList.add('ready');});
+  },[]);
+
+  return <div className="d191 d0 d1 d66 d67 d6 d24 premium-page" data-name="main-page_desktop--premium">
+    <div className="premium-foreground">
+      <main className="tp-main" id="mobile-app">
+        <Hero
+          eyebrow="NATIVE MOBILE APP"
+          lead="The sportsbook experience" accent="players never close"
+          body="Combining the performance of a native mobile app with the capabilities of a premium sportsbook platform ensures your brand can always be at hand when bettors decide to engage."
+          ctas={[{label:'Unlock more value from mobile',target:CONTACT,primary:true},{label:'See the app in action',target:STEPS}]}
+          art={'Hero illustration, no tile\nPhones with the sportsbook interface'}
+        />
+        <Statement text={[
+          'Developed for both Android and iOS, the app provides operators with greater control over the mobile betting journey, from content discovery and bet placement to personalised communications and ongoing engagement.',
+          'With a fully-branded interface, configurable sportsbook content and proven reliability, the app helps put mobile traffic at the heart of your growth strategy.',
+        ]}/>
+        <Steps
+          id="player-experience" draft
+          eyebrow="PLAYER EXPERIENCE" lead="Built for every" accent="betting moment"
+          items={[
+            {nav:'Mobile optimised',art:'Illustration, no tile\nApp screen: navigation and events',
+              title:'Mobile optimised to captivate every player session',
+              body:[
+                'Increasing GGR from mobile betting means delivering a fast and frictionless user experience every time a player chooses to bet.',
+                'The Altenar app delivers a responsive, intuitive experience that makes it easier for players to discover events, explore markets and place their selections. Quick navigation and mobile-optimised functionality help ensure a smooth betting journey, supporting repeat usage and sustained engagement.',
+              ],
+              list:['Native applications for iOS and Android','Fast, responsive sportsbook navigation','Pre-match and live betting','Player account access']},
+            {nav:'Premium sportsbook',art:'Illustration, no tile\nApp screen: live betting and betslip',
+              title:'The power of a premium sportsbook',
+              body:[
+                'This high-performance app gives players direct access to the full capabilities of a premium sportsbook whenever needed.',
+                'From pre-match markets to live betting, bet placement and account management, players can access the features they need without switching between channels. Operators can also prioritise content, markets and features according to local preferences and commercial objectives.',
+                'By bringing the sportsbook into a dedicated mobile environment, you can deliver a more consistent experience, make the biggest betting opportunities easier to access and give players more reasons to return.',
+              ]},
+            {nav:'Real-time engagement',art:'Illustration, no tile\nPush notifications over the app screen',
+              title:'Turn real-time engagement into repeat activity',
+              body:[
+                'A native application keeps you in touch with your players, allowing for an ongoing relationship which creates more opportunities to bring them back to the sportsbook.',
+                'Targeted push notifications can highlight relevant sporting events, live betting opportunities, personalised content and promotional campaigns. That allows you to reduce acquisition costs and reduce reliance on players independently returning to your website',
+                'Use push notifications to support:',
+              ],
+              list:['Upcoming and live events','Relevant markets and betting opportunities','Personalised sportsbook content','Promotional campaigns and offers','Important account information','Product and application updates']},
+          ]}
+        />
+        <CardRows
+          draft eyebrow="YOUR BRAND" lead="Recognisable, secure," accent="yours"
+          rows={[
+            {tile:'UI tile\nBrand settings panel: colours, layout, languages',
+              title:'Bring your brand to life on mobile',
+              body:[
+                'Your mobile application should give players another reason to recognise and choose your sportsbook.',
+                'Customisation capabilities allow the app to be shaped around your brand identity, target audience and regional priorities. Adapt layouts, visual styling, content placement and promotional elements to create a recognisable experience that reflects your wider positioning.',
+              ],
+              list:['Brand-specific design and visual styling','Customisable layouts and content priorities','Market-relevant sportsbook configuration','Multilingual content','Responsible gaming information','Integration with existing casino and payment products']},
+            {tile:'UI tile\nSign-in screen: Face ID, fingerprint, passcode',
+              title:'Secure by design',
+              body:[
+                'Keeping player accounts secure while delivering a smooth experience helps your brand build trust and improve retention.',
+                'Altenar’s native mobile app supports convenient methods for authentication, including passcodes, fingerprint recognition and Face ID. Integration with existing PAM, payment and account systems helps maintain a consistent experience across your wider operation.',
+                'Geo-restriction capabilities can also be incorporated to support the requirements of different licensed markets, ensuring your app is ready for future brand expansion.',
+              ]},
+          ]}
+        />
+        <BackdropCards
+          draft eyebrow="LAUNCH AND INTEGRATION" lead="Ready to launch," accent="built to connect"
+          art={'Backdrop illustration, no tile\nConnections: App Store, Google Play, PAM, casino, payments'}
+          cards={[
+            {title:'Proven tech ready to launch',body:[
+              'Launching a native application involves more than developing the product. Operators also need to navigate distribution requirements, application updates and ongoing maintenance.',
+              'Altenar supports the technical and product requirements involved in preparing sportsbook applications for distribution through Apple\'s App Store and Google Play, with frameworks designed around regulated betting environments.',
+              'Version notifications help keep players informed when updates are available, supporting access to the latest application features and improvements.',
+            ]},
+            {title:'Seamlessly integrated across your entire operation',body:[
+              'Get more commercial value from your existing technology through a mobile app that works with your wider sportsbook and gaming infrastructure.',
+              'Flexible API connections allow the application to integrate with existing PAM, sportsbook, casino and payment providers, helping operators maintain consistency across player accounts and digital channels.',
+              'Altenar\'s product and technical teams support integration, configuration and launch around your existing infrastructure. The app can operate as a focused mobile product or as part of a broader Altenar sportsbook deployment.',
+            ]},
+          ]}
+        />
+        <Split
+          eyebrow="OMNICHANNEL" lead="One player journey" accent="across retail, mobile, and web"
+          body={[
+            'Mobile should strengthen your wider sportsbook operation, not operate as a separate channel.',
+            'Combine Altenar\'s native mobile app with web sportsbook and retail solutions to connect player experiences across different touchpoints. Shared player account and back-office infrastructure helps maintain continuity between channels, while centralised operational control supports a more coordinated approach to managing your sportsbook.',
+            'For operators pursuing an omnichannel strategy, the native app becomes an important part of a connected operation, helping create more opportunities to engage players and increasing the lifetime value of your bettors.',
+          ]}
+          art={'Illustration, no tile\nRetail, mobile and web joined in one player journey'}
+        />
+        <Closing
+          eyebrow="NATIVE MOBILE APP" lead="Mobile sports betting" accent="maximised"
+          body={[
+            'A fully-branded native application backed by Altenar\'s premium sportsbook technology creates a smoother user journey and gives players more reasons to return.',
+            'Make the most of every interaction to strengthen repeat usage, support player retention and maximise the commercial value of your mobile channel.',
+          ]}
+          ctas={[{label:'Strengthen your mobile strategy',target:CONTACT,primary:true},{label:'Book a product demo',target:CONTACT}]}
+        />
+      </main>
+      <SectionContact className="d44 d0 d1 d66 d67 d68 d69 d70 d6 d13 d71"/>
+    </div>
+    <SiteNavbar/>
+    <SiteFooter/>
+  </div>;
+}
+
+createRoot(document.getElementById('root')!).render(<Page/>);

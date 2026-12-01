@@ -1,5 +1,6 @@
 import {whenNear} from './shared/when-near';
 import {mountArrow} from './shared/arrows';
+import {prepareSplitButtons} from './shared/split-button';
 import {gsap} from 'gsap';
 import assets from '../assets-map.json';
 import hoverAssets from '../hover-assets-map.json';
@@ -190,14 +191,7 @@ export function setupAwards(){
 }
 
 export function setupButtonStates(){
-  all('button-split__label').forEach(label=>{
-    const root=label.parentElement!,plate=$('button__plate',label),cap=$('button__cap',label)?.querySelector<HTMLElement>(':scope > div'),arrow=$('button-split__arrow',root);
-    const original=plate?getComputedStyle(plate).backgroundColor:'';
-    root.classList.add('split-button');root.dataset.premiumSplit='true';root.dataset.buttonStyle=original==='rgb(255, 255, 255)'?'white':original==='rgb(26, 44, 66)'?'navy':'secondary';
-    if(plate)plate.style.backgroundColor='var(--button-label)';
-    const img=cap?.querySelector('img');if(cap&&img){cap.style.maskImage=`url("${img.getAttribute('src')}")`;cap.style.maskSize='100% 100%';cap.style.backgroundColor='var(--button-label)';img.style.visibility='hidden';}
-    const arrowShape=arrow?.querySelector<HTMLImageElement>(':scope > img');if(arrow&&arrowShape){arrow.style.setProperty('--arrow-shape',`url("${arrowShape.getAttribute('src')}")`);arrowShape.style.visibility='hidden';}
-  });
+  prepareSplitButtons();
   all('button__plate').forEach(plate=>{if(plate.closest('[data-name="button-split__label"]'))return;const root=plate.parentElement!;root.classList.add('slant-button');plate.style.backgroundColor='var(--slant-bg)';root.setAttribute('role','button');root.tabIndex=0;const cap=$('button__cap',root)?.firstElementChild as HTMLElement,img=cap?.querySelector('img');if(cap&&img){cap.style.maskImage=`url("${img.getAttribute('src')}")`;cap.style.maskSize='100% 100%';cap.style.backgroundColor='var(--slant-bg)';img.style.visibility='hidden';}});
   all('news-card__arrow').forEach(arrow=>{const img=arrow.querySelector<HTMLImageElement>(':scope > img');if(img){arrow.style.setProperty('--arrow-shape',`url("${img.getAttribute('src')}")`);img.style.visibility='hidden';}});
 }

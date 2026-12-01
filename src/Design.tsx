@@ -46,7 +46,7 @@ const imgProperty1First = "/assets/imgProperty1First.svg";
 const imgTabCap = "/assets/imgTabCap.svg";
 const imgTabCap1 = "/assets/imgTabCap1.svg";
 const imgTabCap2 = "/assets/imgTabCap2.svg";
-const SectionContact = createContactSection(React);
+export const SectionContact = createContactSection(React);
 const imgSectionClientsPartnerSvg = "/assets/imgSectionClientsPartnerSvg.png";
 const imgSectionClientsPartnerLogo = "/assets/imgSectionClientsPartnerLogo.png";
 const imgContactAsideShape2 = "/assets/imgContactAsideShape2.svg";
@@ -214,7 +214,7 @@ type ButtonSplitProps = {
     state?: "Default";
     style?: "Secondary" | "White Accent" | "Navy Accent";
 };
-function ButtonSplit({ className, focus = false, label = "Contact us", state = "Default", style = "Secondary" }: ButtonSplitProps) {
+export function ButtonSplit({ className, focus = false, label = "Contact us", state = "Default", style = "Secondary" }: ButtonSplitProps) {
     const isNavyAccentAndDefault = style === "Navy Accent" && state === "Default";
     const isWhiteAccentAndDefault = style === "White Accent" && state === "Default";
     return (<div className={className || "d0 d1 d3 d6"} id={isNavyAccentAndDefault ? "node-3968_139922" : isWhiteAccentAndDefault ? "node-3962_24892" : "node-3455_22917"}>
@@ -761,6 +761,281 @@ function SectionHero({ className, property1 = "Default" }: SectionHeroProps) {
           </div>
           <ButtonSplit className="d0 d1 d3 d6 d13" label="See solution" style="White Accent"/>
         </div>
+      </div>
+    </div>);
+}
+// Shared by every page: the same header and footer markup (styled by src/shared/navigation and footer).
+export function SiteNavbar() {
+    return (<div className="d20 d191 d660 d28 d68 d29 d46" data-node-id="I4011:36550;3933:59540" data-name="navbar--sketch-a">
+      <div className="d20 d0 d1 d66 d3 d28 d29 d46" data-node-id="I4011:36550;3933:59541" data-name="navbar">
+        <div aria-hidden className="d20 d590 d661 d22 d350"/>
+        <div className="d0 d1 d3 d549 d662 d6 d13 d73" data-node-id="I4011:36550;3933:59541;3189:94113" data-name="navbar__bar">
+          <div className="d116 d613 d663 d664 d117 d6" data-node-id="I4011:36550;3933:59541;2902:9010" data-name="navbar__inner">
+            <div className="d665 d666 d6 d667 d668 d13 d669" data-node-id="I4011:36550;3933:59541;2103:21929" data-name="logo_main">
+              <img alt="" className="d20 d21 d22 d23 d24" src={imgLogoMain}/>
+            </div>
+            <div className="d670 d0 d1 d36 d3 d671 d68 d672 d6 d575 d667 d13" data-node-id="I4011:36550;3933:59541;2819:80595" data-name="navbar/nav">
+              <div className="d0 d1 d2 d302 d3 d4 d56 d673 d6 d575 d13" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80588" data-name="navbar__link">
+                <p className="d7 d8 d9 d100 d11 d674 d197 d6 d13 d63 d15 d18" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80588;278:26861">
+                  Solutions
+                </p>
+                <div className="d6 d13 d19" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80588;1695:107731" data-name="navbar__chevron">
+                  <img alt="" className="d20 d21 d22 d23 d24" src={imgNavbarChevron}/>
+                </div>
+              </div>
+              <div className="d0 d1 d2 d302 d3 d4 d56 d673 d6 d575 d13" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80589" data-name="navbar__link">
+                <p className="d7 d8 d9 d100 d11 d674 d197 d6 d13 d63 d15 d18" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80589;278:26861">
+                  Products
+                </p>
+                <div className="d6 d13 d19" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80589;1695:107731" data-name="navbar__chevron">
+                  <img alt="" className="d20 d21 d22 d23 d24" src={imgNavbarChevron}/>
+                </div>
+              </div>
+              <div className="d0 d1 d2 d302 d3 d4 d56 d673 d6 d575 d13" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80590" data-name="navbar__link">
+                <p className="d7 d8 d9 d100 d11 d674 d197 d6 d13 d63 d15 d18" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80590;278:26861">{`Clients & Cases`}</p>
+              </div>
+              <div className="d0 d1 d2 d302 d3 d4 d56 d673 d6 d575 d13" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80591" data-name="navbar__link">
+                <p className="d7 d8 d9 d100 d11 d674 d197 d6 d13 d63 d15 d18" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80591;278:26861">
+                  Events
+                </p>
+                <div className="d6 d13 d19" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80591;1695:107731" data-name="navbar__chevron">
+                  <img alt="" className="d20 d21 d22 d23 d24" src={imgNavbarChevron}/>
+                </div>
+              </div>
+              <div className="d0 d1 d2 d302 d3 d4 d56 d673 d6 d575 d13" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80592" data-name="navbar__link">
+                <p className="d7 d8 d9 d100 d11 d674 d197 d6 d13 d63 d15 d18" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80592;278:26861">
+                  Blog
+                </p>
+              </div>
+              <div className="d0 d1 d2 d302 d3 d4 d56 d673 d6 d575 d13" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80593" data-name="navbar__link">
+                <p className="d7 d8 d9 d100 d11 d674 d197 d6 d13 d63 d15 d18" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80593;278:26861">
+                  Company
+                </p>
+                <div className="d6 d13 d19" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80593;1695:107731" data-name="navbar__chevron">
+                  <img alt="" className="d20 d21 d22 d23 d24" src={imgNavbarChevron}/>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="d20 d22 d350 d609 d675"/>
+      </div>
+      <div className="d20 d0 d1 d123 d36 d3 d676 d677" data-node-id="I4011:36550;3933:59542" data-name="navbar-actions__pair">
+        <div className="d0 d1 d67 d6 d13" data-node-id="I4011:36550;3952:46247" data-name="navbar__actions">
+          <div className="d36 d6 d13 d678" data-node-id="I4011:36550;3952:46248" data-name="language-trigger--slant">
+            <div className="d20 d572 d679 d680" data-node-id="I4011:36550;3952:46250" data-name="Country icons/US">
+              <img alt="" className="d20 d21 d22 d23 d24" src={imgCountryIconsUs}/>
+            </div>
+            <p className="d7 d8 d9 d20 d10 d11 d12 d681 d682 d15 d677 d16 d17 d18" data-node-id="I4011:36550;3952:46251">
+              EN
+            </p>
+            <div className="d20 d683 d684 d685" data-node-id="I4011:36550;3952:46252" data-name="language-trigger__chevron">
+              <img alt="" className="d20 d21 d22 d23 d24" src={imgLanguageTriggerChevron}/>
+            </div>
+          </div>
+        </div>
+        <div className="d43 d0 d1 d36 d3 d4 d68 d686 d6 d527 d13" data-node-id="I4011:36550;3959:34556" data-name="navbar__cta">
+          <p className="d7 d8 d9 d10 d11 d12 d6 d13 d15 d50 d16 d17 d18" data-node-id="I4011:36550;3933:59546">
+            Contact us
+          </p>
+        </div>
+      </div>
+    </div>);
+}
+export function SiteFooter() {
+    return (<div className="d191 d687 d119 d120 d0 d1 d66 d688 d67 d68 d69 d689 d6 d13 d71" data-node-id="I4011:36550;3969:144025" data-name="footer--window">
+      <div className="d9 d113 d1 d114 d690 d67 d6 d13 d91 d73" data-node-id="I4011:36550;3969:144026" data-name="footer__nav">
+        <div className="d0 d1 d116 d66 d691 d67 d692 d68 d6" data-node-id="I4011:36550;3969:144027" data-name="footer__column">
+          <p className="d7 d8 d87 d61 d88 d6 d13 d89 d693 d17 d73" data-node-id="I4011:36550;3969:144028">
+            SOLUTIONS
+          </p>
+          <div className="d0 d1 d66 d100 d101 d11 d35 d67 d62 d68 d6 d13 d63 d102 d16 d73" data-node-id="I4011:36550;3969:144029" data-name="footer__links">
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144030">
+              Turnkey Sportsbook
+            </p>
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144031">
+              Retail / Landbased
+            </p>
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144032">
+              White Label
+            </p>
+          </div>
+        </div>
+        <div className="d0 d1 d116 d66 d691 d67 d692 d68 d6" data-node-id="I4011:36550;3969:144033" data-name="footer__column">
+          <p className="d7 d8 d87 d61 d88 d6 d13 d89 d693 d17 d73" data-node-id="I4011:36550;3969:144034">{`PRODUCTS & TECH`}</p>
+          <div className="d0 d1 d66 d100 d101 d11 d35 d67 d62 d68 d6 d13 d63 d102 d16 d73" data-node-id="I4011:36550;3969:144035" data-name="footer__links">
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144036">
+              Frontend API
+            </p>
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144037">
+              Widgets Library
+            </p>
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144038">
+              Native Mobile Apps
+            </p>
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144039">
+              SSBT Software
+            </p>
+          </div>
+        </div>
+        <div className="d0 d1 d116 d66 d691 d67 d692 d68 d6" data-node-id="I4011:36550;3969:144040" data-name="footer__column">
+          <p className="d7 d8 d87 d61 d88 d6 d13 d89 d693 d17 d73" data-node-id="I4011:36550;3969:144041">{`EXPERTISE & TRUST`}</p>
+          <div className="d0 d1 d66 d100 d101 d11 d35 d67 d62 d68 d6 d13 d63 d102 d16 d73" data-node-id="I4011:36550;3969:144042" data-name="footer__links">
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144043">{`Licensing & Compliance`}</p>
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144044">
+              Client Cases
+            </p>
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144045">
+              Coverage Map
+            </p>
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144046">
+              Awards
+            </p>
+          </div>
+        </div>
+        <div className="d0 d1 d116 d66 d691 d67 d692 d68 d6" data-node-id="I4011:36550;3969:144047" data-name="footer__column">
+          <p className="d7 d8 d87 d61 d88 d6 d13 d89 d693 d17 d73" data-node-id="I4011:36550;3969:144048">
+            COMPANY
+          </p>
+          <div className="d0 d1 d66 d100 d101 d11 d35 d67 d62 d68 d6 d13 d63 d102 d16 d73" data-node-id="I4011:36550;3969:144049" data-name="footer__links">
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144050">
+              About Us
+            </p>
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144051">
+              Career
+            </p>
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144052">{`Events & Expo`}</p>
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144053">{`News & Blog`}</p>
+          </div>
+        </div>
+        <div className="d0 d1 d116 d66 d146 d67 d692 d68 d6" data-node-id="I4011:36550;3969:144054" data-name="footer__column">
+          <p className="d7 d8 d87 d61 d88 d6 d13 d89 d693 d17 d73" data-node-id="I4011:36550;3969:144055">
+            NETWORK
+          </p>
+          <div className="d0 d1 d66 d100 d101 d11 d35 d67 d62 d68 d6 d13 d63 d102 d16 d73" data-node-id="I4011:36550;3969:144056" data-name="footer__links">
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144057">
+              LinkedIn
+            </p>
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144058">
+              Facebook
+            </p>
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144059">
+              Telegram
+            </p>
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144060">
+              Reddit
+            </p>
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144061">
+              YouTube
+            </p>
+            <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144062">
+              Instagram
+            </p>
+          </div>
+        </div>
+      </div>
+      <div className="d0 d1 d66 d321 d67 d68 d6 d13 d73" data-node-id="I4011:36550;3969:144063" data-name="footer__compliance">
+        <div className="d0 d1 d193 d67 d145 d694 d6 d13 d73" data-node-id="I4011:36550;3969:144064" data-name="footer__logos-row">
+          <div className="d695 d6 d13 d696" data-node-id="I4011:36550;3969:144065" data-name="Logo">
+            <img alt="" className="d20 d22 d23 d349 d350 d24" src={imgLogo}/>
+          </div>
+          <div className="d695 d6 d13 d697" data-node-id="I4011:36550;3969:144066" data-name="Logo">
+            <img alt="" className="d20 d22 d23 d349 d350 d24" src={imgLogo1}/>
+          </div>
+          <div className="d698 d699 d700 d94 d701 d6 d13" data-node-id="I4011:36550;3969:144067" data-name="Mask Container">
+            <div className="d702 d665 d703 d704 d705 d706 d707 d708 d709 d710 d711 d6 d667 d712" data-node-id="I4011:36550;3969:144069" style={{ maskImage: `url("${imgMask}")` }} data-name="Mask"/>
+          </div>
+          <div className="d6 d13 d713" data-node-id="I4011:36550;3969:144070" data-name="Logo">
+            <img alt="" className="d20 d22 d23 d349 d350 d24" src={imgLogo2}/>
+          </div>
+          <div className="d698 d699 d700 d94 d701 d6 d13" data-node-id="I4011:36550;3969:144071" data-name="Mask Container">
+            <div className="d702 d665 d714 d704 d705 d706 d707 d715 d716 d717 d718 d6 d667 d719" data-node-id="I4011:36550;3969:144073" style={{ maskImage: `url("${imgMask1}")` }} data-name="Mask"/>
+          </div>
+          <div className="d695 d6 d13 d720" data-node-id="I4011:36550;3969:144074" data-name="Logo">
+            <img alt="" className="d20 d22 d23 d349 d350 d24" src={imgLogo3}/>
+          </div>
+          <div className="d695 d6 d13 d721" data-node-id="I4011:36550;3969:144075" data-name="Decorative Graphics Container">
+            <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer}/>
+          </div>
+          <div className="d695 d6 d13 d722" data-node-id="I4011:36550;3969:144129" data-name="Logo">
+            <img alt="" className="d20 d21 d22 d23 d24" src={imgLogo4}/>
+          </div>
+          <div className="d6 d13 d713" data-node-id="I4011:36550;3969:144155" data-name="Logo Container">
+            <img alt="" className="d20 d21 d22 d23 d24" src={imgLogoContainer}/>
+          </div>
+          <div className="d698 d699 d700 d94 d701 d6 d13" data-node-id="I4011:36550;3969:144201" data-name="Logo Container">
+            <div className="d665 d695 d723 d724 d6 d667 d725" data-node-id="I4011:36550;3969:144202" data-name="Vector">
+              <img alt="" className="d20 d21 d22 d23 d24" src={imgVector47}/>
+            </div>
+            <div className="d665 d698 d699 d700 d726 d727 d701 d6 d667" data-node-id="I4011:36550;3969:144203" data-name="Decorative Graphics Container">
+              <div className="d665 d698 d699 d700 d723 d724 d701 d6 d667" data-node-id="I4011:36550;3969:144204" data-name="Decorative Graphics Container">
+                <div className="d665 d728 d723 d729 d6 d667 d730" data-node-id="I4011:36550;3969:144205" data-name="Decorative Graphics Container">
+                  <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer1}/>
+                </div>
+                <div className="d665 d731 d732 d724 d6 d667 d733" data-node-id="I4011:36550;3969:144217" data-name="Decorative Graphics Container">
+                  <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer2}/>
+                </div>
+              </div>
+              <div className="d665 d731 d723 d734 d6 d667 d735" data-node-id="I4011:36550;3969:144226" data-name="Decorative Graphics Container">
+                <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer3}/>
+              </div>
+            </div>
+            <div className="d665 d736 d737 d738 d6 d667 d739" data-node-id="I4011:36550;3969:144241" data-name="Vector">
+              <img alt="" className="d20 d21 d22 d23 d24" src={imgVector48}/>
+            </div>
+            <div className="d665 d740 d741 d742 d6 d667 d743" data-node-id="I4011:36550;3969:144242" data-name="Decorative Graphics Container">
+              <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer4}/>
+            </div>
+          </div>
+          <div className="d698 d699 d700 d94 d701 d6 d13" data-node-id="I4011:36550;3969:144259" data-name="Logo Container">
+            <div className="d665 d744 d745 d724 d6 d667 d746" data-node-id="I4011:36550;3969:144260" data-name="Vector">
+              <img alt="" className="d20 d21 d22 d23 d24" src={imgVector49}/>
+            </div>
+            <div className="d665 d744 d747 d724 d6 d667 d748" data-node-id="I4011:36550;3969:144261" data-name="Vector">
+              <img alt="" className="d20 d21 d22 d23 d24" src={imgVector50}/>
+            </div>
+            <div className="d665 d698 d699 d700 d749 d750 d701 d6 d667" data-node-id="I4011:36550;3969:144262" data-name="Decorative Graphics Container">
+              <div className="d665 d751 d752 d724 d6 d667 d753" data-node-id="I4011:36550;3969:144263" data-name="Decorative Graphics Container">
+                <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer5}/>
+              </div>
+              <div className="d665 d754 d755 d756 d6 d667 d757" data-node-id="I4011:36550;3969:144274" data-name="Decorative Graphics Container">
+                <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer6}/>
+              </div>
+              <div className="d665 d758 d723 d759 d6 d667 d760" data-node-id="I4011:36550;3969:144293" data-name="Decorative Graphics Container">
+                <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer7}/>
+              </div>
+            </div>
+            <div className="d665 d761 d762 d763 d6 d667 d764" data-node-id="I4011:36550;3969:144302" data-name="Decorative Graphics Container">
+              <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer8}/>
+            </div>
+            <div className="d665 d765 d723 d766 d6 d667 d767" data-node-id="I4011:36550;3969:144309" data-name="Decorative Graphics Container">
+              <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer9}/>
+            </div>
+            <div className="d665 d768 d769 d770 d6 d667 d771" data-node-id="I4011:36550;3969:144326" data-name="Vector">
+              <img alt="" className="d20 d21 d22 d23 d24" src={imgVector51}/>
+            </div>
+            <div className="d665 d772 d773 d774 d6 d667 d775" data-node-id="I4011:36550;3969:144327" data-name="Vector">
+              <img alt="" className="d20 d21 d22 d23 d24" src={imgVector52}/>
+            </div>
+            <div className="d665 d776 d777 d778 d6 d667 d779" data-node-id="I4011:36550;3969:144328" data-name="Background Image">
+              <div className="d20 d22 d643 d350">
+                <img alt="" className="d20 d28 d23 d24 d46" src={imgBackgroundImage}/>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p className="d9 d100 d101 d11 d62 d694 d6 d13 d64 d780 d91 d65 d73" data-node-id="I4011:36550;3969:144329">
+          Altenar’s logo and graphic material is the company’s intellectual property and may not be copied, reproduced, distributed or displayed without written consent of Altenar. Under no circumstances may Altenar’s intellectual property be displayed in connection with inappropriate or harmful content, including without limitation on web sites containing pornographic content or supporting illegal file sharing. Altenar is licensed and regulated by the Malta Gaming Authority. The following entity holds a Type2 B2B licence: Altenar Software Limited (Malta). Ref: MGA/B2B/582/2018. Altenar is licensed and regulated by the Romanian National Office for Gambling. The following entity holds a class 2 licence: Altenar Software Limited (Isle of Man): Decision 54200/25.09.2018. Altenar Technologies Limited is licensed and regulated in Great Britain by the Gambling Commission under account number 53306. The following entity holds a combined remote operating license: Altenar Technologies Limited (Isle of Man). Ref: 000-053306-R-330805-001.
+        </p>
+        <div className="d0 d1 d3 d145 d68 d6 d13 d73" data-node-id="I4011:36550;3969:144330" data-name="footer__bottom">
+          <p className="d9 d100 d101 d11 d62 d6 d13 d102 d110 d91 d16 d18" data-node-id="I4011:36550;3969:144331">
+            Copyright © 2026. All rights reserved by Altenar
+          </p>
+          <FooterPoliciesMenu className="d0 d1 d3 d6 d13"/>
+        </div>
+      </div>
+      <div className="d781 d6 d13 d73" data-node-id="I4011:36550;4001:112219" data-name="Vector">
+        <img alt="" className="d20 d21 d22 d23 d24" height="209" width="1360"/>
       </div>
     </div>);
 }
@@ -2299,276 +2574,8 @@ export default function MainPageDesktopPremium() {
           <FaqItemSlant className="d118 d119 d120 d0 d1 d66 d67 d121 d6 d13 d73" question="What support do we get after launch?"/>
         </div>
       </div>
-      <div className="d20 d191 d660 d28 d68 d29 d46" data-node-id="I4011:36550;3933:59540" data-name="navbar--sketch-a">
-        <div className="d20 d0 d1 d66 d3 d28 d29 d46" data-node-id="I4011:36550;3933:59541" data-name="navbar">
-          <div aria-hidden className="d20 d590 d661 d22 d350"/>
-          <div className="d0 d1 d3 d549 d662 d6 d13 d73" data-node-id="I4011:36550;3933:59541;3189:94113" data-name="navbar__bar">
-            <div className="d116 d613 d663 d664 d117 d6" data-node-id="I4011:36550;3933:59541;2902:9010" data-name="navbar__inner">
-              <div className="d665 d666 d6 d667 d668 d13 d669" data-node-id="I4011:36550;3933:59541;2103:21929" data-name="logo_main">
-                <img alt="" className="d20 d21 d22 d23 d24" src={imgLogoMain}/>
-              </div>
-              <div className="d670 d0 d1 d36 d3 d671 d68 d672 d6 d575 d667 d13" data-node-id="I4011:36550;3933:59541;2819:80595" data-name="navbar/nav">
-                <div className="d0 d1 d2 d302 d3 d4 d56 d673 d6 d575 d13" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80588" data-name="navbar__link">
-                  <p className="d7 d8 d9 d100 d11 d674 d197 d6 d13 d63 d15 d18" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80588;278:26861">
-                    Solutions
-                  </p>
-                  <div className="d6 d13 d19" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80588;1695:107731" data-name="navbar__chevron">
-                    <img alt="" className="d20 d21 d22 d23 d24" src={imgNavbarChevron}/>
-                  </div>
-                </div>
-                <div className="d0 d1 d2 d302 d3 d4 d56 d673 d6 d575 d13" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80589" data-name="navbar__link">
-                  <p className="d7 d8 d9 d100 d11 d674 d197 d6 d13 d63 d15 d18" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80589;278:26861">
-                    Products
-                  </p>
-                  <div className="d6 d13 d19" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80589;1695:107731" data-name="navbar__chevron">
-                    <img alt="" className="d20 d21 d22 d23 d24" src={imgNavbarChevron}/>
-                  </div>
-                </div>
-                <div className="d0 d1 d2 d302 d3 d4 d56 d673 d6 d575 d13" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80590" data-name="navbar__link">
-                  <p className="d7 d8 d9 d100 d11 d674 d197 d6 d13 d63 d15 d18" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80590;278:26861">{`Clients & Cases`}</p>
-                </div>
-                <div className="d0 d1 d2 d302 d3 d4 d56 d673 d6 d575 d13" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80591" data-name="navbar__link">
-                  <p className="d7 d8 d9 d100 d11 d674 d197 d6 d13 d63 d15 d18" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80591;278:26861">
-                    Events
-                  </p>
-                  <div className="d6 d13 d19" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80591;1695:107731" data-name="navbar__chevron">
-                    <img alt="" className="d20 d21 d22 d23 d24" src={imgNavbarChevron}/>
-                  </div>
-                </div>
-                <div className="d0 d1 d2 d302 d3 d4 d56 d673 d6 d575 d13" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80592" data-name="navbar__link">
-                  <p className="d7 d8 d9 d100 d11 d674 d197 d6 d13 d63 d15 d18" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80592;278:26861">
-                    Blog
-                  </p>
-                </div>
-                <div className="d0 d1 d2 d302 d3 d4 d56 d673 d6 d575 d13" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80593" data-name="navbar__link">
-                  <p className="d7 d8 d9 d100 d11 d674 d197 d6 d13 d63 d15 d18" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80593;278:26861">
-                    Company
-                  </p>
-                  <div className="d6 d13 d19" data-node-id="I4011:36550;3933:59541;2819:80595;2819:80593;1695:107731" data-name="navbar__chevron">
-                    <img alt="" className="d20 d21 d22 d23 d24" src={imgNavbarChevron}/>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="d20 d22 d350 d609 d675"/>
-        </div>
-        <div className="d20 d0 d1 d123 d36 d3 d676 d677" data-node-id="I4011:36550;3933:59542" data-name="navbar-actions__pair">
-          <div className="d0 d1 d67 d6 d13" data-node-id="I4011:36550;3952:46247" data-name="navbar__actions">
-            <div className="d36 d6 d13 d678" data-node-id="I4011:36550;3952:46248" data-name="language-trigger--slant">
-              <div className="d20 d572 d679 d680" data-node-id="I4011:36550;3952:46250" data-name="Country icons/US">
-                <img alt="" className="d20 d21 d22 d23 d24" src={imgCountryIconsUs}/>
-              </div>
-              <p className="d7 d8 d9 d20 d10 d11 d12 d681 d682 d15 d677 d16 d17 d18" data-node-id="I4011:36550;3952:46251">
-                EN
-              </p>
-              <div className="d20 d683 d684 d685" data-node-id="I4011:36550;3952:46252" data-name="language-trigger__chevron">
-                <img alt="" className="d20 d21 d22 d23 d24" src={imgLanguageTriggerChevron}/>
-              </div>
-            </div>
-          </div>
-          <div className="d43 d0 d1 d36 d3 d4 d68 d686 d6 d527 d13" data-node-id="I4011:36550;3959:34556" data-name="navbar__cta">
-            <p className="d7 d8 d9 d10 d11 d12 d6 d13 d15 d50 d16 d17 d18" data-node-id="I4011:36550;3933:59546">
-              Contact us
-            </p>
-          </div>
-        </div>
-      </div>
+      <SiteNavbar/>
       <SectionContact className="d44 d0 d1 d66 d67 d68 d69 d70 d6 d13 d71"/>
-      <div className="d191 d687 d119 d120 d0 d1 d66 d688 d67 d68 d69 d689 d6 d13 d71" data-node-id="I4011:36550;3969:144025" data-name="footer--window">
-        <div className="d9 d113 d1 d114 d690 d67 d6 d13 d91 d73" data-node-id="I4011:36550;3969:144026" data-name="footer__nav">
-          <div className="d0 d1 d116 d66 d691 d67 d692 d68 d6" data-node-id="I4011:36550;3969:144027" data-name="footer__column">
-            <p className="d7 d8 d87 d61 d88 d6 d13 d89 d693 d17 d73" data-node-id="I4011:36550;3969:144028">
-              SOLUTIONS
-            </p>
-            <div className="d0 d1 d66 d100 d101 d11 d35 d67 d62 d68 d6 d13 d63 d102 d16 d73" data-node-id="I4011:36550;3969:144029" data-name="footer__links">
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144030">
-                Turnkey Sportsbook
-              </p>
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144031">
-                Retail / Landbased
-              </p>
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144032">
-                White Label
-              </p>
-            </div>
-          </div>
-          <div className="d0 d1 d116 d66 d691 d67 d692 d68 d6" data-node-id="I4011:36550;3969:144033" data-name="footer__column">
-            <p className="d7 d8 d87 d61 d88 d6 d13 d89 d693 d17 d73" data-node-id="I4011:36550;3969:144034">{`PRODUCTS & TECH`}</p>
-            <div className="d0 d1 d66 d100 d101 d11 d35 d67 d62 d68 d6 d13 d63 d102 d16 d73" data-node-id="I4011:36550;3969:144035" data-name="footer__links">
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144036">
-                Frontend API
-              </p>
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144037">
-                Widgets Library
-              </p>
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144038">
-                Native Mobile Apps
-              </p>
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144039">
-                SSBT Software
-              </p>
-            </div>
-          </div>
-          <div className="d0 d1 d116 d66 d691 d67 d692 d68 d6" data-node-id="I4011:36550;3969:144040" data-name="footer__column">
-            <p className="d7 d8 d87 d61 d88 d6 d13 d89 d693 d17 d73" data-node-id="I4011:36550;3969:144041">{`EXPERTISE & TRUST`}</p>
-            <div className="d0 d1 d66 d100 d101 d11 d35 d67 d62 d68 d6 d13 d63 d102 d16 d73" data-node-id="I4011:36550;3969:144042" data-name="footer__links">
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144043">{`Licensing & Compliance`}</p>
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144044">
-                Client Cases
-              </p>
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144045">
-                Coverage Map
-              </p>
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144046">
-                Awards
-              </p>
-            </div>
-          </div>
-          <div className="d0 d1 d116 d66 d691 d67 d692 d68 d6" data-node-id="I4011:36550;3969:144047" data-name="footer__column">
-            <p className="d7 d8 d87 d61 d88 d6 d13 d89 d693 d17 d73" data-node-id="I4011:36550;3969:144048">
-              COMPANY
-            </p>
-            <div className="d0 d1 d66 d100 d101 d11 d35 d67 d62 d68 d6 d13 d63 d102 d16 d73" data-node-id="I4011:36550;3969:144049" data-name="footer__links">
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144050">
-                About Us
-              </p>
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144051">
-                Career
-              </p>
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144052">{`Events & Expo`}</p>
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144053">{`News & Blog`}</p>
-            </div>
-          </div>
-          <div className="d0 d1 d116 d66 d146 d67 d692 d68 d6" data-node-id="I4011:36550;3969:144054" data-name="footer__column">
-            <p className="d7 d8 d87 d61 d88 d6 d13 d89 d693 d17 d73" data-node-id="I4011:36550;3969:144055">
-              NETWORK
-            </p>
-            <div className="d0 d1 d66 d100 d101 d11 d35 d67 d62 d68 d6 d13 d63 d102 d16 d73" data-node-id="I4011:36550;3969:144056" data-name="footer__links">
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144057">
-                LinkedIn
-              </p>
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144058">
-                Facebook
-              </p>
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144059">
-                Telegram
-              </p>
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144060">
-                Reddit
-              </p>
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144061">
-                YouTube
-              </p>
-              <p className="d6 d13 d73" data-node-id="I4011:36550;3969:144062">
-                Instagram
-              </p>
-            </div>
-          </div>
-        </div>
-        <div className="d0 d1 d66 d321 d67 d68 d6 d13 d73" data-node-id="I4011:36550;3969:144063" data-name="footer__compliance">
-          <div className="d0 d1 d193 d67 d145 d694 d6 d13 d73" data-node-id="I4011:36550;3969:144064" data-name="footer__logos-row">
-            <div className="d695 d6 d13 d696" data-node-id="I4011:36550;3969:144065" data-name="Logo">
-              <img alt="" className="d20 d22 d23 d349 d350 d24" src={imgLogo}/>
-            </div>
-            <div className="d695 d6 d13 d697" data-node-id="I4011:36550;3969:144066" data-name="Logo">
-              <img alt="" className="d20 d22 d23 d349 d350 d24" src={imgLogo1}/>
-            </div>
-            <div className="d698 d699 d700 d94 d701 d6 d13" data-node-id="I4011:36550;3969:144067" data-name="Mask Container">
-              <div className="d702 d665 d703 d704 d705 d706 d707 d708 d709 d710 d711 d6 d667 d712" data-node-id="I4011:36550;3969:144069" style={{ maskImage: `url("${imgMask}")` }} data-name="Mask"/>
-            </div>
-            <div className="d6 d13 d713" data-node-id="I4011:36550;3969:144070" data-name="Logo">
-              <img alt="" className="d20 d22 d23 d349 d350 d24" src={imgLogo2}/>
-            </div>
-            <div className="d698 d699 d700 d94 d701 d6 d13" data-node-id="I4011:36550;3969:144071" data-name="Mask Container">
-              <div className="d702 d665 d714 d704 d705 d706 d707 d715 d716 d717 d718 d6 d667 d719" data-node-id="I4011:36550;3969:144073" style={{ maskImage: `url("${imgMask1}")` }} data-name="Mask"/>
-            </div>
-            <div className="d695 d6 d13 d720" data-node-id="I4011:36550;3969:144074" data-name="Logo">
-              <img alt="" className="d20 d22 d23 d349 d350 d24" src={imgLogo3}/>
-            </div>
-            <div className="d695 d6 d13 d721" data-node-id="I4011:36550;3969:144075" data-name="Decorative Graphics Container">
-              <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer}/>
-            </div>
-            <div className="d695 d6 d13 d722" data-node-id="I4011:36550;3969:144129" data-name="Logo">
-              <img alt="" className="d20 d21 d22 d23 d24" src={imgLogo4}/>
-            </div>
-            <div className="d6 d13 d713" data-node-id="I4011:36550;3969:144155" data-name="Logo Container">
-              <img alt="" className="d20 d21 d22 d23 d24" src={imgLogoContainer}/>
-            </div>
-            <div className="d698 d699 d700 d94 d701 d6 d13" data-node-id="I4011:36550;3969:144201" data-name="Logo Container">
-              <div className="d665 d695 d723 d724 d6 d667 d725" data-node-id="I4011:36550;3969:144202" data-name="Vector">
-                <img alt="" className="d20 d21 d22 d23 d24" src={imgVector47}/>
-              </div>
-              <div className="d665 d698 d699 d700 d726 d727 d701 d6 d667" data-node-id="I4011:36550;3969:144203" data-name="Decorative Graphics Container">
-                <div className="d665 d698 d699 d700 d723 d724 d701 d6 d667" data-node-id="I4011:36550;3969:144204" data-name="Decorative Graphics Container">
-                  <div className="d665 d728 d723 d729 d6 d667 d730" data-node-id="I4011:36550;3969:144205" data-name="Decorative Graphics Container">
-                    <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer1}/>
-                  </div>
-                  <div className="d665 d731 d732 d724 d6 d667 d733" data-node-id="I4011:36550;3969:144217" data-name="Decorative Graphics Container">
-                    <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer2}/>
-                  </div>
-                </div>
-                <div className="d665 d731 d723 d734 d6 d667 d735" data-node-id="I4011:36550;3969:144226" data-name="Decorative Graphics Container">
-                  <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer3}/>
-                </div>
-              </div>
-              <div className="d665 d736 d737 d738 d6 d667 d739" data-node-id="I4011:36550;3969:144241" data-name="Vector">
-                <img alt="" className="d20 d21 d22 d23 d24" src={imgVector48}/>
-              </div>
-              <div className="d665 d740 d741 d742 d6 d667 d743" data-node-id="I4011:36550;3969:144242" data-name="Decorative Graphics Container">
-                <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer4}/>
-              </div>
-            </div>
-            <div className="d698 d699 d700 d94 d701 d6 d13" data-node-id="I4011:36550;3969:144259" data-name="Logo Container">
-              <div className="d665 d744 d745 d724 d6 d667 d746" data-node-id="I4011:36550;3969:144260" data-name="Vector">
-                <img alt="" className="d20 d21 d22 d23 d24" src={imgVector49}/>
-              </div>
-              <div className="d665 d744 d747 d724 d6 d667 d748" data-node-id="I4011:36550;3969:144261" data-name="Vector">
-                <img alt="" className="d20 d21 d22 d23 d24" src={imgVector50}/>
-              </div>
-              <div className="d665 d698 d699 d700 d749 d750 d701 d6 d667" data-node-id="I4011:36550;3969:144262" data-name="Decorative Graphics Container">
-                <div className="d665 d751 d752 d724 d6 d667 d753" data-node-id="I4011:36550;3969:144263" data-name="Decorative Graphics Container">
-                  <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer5}/>
-                </div>
-                <div className="d665 d754 d755 d756 d6 d667 d757" data-node-id="I4011:36550;3969:144274" data-name="Decorative Graphics Container">
-                  <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer6}/>
-                </div>
-                <div className="d665 d758 d723 d759 d6 d667 d760" data-node-id="I4011:36550;3969:144293" data-name="Decorative Graphics Container">
-                  <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer7}/>
-                </div>
-              </div>
-              <div className="d665 d761 d762 d763 d6 d667 d764" data-node-id="I4011:36550;3969:144302" data-name="Decorative Graphics Container">
-                <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer8}/>
-              </div>
-              <div className="d665 d765 d723 d766 d6 d667 d767" data-node-id="I4011:36550;3969:144309" data-name="Decorative Graphics Container">
-                <img alt="" className="d20 d21 d22 d23 d24" src={imgDecorativeGraphicsContainer9}/>
-              </div>
-              <div className="d665 d768 d769 d770 d6 d667 d771" data-node-id="I4011:36550;3969:144326" data-name="Vector">
-                <img alt="" className="d20 d21 d22 d23 d24" src={imgVector51}/>
-              </div>
-              <div className="d665 d772 d773 d774 d6 d667 d775" data-node-id="I4011:36550;3969:144327" data-name="Vector">
-                <img alt="" className="d20 d21 d22 d23 d24" src={imgVector52}/>
-              </div>
-              <div className="d665 d776 d777 d778 d6 d667 d779" data-node-id="I4011:36550;3969:144328" data-name="Background Image">
-                <div className="d20 d22 d643 d350">
-                  <img alt="" className="d20 d28 d23 d24 d46" src={imgBackgroundImage}/>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p className="d9 d100 d101 d11 d62 d694 d6 d13 d64 d780 d91 d65 d73" data-node-id="I4011:36550;3969:144329">
-            Altenar’s logo and graphic material is the company’s intellectual property and may not be copied, reproduced, distributed or displayed without written consent of Altenar. Under no circumstances may Altenar’s intellectual property be displayed in connection with inappropriate or harmful content, including without limitation on web sites containing pornographic content or supporting illegal file sharing. Altenar is licensed and regulated by the Malta Gaming Authority. The following entity holds a Type2 B2B licence: Altenar Software Limited (Malta). Ref: MGA/B2B/582/2018. Altenar is licensed and regulated by the Romanian National Office for Gambling. The following entity holds a class 2 licence: Altenar Software Limited (Isle of Man): Decision 54200/25.09.2018. Altenar Technologies Limited is licensed and regulated in Great Britain by the Gambling Commission under account number 53306. The following entity holds a combined remote operating license: Altenar Technologies Limited (Isle of Man). Ref: 000-053306-R-330805-001.
-          </p>
-          <div className="d0 d1 d3 d145 d68 d6 d13 d73" data-node-id="I4011:36550;3969:144330" data-name="footer__bottom">
-            <p className="d9 d100 d101 d11 d62 d6 d13 d102 d110 d91 d16 d18" data-node-id="I4011:36550;3969:144331">
-              Copyright © 2026. All rights reserved by Altenar
-            </p>
-            <FooterPoliciesMenu className="d0 d1 d3 d6 d13"/>
-          </div>
-        </div>
-        <div className="d781 d6 d13 d73" data-node-id="I4011:36550;4001:112219" data-name="Vector">
-          <img alt="" className="d20 d21 d22 d23 d24" height="209" width="1360"/>
-        </div>
-      </div>
+      <SiteFooter/>
     </div>);
 }
