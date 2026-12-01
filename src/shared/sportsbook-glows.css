@@ -2,10 +2,12 @@
    Artwork: public/shared/glow/blue-glow.png (exported from the mock-up). The layer sits in <body> before #glow-background, so the page's dynamic gradient is
    painted above it and the cards (foreground) above both. sportsbook-glows.ts puts each glow's bright seam exactly on
    the bottom edge of its card. */
-.tp-section-glows{position:absolute;top:0;left:0;width:100%;height:0;z-index:0;pointer-events:none}
+/* The artwork is opaque with its own near-black backdrop: `lighten` keeps only its light over the page colour, and
+   each half fades out towards its far edge, so no rectangle edge shows. */
+.tp-section-glows{position:absolute;top:0;left:0;width:100%;height:0;z-index:0;pointer-events:none;mix-blend-mode:lighten}
 .tp-section-glow{position:absolute;left:0;width:100%;height:calc(var(--glow-half) * 2);--glow-half:calc(100vw * 781 / 1439);translate:0 calc(var(--glow-half) * -1)}
 /* The artwork (bright at its bottom edge) above the seam and the same artwork turned 180° below it, as in the mock-up. */
-.tp-section-glow::before,.tp-section-glow::after{content:'';position:absolute;left:0;width:100%;height:50%;background:url('/shared/glow/blue-glow.png') center/100% 100% no-repeat}
+.tp-section-glow::before,.tp-section-glow::after{content:'';position:absolute;left:0;width:100%;height:50%;background:url('/shared/glow/blue-glow.png') center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 30%);mask-image:linear-gradient(to bottom,transparent 0%,#000 30%)}
 .tp-section-glow::before{top:0}
 .tp-section-glow::after{top:50%;rotate:180deg}
 /* The Technology block gets the card the mock-up has (same surface as the Features Overview shell), drawn behind its content. */
@@ -13,6 +15,6 @@ html[data-turnkey-product] .tp-main .tp-platform::before{content:'';position:abs
 @supports (corner-shape:superellipse(1.78)){html[data-turnkey-product] .tp-main .tp-platform::before{border-radius:54.4px;corner-shape:superellipse(1.78)}}
 html[data-turnkey-product] .tp-main .tp-platform>.tp-component-rows{box-sizing:border-box;padding-left:40px;padding-right:40px}
 @media(max-width:800px){html[data-turnkey-product] .tp-main .tp-platform::before{left:12px;right:12px}html[data-turnkey-product] .tp-main .tp-platform>.tp-component-rows{padding-left:0;padding-right:0}}
-/* Dynamic gradient: its canvas is opaque, so it is screen-blended to let the glows under it show through;
-   brighter and more saturated, towards the glow's blues. */
-html[data-turnkey-product][data-altenar-glow] #glow-background{mix-blend-mode:screen;filter:saturate(1.35) brightness(1.3)}
+/* Dynamic gradient: its canvas is opaque, so it is screen-blended to let the glows under it show through.
+   No brightness/saturation filter: it clipped the highlights into flat patches with visible edges. */
+html[data-turnkey-product][data-altenar-glow] #glow-background{mix-blend-mode:screen}
