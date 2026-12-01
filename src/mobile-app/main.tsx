@@ -5,6 +5,7 @@ import React,{useLayoutEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import {SiteNavbar,SiteFooter,SectionContact} from '../Design';
 import {Hero,Statement,Steps,CardRows,BackdropCards,Split,Closing,Gradient} from '../product/blocks';
+import {Chapters,Intro,type Chapter,type IconName} from './chapters';
 import {LAYOUT,LayoutSwitch,Flow,Story,restoreScroll,type FlowItem} from './layouts';
 import {prepareNavbar,mountPageGlow,mountHeroBackdrop,mountScrollSteps,mountRisingCards,mountEntrances} from '../product/kit';
 import {softenBorders} from '../shared/border-opacity';
@@ -95,6 +96,36 @@ const FLOW:FlowItem[]=[
   {key:'omnichannel',title:<>One player journey<br/><Gradient>across retail, mobile, and web</Gradient></>,body:SPLIT_BODY,art:SPLIT_ART},
 ];
 
+// Layout 6: every item becomes a chapter — paragraph one is the lead, the rest goes into tiles.
+const [S0,S1,S2]=STEP_ITEMS,[R0,R1]=ROW_ITEMS,[C0,C1]=CARD_ITEMS;
+const icons=(names:IconName[],labels:string[],caption?:string)=>({icons:names,labels,caption});
+const CHAPTERS:Chapter[]=[
+  {key:'s0',title:S0.title,lead:S0.body[0],tiles:[
+    {span:7,rows:2,art:'Illustration, no tile\nPhone: navigation and events'},
+    {span:5,text:S0.body[1]},
+    {span:5,...icons(['phone','bolt','live','user'],S0.list!)}]},
+  {key:'s1',title:S1.title,lead:S1.body[0],tiles:[
+    {span:12,tile:true,art:'UI tile\nApp screen: live betting and betslip'},
+    {span:6,text:S1.body[1]},{span:6,text:S1.body[2]}]},
+  {key:'s2',title:S2.title,lead:S2.body[0],tiles:[
+    {span:5,icon:'bell',text:S2.body[1]},
+    {span:7,tile:true,art:'UI tile\nPush notifications over the app screen'},
+    {span:12,...icons(['calendar','chart','star','tag','info','refresh'],S2.list!,S2.body[2])}]},
+  {key:'r0',title:R0.title,lead:R0.body[0],tiles:[
+    {span:7,tile:true,art:'UI tile\nBrand settings panel: colours, layout, languages'},
+    {span:5,text:R0.body[1]},
+    {span:12,...icons(['drop','layout','sliders','globe','shield','link'],R0.list!)}]},
+  {key:'r1',title:R1.title,lead:R1.body[0],tiles:[
+    {span:4,icon:'lock',text:R1.body[1]},
+    {span:4,tile:true,art:'UI tile\nSign-in screen: Face ID, fingerprint, passcode'},
+    {span:4,icon:'pin',text:R1.body[2]}]},
+  {key:'c0',title:C0.title,lead:C0.body[0],tiles:[{span:6,icon:'store',text:C0.body[1]},{span:6,icon:'refresh',text:C0.body[2]}]},
+  {key:'c1',title:C1.title,lead:C1.body[0],tiles:[{span:6,icon:'code',text:C1.body[1]},{span:6,icon:'users',text:C1.body[2]}]},
+  {key:'omni',title:FLOW[7].title,lead:SPLIT_BODY[0],tiles:[
+    {span:12,art:SPLIT_ART},
+    {span:6,text:SPLIT_BODY[1]},{span:6,text:SPLIT_BODY[2]}]},
+];
+
 function Page(){
   useLayoutEffect(()=>{
     const root=document.querySelector<HTMLElement>('.premium-page')!;
@@ -139,7 +170,7 @@ function Page(){
           ctas={[{label:'Unlock more value from mobile',target:CONTACT,primary:true},{label:'See the app in action',target:STEPS}]}
           art={'Hero illustration, no tile\nPhones with the sportsbook interface'}
         />
-        <Statement text={STATEMENT}/>
+        {LAYOUT===6?<Intro text={STATEMENT}/>:<Statement text={STATEMENT}/>}
         {LAYOUT<2?<>
           <Steps
             id="player-experience" draft
@@ -156,6 +187,7 @@ function Page(){
         </>:LAYOUT===5?<Story id="player-experience" phone={FLOW.slice(0,5)}
           system={[...FLOW.slice(5,7),{...FLOW[7],title:'One player journey across retail, mobile, and web'}]}
           systemArt={'Illustration, no tile\nThe app at the centre: App Store, Google Play, PAM, casino, payments, retail, web'}/>
+        :LAYOUT===6?<Chapters id="player-experience" items={CHAPTERS}/>
         :<Flow id="player-experience" items={FLOW}/>}
         <Closing
           eyebrow="NATIVE MOBILE APP" lead="Mobile sports betting" accent="maximised"
