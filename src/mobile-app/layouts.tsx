@@ -7,13 +7,14 @@
 //   4  points: every sentence on its own line
 //   5  pinned phone: the phone stays on screen while the app copy scrolls past; launch copy in three columns
 //   6  chapters: large heading, lead with key words in white, tiles of mixed sizes (chapters.tsx)
+//   7–9  cinematic, gallery, tabs (apple.tsx)
 import React,{useEffect,useRef,useState,type ReactNode} from 'react';
 import {artSlot,TileSlot} from '../product/blocks';
 import './layouts.css';
 
 export type FlowItem={key:string;title:ReactNode;body:string[];list?:string[];art?:string;tile?:string};
 
-const NAMES=['First version','Two levels','Visual first','Read more','Points','Pinned phone','Chapters'];
+const NAMES=['First version','Two levels','Visual first','Read more','Points','Pinned phone','iMac · tiles','XDR · cinematic','AirPods · gallery','AppleCare · tabs'];
 const SCROLL_KEY='mobile-app-layout-scroll';
 const requested=Number(new URLSearchParams(location.search).get('layout'));
 export const LAYOUT=Number.isInteger(requested)&&requested>0&&requested<NAMES.length?requested:0;

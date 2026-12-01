@@ -5,6 +5,7 @@ import React,{useLayoutEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import {SiteNavbar,SiteFooter,SectionContact} from '../Design';
 import {Hero,Statement,Steps,CardRows,BackdropCards,Split,Closing,Gradient} from '../product/blocks';
+import {Cinematic,Gallery,Tabs} from './apple';
 import {Chapters,Intro,type Chapter,type IconName} from './chapters';
 import {LAYOUT,LayoutSwitch,Flow,Story,restoreScroll,type FlowItem} from './layouts';
 import {prepareNavbar,mountPageGlow,mountHeroBackdrop,mountScrollSteps,mountRisingCards,mountEntrances} from '../product/kit';
@@ -126,6 +127,8 @@ const CHAPTERS:Chapter[]=[
     {span:6,text:SPLIT_BODY[1]},{span:6,text:SPLIT_BODY[2]}]},
 ];
 
+const PLAIN:FlowItem[]=[...FLOW.slice(0,7),{...FLOW[7],title:'One player journey across retail, mobile, and web'}];
+
 function Page(){
   useLayoutEffect(()=>{
     const root=document.querySelector<HTMLElement>('.premium-page')!;
@@ -170,7 +173,7 @@ function Page(){
           ctas={[{label:'Unlock more value from mobile',target:CONTACT,primary:true},{label:'See the app in action',target:STEPS}]}
           art={'Hero illustration, no tile\nPhones with the sportsbook interface'}
         />
-        {LAYOUT===6?<Intro text={STATEMENT}/>:<Statement text={STATEMENT}/>}
+        {LAYOUT>=6?<Intro text={STATEMENT}/>:<Statement text={STATEMENT}/>}
         {LAYOUT<2?<>
           <Steps
             id="player-experience" draft
@@ -188,6 +191,9 @@ function Page(){
           system={[...FLOW.slice(5,7),{...FLOW[7],title:'One player journey across retail, mobile, and web'}]}
           systemArt={'Illustration, no tile\nThe app at the centre: App Store, Google Play, PAM, casino, payments, retail, web'}/>
         :LAYOUT===6?<Chapters id="player-experience" items={CHAPTERS}/>
+        :LAYOUT===7?<Cinematic id="player-experience" items={FLOW}/>
+        :LAYOUT===8?<Gallery id="player-experience" groups={[PLAIN.slice(0,5),PLAIN.slice(5)]}/>
+        :LAYOUT===9?<Tabs id="player-experience" groups={[{label:'Player experience',items:PLAIN.slice(0,3)},{label:'Your brand',items:PLAIN.slice(3,5)},{label:'Launch and integration',items:PLAIN.slice(5)}]}/>
         :<Flow id="player-experience" items={FLOW}/>}
         <Closing
           eyebrow="NATIVE MOBILE APP" lead="Mobile sports betting" accent="maximised"

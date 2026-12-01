@@ -17,7 +17,7 @@ const EMPHASIS=[
   'not operate as a separate channel','Shared player account and back-office infrastructure','lifetime value of your bettors',
 ];
 const SPLIT=new RegExp(`(${EMPHASIS.map(p=>p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')})`);
-const Em=({text}:{text:string})=><>{text.split(SPLIT).map((part,i)=>i%2?<em key={i}>{part}</em>:part)}</>;
+export const Em=({text}:{text:string})=><>{text.split(SPLIT).map((part,i)=>i%2?<em key={i}>{part}</em>:part)}</>;
 
 const ICONS={
   phone:<><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></>,
