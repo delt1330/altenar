@@ -5,7 +5,7 @@ import React,{useLayoutEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import {SiteNavbar,SiteFooter,SectionContact} from '../Design';
 import {Hero,Statement,Steps,CardRows,BackdropCards,Split,Closing,Gradient} from '../product/blocks';
-import {LAYOUT,LayoutSwitch,Flow,restoreScroll,type FlowItem} from './layouts';
+import {LAYOUT,LayoutSwitch,Flow,Story,restoreScroll,type FlowItem} from './layouts';
 import {prepareNavbar,mountPageGlow,mountHeroBackdrop,mountScrollSteps,mountRisingCards,mountEntrances} from '../product/kit';
 import {softenBorders} from '../shared/border-opacity';
 import {mountFooter} from '../shared/footer';
@@ -153,7 +153,10 @@ function Page(){
             cards={CARD_ITEMS}
           />
           <Split eyebrow="OMNICHANNEL" lead="One player journey" accent="across retail, mobile, and web" body={SPLIT_BODY} art={SPLIT_ART}/>
-        </>:<Flow id="player-experience" items={FLOW}/>}
+        </>:LAYOUT===5?<Story id="player-experience" phone={FLOW.slice(0,5)}
+          system={[...FLOW.slice(5,7),{...FLOW[7],title:'One player journey across retail, mobile, and web'}]}
+          systemArt={'Illustration, no tile\nThe app at the centre: App Store, Google Play, PAM, casino, payments, retail, web'}/>
+        :<Flow id="player-experience" items={FLOW}/>}
         <Closing
           eyebrow="NATIVE MOBILE APP" lead="Mobile sports betting" accent="maximised"
           body={[

@@ -5,13 +5,14 @@
 //   2  visual first: one item per screen, illustration leads, copy is the caption
 //   3  read more: heading and first paragraph, the rest opens on click
 //   4  points: every sentence on its own line
-import React,{useState,type ReactNode} from 'react';
+//   5  pinned phone: the phone stays on screen while the app copy scrolls past; launch copy in three columns
+import React,{useEffect,useRef,useState,type ReactNode} from 'react';
 import {artSlot,TileSlot} from '../product/blocks';
 import './layouts.css';
 
 export type FlowItem={key:string;title:ReactNode;body:string[];list?:string[];art?:string;tile?:string};
 
-const NAMES=['First version','Two levels','Visual first','Read more','Points'];
+const NAMES=['First version','Two levels','Visual first','Read more','Points','Pinned phone'];
 const SCROLL_KEY='mobile-app-layout-scroll';
 const requested=Number(new URLSearchParams(location.search).get('layout'));
 export const LAYOUT=Number.isInteger(requested)&&requested>0&&requested<NAMES.length?requested:0;
@@ -68,3 +69,34 @@ export const Flow=({id,items}:{id:string;items:FlowItem[]})=><div className="lx-
     <div className="lx-row__copy" data-entrance=""><h2>{item.title}</h2><Copy item={item}/></div>
   </section>)}
 </div>;
+
+/** Paragraph one of an item is its thesis: set large; the rest is detail. */
+const Thesis=({item}:{item:FlowItem})=><>
+  <p className="lx-thesis">{item.body[0]}</p>
+  {item.body.slice(1).map(p=><p key={p} className="lx-detail">{p}</p>)}
+  {item.list&&<ul className="lx-spec">{item.list.map(entry=><li key={entry}>{entry}</li>)}</ul>}
+</>;
+const screenName=(item:FlowItem)=>(item.art??item.tile??'').split('\n').slice(1).join(' ');
+
+/** Layout 5: `phone` items scroll past a pinned device whose screen follows the item at mid-viewport; `system` items sit in columns under one wide illustration. */
+export function Story({id,phone,system,systemArt}:{id:string;phone:FlowItem[];system:FlowItem[];systemArt:string}){
+  const [active,setActive]=useState(0),list=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const articles=[...list.current!.children];
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)setActive(articles.indexOf(entry.target));}),{rootMargin:'-50% 0px -50% 0px'});
+    articles.forEach(article=>observer.observe(article));
+    return()=>observer.disconnect();
+  },[]);
+  return <>
+    <section className="tp-section lx-phone" id={id} data-glow-weights="0.09,0.2">
+      <div className="lx-phone__stage"><div className="lx-phone__device" aria-hidden="true">
+        {phone.map((item,i)=><div key={item.key} className="lx-phone__screen" data-active={i===active}><span>Screen {i+1} of {phone.length}</span>{screenName(item)}</div>)}
+      </div></div>
+      <div className="lx-phone__text" ref={list}>{phone.map((item,i)=><article key={item.key} data-active={i===active}><h2>{item.title}</h2><Thesis item={item}/></article>)}</div>
+    </section>
+    <section className="tp-section lx-system" data-glow-weights="0.06,0.16">
+      <img src={artSlot(systemArt,1400,340)} alt=""/>
+      <div className="lx-system__columns">{system.map(item=><article key={item.key}><h2>{item.title}</h2><Thesis item={item}/></article>)}</div>
+    </section>
+  </>;
+}
