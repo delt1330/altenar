@@ -5,6 +5,7 @@ import {createFaqItem} from './faq';
 import {mountSplitButtons} from './split-button';
 import './controls.css';
 import './sportsbook-feature-icons.css';
+import {mountSectionGlows} from './sportsbook-glows';
 import {mountNavigation} from './navigation';
 import './navigation.css';
 import './typography.css';
@@ -64,6 +65,12 @@ if (!applyTurnkeyChanges()) {
 }
 
 softenBorders();
+
+// Section glows need the bundle's sections and #glow-background, both mounted asynchronously.
+if (!mountSectionGlows()) {
+  const glowObserver = new MutationObserver(() => {if (mountSectionGlows()) glowObserver.disconnect();});
+  glowObserver.observe(document.documentElement, {childList:true,subtree:true});
+}
 
 // The portable page mounts asynchronously; keep the five Figma illustrations
 // mounted so switching between platform steps is immediate.
