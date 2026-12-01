@@ -10,14 +10,15 @@
 //   7–9  cinematic, gallery, tabs (apple.tsx)
 //   10  cinematic crossed with the Sportsbook page (hybrid.tsx)
 //   11  copy left, glass card right, numbered rows, tall cards (torque.tsx)
-//   12  journey of rounded panels: stepper, centred heading, rail notes, bento (journey.tsx)
+//   12  Sportsbook blocks on shared styles with a sticky section nav (journey.tsx)
+//   13  journey of rounded panels: stepper, centred heading, rail notes, bento (panels.tsx)
 import React,{useEffect,useRef,useState,type ReactNode} from 'react';
 import {artSlot,TileSlot} from '../product/blocks';
 import './layouts.css';
 
 export type FlowItem={key:string;title:ReactNode;body:string[];list?:string[];art?:string;tile?:string};
 
-const NAMES=['First version','Two levels','Visual first','Read more','Points','Pinned phone','iMac · tiles','XDR · cinematic','AirPods · gallery','AppleCare · tabs','XDR × Sportsbook','Torque','MultiversX'];
+const NAMES=['First version','Two levels','Visual first','Read more','Points','Pinned phone','iMac · tiles','XDR · cinematic','AirPods · gallery','AppleCare · tabs','XDR × Sportsbook','Torque','Sportsbook blocks','MultiversX panels'];
 const SCROLL_KEY='mobile-app-layout-scroll';
 const requested=Number(new URLSearchParams(location.search).get('layout'));
 export const LAYOUT=Number.isInteger(requested)&&requested>0&&requested<NAMES.length?requested:0;

@@ -9,6 +9,7 @@ import {Cinematic,Gallery,Tabs} from './apple';
 import {HyChapter,HyPlatform} from './hybrid';
 import {TqSplit,TqCards} from './torque';
 import {Journey} from './journey';
+import {Panels} from './panels';
 import {Chapters,Intro,type Chapter,type IconName} from './chapters';
 import {LAYOUT,LayoutSwitch,Flow,Story,restoreScroll,type FlowItem} from './layouts';
 import {prepareNavbar,mountPageGlow,mountHeroBackdrop,mountScrollSteps,mountRisingCards,mountEntrances} from '../product/kit';
@@ -209,6 +210,9 @@ function Page(){
             items={[{item:FLOW[4],icon:'faceid'},{item:FLOW[5],icon:'arrow.down.app'},{item:FLOW[6],icon:'point.3.connected.trianglepath.dotted'}]}/>
           <TqSplit item={FLOW[7]} index={1}/>
         </div>
+        :LAYOUT===13?<Panels id="player-experience" items={FLOW}
+          steps={['Experience','Sportsbook','Engagement','Brand','Security','Launch','Integration','Omnichannel']}
+          icons={{0:['iphone','bolt','dot.radiowaves.left.and.right','person.crop.circle'],2:['calendar','chart.bar','sparkles','tag','info.circle','arrow.triangle.2.circlepath'],3:['paintpalette','rectangle.3.group','slider.horizontal.3','globe','checkmark.shield','link']}}/>
         :LAYOUT===12?<Journey id="player-experience" chapters={[
           {label:'Experience',item:FLOW[0],icons:['apps.iphone','bolt.fill','play.circle.fill','person.crop.circle.fill']},
           {label:'Sportsbook',item:FLOW[1]},
@@ -225,6 +229,9 @@ function Page(){
             items={[{item:FLOW[4],icon:'faceid'},{item:FLOW[5],icon:'arrow.down.app'},{item:FLOW[6],icon:'point.3.connected.trianglepath.dotted'}]}/>
           <TqSplit item={FLOW[7]} index={1}/>
         </div>
+        :LAYOUT===13?<Panels id="player-experience" items={FLOW}
+          steps={['Experience','Sportsbook','Engagement','Brand','Security','Launch','Integration','Omnichannel']}
+          icons={{0:['iphone','bolt','dot.radiowaves.left.and.right','person.crop.circle'],2:['calendar','chart.bar','sparkles','tag','info.circle','arrow.triangle.2.circlepath'],3:['paintpalette','rectangle.3.group','slider.horizontal.3','globe','checkmark.shield','link']}}/>
         :LAYOUT===12?<Journey id="player-experience" items={FLOW}
           steps={['Experience','Sportsbook','Engagement','Brand','Security','Launch','Integration','Omnichannel']}
           icons={{0:['iphone','bolt','dot.radiowaves.left.and.right','person.crop.circle'],2:['calendar','chart.bar','sparkles','tag','info.circle','arrow.triangle.2.circlepath'],3:['paintpalette','rectangle.3.group','slider.horizontal.3','globe','checkmark.shield','link']}}/>
