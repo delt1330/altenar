@@ -11,11 +11,14 @@
 .tp-section-glow::before{top:0}
 .tp-section-glow::after{top:50%;rotate:180deg}
 /* The Technology block gets the card the mock-up has (same surface as the Features Overview shell), drawn behind its content. */
-html[data-turnkey-product] .tp-main .tp-platform::before{content:'';position:absolute;z-index:-1;top:0;bottom:20px;left:max(24px,calc((100% - 1280px)/2));right:max(24px,calc((100% - 1280px)/2));border:1px solid rgba(255,255,255,.04);border-radius:34px;background:rgba(19,23,29,.84);pointer-events:none}
+html[data-turnkey-product] .tp-main .tp-platform::before{content:'';position:absolute;z-index:-1;top:0;bottom:20px;left:var(--platform-card-inset);right:var(--platform-card-inset);border:1px solid rgba(255,255,255,.04);border-radius:34px;background:rgba(19,23,29,.84);pointer-events:none}
 @supports (corner-shape:superellipse(1.78)){html[data-turnkey-product] .tp-main .tp-platform::before{border-radius:54.4px;corner-shape:superellipse(1.78)}}
+/* The card has the same side margins as the Features Overview shell (1280px wide, centred); its content follows. */
+html[data-turnkey-product] .tp-main .tp-platform{--platform-card-inset:max(5.5556vw,calc((100vw - 1280px)/2))}
+html[data-turnkey-product] .tp-main .tp-platform>.tp-component-rows{width:min(100%,calc(100vw - var(--platform-card-inset) * 2));margin-left:auto;margin-right:auto}
 /* Content sits 52px from the card's side edges. */
 @media(min-width:801px){html[data-turnkey-product] .tp-main .tp-platform .tp-intro-components{padding-left:52px;padding-right:52px}}
-@media(max-width:800px){html[data-turnkey-product] .tp-main .tp-platform::before{left:12px;right:12px}}
+@media(max-width:800px){html[data-turnkey-product] .tp-main .tp-platform .tp-intro-components{padding-left:16px!important;padding-right:16px!important;box-sizing:border-box}}
 /* Dynamic gradient: its canvas is opaque, so it is screen-blended to let the glows under it show through.
    No brightness/saturation filter: it clipped the highlights into flat patches with visible edges. */
 html[data-turnkey-product][data-altenar-glow] #glow-background{mix-blend-mode:screen}
