@@ -9,7 +9,7 @@ import {Em} from './chapters';
 import type {FlowItem} from './layouts';
 import './hybrid.css';
 
-const Sf=({name}:{name:string})=><span className="hy-sf" style={{'--sf':`url(/mobile-app/icons/${name}.png)`} as CSSProperties} aria-hidden="true"/>;
+export const Sf=({name}:{name:string})=><span className="hy-sf" style={{'--sf':`url(/mobile-app/icons/${name}.png)`} as CSSProperties} aria-hidden="true"/>;
 const slot=(item:FlowItem)=>(item.art??item.tile??'').split('\n');
 
 export function HyChapter({item,icons,index=0}:{item:FlowItem;icons?:string[];index?:number}){

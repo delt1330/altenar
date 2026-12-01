@@ -7,6 +7,7 @@ import {SiteNavbar,SiteFooter,SectionContact} from '../Design';
 import {Hero,Statement,Steps,CardRows,BackdropCards,Split,Closing,Gradient} from '../product/blocks';
 import {Cinematic,Gallery,Tabs} from './apple';
 import {HyChapter,HyPlatform} from './hybrid';
+import {TqSplit,TqCards} from './torque';
 import {Chapters,Intro,type Chapter,type IconName} from './chapters';
 import {LAYOUT,LayoutSwitch,Flow,Story,restoreScroll,type FlowItem} from './layouts';
 import {prepareNavbar,mountPageGlow,mountHeroBackdrop,mountScrollSteps,mountRisingCards,mountEntrances} from '../product/kit';
@@ -200,6 +201,12 @@ function Page(){
           <HyPlatform draft title={<>Ready to launch,<br/><Gradient>built to connect</Gradient></>}
             items={[{item:FLOW[4]},{item:FLOW[5]},{item:FLOW[6]}]}/>
           <HyChapter item={FLOW[7]} index={1}/>
+        </div>
+        :LAYOUT===11?<div id="player-experience">
+          {FLOW.slice(0,4).map((item,i)=><TqSplit key={item.key} item={item} index={i}/>)}
+          <TqCards draft title={<>Ready to launch,<br/><Gradient>built to connect</Gradient></>}
+            items={[{item:FLOW[4],icon:'faceid'},{item:FLOW[5],icon:'arrow.down.app'},{item:FLOW[6],icon:'point.3.connected.trianglepath.dotted'}]}/>
+          <TqSplit item={FLOW[7]} index={1}/>
         </div>
         :LAYOUT===7?<Cinematic id="player-experience" items={FLOW}/>
         :LAYOUT===8?<Gallery id="player-experience" groups={[PLAIN.slice(0,5),PLAIN.slice(5)]}/>

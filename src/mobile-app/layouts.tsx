@@ -9,13 +9,14 @@
 //   6  chapters: large heading, lead with key words in white, tiles of mixed sizes (chapters.tsx)
 //   7–9  cinematic, gallery, tabs (apple.tsx)
 //   10  cinematic crossed with the Sportsbook page (hybrid.tsx)
+//   11  copy left, glass card right, numbered rows, tall cards (torque.tsx)
 import React,{useEffect,useRef,useState,type ReactNode} from 'react';
 import {artSlot,TileSlot} from '../product/blocks';
 import './layouts.css';
 
 export type FlowItem={key:string;title:ReactNode;body:string[];list?:string[];art?:string;tile?:string};
 
-const NAMES=['First version','Two levels','Visual first','Read more','Points','Pinned phone','iMac · tiles','XDR · cinematic','AirPods · gallery','AppleCare · tabs','XDR × Sportsbook'];
+const NAMES=['First version','Two levels','Visual first','Read more','Points','Pinned phone','iMac · tiles','XDR · cinematic','AirPods · gallery','AppleCare · tabs','XDR × Sportsbook','Torque'];
 const SCROLL_KEY='mobile-app-layout-scroll';
 const requested=Number(new URLSearchParams(location.search).get('layout'));
 export const LAYOUT=Number.isInteger(requested)&&requested>0&&requested<NAMES.length?requested:0;
