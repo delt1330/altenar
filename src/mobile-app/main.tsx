@@ -6,6 +6,7 @@ import {createRoot} from 'react-dom/client';
 import {SiteNavbar,SiteFooter,SectionContact} from '../Design';
 import {Hero,Statement,Steps,CardRows,BackdropCards,Split,Closing,Gradient} from '../product/blocks';
 import {Cinematic,Gallery,Tabs} from './apple';
+import {HyChapter,HyPlatform} from './hybrid';
 import {Chapters,Intro,type Chapter,type IconName} from './chapters';
 import {LAYOUT,LayoutSwitch,Flow,Story,restoreScroll,type FlowItem} from './layouts';
 import {prepareNavbar,mountPageGlow,mountHeroBackdrop,mountScrollSteps,mountRisingCards,mountEntrances} from '../product/kit';
@@ -191,6 +192,15 @@ function Page(){
           system={[...FLOW.slice(5,7),{...FLOW[7],title:'One player journey across retail, mobile, and web'}]}
           systemArt={'Illustration, no tile\nThe app at the centre: App Store, Google Play, PAM, casino, payments, retail, web'}/>
         :LAYOUT===6?<Chapters id="player-experience" items={CHAPTERS}/>
+        :LAYOUT===10?<div id="player-experience">
+          <HyChapter item={FLOW[0]} icons={['iphone','bolt','dot.radiowaves.left.and.right','person.crop.circle']}/>
+          <HyChapter item={FLOW[1]} index={1}/>
+          <HyChapter item={FLOW[2]} icons={['calendar','chart.bar','sparkles','tag','info.circle','arrow.triangle.2.circlepath']}/>
+          <HyChapter item={FLOW[3]} index={1} icons={['paintpalette','rectangle.3.group','slider.horizontal.3','globe','checkmark.shield','link']}/>
+          <HyPlatform draft title={<>Ready to launch,<br/><Gradient>built to connect</Gradient></>}
+            items={[{item:FLOW[4]},{item:FLOW[5]},{item:FLOW[6]}]}/>
+          <HyChapter item={FLOW[7]} index={1}/>
+        </div>
         :LAYOUT===7?<Cinematic id="player-experience" items={FLOW}/>
         :LAYOUT===8?<Gallery id="player-experience" groups={[PLAIN.slice(0,5),PLAIN.slice(5)]}/>
         :LAYOUT===9?<Tabs id="player-experience" groups={[{label:'Player experience',items:PLAIN.slice(0,3)},{label:'Your brand',items:PLAIN.slice(3,5)},{label:'Launch and integration',items:PLAIN.slice(5)}]}/>
