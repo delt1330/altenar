@@ -1,0 +1,59 @@
+/* Text-layout variants for review (see layouts.tsx). Temporary. */
+
+/* Switch. */
+.lx-switch{position:fixed!important;right:16px;bottom:16px;left:auto;top:auto;z-index:2147483000;display:flex;align-items:center;gap:4px;padding:6px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(6,14,24,.86)!important;width:auto!important;height:auto!important;backdrop-filter:blur(16px);font:400 12px/1 'JetBrains Mono',monospace;white-space:nowrap}
+.lx-switch span{padding:0 12px 0 8px;color:rgba(255,255,255,.5);text-transform:uppercase}
+.lx-switch button{width:32px;height:32px;padding:0;border:0;border-radius:999px;background:none;color:rgba(255,255,255,.75)!important;font:inherit;cursor:pointer}
+.lx-switch button:hover{background:rgba(255,255,255,.08);color:#fff}
+.lx-switch button[aria-pressed="true"]{background:#06b1ff;color:#03121c!important}
+
+/* Every variant but the first: no labels above headings, quiet intro instead of the large statement. */
+html:not([data-layout="0"]) .tp-main .tp-eyebrow{display:none}
+html:not([data-layout="0"]) .pp-statement{padding-block:0 96px}
+html:not([data-layout="0"]) .pp-statement__text{max-width:1180px;grid-template-columns:1fr 1fr;gap:64px;text-align:left}
+html:not([data-layout="0"]) .pp-statement__text p{max-width:560px;font:400 18px/1.6 var(--ui-sans);color:#c0cbd5}
+
+/* 1 · Two levels: a heading and its text, nothing else. */
+html[data-layout="1"] [data-copy-draft]{display:none}
+html[data-layout="1"] .pp-steps .rd-grid nav{display:none}
+html[data-layout="1"] .pp-steps .rd-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:72px;align-items:center}
+html[data-layout="1"] .pp-steps .rd-sticky{justify-content:center}
+html[data-layout="1"] .tp-main .tp-body,
+html[data-layout="1"] body .tp-main .pp-backdrop .tp-disclosure-body p{max-width:560px;font-size:16px!important;line-height:1.6!important}
+
+/* 2–4 · Rows. */
+.lx-row{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px;align-items:center}
+.lx-row[data-flip]>.lx-row__media{order:2}
+.lx-row[data-flip]{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.lx-row__media img{display:block;width:100%;height:auto}
+.lx-row__media .rd-placeholder{width:100%;height:auto;min-height:0;aspect-ratio:10/7}
+.lx-row__copy{max-width:560px}
+.lx-row[data-flip]>.lx-row__copy{justify-self:end}
+html[data-product-page] body .tp-main .lx-row__copy h2{margin:0 0 24px;font:400 clamp(28px,2.5vw,36px)/1.2 var(--ui-sans)!important;text-align:left;color:#fff}
+html[data-product-page][data-layout="2"] body .tp-main .lx-row__copy h2{font-size:clamp(32px,3vw,44px)!important}
+.lx-row__copy .tp-body{font-size:16px!important}
+.lx-row__copy .tp-body+.tp-body{margin-top:12px}
+
+/* 2 · Visual first: one item per screen. */
+html[data-layout="2"] .lx-row{min-height:100vh;grid-template-columns:minmax(0,7fr) minmax(0,4fr);padding-block:72px}
+html[data-layout="2"] .lx-row[data-flip]{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+html[data-layout="2"] .lx-row__copy{max-width:440px}
+
+/* 3 · Read more. */
+html[data-layout="3"] .lx-row{padding-block:64px}
+.lx-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1)}
+.lx-more[data-open="true"]{grid-template-rows:1fr}
+.lx-more>div{overflow:hidden}
+.lx-more>div>:first-child{margin-top:12px}
+.lx-more__toggle{margin-top:24px;padding:0 0 4px;border:0;border-bottom:1px solid rgba(6,177,255,.5);background:none;color:#06b1ff;font:var(--ui-type-label);text-transform:uppercase;cursor:pointer}
+.lx-more__toggle:hover{color:#fff;border-color:#fff}
+
+/* 4 · Points. */
+html[data-layout="4"] .lx-row{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start;padding-block:64px}
+html[data-layout="4"] .lx-row[data-flip]{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+html[data-layout="4"] .lx-row__copy{max-width:none}
+html[data-layout="4"] .lx-row__media{position:sticky;top:120px}
+.lx-points{margin:0;padding:0;list-style:none}
+.lx-points li{padding:16px 0;border-top:1px solid rgba(255,255,255,.12);font:400 16px/1.55 var(--ui-sans);color:#c0cbd5}
+.lx-points li:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
+html[data-layout="4"] .lx-row__copy .rd-local-list{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
