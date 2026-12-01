@@ -209,6 +209,22 @@ function Page(){
             items={[{item:FLOW[4],icon:'faceid'},{item:FLOW[5],icon:'arrow.down.app'},{item:FLOW[6],icon:'point.3.connected.trianglepath.dotted'}]}/>
           <TqSplit item={FLOW[7]} index={1}/>
         </div>
+        :LAYOUT===12?<Journey id="player-experience" chapters={[
+          {label:'Experience',item:FLOW[0],icons:['apps.iphone','bolt.fill','play.circle.fill','person.crop.circle.fill']},
+          {label:'Sportsbook',item:FLOW[1]},
+          {label:'Engagement',item:FLOW[2],icons:['calendar.circle.fill','chart.bar.fill','sparkles','tag.fill','info.circle.fill','arrow.triangle.2.circlepath.circle.fill']},
+          {label:'Brand',item:FLOW[3],icons:['paintpalette.fill','rectangle.3.group.fill','gearshape.fill','globe.europe.africa.fill','checkmark.shield.fill','link.circle.fill']},
+          {label:'Security',item:FLOW[4]},
+          {label:'Launch',item:FLOW[5]},
+          {label:'Integration',item:FLOW[6]},
+          {label:'Omnichannel',item:FLOW[7]},
+        ]}/>
+        :LAYOUT===11?<div id="player-experience">
+          {FLOW.slice(0,4).map((item,i)=><TqSplit key={item.key} item={item} index={i}/>)}
+          <TqCards draft title={<>Ready to launch,<br/><Gradient>built to connect</Gradient></>}
+            items={[{item:FLOW[4],icon:'faceid'},{item:FLOW[5],icon:'arrow.down.app'},{item:FLOW[6],icon:'point.3.connected.trianglepath.dotted'}]}/>
+          <TqSplit item={FLOW[7]} index={1}/>
+        </div>
         :LAYOUT===12?<Journey id="player-experience" items={FLOW}
           steps={['Experience','Sportsbook','Engagement','Brand','Security','Launch','Integration','Omnichannel']}
           icons={{0:['iphone','bolt','dot.radiowaves.left.and.right','person.crop.circle'],2:['calendar','chart.bar','sparkles','tag','info.circle','arrow.triangle.2.circlepath'],3:['paintpalette','rectangle.3.group','slider.horizontal.3','globe','checkmark.shield','link']}}/>

@@ -8,7 +8,7 @@
 .lx-switch button[aria-pressed="true"]{background:#06b1ff;color:#03121c!important}
 
 /* Every variant but the first: no labels above headings, quiet intro instead of the large statement. */
-html:not([data-layout="0"]) .tp-main .tp-eyebrow{display:none}
+html:not([data-layout="0"]):not([data-layout="12"]) .tp-main .tp-eyebrow{display:none}
 html:not([data-layout="0"]) .pp-statement{padding-block:0 96px}
 html:not([data-layout="0"]) .pp-statement__text{max-width:1180px;grid-template-columns:1fr 1fr;gap:64px;text-align:left}
 html:not([data-layout="0"]) .pp-statement__text p{max-width:560px;font:400 18px/1.6 var(--ui-sans);color:#c0cbd5}
