@@ -32,7 +32,9 @@ html[data-turnkey-product] .tp-platform .tp-platform-illustrations img[hidden] {
   display: none;
 }
 /* Constant blue glow under the illustration: the Home Partnership card hover
-   gradient (glow/theme.css, first benefit card), always on. */
-html[data-turnkey-product] .tp-platform .tp-platform-illustrations {
+   gradient (glow/theme.css, first benefit card), always on. Product pages reuse it
+   on their own media tiles through .tp-illustration-glow. */
+html[data-turnkey-product] .tp-platform .tp-platform-illustrations,
+html[data-turnkey-product] .tp-illustration-glow {
   background-image: radial-gradient(ellipse at 10% 100%, rgba(1, 141, 255, .25), transparent 72%) !important;
 }

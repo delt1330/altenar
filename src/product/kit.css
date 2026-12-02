@@ -50,3 +50,10 @@ html[data-product-page] .pp-closing .tp-section-head .tp-body+.tp-body{margin-to
 /* Draft copy that is not in the approved text yet. */
 html[data-product-page] [data-copy-draft]{outline:1px dashed rgba(255,196,0,.7);outline-offset:12px;position:relative}
 html[data-product-page] [data-copy-draft]::after{content:'draft copy';position:absolute;top:-22px;right:-12px;padding:2px 8px;border-radius:6px;background:rgba(255,196,0,.9);color:#1a1300;font:400 11px/1.4 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.04em}
+
+/* Section head variants. The shared head (Turnkey) is centred; these are explicit opt-ins. */
+html[data-product-page] .tp-main .tp-section-head[data-align="start"]:not(#_){max-width:none;margin-inline:0;text-align:left}
+html[data-product-page] .tp-main .tp-section-head[data-align="start"] :is(h2,.tp-body):not(#_){margin-inline:0;text-align:left}
+/* Heading on the left, its note on the right, both ending on one line. */
+html[data-product-page] .tp-main .tp-section-head[data-note="end"]:not(#_){display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:64px;align-items:end}
+html[data-product-page] .tp-main .tp-section-head[data-note="end"] h2:not(#_){margin-bottom:0}

@@ -1,15 +1,8 @@
-/* Layout 12 (see journey.tsx). Chapters are Sportsbook blocks styled by the shared stylesheets; only the page navigation is new. */
+/* Layout 12 (see journey.tsx). Chapters are Sportsbook blocks styled by the shared stylesheets; the page navigation is in parts.css. */
 
-/* Section links pinned under the site menu; they move up when the menu hides on scroll. */
-.pg-nav{position:sticky;top:112px;z-index:40;display:flex;gap:2px;width:max-content;max-width:calc(100vw - 32px);margin:0 auto 24px;padding:6px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(9,14,21,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:top .35s cubic-bezier(.22,1,.36,1)}
-html:has(.glow-nav-hidden) .pg-nav{top:16px}
-html[data-product-page] .tp-main .pg-nav a:not(#_){padding:11px 16px;border-radius:999px;font:var(--ui-type-nav);text-transform:uppercase;text-decoration:none;white-space:nowrap;color:#b1c3d0!important;transition:color .25s ease,background-color .25s ease}
-html[data-product-page] .tp-main .pg-nav a:hover:not(#_){color:#fff!important}
-html[data-product-page] .tp-main .pg-nav a[aria-current]:not(#_){background:rgba(6,177,255,.16);color:#06b1ff!important}
 .pg-chapter{scroll-margin-top:150px}
 
 /* The list's lead-in line above the tiles. */
 .pg-caption{margin:0 0 40px!important}
 /* Tiles carry a heading only. */
 html[data-product-page] .tp-main .pg .tp-feature-tile h4:not(#_){margin-bottom:0}
-@media (prefers-reduced-motion:reduce){.pg-nav{transition:none}}
