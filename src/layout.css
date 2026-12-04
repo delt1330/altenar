@@ -92,20 +92,6 @@
 [data-name='markets__map-world']{inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px)}
 [data-name='markets__map-world'] img{object-fit:contain}
 [data-name='markets/country-card']{max-width:calc(100% - 32px)}
-/* Three case positions, pending replacement case assets/copy. */
-[data-node-id='4011:41475']{padding:160px var(--page-gutter);overflow:hidden}
-[data-node-id='4001:111692']{font-size:var(--h2)}
-.cases-viewport{width:100%;overflow:hidden}
-.cases-track{display:flex;width:100%;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
-[data-name='cases__slide']{flex:0 0 100%;width:100%;height:clamp(550px,42.6735vw,760px);min-width:0}
-[data-name='case__shapes']>div:first-child{width:81.0188%;height:100%}
-[data-name='case__shapes']>div:nth-child(2){left:65.3662%;width:34.6338%;height:100%}
-[data-name='case__shapes']>div>div,[data-name='case__panel'],[data-name='case__media']{width:100%;height:100%}
-[data-name='case__content']{left:56px;top:56px;width:57.6471%;height:calc(100% - 112px)}
-[data-name='case__top']{width:76.5306%;min-width:0}
-[data-name='case__top']>p{font-size:var(--h3)}
-[data-name='case__tag']{left:auto;right:32px}
-[data-name='case__metric--media']{left:auto;right:32px;top:auto;bottom:48px}
 /* Awards */
 [data-name='section-awards']{padding:160px var(--page-gutter);overflow:visible}
 [data-name='awards__header']{height:auto}

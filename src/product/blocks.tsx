@@ -1,46 +1,53 @@
-// Product-page blocks. Markup follows the Turnkey sections (tp-*, rd-*), so the
-// Turnkey stylesheet and src/shared supply layout, spacing and type. Only what
-// Turnkey has no equivalent for is styled in kit.css (pp-*).
-import React,{type ReactNode} from 'react';
+// Sportsbook (Turnkey) sections as React components for product pages.
+// Each one repeats the markup the Turnkey bundle renders on /Sportsbook/ — same tags,
+// classes and nesting — so the Turnkey stylesheet and src/shared give it the same
+// alignment, spacing, type and mobile layout. Only the content is passed in.
+// Do not restyle these per page: a difference both pages need goes into the shared CSS,
+// one page's difference goes in as an explicit option.
+//   Hero      — .tp-hero: title, lead, CTAs, art, proof strip (.tp-proof)
+//   Platform  — .tp-platform "Technology": numbered rows beside an illustration that follows the open row
+//   Local     — .tp-local "Local market": two glass cards over a large backdrop (the globe's place)
+//   Tools     — .rd-tools "The tools to engage players": pinned stage, nav · art · copy per step
+//   Features  — .tp-features "Features Overview": icon tiles, optional tabs
+//   Faq       — Home's FAQ section (layout in shared/faq.css); only the heading and questions change
+//   Closing   — centred heading with CTAs (no Turnkey equivalent; built from its section head)
+import React,{useState,type CSSProperties,type ReactNode} from 'react';
 import {ButtonSplit} from '../Design';
+import {GlowFaqItem} from '../premium/glow/faq';
+import '../shared/sportsbook-feature-icons.css';
 import './kit.css';
 
 export type Cta={label:string;target:string;primary?:boolean};
-export type Copy={title:string;body:string[];list?:string[]};
+
+type Head={eyebrow:string;lead:string;accent?:string;draft?:boolean};
 
 export const Gradient=({children}:{children:ReactNode})=><span className="premium-gradient" data-gradient-filled="true">{children}</span>;
+const draftMark=(draft?:boolean)=>draft?'true':undefined;
 
-/** Heading in two lines, the second in the site gradient (as every Turnkey section title). */
-const Title=({lead,accent}:{lead:string;accent?:string})=><>{lead}{accent&&<><br/><Gradient>{accent}</Gradient></>}</>;
-
-/** Stand-in for an illustration that sits on the page without a tile. Swap `src` for the real asset. */
-export function artSlot(label:string,width=800,height=800,at=.5){
-  const lines=label.split('\n'),y=height*at-(lines.length-1)*17;
-  const text=lines.map((line,i)=>`<text x="50%" y="${y+i*34}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="${i?20:24}" fill="rgba(255,255,255,${i?.55:.85})">${line.replace(/&/g,'&amp;')}</text>`).join('');
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}"><rect x="2" y="2" width="${width-4}" height="${height-4}" rx="32" fill="rgba(8,180,255,.05)" stroke="rgba(8,180,255,.6)" stroke-width="2" stroke-dasharray="10 10"/>${text}</svg>`;
+/** Stand-in image for an illustration, drawn at the real asset's size. Swap the src for the real file. */
+export function artSlot(label:string,width=800,height=800){
+  const lines=label.split('\n'),size=Math.round(Math.min(width,height)/22),y=height/2-(lines.length-1)*size*.7;
+  const text=lines.map((line,i)=>`<text x="50%" y="${y+i*size*1.4}" text-anchor="middle" dominant-baseline="middle" font-family="Inter,Arial,sans-serif" font-size="${i?size*.8:size}" fill="rgba(255,255,255,${i?.55:.85})">${line.replace(/&/g,'&amp;')}</text>`).join('');
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}"><rect x="2" y="2" width="${width-4}" height="${height-4}" rx="24" fill="rgba(8,180,255,.05)" stroke="rgba(8,180,255,.6)" stroke-width="2" stroke-dasharray="10 10"/>${text}</svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
-/** Stand-in for a glass tile with UI inside (Turnkey's .rd-placeholder). */
-export const TileSlot=({label}:{label:string})=><div className="rd-placeholder pp-tile-slot" aria-hidden="true"><span>{label}</span></div>;
+/** A filled symbol (public/mobile-app/icons or any PNG/SVG with alpha) painted with the site's icon gradient. */
+export const Icon=({src}:{src:string})=><svg className="tp-icon tp-soft-icon" viewBox="0 0 256 256" aria-hidden="true" data-icon-name="app-feature" style={{'--feature-icon':`url(${src})`} as CSSProperties}/>;
 
-/** Split button from Home; kit wiring in the page turns .pp-cta into a working control. */
+/** Home's split button; the page wires .pp-cta into a working control. */
 export const CtaButton=({label,target,primary}:Cta)=><span className="pp-cta" data-target={target} data-primary={primary?'true':undefined}><ButtonSplit style="White Accent" label={label}/></span>;
 export const CtaRow=({items,className}:{items:Cta[];className:string})=><div className={`${className} pp-cta-row`}>{items.map(item=><CtaButton key={item.label} {...item}/>)}</div>;
 
-const Paragraphs=({text,className}:{text:string[];className?:string})=><>{text.map(p=><p key={p} className={className}>{p}</p>)}</>;
-const Checks=({items}:{items?:string[]})=>items?<ul className="rd-local-list">{items.map(item=><li key={item}>{item}</li>)}</ul>:null;
+/** Section heading as in Platform and Local: eyebrow, two-line title (second line in the gradient), lead. */
+export const SectionHead=({eyebrow,lead,accent,body,draft}:Head&{body?:string})=><div className="tp-section-head" data-entrance="" data-copy-draft={draftMark(draft)}>
+  <p className="tp-eyebrow">{eyebrow}</p>
+  <h2>{lead}{accent&&<><br/><Gradient>{accent}</Gradient></>}</h2>
+  {body&&<p className="tp-body">{body}</p>}
+</div>;
 
-export function SectionHead({eyebrow,lead,accent,body,draft}:{eyebrow:string;lead:string;accent?:string;body?:string[];draft?:boolean}){
-  return <div className="tp-section-head" data-entrance="" data-copy-draft={draft?'true':undefined}>
-    <p className="tp-eyebrow">{eyebrow}</p>
-    <h2><Title lead={lead} accent={accent}/></h2>
-    {body&&<Paragraphs text={body} className="tp-body"/>}
-  </div>;
-}
-
-/** Hero: centred copy with CTAs, product art below (Turnkey hero). */
-export function Hero({eyebrow,lead,accent,body,ctas,art}:{eyebrow:string;lead:string;accent:string;body:string;ctas:Cta[];art:string}){
+export type Proof={icon:string;text:string};
+export function Hero({eyebrow,lead,accent,body,ctas,art,proof,proofDraft}:Head&{accent:string;body:string;ctas:Cta[];art:string;proof?:Proof[];proofDraft?:boolean}){
   return <section className="tp-hero tp-section" data-name="section-hero" data-glow-weights="0.15,0.34">
     <div className="tp-hero-copy" data-entrance="now">
       <p className="tp-eyebrow">{eyebrow}</p>
@@ -48,66 +55,101 @@ export function Hero({eyebrow,lead,accent,body,ctas,art}:{eyebrow:string;lead:st
       <p className="tp-body">{body}</p>
       <CtaRow className="tp-hero-cta" items={ctas}/>
     </div>
-    <div className="tp-hero-art" data-entrance="media"><img src={artSlot(art,1520,1280)} alt=""/></div>
+    <div className="tp-hero-art" aria-hidden="true" data-entrance="media"><img src={artSlot(art,1600,1600)} alt=""/></div>
+    {proof&&<div className="tp-proof" data-count={proof.length} data-smooth="on" data-entrance="" data-copy-draft={draftMark(proofDraft)}>{proof.map(item=><div key={item.text}><Icon src={item.icon}/><span>{item.text}</span></div>)}</div>}
   </section>;
 }
 
-/** Large centred statement between sections. */
-export const Statement=({text}:{text:string[]})=><section className="tp-section pp-statement" data-glow-weights="0.04,0.12">
-  <div className="pp-statement__text" data-entrance=""><Paragraphs text={text}/></div>
-</section>;
-
-/** Pinned stage that steps through items on scroll (Turnkey "The tools to engage players"). */
-export function Steps({id,eyebrow,lead,accent,draft,items}:{id:string;eyebrow:string;lead:string;accent:string;draft?:boolean;items:(Copy&{nav:string;art:string})[]}){
-  return <section className="rd-tools pp-steps" id={id} data-glow-weights="0.08,0.18">
-    <div className="rd-sticky">
-      <header data-copy-draft={draft?'true':undefined}><p className="tp-eyebrow">{eyebrow}</p><h2>{lead}<br/><span>{accent}</span></h2></header>
-      <div className="rd-grid">
-        <nav aria-label={eyebrow}>{items.map(item=><button key={item.nav} type="button">{item.nav}</button>)}</nav>
-        <div className="rd-art">{items.map(item=><img key={item.nav} src={artSlot(item.art)} alt=""/>)}</div>
-        <div className="rd-copy">{items.map(item=><div key={item.nav}><h3>{item.title}</h3><Paragraphs text={item.body} className="tp-body"/><Checks items={item.list}/></div>)}</div>
-      </div>
-    </div>
+export type Step={title:string;body:string;art:string};
+export function Platform({id,steps,...head}:Head&{id?:string;body?:string;steps:Step[]}){
+  const [open,setOpen]=useState(0);
+  return <section id={id} className="tp-section tp-platform" data-glow-weights="0.10,0.22">
+    <SectionHead {...head}/>
+    <div className="tp-component-rows"><div className="tp-intro-components" data-smooth="on" data-entrance="">
+      <div className="tp-disclosure-list" aria-label={head.eyebrow}>{steps.map((step,i)=><article key={step.title} className="tp-disclosure" data-open={i===open}>
+        <h3><button type="button" aria-expanded={i===open} data-step={String(i+1).padStart(2,'0')} data-smooth="on" onClick={()=>setOpen(i)}><span>{step.title}</span></button></h3>
+        <div className="tp-disclosure-body" inert={i!==open}><div><p>{step.body}</p></div></div>
+      </article>)}</div>
+      <div className="rd-placeholder tp-platform-illustrations" aria-hidden="true" data-smooth="on">{steps.map((step,i)=><img key={step.title} src={artSlot(step.art,584,303)} alt="" hidden={i!==open}/>)}</div>
+    </div></div>
   </section>;
 }
 
-/** Glass card rows: copy on one side, a UI tile on the other, alternating (Turnkey Technology card). */
-export function CardRows({eyebrow,lead,accent,draft,rows}:{eyebrow:string;lead:string;accent:string;draft?:boolean;rows:(Copy&{tile:string})[]}){
-  return <section className="tp-section pp-rows" data-glow-weights="0.10,0.22">
-    <SectionHead eyebrow={eyebrow} lead={lead} accent={accent} draft={draft}/>
-    <div className="pp-rows__list">{rows.map((row,i)=><div key={row.title} className="tp-intro-components pp-row" data-flip={i%2?'true':undefined} data-smooth="on" data-entrance="">
-      <div className="pp-row__copy"><h3>{row.title}</h3><Paragraphs text={row.body} className="tp-body"/><Checks items={row.list}/></div>
-      <TileSlot label={row.tile}/>
-    </div>)}</div>
+/** Platform's glass card holding two free slots (quote on the left, case on the right). */
+export function PlatformSlots({slots,...head}:Head&{body?:string;slots:[string,string]}){
+  return <section className="tp-section tp-platform" data-glow-weights="0.05,0.14">
+    <SectionHead {...head}/>
+    <div className="tp-component-rows"><div className="tp-intro-components" data-smooth="on" data-entrance="">
+      {slots.map(slot=><div key={slot} className="rd-placeholder tp-platform-illustrations" aria-hidden="true" data-smooth="on"><img src={artSlot(slot,584,303)} alt=""/></div>)}
+    </div></div>
   </section>;
 }
 
-/** Two glass cards over one large backdrop illustration (Turnkey Local market, backdrop in place of the globe). */
-export function BackdropCards({eyebrow,lead,accent,draft,art,cards}:{eyebrow:string;lead:string;accent:string;draft?:boolean;art:string;cards:Copy[]}){
-  return <section className="tp-section tp-local pp-backdrop" data-glow-weights="0.06,0.16">
-    <SectionHead eyebrow={eyebrow} lead={lead} accent={accent} draft={draft}/>
-    <div className="tp-local-reference-card" data-smooth="on">
-      <img className="pp-backdrop__art" src={artSlot(art,1400,900,.07)} alt=""/>
-      <div className="tp-disclosure-list" aria-label={eyebrow}>{cards.map(card=><article key={card.title} className="tp-disclosure" data-open="true" data-smooth="on">
+export type Card={title:string;body:string[];list?:string[]};
+export function Local({art,cards,...head}:Head&{body?:string;art:string;cards:Card[]}){
+  return <section className="tp-section tp-local" data-glow-weights="0.1,0.22">
+    <SectionHead {...head}/>
+    <div className="tp-local-reference-card shared-globe-host has-interactive-globe" data-smooth="on" data-entrance="media">
+      <div className="rd-interactive-globe" aria-hidden="true"><img src={artSlot(art,880,880)} alt=""/></div>
+      <div className="tp-disclosure-list" aria-label={head.eyebrow}>{cards.map(card=><article key={card.title} className="tp-disclosure" data-open="true" data-smooth="on">
         <h3><button type="button" aria-expanded="true"><span>{card.title}</span></button></h3>
-        <div className="tp-disclosure-body"><div><Paragraphs text={card.body}/></div><Checks items={card.list}/></div>
+        <div className="tp-disclosure-body"><div>{card.body.map(p=><p key={p}>{p}</p>)}</div>{card.list&&<ul className="rd-local-list">{card.list.map(li=><li key={li}>{li}</li>)}</ul>}</div>
       </article>)}</div>
     </div>
   </section>;
 }
 
-/** Copy beside an illustration without a tile. */
-export function Split({eyebrow,lead,accent,body,art}:{eyebrow:string;lead:string;accent:string;body:string[];art:string}){
-  return <section className="tp-section pp-split" data-glow-weights="0.05,0.14">
-    <div className="pp-split__copy" data-entrance=""><p className="tp-eyebrow">{eyebrow}</p><h2><Title lead={lead} accent={accent}/></h2><Paragraphs text={body} className="tp-body"/></div>
-    <div className="pp-split__art" data-entrance="media"><img src={artSlot(art,1000,760)} alt=""/></div>
+export type ToolStep={nav:string;title:string;body:string;art:string};
+export function Tools({id,eyebrow,lead,accent,draft,items}:Head&{id?:string;items:ToolStep[]}){
+  return <section id={id} className="rd-tools" data-glow-weights="0.08,0.18">
+    <div className="rd-sticky">
+      <header data-copy-draft={draftMark(draft)}><p className="tp-eyebrow">{eyebrow}</p><h2>{lead}{accent&&<><br/><span>{accent}</span></>}</h2></header>
+      <div className="rd-grid">
+        <nav aria-label={eyebrow}>{items.map(item=><button key={item.nav} type="button">{item.nav}</button>)}</nav>
+        <div className="rd-art">{items.map(item=><img key={item.nav} src={artSlot(item.art,1000,1000)} alt=""/>)}</div>
+        <div className="rd-copy">{items.map(item=><div key={item.nav}><h3>{item.title}</h3><p className="tp-body">{item.body}</p></div>)}</div>
+      </div>
+    </div>
   </section>;
 }
 
-/** Closing call to action before Contact. */
-export function Closing({eyebrow,lead,accent,body,ctas}:{eyebrow:string;lead:string;accent:string;body:string[];ctas:Cta[]}){
+export type Feature={icon:string;title:string;text?:string};
+export type FeatureGroup={label:string;items:Feature[]};
+export function Features({id,eyebrow,lead,accent,body,draft,itemsDraft,groups}:Head&{id?:string;body?:string;itemsDraft?:boolean;groups:FeatureGroup[]}){
+  const [tab,setTab]=useState(0);
+  return <section id={id} className="tp-section tp-features" data-glow-weights="0.06,0.13">
+    <div className="tp-feature-shell" data-smooth="on" data-entrance="">
+      <header className="tp-feature-header" data-copy-draft={draftMark(draft)}><div>
+        <p className="tp-eyebrow">{eyebrow}</p>
+        <h2>{lead}{accent&&<> <Gradient>{accent}</Gradient></>}</h2>
+        {body&&<p className="tp-body">{body}</p>}
+      </div></header>
+      {groups.length>1&&<nav className="tp-feature-tabs" role="tablist" aria-label={eyebrow}>{groups.map((group,i)=><button key={group.label} type="button" role="tab" aria-selected={i===tab} tabIndex={i===tab?0:-1} onClick={()=>setTab(i)}>{group.label}</button>)}</nav>}
+      <div className="tp-feature-panels">{groups.map((group,i)=><div key={group.label} className="tp-feature-panel" role={groups.length>1?'tabpanel':undefined} hidden={i!==tab}><div className="tp-apple-grid" data-count={group.items.length} data-copy-draft={draftMark(itemsDraft)}>{group.items.map(item=><article key={item.title} className="tp-feature-tile">
+        <Icon src={item.icon}/>
+        <h4>{item.title}</h4>
+        {item.text&&<p className="tp-feature-description">{item.text}</p>}
+      </article>)}</div></div>)}</div>
+    </div>
+  </section>;
+}
+
+export function Closing({ctas,...head}:Head&{body?:string;ctas:Cta[]}){
   return <section className="tp-section pp-closing" data-glow-weights="0.10,0.24">
-    <SectionHead eyebrow={eyebrow} lead={lead} accent={accent} body={body}/>
+    <SectionHead {...head}/>
     <CtaRow className="tp-growth-cta" items={ctas}/>
   </section>;
 }
+
+/** Home's FAQ section. Lives outside .tp-main, as on Home. Typography finds the heading by position, so the (hidden) eyebrow and lead stay. */
+export type Question={q:string;a:string};
+export const Faq=({title,items}:{title:string;items:Question[]})=><div className="d0 d1 d658 d67 d68 d549 d611 d6 d13 d73" data-name="section-faq">
+  <div className="d9 d0 d1 d116 d66 d112 d67 d659 d117 d68 d6" data-name="faq__aside">
+    <p className="d7 d8 d87 d61 d88 d6 d13 d89 d110 d91 d17 d18">FAQ</p>
+    <p className="d92 d93 d11 d97 d161 d6 d13 d198 d95 d99 d96 d164 premium-heading">{title}</p>
+    <p className="d100 d101 d11 d62 d161 d6 d13 d102 d110 d91 d16 d164"/>
+  </div>
+  <div className="d118 d616 d119 d0 d1 d116 d66 d67 d117 d68 d6" data-name="faq__list">
+    {items.map((item,i)=><GlowFaqItem key={item.q} className={`d118 d119 d120 d0 d1 d66${i?'':' d123'} d67 d121 d6 d13 d73`} question={item.q} answer={item.a} state={i?'Collapsed':'Expanded'}/>)}
+  </div>
+</div>;

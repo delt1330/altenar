@@ -155,3 +155,7 @@ html[data-premium][data-altenar-glow] [data-shared-navigation] :is([data-name='n
 html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is(.tp-body,.tp-proof span,.tp-disclosure-body p,.tp-feature-description,.tp-growth-highlights span,[data-name="hero__aside"]>div:first-child p,.premium-stats-description,.partner-description,.premium-solutions .solution-panel-copy p,.solution-detail,[data-name="benefit-card"] p:nth-of-type(2),[data-name="section-markets"] p.d203,[data-name="faq__aside"]>p:last-child,.glow-faq-answer p,[data-name="contact__lead"]>p:last-child) {
   color: var(--ui-muted) !important;
 }
+
+/* Product hero (Sportsbook, product pages): title to lead 24px (the export had 44 + 30 = 74). */
+html[data-turnkey-product] .tp-main .tp-hero h1:not(#_){margin-bottom:0}
+html[data-turnkey-product] .tp-main .tp-hero-copy>.tp-body:not(#_){margin-top:24px}

@@ -1,7 +1,7 @@
 import {byName as $} from './dom';
 import './footer.css';
 import {whenNear} from './when-near';
-import {turnkeyProductUrl} from './routes';
+import {mobileAppUrl,turnkeyProductUrl} from './routes';
 import wordmarkSvg from './footer-wordmark.svg?raw';
 
 // Sitemap shared by Home and Turnkey (Figma footer--sitemap-bleed). Pages keep their own markup slot;
@@ -13,6 +13,7 @@ const SITEMAP:[string,string[]][]=[
   ['Resources',['Clients & Cases','Blog','Events']],
   ['Company',['About Us','Territories of Expertise','Gambling Licences','Press & Media','Careers']],
 ];
+const LINKS:Record<string,string>={'Turnkey Sportsbook':turnkeyProductUrl,'Native Mobile App':mobileAppUrl};
 const SOCIALS:[string,string][]=[['LinkedIn','linkedin'],['X','x'],['Facebook','facebook'],['Telegram','telegram'],['Reddit','reddit'],['Instagram','instagram'],['YouTube','youtube']];
 const el=<K extends keyof HTMLElementTagNameMap>(tag:K,cls?:string,text?:string)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text)node.textContent=text;return node;};
 
@@ -21,7 +22,8 @@ function buildSitemap(nav:HTMLElement){
     const column=el('div');column.dataset.name='footer__column';
     const list=el('div');list.dataset.name='footer__links';
     list.append(...links.map(label=>{
-      if(label==='Turnkey Sportsbook'){const a=el('a',undefined,label);a.href=turnkeyProductUrl;return a;}
+      const href=LINKS[label];
+      if(href){const a=el('a',undefined,label);a.href=href;return a;}
       return el('p',undefined,label);
     }));
     column.append(el('p',undefined,title),list);

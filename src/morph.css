@@ -16,8 +16,6 @@
 [data-name='hero__aside']>div{width:255px}
 [data-name='positioning__panel']{height:auto;aspect-ratio:1360/578}
 [data-name='positioning__content']{z-index:2}
-[data-name='cases__slide']{height:auto;aspect-ratio:1360/615}
-[data-name='case__content'],[data-name='case__tag'],[data-name='case__metric--media']{z-index:2}
 /* Restore the source contact geometry, rather than a half-width grid. */
 /* Figma: 1360×600 panel, 552×490 form at (760,48), bottom inset 62.
    Let the real form determine height if desktop text wraps onto more lines. */

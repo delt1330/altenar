@@ -29,7 +29,9 @@ document.head.append(turnkey);
 import './sportsbook-local-cards.css';
 import {risePanels} from './panel-rise';
 import './sportsbook-platform.css';
+import './sportsbook-platform-icons.css';
 import './sportsbook-mobile.css';
+import {fitToolsStage as fitToolsStageTo} from './tools-stage';
 // The export mounts asynchronously; attach once the requested section exists.
 const mountLocalCards = () => {
   const list = document.querySelector<HTMLElement>('.tp-local-reference-card .tp-disclosure-list');
@@ -104,31 +106,47 @@ if (!mountPlatformIllustrations()) {
   observer.observe(document.documentElement, {childList:true,subtree:true});
 }
 
-// Tools on tablets and phones (one column, see sportsbook-mobile.css): the
-// pinned stage must fit the screen. Shrink the art first (down to 120px), then
-// pin the stage by its bottom so only the title slides away.
+// Tools on tablets and phones: the pinned stage must fit the screen (tools-stage.ts).
 const fitToolsStage = () => {
   const stage = document.querySelector<HTMLElement>('.rd-tools .rd-sticky');
-  const art = stage?.querySelector<HTMLElement>('.rd-art');
-  if (!stage || !art) return false;
-  const narrow = matchMedia('(max-width: 1023px)');
-  const fit = () => {
-    if (!narrow.matches) {stage.style.removeProperty('--rd-art-h'); stage.style.removeProperty('--rd-pin'); return;}
-    const max = innerWidth < 768 ? 200 : 280;
-    stage.style.setProperty('--rd-art-h', `${max}px`);
-    const rest = stage.offsetHeight - art.offsetHeight;
-    stage.style.setProperty('--rd-art-h', `${Math.max(120, Math.min(max, innerHeight - rest))}px`);
-    stage.style.setProperty('--rd-pin', `${Math.min(0, innerHeight - stage.offsetHeight)}px`);
-  };
-  let frame = 0;
-  const schedule = () => {cancelAnimationFrame(frame); frame = requestAnimationFrame(fit);};
-  addEventListener('resize', schedule);
-  narrow.addEventListener('change', schedule);
-  document.fonts?.ready.then(schedule);
-  fit();
-  return true;
+  return !!stage && fitToolsStageTo(stage);
 };
 if (!fitToolsStage()) {
   const observer = new MutationObserver(() => { if (fitToolsStage()) observer.disconnect(); });
+  observer.observe(document.documentElement, {childList:true,subtree:true});
+}
+
+// Client cases from Home (SectionCases + setupCases), one case only, between the page and Contact.
+// The single-case variant (data-cases-layout="single", cases.css) centres the heading over the card.
+import {createElement} from 'react';
+import {flushSync} from 'react-dom';
+import {createRoot} from 'react-dom/client';
+import {SectionCases} from '../Design';
+import {setupCases} from '../sections';
+import {prepareSplitButtons} from './split-button';
+import './cases.css';
+const mountCases = () => {
+  const main = document.querySelector<HTMLElement>('.tp-main');
+  if (!main?.nextElementSibling) return false;
+  if (document.querySelector('[data-cases-layout]')) return true;
+  // Rendered off-page, then placed as a direct child of .premium-foreground, where the glow theme styles sections.
+  const host = document.createElement('div');
+  flushSync(() => createRoot(host).render(createElement(SectionCases, {className: 'd44 d0 d1 d66 d143 d67 d68 d69 d70 d6 d13 d71'})));
+  const section = host.firstElementChild as HTMLElement;
+  section.dataset.casesLayout = 'single';
+  main.after(section);
+  section.querySelectorAll('[data-name="case__shapes"]').forEach(el => el.remove());
+  const title = section.querySelectorAll<HTMLElement>('[data-name="cases__heading"]>p')[1];
+  title.innerHTML = 'Client <span class="premium-gradient" data-gradient-filled="true">cases</span>';
+  title.classList.add('premium-heading');
+  setupCases({limit: 1});
+  // One case: no carousel controls or progress.
+  section.querySelectorAll('[data-name="cases__controls"],[data-name="pagination__dot"]').forEach(el => el.remove());
+  prepareSplitButtons(section);
+  document.fonts.ready.then(() => mountSplitButtons(section));
+  return true;
+};
+if (!mountCases()) {
+  const observer = new MutationObserver(() => { if (mountCases()) observer.disconnect(); });
   observer.observe(document.documentElement, {childList:true,subtree:true});
 }

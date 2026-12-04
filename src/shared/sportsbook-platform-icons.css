@@ -1,0 +1,25 @@
+/* Sportsbook only (imported from sportsbook.ts): the Technology steps show a 24px SF Symbol instead of 01–05.
+   The icon is a mask painted in the title's colour and sits on the middle of the title's first line;
+   the title keeps its place (24 + 13 = the former 37px number column). */
+html[data-turnkey-product] .tp-platform .tp-disclosure h3 button[data-step]::before {
+  content: '' !important;
+  flex: 0 0 24px !important;
+  width: 24px;
+  height: 24px;
+  /* Baseline-aligned (its bottom sits on the title baseline), then lowered so its centre meets the
+     middle of the 18px title's first line, .364em above the baseline. */
+  margin: 0 13px 0 0;
+  transform: translateY(calc(12px - 18px * .364));
+  background-color: rgb(119, 119, 119);
+  -webkit-mask: var(--step-icon) center / contain no-repeat;
+  mask: var(--step-icon) center / contain no-repeat;
+  opacity: 1 !important;
+}
+html[data-turnkey-product] .tp-platform .tp-disclosure h3 button[data-step][aria-expanded="true"]::before {
+  background-color: #fff;
+}
+html[data-turnkey-product] .tp-platform button[data-step="01"]::before { --step-icon: url(/sportsbook/icons/paintbrush.pointed.fill.png); }
+html[data-turnkey-product] .tp-platform button[data-step="02"]::before { --step-icon: url(/sportsbook/icons/square.stack.3d.up.fill.png); }
+html[data-turnkey-product] .tp-platform button[data-step="03"]::before { --step-icon: url(/sportsbook/icons/hand.tap.fill.png); }
+html[data-turnkey-product] .tp-platform button[data-step="04"]::before { --step-icon: url(/sportsbook/icons/checkmark.shield.fill.png); }
+html[data-turnkey-product] .tp-platform button[data-step="05"]::before { --step-icon: url(/sportsbook/icons/headset.png); }

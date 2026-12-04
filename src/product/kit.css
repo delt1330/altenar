@@ -1,59 +1,21 @@
-/* Product-page kit. Sections reuse Turnkey classes; rules here cover only what Turnkey has no equivalent for. */
+/* Product-page kit. Sections repeat the Turnkey markup (blocks.tsx); rules here cover only what Turnkey has no equivalent for. */
 html[data-product-page] .pp-cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
 html[data-product-page] .pp-cta{display:inline-flex}
 
-/* Illustration stand-ins. */
-html[data-product-page] .pp-tile-slot{display:flex;align-items:center;justify-content:center;padding:32px;text-align:center}
-html[data-product-page] .pp-tile-slot span{font:var(--ui-type-card);color:rgba(255,255,255,.6);white-space:pre-line}
+/* Closing: heading and CTAs read as one block. */
+html[data-product-page] .tp-main .pp-closing .tp-section-head:not(#_){margin-bottom:0}
 
-/* Statement. */
-html[data-product-page] .pp-statement{padding-block:40px 110px}
-html[data-product-page] .pp-statement__text{max-width:1040px;margin:0 auto;display:grid;gap:32px;text-align:center}
-html[data-product-page] .pp-statement__text p{margin:0;font:var(--ui-type-subheading);color:#fff}
+/* Features: a lead under the heading, set as Platform's lead (Sportsbook's Features has none). */
+html[data-product-page] .tp-main .tp-feature-header .tp-body:not(#_){max-width:570px;margin:24px auto 0}
 
-/* Steps: copy panels carry several paragraphs and a list. */
-html[data-product-page] .pp-steps .rd-sticky{padding-block:84px 56px}
-html[data-product-page] .pp-steps .rd-sticky header{margin-bottom:40px}
-html[data-product-page] .pp-steps .rd-grid{align-items:start;grid-template-columns:minmax(0,.9fr) minmax(0,1.45fr) minmax(0,1.3fr)}
-html[data-product-page] .pp-steps .rd-grid nav{align-self:center}
-html[data-product-page] .pp-steps .rd-art{align-self:center}
-html[data-product-page] .pp-steps .rd-copy{min-height:var(--pp-steps-copy,480px)}
-html[data-product-page] .pp-steps .rd-copy h3{margin-bottom:16px}
-html[data-product-page] .pp-steps .rd-copy p+p{margin-top:8px}
-html[data-product-page] .pp-steps .rd-copy .rd-local-list li{margin-block:8px}
-html[data-product-page] .pp-steps .rd-copy .rd-local-list{margin-top:14px}
-
-/* Card rows. */
-html[data-product-page] .pp-rows__list{display:grid;gap:24px}
-html[data-product-page] .pp-row{align-items:center}
-html[data-product-page] .pp-row[data-flip]>.pp-row__copy{order:2;padding-left:60px}
-html[data-product-page] .pp-row:not([data-flip])>.pp-row__copy{padding-right:60px}
-html[data-product-page] .pp-row__copy h3{margin:0 0 20px;font:var(--ui-type-subheading);color:#fff}
-html[data-product-page] .pp-row__copy p{margin:0 0 12px}
-html[data-product-page] .pp-row__copy .rd-local-list{margin-top:20px}
-
-/* Backdrop cards. */
-html[data-product-page] .pp-backdrop__art{position:absolute;inset:40px;width:calc(100% - 80px);height:calc(100% - 80px);object-fit:contain;pointer-events:none}
-/* Cards keep Turnkey's shared size and stagger (sportsbook-local-cards.css); only paragraph rhythm is added. */
-html[data-product-page] body .tp-main .pp-backdrop .tp-disclosure-body>div{display:grid;gap:14px}
-
-/* Split. */
-html[data-product-page] .pp-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
-html[data-product-page] .pp-split__copy h2{margin:16px 0 24px;font:var(--ui-type-section);color:#fff}
-html[data-product-page] .pp-split__copy p.tp-body{margin:0 0 12px}
-html[data-product-page] .pp-split__art img{display:block;width:100%;height:auto}
-
-/* Closing. */
-html[data-product-page] .pp-closing .tp-section-head{margin-bottom:40px}
-html[data-product-page] .pp-closing .tp-section-head .tp-body+.tp-body{margin-top:12px}
+/* Hero proof strip: Turnkey sets three columns; four points get four (phones keep the shared one-column list). */
+@media (min-width:768px){html[data-product-page] .tp-main .tp-hero .tp-proof[data-count="4"]:not(#_){grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 
 /* Draft copy that is not in the approved text yet. */
 html[data-product-page] [data-copy-draft]{outline:1px dashed rgba(255,196,0,.7);outline-offset:12px;position:relative}
 html[data-product-page] [data-copy-draft]::after{content:'draft copy';position:absolute;top:-22px;right:-12px;padding:2px 8px;border-radius:6px;background:rgba(255,196,0,.9);color:#1a1300;font:400 11px/1.4 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.04em}
 
-/* Section head variants. The shared head (Turnkey) is centred; these are explicit opt-ins. */
-html[data-product-page] .tp-main .tp-section-head[data-align="start"]:not(#_){max-width:none;margin-inline:0;text-align:left}
-html[data-product-page] .tp-main .tp-section-head[data-align="start"] :is(h2,.tp-body):not(#_){margin-inline:0;text-align:left}
-/* Heading on the left, its note on the right, both ending on one line. */
-html[data-product-page] .tp-main .tp-section-head[data-note="end"]:not(#_){display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:64px;align-items:end}
-html[data-product-page] .tp-main .tp-section-head[data-note="end"] h2:not(#_){margin-bottom:0}
+
+/* Features with four tiles (Mobile App brand block): one row of four instead of 3 + 1, two by two on tablets. */
+@media (min-width:768px){html[data-turnkey-product] .tp-features .tp-feature-panel .tp-apple-grid[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){html[data-turnkey-product] .tp-features .tp-feature-panel .tp-apple-grid[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}}

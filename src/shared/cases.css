@@ -1,0 +1,132 @@
+/* Client cases (Home, product pages). Markup: SectionCases in src/Design.tsx; behaviour: setupCases in src/sections.ts.
+   Moved here unchanged from the Home stylesheets, in their original order, so both pages load the same rules. */
+
+/* from src/layout.css */
+/* Three case positions, pending replacement case assets/copy. */
+[data-node-id='4011:41475']{padding:160px var(--page-gutter);overflow:hidden}
+[data-node-id='4001:111692']{font-size:var(--h2)}
+.cases-viewport{width:100%;overflow:hidden}
+.cases-track{display:flex;width:100%;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+[data-name='cases__slide']{flex:0 0 100%;width:100%;height:clamp(550px,42.6735vw,760px);min-width:0}
+[data-name='case__shapes']>div:first-child{width:81.0188%;height:100%}
+[data-name='case__shapes']>div:nth-child(2){left:65.3662%;width:34.6338%;height:100%}
+[data-name='case__shapes']>div>div,[data-name='case__panel'],[data-name='case__media']{width:100%;height:100%}
+[data-name='case__content']{left:56px;top:56px;width:57.6471%;height:calc(100% - 112px)}
+[data-name='case__top']{width:76.5306%;min-width:0}
+[data-name='case__top']>p{font-size:var(--h3)}
+[data-name='case__tag']{left:auto;right:32px}
+[data-name='case__metric--media']{left:auto;right:32px;top:auto;bottom:48px}
+
+/* from src/morph.css */
+[data-name='cases__slide']{height:auto;aspect-ratio:1360/615}
+[data-name='case__content'],[data-name='case__tag'],[data-name='case__metric--media']{z-index:2}
+
+/* from src/refinements.css */
+/* The track switches only between matching folded shapes; SVG owns motion. */
+.cases-track{transition:none}
+[data-name='case__logo']>img{object-fit:contain;object-position:left center}
+.case-wordmark-pending{font-size:32px;font-weight:500;color:#141a22;line-height:37px}
+[data-name='case__metric--media']{width:auto;max-width:29%;overflow:visible}
+.split-button[data-case-link-missing]{pointer-events:auto;cursor:pointer}
+[data-node-id='4011:41475'] :is(.nav-arrow,.split-button,.slant-button):is(:hover,:focus-visible){--arrow-glyph-color:#fff}
+
+/* from src/premium/glow/theme.css */
+/* Case link is plain text. All other direction controls share FAQ glass. */
+html[data-altenar-glow] [data-name='cases__controls'] .slant-button{background:transparent!important;border:0!important;box-shadow:none!important}
+html[data-altenar-glow] [data-name='cases__controls'] .slant-button [data-name='button__plate']{display:none!important}
+html[data-altenar-glow] [data-name='cases__controls'] .slant-button p{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html[data-altenar-glow] [data-name='cases__arrows'] .nav-arrow::before{background:rgba(255,255,255,.06)!important}
+html[data-altenar-glow] [data-name='cases__arrows'] .nav-arrow::after{display:none}
+html[data-altenar-glow] [data-name='cases__arrows'] .nav-arrow:is(:hover,:focus-visible)::before{background:rgba(255,255,255,.1)!important}
+/* Case controls use exactly the same glass treatment as the news arrows. */
+html[data-altenar-glow] [data-name='cases__arrows'] .nav-arrow::before{background:rgba(255,255,255,.1)!important}
+html[data-altenar-glow] [data-name='cases__arrows'] .nav-arrow::after{display:block!important}
+html[data-altenar-glow] [data-name='cases__arrows'] .nav-arrow:is(:hover,:focus-visible)::before{background:rgba(255,255,255,.16)!important}
+/* One card surface, a contained picture, and a quiet static hover highlight. */
+html[data-altenar-glow] [data-name='cases__slide']{position:relative;isolation:isolate;aspect-ratio:1170 / 502.5;height:auto!important;background:rgba(0,0,0,.2)!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:24px;overflow:hidden}
+html[data-altenar-glow] [data-name='cases__slide']>.morph-art{visibility:hidden!important;pointer-events:none}
+html[data-altenar-glow] [data-name='cases__slide']::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .35s ease;background:radial-gradient(ellipse at 8% 100%,rgba(1,141,255,.25),transparent 72%)}
+html[data-altenar-glow] [data-name='cases__slide']:is(:hover,:focus-within)::before{opacity:1}
+html[data-altenar-glow] [data-name='cases__slide'] .glow-case-photo{position:absolute;inset:24px 24px 24px auto;width:29%;border-radius:18px;overflow:hidden;z-index:1;background:rgba(0,0,0,.2)}
+html[data-altenar-glow] [data-name='cases__slide'] .glow-case-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.25));pointer-events:none}
+html[data-altenar-glow] [data-name='cases__slide'] .glow-case-photo img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;transform:scale(1);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+html[data-altenar-glow] [data-name='cases__slide']:is(:hover,:focus-within) .glow-case-photo img{transform:scale(1.05)}
+html[data-altenar-glow] [data-name='case__content']{z-index:2;left:5%!important;top:10%!important;width:56%!important;height:80%!important}
+html[data-altenar-glow] [data-name='case__top']{width:100%!important;max-width:690px;gap:40px}
+html[data-altenar-glow] [data-name='case__top']>p{max-width:100%;width:100%;font-weight:400}
+html[data-altenar-glow] [data-name='case__tag']{top:44px!important;right:44px!important;z-index:2}
+html[data-altenar-glow] .premium-page [data-name='case__tag'] p:not(.premium-gradient):not(.premium-gradient *){color:#000!important;-webkit-text-fill-color:#000!important}
+html[data-altenar-glow] [data-name='case__metric--media']{right:44px!important;bottom:48px!important;z-index:2;max-width:26%}
+/* Match the case CTA to the translucent fill and outline of news controls. */
+html[data-altenar-glow] [data-name='case__bottom'] [data-premium-split]{--arrow-glyph-color:#fff!important}
+html[data-altenar-glow] [data-name='case__bottom'] [data-name='button__plate']{background:transparent!important}
+html[data-altenar-glow] [data-name='case__bottom'] .premium-label-panel>path{fill:transparent!important;stroke:none!important}
+html[data-altenar-glow] [data-name='case__bottom'] .glow-continuous-rim{z-index:0}
+html[data-altenar-glow] [data-name='case__bottom'] .glow-continuous-rim>path,html[data-altenar-glow] [data-name='case__bottom'] .premium-arrow-panel>path{fill:rgba(255,255,255,.1)!important;stroke:none!important;stroke-width:0}
+html[data-altenar-glow] [data-name='case__bottom'] [data-premium-split]:is(:hover,:focus-visible) :is(.glow-continuous-rim,.premium-arrow-panel)>path{fill:rgba(255,255,255,.16)!important}
+@media(max-width:800px){html[data-altenar-glow] [data-name='cases__slide']{aspect-ratio:auto;min-height:660px}html[data-altenar-glow] [data-name='case__content']{left:24px!important;top:24px!important;width:calc(100% - 48px)!important;height:auto!important;bottom:290px}html[data-altenar-glow] [data-name='cases__slide'] .glow-case-photo{left:24px;right:24px;top:auto;bottom:24px;width:auto;height:240px}html[data-altenar-glow] [data-name='case__tag']{top:auto!important;bottom:214px;right:44px!important}html[data-altenar-glow] [data-name='case__metric--media']{bottom:40px!important;max-width:60%}}
+html[data-altenar-glow] .cases-viewport{width:calc(100% + var(--page-gutter));overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
+html[data-altenar-glow] .cases-viewport::-webkit-scrollbar{display:none}
+html[data-altenar-glow] .cases-track{gap:24px;transform:none!important;width:100%;transition:none}
+html[data-altenar-glow] [data-name='cases__slide']{flex:0 0 calc((100% - var(--page-gutter)) * .666667);width:calc((100% - var(--page-gutter)) * .666667);aspect-ratio:780 / 502.5}
+@media(max-width:800px){html[data-altenar-glow] [data-name='cases__slide']{flex-basis:85%;width:85%;aspect-ratio:auto}}
+@media(prefers-reduced-motion:reduce){html[data-altenar-glow] .cases-viewport{scroll-behavior:auto}}
+/* Case cards have a fixed desktop height; compact controls keep a solid outline. */
+@media(min-width:801px){html[data-altenar-glow] [data-name='cases__slide']{height:540px!important;aspect-ratio:auto!important}}
+html[data-altenar-glow] [data-name='cases__arrows'] .nav-arrow{margin:0!important;overflow:visible!important}
+html[data-altenar-glow] [data-name='cases__arrows']{gap:0!important}
+html[data-altenar-glow] [data-name='cases__controls'] .slant-button p{font:var(--ui-type-eyebrow)!important;letter-spacing:.91px!important;text-transform:uppercase!important}
+
+/* from src/premium/mobile.css */
+@media(max-width:767px){
+ /* A heading longer than “Client cases” wraps instead of being clipped. */
+ html[data-premium][data-altenar-glow] [data-name='cases__heading']{width:100%!important;height:auto!important;overflow:visible!important}
+ html[data-premium][data-altenar-glow] [data-name='cases__heading']>p{white-space:normal!important;width:100%!important;height:auto!important}
+ html[data-premium][data-altenar-glow] [data-name='cases__header']{flex-wrap:wrap!important;height:auto!important;row-gap:24px!important;align-items:flex-end!important}
+ html[data-premium][data-altenar-glow] [data-name='cases__controls']{width:100%!important;justify-content:space-between!important}
+ html[data-premium][data-altenar-glow] [data-name='case__metric--media']>p:first-child{font-size:56px!important;line-height:1!important;white-space:nowrap}
+}
+
+/* Card layout (Figma ALTENAR.COM · Redesign, cases__card 8809:23231): text column on the left — tag,
+   heading, metric — and the photo on the right with the client logo and the CTA. setupCases moves the
+   tag, metric, logo and CTA into place; the rules below lay them out. Desktop card: 1027×500 at 1440. */
+html[data-altenar-glow] [data-name='cases__slide']{display:grid!important;grid-template-columns:minmax(0,455fr) minmax(0,456fr);column-gap:66px;padding:24px;box-sizing:border-box;border-color:rgba(255,255,255,.4)!important}
+@media(min-width:801px){html[data-altenar-glow] [data-name='cases__slide']{flex-basis:min(1027px,calc((100% - var(--page-gutter)) * .8));width:min(1027px,calc((100% - var(--page-gutter)) * .8));height:500px!important}}
+html[data-altenar-glow] [data-name='case__content']{position:relative!important;inset:auto!important;grid-column:1;grid-row:1;width:auto!important;height:auto!important;min-height:0;display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:flex-start!important;padding:20px 0 20px 20px;box-sizing:border-box}
+html[data-altenar-glow] [data-name='case__top']{gap:0;width:100%!important}
+html[data-altenar-glow] .premium-page [data-name='case__top']>p:not(#_){font:var(--ui-type-subheading)!important;letter-spacing:-.02em!important;text-wrap:balance;color:#fff!important}
+/* Tag: "Case / label" in mono, no pill. */
+html[data-altenar-glow] [data-name='case__tag']{position:static!important;inset:auto!important;padding:0!important;background:none!important;border-radius:0!important;width:auto!important;height:auto!important}
+html[data-altenar-glow] .premium-page [data-name='case__tag'] p:not(#_){display:flex;gap:24px;margin:0;font:400 16px/1.2 var(--ui-mono)!important;text-transform:uppercase!important;letter-spacing:0!important;white-space:nowrap;color:inherit!important;-webkit-text-fill-color:currentColor!important}
+html[data-altenar-glow] .premium-page [data-name='case__tag'] .case-tag__kind:not(#_){color:#08b4ff!important;-webkit-text-fill-color:#08b4ff!important}
+html[data-altenar-glow] .premium-page [data-name='case__tag'] .case-tag__label:not(#_){color:rgba(255,255,255,.4)!important;-webkit-text-fill-color:rgba(255,255,255,.4)!important}
+/* Metric: label above, value with an optional trend chip. */
+html[data-altenar-glow] [data-name='case__metric--media']{position:static!important;inset:auto!important;max-width:none!important;width:auto!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:22px!important}
+html[data-altenar-glow] .premium-page [data-name='case__metric--media']>p:not(#_){margin:0;font:400 16px/1.2 var(--ui-mono)!important;text-transform:uppercase!important;letter-spacing:0!important;text-align:left!important;color:rgba(255,255,255,.4)!important;-webkit-text-fill-color:rgba(255,255,255,.4)!important;white-space:normal}
+html[data-altenar-glow] .case-metric__value{display:flex;align-items:center;gap:12px}
+html[data-altenar-glow] .premium-page .case-metric__value>p:not(#_){margin:0;font:400 48px/1.1 var(--ui-sans-heading)!important;letter-spacing:-.03em!important;white-space:nowrap;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html[data-altenar-glow] .case-metric__trend{flex:none;display:block;width:36px;height:36px}
+/* Photo with the logo in the middle and the CTA in the corner. */
+html[data-altenar-glow] [data-name='cases__slide'] .glow-case-photo{position:relative!important;inset:auto!important;grid-column:2;grid-row:1;width:auto!important;height:100%;border-radius:16px;background:#03080e}
+html[data-altenar-glow] [data-name='cases__slide'] .glow-case-photo::after{background:linear-gradient(180deg,rgba(3,8,14,0) 45%,rgba(3,8,14,.72))!important}
+html[data-altenar-glow] [data-name='cases__slide'] .glow-case-photo [data-name='case__logo']{position:absolute!important;left:50%!important;top:50%!important;z-index:1;width:min(318px,70%)!important;height:53px!important;translate:-50% -50%;display:grid;place-items:center}
+html[data-altenar-glow] [data-name='cases__slide'] .glow-case-photo [data-name='case__logo']>img{position:static!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;filter:brightness(0) invert(1)}
+html[data-altenar-glow] .premium-page [data-name='cases__slide'] .glow-case-photo .case-wordmark-pending:not(#_){font:500 36px/1 var(--ui-sans-heading)!important;letter-spacing:-.02em;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html[data-altenar-glow] [data-name='cases__slide'] .glow-case-photo [data-name='case__bottom']{position:absolute!important;right:20px;bottom:20px;left:auto!important;top:auto!important;z-index:1;width:auto!important;height:auto!important}
+html[data-altenar-glow] [data-name='cases__slide'] .glow-case-photo [data-name='case__bottom'] :is(.glow-continuous-rim,.premium-arrow-panel)>path{fill:rgba(255,255,255,.22)!important}
+html[data-altenar-glow] [data-name='cases__slide'] .glow-case-photo [data-name='case__bottom'] [data-premium-split]:is(:hover,:focus-visible) :is(.glow-continuous-rim,.premium-arrow-panel)>path{fill:rgba(255,255,255,.34)!important}
+@media(max-width:800px){
+  html[data-altenar-glow] [data-name='cases__slide']{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 280px;row-gap:24px;min-height:0;padding:16px}
+  html[data-altenar-glow] [data-name='case__content']{padding:8px 8px 0;gap:28px}
+  html[data-altenar-glow] [data-name='cases__slide'] .glow-case-photo{grid-column:1;grid-row:2}
+  html[data-altenar-glow] .premium-page .case-metric__value>p:not(#_){font-size:40px!important}
+}
+
+/* One case (Sportsbook, data-cases-layout="single"): no carousel controls; the card stands in the middle
+   and the heading is centred over it. */
+html[data-altenar-glow] [data-cases-layout='single'] [data-name='cases__header']{justify-content:center!important}
+html[data-altenar-glow] [data-cases-layout='single'] [data-name='cases__heading']{align-items:center!important;text-align:center!important}
+html[data-altenar-glow] [data-cases-layout='single'] [data-name='cases__heading']>p{text-align:center!important}
+html[data-altenar-glow] [data-cases-layout='single'] .cases-viewport{width:100%;overflow:visible}
+html[data-altenar-glow] [data-cases-layout='single'] .cases-track{justify-content:center}
+@media(max-width:800px){html[data-altenar-glow] [data-cases-layout='single'] [data-name='cases__slide']{flex-basis:100%;width:100%}}

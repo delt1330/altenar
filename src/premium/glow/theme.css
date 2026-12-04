@@ -86,13 +86,6 @@ html[data-altenar-glow] .partner-logo{transform:none;object-position:left center
 html[data-altenar-glow] .partner-description{color:rgba(255,255,255,.8)!important;-webkit-text-fill-color:rgba(255,255,255,.8)!important}
 html[data-altenar-glow] [data-name='benefit-card'] p:first-of-type{font-weight:400!important}
 html[data-altenar-glow] [data-name='benefit-card'] p:nth-of-type(2){font-size:20px!important;line-height:1.4!important;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6)!important}
-html[data-altenar-glow] [data-name='section-faq'] [data-name='faq__list'] p{font-size:20px!important}
-/* FAQ: one centred "FAQ" heading over a list as wide as the Contact form (contact.css). */
-html[data-altenar-glow] [data-name='section-faq']{flex-direction:column;align-items:center}
-html[data-altenar-glow] [data-name='section-faq']>[data-name='faq__aside']{width:100%!important;max-width:100%!important;align-items:center;text-align:center}
-html[data-altenar-glow] [data-name='section-faq']>[data-name='faq__list']{flex:none;width:min(100%,800px)}
-/* Eyebrow and lead stay in the DOM (typography targets the aside by child position) but are not shown. */
-html[data-altenar-glow] [data-name='faq__aside']>p:not(.premium-heading){display:none!important}
 /* Map: one perimeter and single shared dividers, with no bevel or shadows. */
 html[data-altenar-glow] [data-name='markets__body']{border:0!important;box-shadow:inset 0 0 0 .7px rgba(255,255,255,.2)!important;border-radius:24px;overflow:hidden}
 html[data-altenar-glow] [data-name='markets/country-card']{border-left:.7px solid rgba(255,255,255,.2)!important;box-shadow:none!important}
@@ -148,13 +141,6 @@ html[data-altenar-glow] [data-name='benefit-card']:nth-child(6)::before{backgrou
 html[data-altenar-glow] [data-name='benefit-card']:nth-child(7)::before{background:radial-gradient(ellipse at 25% 80%,rgba(78,255,131,.18),rgba(1,141,255,.08) 45%,transparent 75%)}
 html[data-altenar-glow] [data-name='benefit-card']:is(:hover,:focus-within)::before{opacity:1}
 
-/* Case link is plain text. All other direction controls share FAQ glass. */
-html[data-altenar-glow] [data-name='cases__controls'] .slant-button{background:transparent!important;border:0!important;box-shadow:none!important}
-html[data-altenar-glow] [data-name='cases__controls'] .slant-button [data-name='button__plate']{display:none!important}
-html[data-altenar-glow] [data-name='cases__controls'] .slant-button p{color:#fff!important;-webkit-text-fill-color:#fff!important}
-html[data-altenar-glow] [data-name='cases__arrows'] .nav-arrow::before{background:rgba(255,255,255,.06)!important}
-html[data-altenar-glow] [data-name='cases__arrows'] .nav-arrow::after{display:none}
-html[data-altenar-glow] [data-name='cases__arrows'] .nav-arrow:is(:hover,:focus-visible)::before{background:rgba(255,255,255,.1)!important}
 
 /* One background shape removes the internal seams and equal-height cards stretch together. */
 html[data-altenar-glow] [data-name='news-grid']{align-items:stretch!important}
@@ -179,35 +165,8 @@ html[data-altenar-glow] [data-name='faq-item__header']:is(:hover,:focus-visible)
 
 
 
-/* Case controls use exactly the same glass treatment as the news arrows. */
-html[data-altenar-glow] [data-name='cases__arrows'] .nav-arrow::before{background:rgba(255,255,255,.1)!important}
-html[data-altenar-glow] [data-name='cases__arrows'] .nav-arrow::after{display:block!important}
-html[data-altenar-glow] [data-name='cases__arrows'] .nav-arrow:is(:hover,:focus-visible)::before{background:rgba(255,255,255,.16)!important}
 
-/* One card surface, a contained picture, and a quiet static hover highlight. */
-html[data-altenar-glow] [data-name='cases__slide']{position:relative;isolation:isolate;aspect-ratio:1170 / 502.5;height:auto!important;background:rgba(0,0,0,.2)!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:24px;overflow:hidden}
-html[data-altenar-glow] [data-name='cases__slide']>.morph-art{visibility:hidden!important;pointer-events:none}
-html[data-altenar-glow] [data-name='cases__slide']::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .35s ease;background:radial-gradient(ellipse at 8% 100%,rgba(1,141,255,.25),transparent 72%)}
-html[data-altenar-glow] [data-name='cases__slide']:is(:hover,:focus-within)::before{opacity:1}
-html[data-altenar-glow] [data-name='cases__slide'] .glow-case-photo{position:absolute;inset:24px 24px 24px auto;width:29%;border-radius:18px;overflow:hidden;z-index:1;background:rgba(0,0,0,.2)}
-html[data-altenar-glow] [data-name='cases__slide'] .glow-case-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.25));pointer-events:none}
-html[data-altenar-glow] [data-name='cases__slide'] .glow-case-photo img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;transform:scale(1);transition:transform .5s cubic-bezier(.22,1,.36,1)}
-html[data-altenar-glow] [data-name='cases__slide']:is(:hover,:focus-within) .glow-case-photo img{transform:scale(1.05)}
-html[data-altenar-glow] [data-name='case__content']{z-index:2;left:5%!important;top:10%!important;width:56%!important;height:80%!important}
-html[data-altenar-glow] [data-name='case__top']{width:100%!important;max-width:690px;gap:40px}
-html[data-altenar-glow] [data-name='case__top']>p{max-width:100%;width:100%;font-weight:400}
-html[data-altenar-glow] [data-name='case__tag']{top:44px!important;right:44px!important;z-index:2}
-html[data-altenar-glow] .premium-page [data-name='case__tag'] p:not(.premium-gradient):not(.premium-gradient *){color:#000!important;-webkit-text-fill-color:#000!important}
-html[data-altenar-glow] [data-name='case__metric--media']{right:44px!important;bottom:48px!important;z-index:2;max-width:26%}
 
-/* Match the case CTA to the translucent fill and outline of news controls. */
-html[data-altenar-glow] [data-name='case__bottom'] [data-premium-split]{--arrow-glyph-color:#fff!important}
-html[data-altenar-glow] [data-name='case__bottom'] [data-name='button__plate']{background:transparent!important}
-html[data-altenar-glow] [data-name='case__bottom'] .premium-label-panel>path{fill:transparent!important;stroke:none!important}
-html[data-altenar-glow] [data-name='case__bottom'] .glow-continuous-rim{z-index:0}
-html[data-altenar-glow] [data-name='case__bottom'] .glow-continuous-rim>path,html[data-altenar-glow] [data-name='case__bottom'] .premium-arrow-panel>path{fill:rgba(255,255,255,.1)!important;stroke:none!important;stroke-width:0}
-html[data-altenar-glow] [data-name='case__bottom'] [data-premium-split]:is(:hover,:focus-visible) :is(.glow-continuous-rim,.premium-arrow-panel)>path{fill:rgba(255,255,255,.16)!important}
-@media(max-width:800px){html[data-altenar-glow] [data-name='cases__slide']{aspect-ratio:auto;min-height:660px}html[data-altenar-glow] [data-name='case__content']{left:24px!important;top:24px!important;width:calc(100% - 48px)!important;height:auto!important;bottom:290px}html[data-altenar-glow] [data-name='cases__slide'] .glow-case-photo{left:24px;right:24px;top:auto;bottom:24px;width:auto;height:240px}html[data-altenar-glow] [data-name='case__tag']{top:auto!important;bottom:214px;right:44px!important}html[data-altenar-glow] [data-name='case__metric--media']{bottom:40px!important;max-width:60%}}
 html[data-altenar-glow] .premium-page [data-name='navbar--sketch-a']{border-radius:0!important}
 html[data-altenar-glow] [data-name='navbar__link']{border-radius:8px!important}
 
@@ -221,26 +180,16 @@ html[data-altenar-glow] #turnkey-layer-tip :is(strong,span){color:#000!important
 
 /* Let horizontal carousels reach the screen edge while their headings stay aligned. */
 html[data-altenar-glow] [data-name='section-benefits'] .carousel-viewport{width:calc(100% + 2 * var(--page-gutter));max-width:none;margin-inline:calc(-1 * var(--page-gutter));padding-inline:var(--page-gutter);box-sizing:border-box}
-html[data-altenar-glow] .cases-viewport{width:calc(100% + var(--page-gutter));overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
-html[data-altenar-glow] .cases-viewport::-webkit-scrollbar{display:none}
-html[data-altenar-glow] .cases-track{gap:24px;transform:none!important;width:100%;transition:none}
-html[data-altenar-glow] [data-name='cases__slide']{flex:0 0 calc((100% - var(--page-gutter)) * .666667);width:calc((100% - var(--page-gutter)) * .666667);aspect-ratio:780 / 502.5}
-@media(max-width:800px){html[data-altenar-glow] [data-name='cases__slide']{flex-basis:85%;width:85%;aspect-ratio:auto}}
-@media(prefers-reduced-motion:reduce){html[data-altenar-glow] .cases-viewport{scroll-behavior:auto}}
 
 /* Frosted white glass keeps the layer tooltip legible over the artwork. */
 html[data-altenar-glow] .turnkey-tooltip{background:rgba(255,255,255,.16)!important;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);color:#fff!important;text-shadow:0 1px 5px rgba(0,0,0,.7)}
 html[data-altenar-glow] #turnkey-layer-tip :is(strong,span){color:#fff!important;-webkit-text-fill-color:#fff!important}
 
-/* Case cards have a fixed desktop height; compact controls keep a solid outline. */
-@media(min-width:801px){html[data-altenar-glow] [data-name='cases__slide']{height:540px!important;aspect-ratio:auto!important}}
 html[data-altenar-glow] [data-premium-split]:not([data-case-link-missing]) [data-name='button__plate']{background:var(--button-label)!important;box-shadow:none!important}
 
 /* Solid split-button finishes and an uninterrupted outline on case arrows. */
 html[data-altenar-glow] [data-name='navbar__cta']{background:#019cfc!important;box-shadow:none!important}
 html[data-altenar-glow] [data-name='navbar__cta']::after{mask-image:none!important;animation:none!important}
-html[data-altenar-glow] [data-name='cases__arrows'] .nav-arrow{margin:0!important;overflow:visible!important}
-html[data-altenar-glow] [data-name='cases__arrows']{gap:0!important}
 html[data-altenar-glow] .glow-assembly-pulse{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 @media(prefers-reduced-motion:reduce){html[data-altenar-glow] .glow-assembly-pulse{display:none}}
 
@@ -419,7 +368,6 @@ html[data-altenar-glow] .glow-retail.has-active-layer .glow-retail-item{opacity:
 html[data-altenar-glow] .glow-retail.has-active-layer .glow-retail-item.is-highlighted{opacity:1;filter:brightness(1.08);z-index:10}
 
 html[data-altenar-glow] .glow-retail-canvas .glow-retail-item { max-width: none !important; }
-html[data-altenar-glow] [data-name='cases__controls'] .slant-button p{font:var(--ui-type-eyebrow)!important;letter-spacing:.91px!important;text-transform:uppercase!important}
 /* Stats (Figma 8115:25142): three separate glass cards 490px high, 16px apart, 72px from the page edges; the figure and its label share one 44px size,
    the description sits at the bottom. Border, blurred fill and the figure gradient are the ones the block already had. */
 html[data-premium][data-altenar-glow] [data-name="section-stats"]{padding-left:clamp(24px,5vw,72px);padding-right:clamp(24px,5vw,72px)}

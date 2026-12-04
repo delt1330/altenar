@@ -309,7 +309,7 @@ type SectionCasesProps = {
     className?: string;
     property1?: "Default";
 };
-function SectionCases({ className, property1 = "Default" }: SectionCasesProps) {
+export function SectionCases({ className, property1 = "Default" }: SectionCasesProps) {
     return (<div className={className || "d44 d0 d1 d66 d143 d67 d68 d69 d70 d6 d71"} data-node-id="4011:41475">
       <div className="d0 d1 d144 d145 d68 d6 d13 d73" data-node-id="4001:111689" data-name="cases__header">
         <div className="d9 d0 d1 d66 d146 d67 d68 d6 d13 d18" data-node-id="4001:111690" data-name="cases__heading">

@@ -74,3 +74,11 @@ html[data-altenar-glow] [data-name='faq__list'],
 html[data-altenar-glow] [data-name='faq__list']>.glow-faq-item { border-color:rgba(255,255,255,.2)!important; }
 html[data-altenar-glow] [data-name='faq__list']>.glow-faq-item { border-top-width:.7px!important; }
 html[data-altenar-glow] [data-name='faq__list'] { border-bottom-width:.7px!important; }
+/* Section layout, shared by Home and the product pages (moved from premium/glow/theme.css). */
+html[data-altenar-glow] [data-name='section-faq'] [data-name='faq__list'] p{font-size:20px!important}
+/* FAQ: one centred "FAQ" heading over a list as wide as the Contact form (contact.css). */
+html[data-altenar-glow] [data-name='section-faq']{flex-direction:column;align-items:center}
+html[data-altenar-glow] [data-name='section-faq']>[data-name='faq__aside']{width:100%!important;max-width:100%!important;align-items:center;text-align:center}
+html[data-altenar-glow] [data-name='section-faq']>[data-name='faq__list']{flex:none;width:min(100%,800px)}
+/* Eyebrow and lead stay in the DOM (typography targets the aside by child position) but are not shown. */
+html[data-altenar-glow] [data-name='faq__aside']>p:not(.premium-heading){display:none!important}

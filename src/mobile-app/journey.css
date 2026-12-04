@@ -1,8 +1,0 @@
-/* Layout 12 (see journey.tsx). Chapters are Sportsbook blocks styled by the shared stylesheets; the page navigation is in parts.css. */
-
-.pg-chapter{scroll-margin-top:150px}
-
-/* The list's lead-in line above the tiles. */
-.pg-caption{margin:0 0 40px!important}
-/* Tiles carry a heading only. */
-html[data-product-page] .tp-main .pg .tp-feature-tile h4:not(#_){margin-bottom:0}

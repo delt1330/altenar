@@ -149,17 +149,24 @@ export function setupTabs(){
   });
 }
 
-export function setupCases(){
+// limit: how many cases from cases.json to show (Sportsbook shows only the first).
+export function setupCases({limit=cases.length}:{limit?:number}={}){
   const section=node('4011:41475'),slide=$('cases__slide');if(!section||!slide)return ()=>{};
   const viewport=document.createElement('div');viewport.className='cases-viewport';slide.before(viewport);
   const track=document.createElement('div');track.className='cases-track';viewport.append(track);track.append(slide);
-  for(let i=1;i<cases.length;i++){const copy=slide.cloneNode(true) as HTMLElement;copy.removeAttribute('data-node-id');copy.querySelectorAll('[data-node-id],[id]').forEach(n=>{n.removeAttribute('data-node-id');n.removeAttribute('id');});track.append(copy);}
+  for(let i=1;i<Math.min(limit,cases.length);i++){const copy=slide.cloneNode(true) as HTMLElement;copy.removeAttribute('data-node-id');copy.querySelectorAll('[data-node-id],[id]').forEach(n=>{n.removeAttribute('data-node-id');n.removeAttribute('id');});track.append(copy);}
   const slides=Array.from(track.children) as HTMLElement[];
   slides.forEach((card,i)=>{const item=cases[i];card.dataset.caseSlug=item.slug;card.dataset.caseIndex=String(i);const photoWrap=document.createElement('div');photoWrap.className='glow-case-photo';photoWrap.setAttribute('aria-hidden','true');const caseImage=document.createElement('img');caseImage.decoding='async';whenNear(section,()=>{caseImage.src=item.photo;});caseImage.alt='';photoWrap.append(caseImage);card.append(photoWrap);
     const logoBox=$('case__logo',card)!;if(item.logo){const logo=logoBox.querySelector('img')!;logo.src=item.logo;logo.alt=item.name;}else{logoBox.replaceChildren();logoBox.textContent=item.name;logoBox.classList.add('case-wordmark-pending');card.dataset.missingLogo='true';}
     $('case__top',card)!.querySelector('p')!.textContent=item.heading;
     $('case__tag',card)!.querySelector('p')!.textContent=item.label;
     const metric=$('case__metric--media',card)!.querySelectorAll('p');metric[0].textContent=item.metric;metric[1].textContent=item.metricDescription;
+    // Card layout (Figma 8809:23231): tag, heading and metric on the left; logo and CTA on the photo.
+    const content=$('case__content',card)!,tag=$('case__tag',card)!,metricBox=$('case__metric--media',card)!,bottom=$('case__bottom',card)!;
+    const tagText=tag.querySelector('p')!;tagText.replaceChildren(Object.assign(document.createElement('span'),{className:'case-tag__kind',textContent:'Case'}),Object.assign(document.createElement('span'),{className:'case-tag__label',textContent:`/ ${item.label}`}));
+    const value=document.createElement('div');value.className='case-metric__value';metricBox.append(value);value.append(metric[0]);
+    if(item.metric.startsWith('+')){const up=document.createElement('img');up.src='/cases/metric-up.svg';up.alt='';up.width=36;up.height=36;up.className='case-metric__trend';value.append(up);}
+    content.prepend(tag);content.append(metricBox);photoWrap.append(logoBox,bottom);
     const cta=$('button-split__label',$('case__bottom',card)!)!;cta.querySelector('p')!.textContent='View cases';
     const root=cta.parentElement!;root.dataset.caseLinkMissing='true';root.setAttribute('role','link');root.setAttribute('aria-disabled','true');root.tabIndex=0;root.classList.add('interactive');
     root.setAttribute('aria-description','Case study destination has not been supplied.');

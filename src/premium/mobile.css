@@ -53,11 +53,8 @@
  /* Benefits: the heading may wrap instead of running off the screen. */
  html[data-premium][data-altenar-glow] [data-name='benefits__heading']{white-space:normal!important;width:100%!important;max-width:none!important}
 
- /* Cases and News headers: controls move under the heading. */
- html[data-premium][data-altenar-glow] :is([data-name='cases__header'],[data-name='section-news__header']){flex-wrap:wrap!important;height:auto!important;row-gap:24px!important;align-items:flex-end!important}
- html[data-premium][data-altenar-glow] [data-name='cases__controls']{width:100%!important;justify-content:space-between!important}
+ /* News header: controls move under the heading (cases: shared/cases.css). */
+ html[data-premium][data-altenar-glow] [data-name='section-news__header']{flex-wrap:wrap!important;height:auto!important;row-gap:24px!important;align-items:flex-end!important}
  html[data-premium][data-altenar-glow] [data-name='section-news__header']>[data-name='news__arrows']{margin-left:auto}
 
- /* Case cards: the 80px media metric broke "+50%" over two lines. */
- html[data-premium][data-altenar-glow] [data-name='case__metric--media']>p:first-child{font-size:56px!important;line-height:1!important;white-space:nowrap}
 }
