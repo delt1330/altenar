@@ -1,21 +1,24 @@
 // Altenar Gaming Platform (AGP) product page: the copy from Notion «Altenar Gaming Platform» in the 10-block
 // structure of the copy review (artifact «Altenar Gaming Platform Review», «Как предлагаю»): modularity first,
 // then what the one platform gives, player value, payments, front end, reporting, cases, FAQ, Contact.
-// Every section is a block from src/product/blocks.tsx, as on Mobile App:
-//   modular platform        → Cards (four glass cards)
-//   one platform            → Features (icon tiles: the five benefits)
-//   player value            → Tools (scroll steps, a screen per point)
+// Every section is a block from src/product/blocks.tsx in Mobile App's layout:
+//   hero                    → Hero with the art under the strip, running under the next section
+//   modular platform        → Platform ("Technology": a row per point with an icon, a screen beside them; its card
+//                             covers the hero art, as on Mobile App)
+//   one platform            → Cards (3 + 2, picture at the bottom)
+//   player value            → Tools with a phone (nav · phone · copy)
 //   payments and compliance → Cards (three across)
-//   front end               → Features (icon tiles: the capabilities)
-//   reporting               → Local (a glass card with the list over a large picture)
-// Pictures are labelled stand-ins until AGP art exists. The Fast Track figures stay out until the product
+//   front end               → Features (icon tiles: the capabilities have no copy of their own)
+//   reporting               → Platform (a row per report)
+//   closing                 → Closing before Contact (the brief's «A platform for growth»)
+// Pictures are Mobile App's, standing in until AGP art exists. The Fast Track figures stay out until the product
 // team confirms them (review, note p14). FAQ is Home's; Contact, menu and footer are shared.
 import React,{useLayoutEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {setupCases,node} from '../sections';
-import {Hero,Tools,Cards,Features,Local,Faq} from '../product/blocks';
-import {prepareNavbar,mountPageGlow,mountHeroBackdrop,mountScrollSteps,mountRisingCards,mountEntrances,mountBlockReveal} from '../product/kit';
+import {Hero,Tools,Cards,Features,Platform,Closing,Faq} from '../product/blocks';
+import {prepareNavbar,mountPageGlow,mountHeroBackdrop,mountScrollSteps,mountEntrances,mountBlockReveal,fitPhoneStage} from '../product/kit';
 import {softenBorders} from '../shared/border-opacity';
 import {mountFooter} from '../shared/footer';
 import {mountSplitButtons,prepareSplitButtons} from '../shared/split-button';
@@ -40,6 +43,9 @@ const CONTACT='#contact-sales';
 const ANSWER='Answer to come from the product team.';
 // SF Symbols rendered to PNG (public/shared/sf-symbols), as on Mobile App.
 const SF=(name:string)=>`/shared/sf-symbols/${name}.png`;
+// Stand-ins from Mobile App (Figma, Product / Mobile App) until AGP art exists.
+const STANDIN=(name:string)=>`/mobile-app/figma/${name}`;
+const GAUGE=STANDIN('card-gauge.webp'),SCREEN=STANDIN('brand-editor.webp');
 
 function Page(){
   useLayoutEffect(()=>{
@@ -79,7 +85,7 @@ function Page(){
 
     main.querySelectorAll<HTMLElement>('.rd-tools').forEach(mountScrollSteps);
     main.querySelectorAll<HTMLElement>('.rd-tools .rd-sticky').forEach(fitToolsStage);
-    main.querySelectorAll<HTMLElement>('.tp-local .tp-disclosure-list').forEach(mountRisingCards);
+    main.querySelectorAll<HTMLElement>('.rd-tools[data-art-fit="phone"]').forEach(fitPhoneStage);
     // The hero enters line by line; every block after it glides in whole as it scrolls into view.
     mountEntrances(hero);
     mountBlockReveal([...main.children,...main.parentElement!.children].filter((el):el is HTMLElement=>el instanceof HTMLElement&&el!==main&&el!==hero&&el.offsetHeight>0));
@@ -96,8 +102,8 @@ function Page(){
           eyebrow="ALTENAR GAMING PLATFORM"
           lead="The complete solution" accent="for your iGaming operation."
           body="One integrated platform brings together your entire iGaming operation. From sportsbook and casino to player management, payments and compliance, the Altenar Gaming Platform (AGP) connects all the technology you need to manage and grow your business."
-          ctas={[{label:'Book an AGP demo',target:CONTACT,primary:true}]}
-          art={'AGP back office\nillustration to come'}
+          ctas={[{label:'Request a demo',target:CONTACT,primary:true}]}
+          art={STANDIN('phones-hero.webp')} artFit="phone"
           proof={[
             {icon:SF('square.stack.3d.up.fill'),text:'Modular architecture'},
             {icon:SF('sportscourt.fill'),text:'Unified sportsbook and casino'},
@@ -106,41 +112,41 @@ function Page(){
         />
 
         {/* 2. Modular platform: the first question of an operator who already runs PAM, payments or a sportsbook */}
-        <Cards
+        <Platform
           id="modular-platform" eyebrow="MODULAR PLATFORM" lead="Technology aligned" accent="with your ambitions."
           body="Every operator has different commercial priorities, technology requirements and plans for expansion. AGP's modular architecture gives the platform the flexibility to be configured around these needs, rather than imposing a single operating model."
           note="From individual platform components to a comprehensive turnkey operation, Altenar brings together the technology and industry expertise needed to support operators at different stages of development."
-          rows={[
-            [{title:'For established operators.',body:'Integrate selected capabilities, consolidate existing systems or connect sportsbook and casino operations through a more unified architecture.'},
-             {title:'For new brands.',body:'New brands can use the platform as the foundation for launching a complete iGaming operation.'}],
-            [{span:2,title:'A unified sportsbook and casino ecosystem.',body:'AGP connects Altenar\'s proven sportsbook technology with a broad casino offering, allowing you to bring multiple gaming verticals together within one branded operation. Players can move between sports betting, slots, table games and live casino while operators retain a connected view of activity across their products.'},
-             {title:'The Altenar advantage.',body:'Combine the platform with Altenar\'s sportsbook, native mobile app, retail betting solutions, trading and risk services and operational support to create a connected solution aligned with your business model.'}],
+          steps={[
+            {icon:SF('building.2.fill'),title:'For established operators.',body:'Integrate selected capabilities, consolidate existing systems or connect sportsbook and casino operations through a more unified architecture.',art:SCREEN},
+            {icon:SF('sportscourt.fill'),title:'A unified sportsbook and casino ecosystem.',body:'AGP connects Altenar\'s proven sportsbook technology with a broad casino offering, allowing you to bring multiple gaming verticals together within one branded operation. Players can move between sports betting, slots, table games and live casino while operators retain a connected view of activity across their products.',art:SCREEN},
+            {icon:SF('sparkles'),title:'The Altenar advantage.',body:'Combine the platform with Altenar\'s sportsbook, native mobile app, retail betting solutions, trading and risk services and operational support to create a connected solution aligned with your business model.',art:SCREEN},
+            {icon:SF('flag.fill'),title:'For new brands.',body:'New brands can use the platform as the foundation for launching a complete iGaming operation.',art:SCREEN},
           ]}
         />
 
-        {/* 3. One platform: the five benefits as tiles */}
-        <Features
+        {/* 3. One platform: the five benefits as cards, 3 + 2 */}
+        <Cards
           id="one-platform" eyebrow="ONE PLATFORM" lead="All your tech" accent="perfectly in sync."
           body="AGP brings the essential components of an iGaming operation into one connected environment. From player accounts and payments to gaming content, CRM and reporting, your team can work from a shared operational foundation rather than managing multiple disconnected solutions."
           note="This provides a clearer view of the business and creates a consistent player journey to improve retention and engagement. Reduce the burden of managing fragmented technology and support business continuity."
-          groups={[{label:'Benefits',items:[
-            {icon:SF('dollarsign.circle.fill'),title:'Lower technology overheads',text:'Consolidate essential platform capabilities and reduce the complexity of managing multiple systems and suppliers.'},
-            {icon:SF('gearshape.2.fill'),title:'Greater operational efficiency',text:'Connect workflows and information to reduce manual processes and administrative demands.'},
-            {icon:SF('person.2.fill'),title:'More valuable player relationships',text:'Use connected player data to understand behaviour and coordinate engagement across products.'},
-            {icon:SF('chart.bar.xaxis'),title:'Better commercial visibility',text:'Access a broader view of financial and operational performance to support more informed decisions.'},
-            {icon:SF('arrow.up.right.circle.fill'),title:'A platform for expansion',text:'Add products, services and market-specific capabilities around technology designed to support the next stage of your growth journey.'},
-          ]}]}
+          rows={[
+            [{title:'Lower technology overheads.',body:'Consolidate essential platform capabilities and reduce the complexity of managing multiple systems and suppliers.',art:GAUGE},
+             {title:'Greater operational efficiency.',body:'Connect workflows and information to reduce manual processes and administrative demands.',art:GAUGE},
+             {title:'More valuable player relationships.',body:'Use connected player data to understand behaviour and coordinate engagement across products.',art:GAUGE}],
+            [{title:'Better commercial visibility.',body:'Access a broader view of financial and operational performance to support more informed decisions.',art:GAUGE},
+             {title:'A platform for expansion.',body:'Add products, services and market-specific capabilities around technology designed to support the next stage of your growth journey.',art:GAUGE}],
+          ]}
         />
 
         {/* 4. Player value: accounts, segments, CRM, controls — a screen per point */}
         <Tools
-          id="player-value" eyebrow="PLAYER VALUE" lead="Unlock more value" accent="from every player."
+          id="player-value" eyebrow="PLAYER VALUE" lead="Unlock more value" accent="from every player." artFit="phone"
           body="AGP's Player Account Management system brings player profiles, account activity and transactional information securely together, giving your business a connected view of player behaviour across sportsbook and casino."
           items={[
-            {nav:'Player accounts',title:'Player accounts.',body:'Player registration and account management. Centralised player profiles and activity tracking. Real-money and bonus wallet management.',art:'Player accounts\nAGP screen to come'},
-            {nav:'Segmentation and insights',title:'Segmentation and insights.',body:'Player segmentation and behavioural insights provide a stronger foundation for identifying valuable segments, understanding preferences and coordinating relevant engagement to increase long-term player value.',art:'Segmentation and insights\nAGP screen to come'},
-            {nav:'CRM and promotions',title:'CRM and promotions.',body:'AGP connects player activity with CRM, bonus and promotional workflows. Use player information and behavioural triggers to improve the relevance of promotional activity and give teams greater control over marketing and affiliate expenditure. Integration with Fast Track CRM for multi-channel engagement.',art:'CRM and promotions\nAGP screen to come'},
-            {nav:'Account controls',title:'Account controls.',body:'Transaction monitoring and account controls. Responsible gaming functionality.',art:'Account controls\nAGP screen to come'},
+            {nav:'Player accounts',title:'Player accounts.',body:'Player registration and account management. Centralised player profiles and activity tracking. Real-money and bonus wallet management.',art:STANDIN('phone-player.webp')},
+            {nav:'Segmentation and insights',title:'Segmentation and insights.',body:'Player segmentation and behavioural insights provide a stronger foundation for identifying valuable segments, understanding preferences and coordinating relevant engagement to increase long-term player value.',art:STANDIN('phone-player.webp')},
+            {nav:'CRM and promotions',title:'CRM and promotions.',body:'AGP connects player activity with CRM, bonus and promotional workflows. Use player information and behavioural triggers to improve the relevance of promotional activity and give teams greater control over marketing and affiliate expenditure. Integration with Fast Track CRM for multi-channel engagement.',art:STANDIN('phone-player.webp')},
+            {nav:'Account controls',title:'Account controls.',body:'Transaction monitoring and account controls. Responsible gaming functionality.',art:STANDIN('phone-player.webp')},
           ]}
         />
 
@@ -150,9 +156,9 @@ function Page(){
           body="AGP connects payment methods, KYC services and compliance tools within the wider platform, helping your team coordinate essential processes through an integrated environment."
           note="Support a payment experience shaped around local preferences, while connecting the verification and monitoring services required to operate across regulated markets."
           rows={[[
-            {title:'Payments.',body:'Integration with established payment gateways and aggregators. Support for local and regional payment methods. Cryptocurrency payment integrations where permitted.'},
-            {title:'KYC and verification.',body:'KYC and identity verification integrations.'},
-            {title:'AML and fraud.',body:'AML screening and transaction monitoring. Fraud prevention and case management.'},
+            {title:'Payments.',body:'Integration with established payment gateways and aggregators. Support for local and regional payment methods. Cryptocurrency payment integrations where permitted.',art:GAUGE},
+            {title:'KYC and verification.',body:'KYC and identity verification integrations.',art:GAUGE},
+            {title:'AML and fraud.',body:'AML screening and transaction monitoring. Fraud prevention and case management.',art:GAUGE},
           ]]}
         />
 
@@ -171,14 +177,20 @@ function Page(){
           ]}]}
         />
 
-        {/* 7. Reporting: the list in a glass card over the reports screen */}
-        <Local
-          eyebrow="REPORTING" lead="More informed" accent="business decisions."
+        {/* 7. Reporting: a row per report, the screen beside them */}
+        <Platform
+          id="reporting" eyebrow="REPORTING" lead="More informed" accent="business decisions."
           body="AGP brings together financial, transactional, player and gaming data to provide a broader view of business performance."
-          art={'AGP reports\nscreen to come'}
-          cards={[{title:'Reporting includes',
-            body:['Rather than relying on disconnected reporting environments, teams can access insights across different products, providers and player segments.'],
-            list:['Player activity and account performance','Cashflow and transactions','Game and provider performance','Player wins and losses','Actual game RTP analysis','Affiliate performance','Operational and management reporting']}]}
+          note="Rather than relying on disconnected reporting environments, teams can access insights across different products, providers and player segments."
+          steps={[
+            {icon:SF('person.crop.circle.fill'),title:'Player activity and account performance.',body:'',art:SCREEN},
+            {icon:SF('banknote.fill'),title:'Cashflow and transactions.',body:'',art:SCREEN},
+            {icon:SF('gamecontroller.fill'),title:'Game and provider performance.',body:'',art:SCREEN},
+            {icon:SF('plusminus.circle.fill'),title:'Player wins and losses.',body:'',art:SCREEN},
+            {icon:SF('percent'),title:'Actual game RTP analysis.',body:'',art:SCREEN},
+            {icon:SF('person.line.dotted.person.fill'),title:'Affiliate performance.',body:'',art:SCREEN},
+            {icon:SF('chart.bar.doc.horizontal.fill'),title:'Operational and management reporting.',body:'',art:SCREEN},
+          ]}
         />
       </main>
 
@@ -195,7 +207,16 @@ function Page(){
         {q:'How long does a launch or migration take?',a:ANSWER},
       ]}/>
 
-      {/* 10. Contact: no closing block before it, as on Mobile App */}
+      {/* 10. Closing: the brief's final block, one button to the form */}
+      <div className="tp-main">
+        <Closing
+          eyebrow="ALTENAR GAMING PLATFORM" lead="A platform" accent="for growth."
+          body="Connect your sportsbook, casino, players, payments and engagement through the Altenar Gaming Platform. Discover how an integrated iGaming platform can help simplify your operation, improve player value and create more opportunities for sustainable growth."
+          ctas={[{label:'Request a demo',target:CONTACT,primary:true}]}
+        />
+      </div>
+
+      {/* 11. Contact */}
       <div className="pp-after-faq"/>
       <SectionContact className="d44 d0 d1 d66 d67 d68 d69 d70 d6 d13 d71"/>
     </div>
