@@ -10,6 +10,7 @@
 //   Tools     — .rd-tools "The tools to engage players": pinned stage, nav · art · copy per step
 //   Features  — .tp-features "Features Overview": icon tiles, optional tabs
 //   Cards     — section head over a grid of glass cards (Figma, Product / Mobile App: Integration, Launch)
+//   Platform, Features and Cards take an optional closing `note` under their content.
 //   Faq       — Home's FAQ section (layout in shared/faq.css); only the heading and questions change
 //   Closing   — centred heading with CTAs (no Turnkey equivalent; built from its section head)
 import React,{useState,type CSSProperties,type ReactNode} from 'react';
@@ -52,6 +53,9 @@ export const SectionHead=({eyebrow,lead,accent,body,draft}:Head&{body?:string})=
   {body&&<p className="tp-body">{body}</p>}
 </div>;
 
+/** A closing line under a section's content (Figma, Mobile App: 72px below, centred). */
+const Note=({text}:{text?:string})=>text?<p className="tp-body pp-platform-note" data-entrance="">{text}</p>:null;
+
 export type Proof={icon:string;text:string};
 export function Hero({eyebrow,lead,accent,body,ctas,art,proof,proofDraft,artFit}:Head&{accent:string;body:string;ctas:Cta[];art:string;proof?:Proof[];proofDraft?:boolean;artFit?:'phone'}){
   // Phone variant (Figma, Mobile App): the phones come after the strip and run under the next section.
@@ -81,7 +85,7 @@ export function Platform({id,steps,note,...head}:Head&{id?:string;body?:string;s
       </article>)}</div>
       <div className="rd-placeholder tp-platform-illustrations" aria-hidden="true" data-smooth="on">{steps.map((step,i)=><img key={step.title} src={artSrc(step.art,584,303)} alt="" hidden={i!==open}/>)}</div>
     </div></div>
-    {note&&<p className="tp-body pp-platform-note" data-entrance="">{note}</p>}
+    <Note text={note}/>
   </section>;
 }
 
@@ -110,10 +114,10 @@ export function Local({art,cards,...head}:Head&{body?:string;art:string;cards:Ca
 }
 
 export type ToolStep={nav:string;title:string;body:string;art:string};
-export function Tools({id,eyebrow,lead,accent,draft,items,artFit}:Head&{id?:string;items:ToolStep[];artFit?:'phone'}){
+export function Tools({id,eyebrow,lead,accent,body,draft,items,artFit}:Head&{id?:string;body?:string;items:ToolStep[];artFit?:'phone'}){
   return <section id={id} className="rd-tools" data-glow-weights="0.08,0.18" data-art-fit={artFit}>
     <div className="rd-sticky">
-      <header data-copy-draft={draftMark(draft)}><p className="tp-eyebrow">{eyebrow}</p><h2>{lead}{accent&&<><br/><span>{accent}</span></>}</h2></header>
+      <header data-copy-draft={draftMark(draft)}><p className="tp-eyebrow">{eyebrow}</p><h2>{lead}{accent&&<><br/><span>{accent}</span></>}</h2>{body&&<p className="tp-body">{body}</p>}</header>
       <div className="rd-grid">
         <nav aria-label={eyebrow}>{items.map(item=><button key={item.nav} type="button">{item.nav}</button>)}</nav>
         <div className="rd-art">{items.map(item=><img key={item.nav} src={artSrc(item.art,1000,1000)} alt=""/>)}</div>
@@ -125,7 +129,7 @@ export function Tools({id,eyebrow,lead,accent,draft,items,artFit}:Head&{id?:stri
 
 export type Feature={icon:string;title:string;text?:string};
 export type FeatureGroup={label:string;items:Feature[]};
-export function Features({id,eyebrow,lead,accent,body,draft,itemsDraft,groups}:Head&{id?:string;body?:string;itemsDraft?:boolean;groups:FeatureGroup[]}){
+export function Features({id,eyebrow,lead,accent,body,note,draft,itemsDraft,groups}:Head&{id?:string;body?:string;note?:string;itemsDraft?:boolean;groups:FeatureGroup[]}){
   const [tab,setTab]=useState(0);
   return <section id={id} className="tp-section tp-features" data-glow-weights="0.06,0.13">
     <div className="tp-feature-shell" data-smooth="on" data-entrance="">
@@ -140,6 +144,7 @@ export function Features({id,eyebrow,lead,accent,body,draft,itemsDraft,groups}:H
         <h4>{item.title}</h4>
         {item.text&&<p className="tp-feature-description">{item.text}</p>}
       </article>)}</div></div>)}</div>
+      <Note text={note}/>
     </div>
   </section>;
 }
@@ -147,12 +152,13 @@ export function Features({id,eyebrow,lead,accent,body,draft,itemsDraft,groups}:H
 /** Glass cards under a section head, row by row (Figma: Integration 3 across; Launch 2 + 1 over 3 across).
  *  A row's cards share its width by `span` (default 1 each). */
 export type GridCard={title:string;body:string;span?:number;art?:string};
-export function Cards({id,rows,...head}:Head&{id?:string;body?:string;rows:GridCard[][]}){
+export function Cards({id,rows,note,...head}:Head&{id?:string;body?:string;note?:string;rows:GridCard[][]}){
   return <section id={id} className="tp-section pp-cards" data-glow-weights="0.06,0.16">
     <SectionHead {...head}/>
     <div className="pp-cards__grid" data-entrance="">{rows.map((row,r)=><div key={r} className="pp-cards__row" style={{gridTemplateColumns:`repeat(${row.reduce((n,card)=>n+(card.span??1),0)},minmax(0,1fr))`}}>
       {row.map(card=><article key={card.title} className="pp-card" data-smooth="on" style={card.span?{gridColumn:`span ${card.span}`}:undefined}><div><h3>{card.title}</h3><p>{card.body}</p></div>{card.art&&<img className="pp-card__art" src={artSrc(card.art,426,404)} alt="" aria-hidden="true"/>}</article>)}
     </div>)}</div>
+    <Note text={note}/>
   </section>;
 }
 

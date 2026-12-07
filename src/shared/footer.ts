@@ -1,7 +1,7 @@
 import {byName as $} from './dom';
 import './footer.css';
 import {whenNear} from './when-near';
-import {mobileAppUrl,turnkeyProductUrl} from './routes';
+import {gamingPlatformUrl,mobileAppUrl,turnkeyProductUrl} from './routes';
 import wordmarkSvg from './footer-wordmark.svg?raw';
 
 // Sitemap shared by Home and Turnkey (Figma footer--sitemap-bleed). Pages keep their own markup slot;
@@ -13,7 +13,7 @@ const SITEMAP:[string,string[]][]=[
   ['Resources',['Clients & Cases','Blog','Events']],
   ['Company',['About Us','Territories of Expertise','Gambling Licences','Press & Media','Careers']],
 ];
-const LINKS:Record<string,string>={'Turnkey Sportsbook':turnkeyProductUrl,'Native Mobile App':mobileAppUrl};
+const LINKS:Record<string,string>={'Turnkey Sportsbook':turnkeyProductUrl,'Native Mobile App':mobileAppUrl,'iGaming Platform (AGP)':gamingPlatformUrl};
 const SOCIALS:[string,string][]=[['LinkedIn','linkedin'],['X','x'],['Facebook','facebook'],['Telegram','telegram'],['Reddit','reddit'],['Instagram','instagram'],['YouTube','youtube']];
 const el=<K extends keyof HTMLElementTagNameMap>(tag:K,cls?:string,text?:string)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text)node.textContent=text;return node;};
 

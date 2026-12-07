@@ -11,6 +11,7 @@ export default defineConfig({
       fileURLToPath(new URL('./index.html', import.meta.url)),
       fileURLToPath(new URL('./Sportsbook/index.html', import.meta.url)),
       fileURLToPath(new URL('./Mobile-app/index.html', import.meta.url)),
+      fileURLToPath(new URL('./Gaming-platform/index.html', import.meta.url)),
     ]},
   },
   esbuild: {jsx: 'automatic'},

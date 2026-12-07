@@ -78,3 +78,8 @@ html[data-product-page] .tp-main .tp-hero[data-art-fit="phone"]+.tp-section::bef
 /* Space between sections (Figma, Mobile App: 190–240px from one block's content to the next eyebrow; here 180–200). */
 html[data-product-page] .tp-main .pp-cards:not(#_){padding-top:180px}
 @media (min-width:1024px){html[data-product-page] .tp-main .rd-tools[data-art-fit="phone"]:not(#_){margin-top:50px}}
+
+/* Tools with a lead under the title (Gaming Platform, Player value): centred as other section leads; on desktop the
+   art gives up the lead's height so the pinned stage still fits the screen under the menu. */
+html[data-product-page] .tp-main .rd-tools .rd-sticky>header .tp-body:not(#_){max-width:570px;margin:20px auto 0;text-align:center}
+@media (min-width:1024px){html[data-product-page] .rd-tools:has(.rd-sticky>header .tp-body) .rd-art:not(#_){max-height:min(55vh,calc(100vh - 560px))}}

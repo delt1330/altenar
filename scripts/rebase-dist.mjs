@@ -10,7 +10,7 @@ if (base === '/') { console.log('rebase-dist: base "/", ничего не дел
 
 const dist = 'dist';
 // Верхний уровень публичных папок + страница Sportsbook — всё, что лежит от корня сайта.
-const roots = [...readdirSync('public').filter(n => statSync(join('public', n)).isDirectory()), 'Sportsbook', 'Mobile-app'];
+const roots = [...readdirSync('public').filter(n => statSync(join('public', n)).isDirectory()), 'Sportsbook', 'Mobile-app', 'Gaming-platform'];
 const re = new RegExp(`(?<![\\w./-])/(${roots.map(r => r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?=[/"'\`)?#\\s])`, 'g');
 const exts = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg', '.webmanifest']);
 
