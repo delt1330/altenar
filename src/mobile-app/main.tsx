@@ -12,7 +12,7 @@ import {createRoot} from 'react-dom/client';
 import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {setupCases,node} from '../sections';
 import {Hero,Tools,Platform,Cards,Faq} from '../product/blocks';
-import {prepareNavbar,mountPageGlow,mountHeroBackdrop,mountScrollSteps,mountRisingCards,mountEntrances,fitPhoneStage} from '../product/kit';
+import {prepareNavbar,mountPageGlow,mountHeroBackdrop,mountScrollSteps,mountRisingCards,mountEntrances,mountBlockReveal,fitPhoneStage} from '../product/kit';
 import {softenBorders} from '../shared/border-opacity';
 import {mountFooter} from '../shared/footer';
 import {mountSplitButtons,prepareSplitButtons} from '../shared/split-button';
@@ -81,7 +81,9 @@ function Page(){
     main.querySelectorAll<HTMLElement>('.rd-tools .rd-sticky').forEach(fitToolsStage);
     main.querySelectorAll<HTMLElement>('.rd-tools[data-art-fit="phone"]').forEach(fitPhoneStage);
     main.querySelectorAll<HTMLElement>('.tp-local .tp-disclosure-list').forEach(mountRisingCards);
-    mountEntrances(root);
+    // The hero enters line by line; every block after it glides in whole as it scrolls into view.
+    mountEntrances(hero);
+    mountBlockReveal([...main.children,...main.parentElement!.children].filter((el):el is HTMLElement=>el instanceof HTMLElement&&el!==main&&el!==hero&&el.offsetHeight>0));
     // Test: Liquid Glass with ?glisse; the library loads only then.
     if(new URLSearchParams(location.search).has('glisse'))import('../shared/glisse').then(m=>m.whenGlassReady());
     mountMonoType();mountHeadingPeriods();mountCornerSmoothing();softenBorders();mountReview();

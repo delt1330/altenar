@@ -118,6 +118,46 @@ export function mountRisingCards(list:HTMLElement){
 }
 
 /**
+ * Blocks after the hero glide in whole as they scroll into view (as gladia.io does): 40px up and from transparent,
+ * .8s, ease-out, once. The block itself only moves; the fade goes to the parts inside that hold no glass, so the
+ * glass (backdrop-filter) keeps its blur while fading instead of snapping to it at the end.
+ */
+export function mountBlockReveal(blocks:HTMLElement[]){
+  if(reducedMotion()||!('animate' in document.body))return;
+  const glassy=(el:Element)=>getComputedStyle(el).backdropFilter!=='none'||getComputedStyle(el,'::before').backdropFilter!=='none';
+  const style=document.createElement('style');
+  style.textContent="[data-reveal='waiting']{translate:0 40px}[data-reveal='waiting'] [data-reveal-part],[data-reveal='waiting'][data-reveal-part],[data-reveal='waiting']::before{opacity:0}";
+  document.head.append(style);
+  const timing={duration:800,easing:'cubic-bezier(0,0,.2,1)',fill:'both' as FillMode};
+  const faded=new Map<HTMLElement,Element[]>();
+  const play=(block:HTMLElement)=>{
+    const parts=faded.get(block)!;
+    const animations=[
+      block.animate([{translate:'0 40px'},{translate:'0 0'}],timing),
+      ...parts.map(el=>el.animate([{opacity:0},{opacity:1}],timing)),
+    ];
+    // A block holding glass keeps its own opacity; its backdrop (::before) fades on its own.
+    if(!parts.includes(block))animations.push(block.animate([{opacity:0},{opacity:1}],{...timing,pseudoElement:'::before'}));
+    block.dataset.reveal='shown';
+    Promise.all(animations.map(a=>a.finished)).then(()=>animations.forEach(a=>a.cancel()),()=>{});
+  };
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(!entry.isIntersecting)return;observer.unobserve(entry.target);play(entry.target as HTMLElement);
+  }),{threshold:.08});
+  blocks.forEach(block=>{
+    if(block.getBoundingClientRect().bottom<0)return;
+    // Parts to fade: the largest elements with no glass below them (a glass element fades itself and keeps its blur).
+    const glass=[...block.querySelectorAll('*')].filter(glassy);
+    const holdsGlass=(el:Element)=>glass.some(g=>g!==el&&el.contains(g));
+    const parts=(el:Element):Element[]=>holdsGlass(el)?[...el.children].flatMap(parts):[el];
+    faded.set(block,glassy(block)||holdsGlass(block)?[...block.children].flatMap(parts):[block]);
+    faded.get(block)!.forEach(el=>el.setAttribute('data-reveal-part',''));
+    block.dataset.reveal='waiting';
+    observer.observe(block);
+  });
+}
+
+/**
  * Content entrances with Turnkey's timing: opacity plus a short eased lift,
  * staggered inside each [data-entrance] group, once, when the group scrolls in.
  * [data-entrance="now"] plays right after fonts are ready (hero).
