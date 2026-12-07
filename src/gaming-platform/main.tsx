@@ -13,12 +13,15 @@
 //   closing                 → Closing before Contact (the brief's «A platform for growth»)
 // Pictures are Mobile App's, standing in until AGP art exists. The Fast Track figures stay out until the product
 // team confirms them (review, note p14). FAQ is Home's; Contact, menu and footer are shared.
+// The first version of the layout stays behind the switch in the corner (?layout=1, layouts.tsx, first-version.tsx).
 import React,{useLayoutEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {setupCases,node} from '../sections';
+import {LAYOUT,LayoutSwitch,restoreScroll} from './layouts';
+import {FirstVersion} from './first-version';
 import {Hero,Tools,Cards,Features,Platform,Closing,Faq} from '../product/blocks';
-import {prepareNavbar,mountPageGlow,mountHeroBackdrop,mountScrollSteps,mountEntrances,mountBlockReveal,fitPhoneStage} from '../product/kit';
+import {prepareNavbar,mountPageGlow,mountHeroBackdrop,mountScrollSteps,mountRisingCards,mountEntrances,mountBlockReveal,fitPhoneStage} from '../product/kit';
 import {softenBorders} from '../shared/border-opacity';
 import {mountFooter} from '../shared/footer';
 import {mountSplitButtons,prepareSplitButtons} from '../shared/split-button';
@@ -86,16 +89,17 @@ function Page(){
     main.querySelectorAll<HTMLElement>('.rd-tools').forEach(mountScrollSteps);
     main.querySelectorAll<HTMLElement>('.rd-tools .rd-sticky').forEach(fitToolsStage);
     main.querySelectorAll<HTMLElement>('.rd-tools[data-art-fit="phone"]').forEach(fitPhoneStage);
+    main.querySelectorAll<HTMLElement>('.tp-local .tp-disclosure-list').forEach(mountRisingCards);
     // The hero enters line by line; every block after it glides in whole as it scrolls into view.
     mountEntrances(hero);
     mountBlockReveal([...main.children,...main.parentElement!.children].filter((el):el is HTMLElement=>el instanceof HTMLElement&&el!==main&&el!==hero&&el.offsetHeight>0));
     mountMonoType();mountHeadingPeriods();mountCornerSmoothing();softenBorders();mountReview();
-    document.fonts.ready.then(()=>{mountSplitButtons();mountContactDock();document.documentElement.classList.add('ready');});
+    document.fonts.ready.then(()=>{mountSplitButtons();mountContactDock();document.documentElement.classList.add('ready');restoreScroll();});
   },[]);
 
   return <div className="d191 d0 d1 d66 d67 d6 d24 premium-page" data-name="main-page_desktop--premium">
     <div className="premium-foreground">
-      <main className="tp-main" id="gaming-platform">
+      <main className="tp-main" id="gaming-platform">{LAYOUT===1?<FirstVersion/>:<>
         {/* Headings end with a full stop, as on Mobile App. */}
         {/* 1. Hero: what AGP is, three points, one button */}
         <Hero
@@ -192,7 +196,7 @@ function Page(){
             {icon:SF('chart.bar.doc.horizontal.fill'),title:'Operational and management reporting.',body:'',art:SCREEN},
           ]}
         />
-      </main>
+      </>}</main>
 
       {/* 8. Client cases: Home's carousel, one case (an AGP case is still to come) */}
       <SectionCases className="d44 d0 d1 d66 d143 d67 d68 d69 d70 d6 d13 d71"/>
@@ -207,14 +211,14 @@ function Page(){
         {q:'How long does a launch or migration take?',a:ANSWER},
       ]}/>
 
-      {/* 10. Closing: the brief's final block, one button to the form */}
-      <div className="tp-main">
+      {/* 10. Closing: the brief's final block, one button to the form (not in the first version) */}
+      {LAYOUT!==1&&<div className="tp-main">
         <Closing
           eyebrow="ALTENAR GAMING PLATFORM" lead="A platform" accent="for growth."
           body="Connect your sportsbook, casino, players, payments and engagement through the Altenar Gaming Platform. Discover how an integrated iGaming platform can help simplify your operation, improve player value and create more opportunities for sustainable growth."
           ctas={[{label:'Request a demo',target:CONTACT,primary:true}]}
         />
-      </div>
+      </div>}
 
       {/* 11. Contact */}
       <div className="pp-after-faq"/>
@@ -222,6 +226,7 @@ function Page(){
     </div>
     <SiteNavbar/>
     <SiteFooter/>
+    <LayoutSwitch/>
   </div>;
 }
 

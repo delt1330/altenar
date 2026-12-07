@@ -1,0 +1,6 @@
+/* Layout switch for review (layouts.tsx), as Mobile App had: bottom right, above the page. */
+.lx-switch{position:fixed!important;right:16px;bottom:16px;left:auto;top:auto;z-index:2147483000;display:flex;align-items:center;gap:4px;padding:6px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(6,14,24,.86)!important;width:auto!important;height:auto!important;backdrop-filter:blur(16px);font:400 12px/1 'JetBrains Mono',monospace;white-space:nowrap}
+.lx-switch span{padding:0 12px 0 8px;color:rgba(255,255,255,.5);text-transform:uppercase}
+.lx-switch button{width:32px;height:32px;padding:0;border:0;border-radius:999px;background:none;color:rgba(255,255,255,.75)!important;font:inherit;cursor:pointer}
+.lx-switch button:hover{background:rgba(255,255,255,.08);color:#fff}
+.lx-switch button[aria-pressed="true"]{background:#06b1ff;color:#03121c!important}
