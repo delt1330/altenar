@@ -69,6 +69,8 @@ export function mountScrollSteps(section:HTMLElement){
   section.style.height=`${count*100}vh`;
   art.forEach((el,i)=>el.style.setProperty('--index',String(i)));
   let last=-1;
+  // Where the active nav item sits, for an indicator that follows it (Tools with a phone).
+  const mark=()=>{if(last>=0)section.style.setProperty('--rd-active-top',`${buttons[last].offsetTop}px`);};
   const update=()=>{
     const distance=Math.max(1,section.offsetHeight-innerHeight);
     const progress=Math.max(0,Math.min(.999,-section.getBoundingClientRect().top/distance)),index=Math.floor(progress*count);
@@ -77,13 +79,34 @@ export function mountScrollSteps(section:HTMLElement){
     art.forEach((el,i)=>el.classList.toggle('active',i===index));
     panels.forEach((el,i)=>el.classList.toggle('active',i===index));
     section.style.setProperty('--progress',String((index+1)/count));section.style.setProperty('--step',String(index));
+    mark();
   };
   buttons.forEach((button,i)=>button.addEventListener('click',()=>scrollTo({
     top:section.getBoundingClientRect().top+scrollY+i*(section.offsetHeight-innerHeight)/count+10,
     behavior:reducedMotion()?'instant':'smooth',
   })));
-  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);
-  update();
+  addEventListener('scroll',update,{passive:true});addEventListener('resize',()=>{update();mark();});
+  update();document.fonts?.ready.then(mark);
+}
+
+/**
+ * Tools with a phone (data-art-fit="phone"), desktop: pin the stage so its row (nav · phone · copy) sits in the
+ * middle of the screen above the contact dock; the title above scrolls away. Narrow screens keep fitToolsStage.
+ */
+export function fitPhoneStage(section:HTMLElement){
+  const stage=section.querySelector<HTMLElement>('.rd-sticky'),grid=section.querySelector<HTMLElement>('.rd-grid');
+  if(!stage||!grid)return;
+  const wide=matchMedia('(min-width: 1024px)');
+  const fit=()=>{
+    if(!wide.matches){section.style.removeProperty('--pp-pin');return;}
+    // Centre in the screen above the contact dock (120px at the bottom).
+    section.style.setProperty('--pp-pin',`${Math.round((innerHeight-120-grid.offsetHeight)/2-grid.offsetTop)}px`);
+  };
+  let frame=0;
+  const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(fit);};
+  addEventListener('resize',schedule);wide.addEventListener('change',schedule);document.fonts?.ready.then(schedule);
+  new ResizeObserver(schedule).observe(grid);
+  fit();
 }
 
 /** Glass cards over a backdrop rise into place on scroll, as Local market does on Turnkey. */

@@ -11,10 +11,11 @@ import './navigation.css';
 import './typography.css';
 import './responsive.css';
 import {mountMonoType} from './mono-type';
+import {mountHeadingPeriods} from './heading-periods';
 import {mountCornerSmoothing} from './corner-smoothing';
 import {mountReview} from '../review';
 import {mountContactDock} from './contact-dock';
-mountMonoType();mountCornerSmoothing();mountReview();
+mountMonoType();mountCornerSmoothing();mountReview();mountHeadingPeriods();
 // The nav, Contact and Footer are mounted by the Turnkey bundle; the dock waits for them.
 if(!mountContactDock()){const dockWait=new MutationObserver(()=>{if(mountContactDock())dockWait.disconnect();});dockWait.observe(document.body,{childList:true,subtree:true});}
 
@@ -31,7 +32,10 @@ import {risePanels} from './panel-rise';
 import './sportsbook-platform.css';
 import './sportsbook-platform-icons.css';
 import './sportsbook-mobile.css';
+import './hero-proof.css';
 import {fitToolsStage as fitToolsStageTo} from './tools-stage';
+// Test: Liquid Glass with ?glisse; the library loads only then.
+if(new URLSearchParams(location.search).has('glisse'))import('./glisse').then(m=>m.whenGlassReady());
 // The export mounts asynchronously; attach once the requested section exists.
 const mountLocalCards = () => {
   const list = document.querySelector<HTMLElement>('.tp-local-reference-card .tp-disclosure-list');

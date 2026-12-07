@@ -70,15 +70,34 @@ html[data-premium][data-turnkey-product] .glow-faq-item [data-faq-plain] { paddi
 html[data-premium][data-turnkey-product] .glow-faq-item [data-faq-plain]::after { content:none!important; }
 html[data-premium][data-turnkey-product] .glow-faq-item .glow-faq-toggle { display:block!important; width:24px!important; height:24px!important; }
 html[data-premium][data-turnkey-product] .glow-faq-item .glow-faq-toggle::after { content:''; }
-html[data-altenar-glow] [data-name='faq__list'],
-html[data-altenar-glow] [data-name='faq__list']>.glow-faq-item { border-color:rgba(255,255,255,.2)!important; }
-html[data-altenar-glow] [data-name='faq__list']>.glow-faq-item { border-top-width:.7px!important; }
-html[data-altenar-glow] [data-name='faq__list'] { border-bottom-width:.7px!important; }
 /* Section layout, shared by Home and the product pages (moved from premium/glow/theme.css). */
-html[data-altenar-glow] [data-name='section-faq'] [data-name='faq__list'] p{font-size:20px!important}
 /* FAQ: one centred "FAQ" heading over a list as wide as the Contact form (contact.css). */
 html[data-altenar-glow] [data-name='section-faq']{flex-direction:column;align-items:center}
 html[data-altenar-glow] [data-name='section-faq']>[data-name='faq__aside']{width:100%!important;max-width:100%!important;align-items:center;text-align:center}
 html[data-altenar-glow] [data-name='section-faq']>[data-name='faq__list']{flex:none;width:min(100%,800px)}
 /* Eyebrow and lead stay in the DOM (typography targets the aside by child position) but are not shown. */
 html[data-altenar-glow] [data-name='faq__aside']>p:not(.premium-heading){display:none!important}
+
+/* Question cards (Figma 9047:19332), Home and the product pages: questions 12px apart, each a card with radius 16 and 24px padding,
+   white 6% closed and 12% open; question 18/24, answer 14/20 at 60%, 16 under the question; toggle lines 18 × 2.
+   The header button takes the card's padding so the whole card is clickable. */
+html[data-altenar-glow] [data-name='section-faq'] [data-name='faq__list']{display:flex;flex-direction:column;gap:12px;border:0!important}
+html[data-altenar-glow] [data-name='section-faq'] [data-name='faq__list']>.glow-faq-item{padding:0!important;border:0!important;border-radius:16px;background:rgba(255,255,255,.06);transition:background-color .3s ease}
+html[data-altenar-glow] [data-name='section-faq'] [data-name='faq__list']>.glow-faq-item:has([data-name='faq-item__header']:hover){background:rgba(255,255,255,.09)}
+html[data-altenar-glow] [data-name='section-faq'] [data-name='faq__list']>.glow-faq-item[data-expanded='true']{background:rgba(255,255,255,.12)}
+html[data-altenar-glow] [data-name='section-faq'] .glow-faq-item [data-name='faq-item__header']{width:100%;gap:24px;padding:24px!important;border-radius:16px;cursor:pointer}
+html[data-altenar-glow] [data-name='section-faq'] .glow-faq-item [data-name='faq-item__header']:focus-visible{outline:2px solid #08b4ff;outline-offset:-2px}
+html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) [data-name='section-faq'] .glow-faq-item [data-name='faq-item__header'] p{font:400 18px/24px Inter,Arial,sans-serif!important;letter-spacing:-.02em!important;color:#fff!important}
+html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) [data-name='section-faq'] .glow-faq-item .glow-faq-toggle{flex:0 0 24px!important;width:24px!important;min-width:24px!important;height:24px!important}
+html[data-altenar-glow] [data-name='section-faq'] .glow-faq-item .glow-faq-toggle::before,
+html[data-altenar-glow] [data-name='section-faq'] .glow-faq-item .glow-faq-toggle::after{height:2px}
+/* 16 between question and answer: the open answer rises 8 into the header's 24px bottom padding. */
+html[data-altenar-glow] [data-name='section-faq'] .glow-faq-answer{transition:grid-template-rows .6s cubic-bezier(.16,1,.3,1),opacity .6s cubic-bezier(.16,1,.3,1),margin .6s cubic-bezier(.16,1,.3,1),visibility 0s .6s}
+html[data-altenar-glow] [data-name='section-faq'] .glow-faq-item[data-expanded='true'] .glow-faq-answer{margin-top:-8px;transition-delay:0s}
+html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) [data-name='section-faq'] .glow-faq-item .glow-faq-answer-inner>p{margin:0!important;max-width:none!important;padding:0 24px 24px!important;font:400 14px/20px Inter,Arial,sans-serif!important;letter-spacing:-.02em!important;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:currentColor}
+@media (max-width:767px){
+  html[data-altenar-glow] [data-name='section-faq'] .glow-faq-item [data-name='faq-item__header']{padding:20px!important;gap:16px}
+  html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) [data-name='section-faq'] .glow-faq-item [data-name='faq-item__header'] p{font-size:16px!important;line-height:22px!important}
+  html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) [data-name='section-faq'] .glow-faq-item .glow-faq-answer-inner>p{padding:0 20px 20px!important}
+}
+@media (prefers-reduced-motion:reduce){html[data-altenar-glow] [data-name='section-faq'] [data-name='faq__list']>.glow-faq-item{transition:none}}

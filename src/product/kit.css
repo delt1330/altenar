@@ -19,3 +19,62 @@ html[data-product-page] [data-copy-draft]::after{content:'draft copy';position:a
 /* Features with four tiles (Mobile App brand block): one row of four instead of 3 + 1, two by two on tablets. */
 @media (min-width:768px){html[data-turnkey-product] .tp-features .tp-feature-panel .tp-apple-grid[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1024px){html[data-turnkey-product] .tp-features .tp-feature-panel .tp-apple-grid[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Platform: a closing note inside the card, under the rows (Figma: 72px below, 16px, 80% white). */
+html[data-product-page] .tp-main .pp-platform-note:not(#_){max-width:600px;margin:72px auto 0;text-align:center;color:rgba(255,255,255,.8)!important;-webkit-text-fill-color:rgba(255,255,255,.8)!important;font-size:16px!important;line-height:1.4!important}
+/* The 72px count from the art: the last row drops Turnkey's 48px bottom padding. */
+html[data-product-page] .tp-main .tp-component-rows:has(+.pp-platform-note)>.tp-intro-components:last-child:not(#_){padding-bottom:0!important}
+
+/* Cards (Figma: 1200px grid, 20px gaps; 24px radius, black 40% glass, white 20% hairline, 40px inside). */
+html[data-product-page] .pp-cards__grid{display:grid;gap:20px;max-width:1200px;margin:0 auto}
+html[data-product-page] .pp-cards__row{display:grid;gap:20px}
+html[data-product-page] .pp-card{display:flex;flex-direction:column;justify-content:space-between;gap:52px;padding:40px;border-radius:24px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px)}
+html[data-product-page] .tp-main .pp-card h3:not(#_){margin:0 0 16px;font:500 18px/24.3px Inter,system-ui,sans-serif;letter-spacing:-.27px;color:#fff}
+html[data-product-page] .tp-main .pp-card p:not(#_){margin:0;font:400 14px/23.1px Inter,system-ui,sans-serif;color:rgba(255,255,255,.56);-webkit-text-fill-color:rgba(255,255,255,.56)}
+html[data-product-page] .tp-main .pp-cards .tp-section-head:not(#_){margin-bottom:72px}
+/* Card picture (Figma: 213 × 202, centred at the bottom, 52px under the text). */
+html[data-product-page] .pp-card__art{display:block;width:213px;max-width:100%;height:auto;aspect-ratio:213/202;align-self:center}
+@media (max-width:767px){html[data-product-page] .pp-cards__row{grid-template-columns:minmax(0,1fr)!important}html[data-product-page] .pp-card{padding:28px;grid-column:auto!important}}
+
+/* Hero with phones (data-art-fit="phone"; Figma, Mobile App): copy → 108 → strip → 184 → the two phones (817 × 1181).
+   The next section's card covers them 518px down: the art keeps that height in the flow, less the 120px
+   of hero padding and section margin between them (--pp-phones-tuck). */
+html[data-product-page] .tp-main .tp-hero[data-art-fit="phone"]{--pp-phones-w:min(817px,100%);--pp-phones-tuck:120px}
+html[data-product-page] .tp-main .tp-hero[data-art-fit="phone"] .tp-hero-art:not(#_){width:var(--pp-phones-w);max-width:100%;height:auto;aspect-ratio:817/1181;margin:var(--pp-phones-gap,184px) auto calc(var(--pp-phones-w)*-663/817 - var(--pp-phones-tuck,0px));z-index:1}
+html[data-product-page] .tp-main .tp-hero[data-art-fit="phone"] .tp-hero-art:not(#_) img{width:100%;height:100%;object-fit:contain;filter:none}
+html[data-product-page] .tp-main .tp-hero[data-art-fit="phone"] .tp-proof:not(#_){margin-top:108px;min-height:213px;transform:none}
+html[data-product-page] .tp-main .tp-hero[data-art-fit="phone"]+.tp-section{position:relative;z-index:3}
+html[data-product-page] .tp-main .tp-hero[data-art-fit="phone"]+.tp-section::before{-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px)}
+@media (max-width:767px){
+  html[data-product-page] .tp-main .tp-hero[data-art-fit="phone"]{--pp-phones-gap:56px}
+  html[data-product-page] .tp-main .tp-hero[data-art-fit="phone"] .tp-proof:not(#_){margin-top:56px!important}
+}
+
+/* Tools with a phone (data-art-fit="phone"; Figma: nav · phone 520 × 1001 · copy, 79px apart, the columns start
+   240px down the phone). On desktop the title scrolls away and the row stays pinned in the middle of the screen
+   (kit.ts, fitPhoneStage), clear of the contact dock; the phone takes the screen height up to its Figma size. */
+@media (min-width:1024px){
+  html[data-product-page] .rd-tools[data-art-fit="phone"]{--pp-phone-h:min(1001px,calc(100vh - 168px))}
+  html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-sticky:not(#_){height:auto;top:var(--pp-pin,0px);overflow:visible;justify-content:flex-start;padding:0 72px;max-width:1440px;margin:0 auto}
+  html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-sticky>header:not(#_){margin-bottom:72px}
+  html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-grid:not(#_){grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:79px;align-items:start}
+  html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-art:not(#_){width:calc(var(--pp-phone-h)*520/1001);height:var(--pp-phone-h);max-height:none;aspect-ratio:auto}
+  html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-art:not(#_) img{width:100%;height:100%;left:0;top:0;object-fit:contain;opacity:0;filter:none;transform:none;transition:opacity .5s ease}
+  html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-art:not(#_) img.active{opacity:1}
+  html[data-product-page] .rd-tools[data-art-fit="phone"] :is(.rd-grid nav,.rd-copy):not(#_){margin-top:calc(var(--pp-phone-h)*240/1001)}
+  html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-copy:not(#_){min-height:360px}
+  /* Figma: the indicator is a 1px white line on the left, the active item gets a 28px blue piece; items 28/1.3, 16 apart,
+     the rest at 50%. Copy 309 wide at the right edge: title 28/1.3, 20 to the text, text 16/1.4 at 80%. */
+  html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-grid nav:not(#_){justify-self:start;width:274px;max-width:100%;gap:16px;border:0;padding:0 0 0 17px}
+  html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-grid nav:not(#_)::before{content:'';position:absolute;left:0;top:4px;bottom:4px;width:1px;background:#fff}
+  html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-grid nav:not(#_)::after{left:0;right:auto;width:1px;height:28px;top:calc(var(--rd-active-top,0px) + 4px);transition:top .5s ease}
+  html[data-premium][data-product-page] .rd-tools[data-art-fit="phone"] .rd-grid nav button:not(#_){font-size:28px;line-height:1.3;color:#ffffff80!important}
+  html[data-premium][data-product-page] .rd-tools[data-art-fit="phone"] .rd-grid nav button.active:not(#_){color:#fff!important}
+  html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-copy:not(#_){justify-self:end;width:309px;max-width:100%}
+  html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-copy:not(#_) h3{font-size:28px;line-height:1.3;margin:0 0 20px}
+  html[data-premium][data-product-page] .rd-tools[data-art-fit="phone"] .rd-copy:not(#_) p.tp-body{font-size:16px!important;line-height:1.4!important;color:#fffc!important;-webkit-text-fill-color:currentColor!important}
+}
+
+/* Space between sections (Figma, Mobile App: 190–240px from one block's content to the next eyebrow; here 180–200). */
+html[data-product-page] .tp-main .pp-cards:not(#_){padding-top:180px}
+@media (min-width:1024px){html[data-product-page] .tp-main .rd-tools[data-art-fit="phone"]:not(#_){margin-top:50px}}

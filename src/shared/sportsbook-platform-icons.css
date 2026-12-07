@@ -1,4 +1,6 @@
-/* Sportsbook only (imported from sportsbook.ts): the Technology steps show a 24px SF Symbol instead of 01–05.
+/* Sportsbook and product pages (sportsbook.ts, product/blocks.tsx). A product page passes its own icon
+   (data-step-icon, --step-icon on the button); the per-step icons below are Sportsbook's.
+   Was: Sportsbook only (imported from sportsbook.ts): the Technology steps show a 24px SF Symbol instead of 01–05.
    The icon is a mask painted in the title's colour and sits on the middle of the title's first line;
    the title keeps its place (24 + 13 = the former 37px number column). */
 html[data-turnkey-product] .tp-platform .tp-disclosure h3 button[data-step]::before {
@@ -18,8 +20,8 @@ html[data-turnkey-product] .tp-platform .tp-disclosure h3 button[data-step]::bef
 html[data-turnkey-product] .tp-platform .tp-disclosure h3 button[data-step][aria-expanded="true"]::before {
   background-color: #fff;
 }
-html[data-turnkey-product] .tp-platform button[data-step="01"]::before { --step-icon: url(/sportsbook/icons/paintbrush.pointed.fill.png); }
-html[data-turnkey-product] .tp-platform button[data-step="02"]::before { --step-icon: url(/sportsbook/icons/square.stack.3d.up.fill.png); }
-html[data-turnkey-product] .tp-platform button[data-step="03"]::before { --step-icon: url(/sportsbook/icons/hand.tap.fill.png); }
-html[data-turnkey-product] .tp-platform button[data-step="04"]::before { --step-icon: url(/sportsbook/icons/checkmark.shield.fill.png); }
-html[data-turnkey-product] .tp-platform button[data-step="05"]::before { --step-icon: url(/sportsbook/icons/headset.png); }
+html[data-turnkey-product] .tp-platform button[data-step="01"]:not([data-step-icon])::before { --step-icon: url(/sportsbook/icons/paintbrush.pointed.fill.png); }
+html[data-turnkey-product] .tp-platform button[data-step="02"]:not([data-step-icon])::before { --step-icon: url(/sportsbook/icons/square.stack.3d.up.fill.png); }
+html[data-turnkey-product] .tp-platform button[data-step="03"]:not([data-step-icon])::before { --step-icon: url(/sportsbook/icons/hand.tap.fill.png); }
+html[data-turnkey-product] .tp-platform button[data-step="04"]:not([data-step-icon])::before { --step-icon: url(/sportsbook/icons/checkmark.shield.fill.png); }
+html[data-turnkey-product] .tp-platform button[data-step="05"]:not([data-step-icon])::before { --step-icon: url(/sportsbook/icons/headset.png); }

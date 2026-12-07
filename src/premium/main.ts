@@ -10,7 +10,8 @@ import '../shared/controls.css';
 import '../shared/responsive.css';
 import './mobile.css';
 import {mountMonoType} from '../shared/mono-type';
+import {mountHeadingPeriods} from '../shared/heading-periods';
 import {mountCornerSmoothing} from '../shared/corner-smoothing';
 import {mountReview} from '../review';
 
-mountMonoType();mountCornerSmoothing();mountReview();
+mountMonoType();mountCornerSmoothing();mountReview();mountHeadingPeriods();

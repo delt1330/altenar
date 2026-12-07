@@ -2566,7 +2566,7 @@ export default function MainPageDesktopPremium() {
           </p>
         </div>
         <div className="d118 d616 d119 d0 d1 d116 d66 d67 d117 d68 d6" data-node-id="I4011:36550;3933:59179" data-name="faq__list">
-          <FaqItemSlant className="d118 d119 d120 d0 d1 d66 d123 d67 d121 d6 d13 d73" state="Expanded"/>
+          <FaqItemSlant className="d118 d119 d120 d0 d1 d66 d123 d67 d121 d6 d13 d73"/>
           <FaqItemSlant className="d118 d119 d120 d0 d1 d66 d67 d121 d6 d13 d73" question="Are we required to source separate data and odds feeds?"/>
           <FaqItemSlant className="d118 d119 d120 d0 d1 d66 d67 d121 d6 d13 d73" question="Does the system support localized sports priority filters?"/>
           <FaqItemSlant className="d118 d119 d120 d0 d1 d66 d67 d121 d6 d13 d73" question="Is the wallet architecture compatible with existing casino software?"/>

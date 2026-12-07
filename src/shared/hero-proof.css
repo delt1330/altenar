@@ -1,0 +1,12 @@
+/* Hero strip under the illustration (.tp-proof), Sportsbook and product pages.
+   Figma, Product / Mobile App › stats__row: 1200px glass row, three 400px cells divided by hairlines,
+   a 56px icon over an 18px label, 40px inside each cell, 24px between icon and label. */
+@media (min-width:768px){
+  html[data-turnkey-product] .tp-main .tp-hero .tp-proof:not(#_){width:min(1200px,100%);max-width:1200px;padding:0;gap:0;align-items:stretch;
+    border-radius:24px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.2);
+    -webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px)}
+  html[data-turnkey-product] .tp-main .tp-hero .tp-proof:not(#_)>div{min-height:0;padding:40px;gap:24px;justify-content:flex-start}
+  html[data-turnkey-product] .tp-main .tp-hero .tp-proof:not(#_)>div+div{border-left:1px solid rgba(255,255,255,.2)}
+}
+html[data-turnkey-product] .tp-main .tp-hero .tp-proof svg.tp-soft-icon:not(#_){width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important;flex:0 0 56px!important}
+html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) .tp-hero .tp-proof>div>span:not(#_){max-width:none;font:500 18px/25.2px Inter,system-ui,sans-serif!important;letter-spacing:-.36px!important;color:#fff!important;-webkit-text-fill-color:#fff!important}

@@ -39,6 +39,8 @@ html[data-premium][data-altenar-glow] [data-shared-navigation] :is([data-name='n
 }
 html [data-shared-navigation] [data-name='navbar__link']:is(:hover,:focus-visible,[aria-expanded='true']){background:#ffffff14!important}
 html [data-shared-navigation] :is([data-name='navbar__chevron'],[data-name='language-trigger__chevron']){display:none!important}
+/* Every link in the bar, the language switch and Contact us show the hand cursor. */
+html [data-shared-navigation] :is([data-name='navbar__link'],[data-name='language-trigger--slant'],[data-name='navbar__cta']){cursor:pointer}
 html [data-shared-navigation] [data-name='language-trigger--slant']{width:70px;height:44px}
 html [data-shared-navigation] [data-name='language-trigger--slant'] p{top:12px}
 html[data-premium][data-altenar-glow] [data-shared-navigation] [data-name='navbar__cta']{
@@ -143,7 +145,9 @@ html[data-premium][data-altenar-glow] .glow-mega-menu[hidden]{display:none!impor
 html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-label{font-size:12px!important;line-height:1.2!important;margin:0;text-box:trim-both cap alphabetic}
 html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-services{flex:0 0 182px;display:flex;flex-direction:column;gap:5px;padding:0}
 html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-services .glow-mega-label{margin-bottom:38px}
-html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-services button{font-weight:500!important;line-height:1.2!important}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-services button{line-height:1.2!important}
+/* One weight for list links in every mega menu (Solutions, Events): Inter Regular. */
+html[data-premium][data-altenar-glow] .glow-mega-menu :is(.glow-mega-services button,.glow-mega-links button,.glow-mega-all){font-weight:400!important}
 html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-solutions{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:32px}
 html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-cards{display:grid;grid-template-columns:repeat(4,minmax(0,200px));gap:12px}
 html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card{position:relative;display:flex;flex-direction:column;gap:24px;height:270px;width:auto;margin:0;padding:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#fff;text-align:left;transition:background-color .3s ease,border-color .3s ease}
@@ -161,3 +165,38 @@ html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card:is(:hover,
 html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card:is(:hover,:focus-visible) .glow-mega-card__cta{color:#fff}
 html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card:is(:hover,:focus-visible) .glow-mega-card__cta svg{transform:translateX(4px)}
 @media(prefers-reduced-motion:reduce){html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card *{transition:none!important}}
+
+/* Events mega menu (Figma 9083:25583): the panel hugs its content (717px): lists + All events on the left, the next
+   event card (280 × 264) on the right; 24px padding, 40px gaps; lighter glass than Solutions (black 20%, blur 40). */
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events']{width:max-content!important;max-width:calc(100vw - 40px);align-items:stretch;background:rgba(0,0,0,.2)!important;border-color:rgba(255,255,255,.12)!important;-webkit-backdrop-filter:blur(40px)!important;backdrop-filter:blur(40px)!important}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-label{font:300 12px/16px 'JetBrains Mono',monospace!important;letter-spacing:.24px!important;color:#08b4ff!important;-webkit-text-fill-color:#08b4ff!important;text-box:normal}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-nav{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-groups{display:flex;gap:40px}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-group{display:flex;flex-direction:column;gap:12px}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-group .glow-mega-label{padding-left:12px}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-links{display:flex;flex-direction:column}
+/* Links: 36px rows, 8 × 12 padding, radius 12, Inter 14/20 (weight from the shared rule above); hover lays white 6% under the row. */
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] :is(.glow-mega-links button,.glow-mega-all){display:flex;align-items:center;gap:12px;width:auto;min-height:36px;margin:0;padding:8px 12px;border-radius:12px;font-size:14px!important;line-height:20px!important;font-family:Inter,Arial,sans-serif!important;letter-spacing:-.02em!important;white-space:nowrap;color:#fff}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] :is(.glow-mega-links button,.glow-mega-all):hover{background:rgba(255,255,255,.06)}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] :is(.glow-mega-links button,.glow-mega-all,.glow-mega-promo):focus-visible{background:rgba(255,255,255,.06);outline:2px solid #08b4ff;outline-offset:2px}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-all{align-self:flex-start}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-all svg{flex:none;color:rgba(255,255,255,.6);transition:transform .3s cubic-bezier(.16,1,.3,1),color .3s ease}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-all:is(:hover,:focus-visible) svg{color:#fff;transform:translateX(4px)}
+/* Next event: label, 16, then the card: photo under a dark fade, date tag at the top, title and place at the bottom. */
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-next{flex:0 0 280px;display:flex;flex-direction:column;gap:16px}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-promo{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;width:280px;height:264px;margin:0;padding:24px;overflow:hidden;border-radius:12px;background:rgba(255,255,255,.06);text-align:left}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-promo img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-promo::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.2) 44%,rgba(0,0,0,.68) 77.5%,rgba(0,0,0,.76))}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-promo:is(:hover,:focus-visible) img{transform:scale(1.04)}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-promo__tag{padding:4px 8px;border-radius:4px;background:rgba(20,26,34,.9);font:300 12px/16px 'JetBrains Mono',monospace;letter-spacing:.24px;text-transform:uppercase;color:#fff}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-promo__text{display:flex;flex-direction:column;gap:6px}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-promo__title{font:400 22px/1.3 Inter,Arial,sans-serif;letter-spacing:-.02em;color:#fff}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-promo__sub{font:400 12px/20px Inter,Arial,sans-serif;letter-spacing:-.02em;color:rgba(255,255,255,.6)}
+@media(prefers-reduced-motion:reduce){html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] *{transition:none!important}}
+/* In the burger, Events lists sit like the Solutions ones: two columns of groups, All events under them. */
+@media(max-width:1080px){
+ html[data-altenar-glow] [data-shared-navigation] .glow-nav-sub .glow-mega-group{display:flex;flex-direction:column;gap:2px;padding-top:8px}
+ html[data-altenar-glow] [data-shared-navigation] .glow-nav-sub .glow-mega-links{display:flex;flex-direction:column;gap:2px}
+ html[data-altenar-glow] [data-shared-navigation] .glow-nav-sub .glow-mega-all{gap:10px}
+ html[data-altenar-glow] [data-shared-navigation] .glow-nav-sub .glow-mega-all svg{flex:none;color:rgba(255,255,255,.6)}
+}

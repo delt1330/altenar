@@ -33,9 +33,9 @@ html[data-turnkey-product] .tp-main .tp-proof svg.tp-soft-icon:is([data-icon-nam
 html[data-turnkey-product] .tp-main .tp-proof svg.tp-soft-icon:is([data-icon-name='regulated'],[data-icon-name='difference'],[data-icon-name='support'])>*{display:none}
 /* Product pages pass their own symbol through --feature-icon (src/product/blocks.tsx, Icon). */
 html[data-turnkey-product] .tp-main .tp-proof svg.tp-soft-icon[data-icon-name$='-feature']{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex:0 0 36px!important;background:linear-gradient(89deg,#018dff,#0bdaff);-webkit-mask:var(--feature-icon) center/contain no-repeat;mask:var(--feature-icon) center/contain no-repeat}
-.tp-proof svg[data-icon-name='regulated']{--feature-icon:url('/shared/feature-icons/regulated.svg')}
-.tp-proof svg[data-icon-name='difference']{--feature-icon:url('/shared/feature-icons/difference.svg')}
-.tp-proof svg[data-icon-name='support']{--feature-icon:url('/shared/feature-icons/support.svg')}
+.tp-proof svg[data-icon-name='regulated']{--feature-icon:url('/shared/sf-symbols/checkmark.shield.fill.png')}
+.tp-proof svg[data-icon-name='difference']{--feature-icon:url('/shared/sf-symbols/sparkles.png')}
+.tp-proof svg[data-icon-name='support']{--feature-icon:url('/shared/sf-symbols/headset.png')}
 /* Features Overview tabs: the divider runs the full width of the panel content (as the reference), tabs stay centred,
    the active underline sits on the divider. */
 html[data-turnkey-product] .tp-main .tp-feature-shell .tp-feature-tabs{width:100%!important;margin-left:0!important;margin-right:0!important;justify-content:center}

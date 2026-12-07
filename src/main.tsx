@@ -30,7 +30,7 @@ function setupNavigation(){
   all('button-split__label').forEach(label=>{const parent=label.parentElement!;if(parent===heroSolution||parent.closest('[data-name="contact__form"]')||parent.dataset.caseLinkMissing||parent.dataset.solutionLinkMissing||parent.matches('a[href]'))return;button(parent,()=>{if(parent.closest('[data-name="section-hero"]') && /see solution/i.test(label.textContent||'')) window.location.assign(turnkeyProductUrl); else scroll(targetFor(label.textContent||''));});});
   document.querySelectorAll<HTMLElement>('.slant-button').forEach(el=>button(el,()=>scroll(targetFor(el.textContent||''))));
   all('navbar__cta').forEach(el=>button(el,()=>scroll(node('4011:41478'))));
-  all('navbar__link').filter(el=>!/^solutions$/i.test((el.textContent||'').trim())).forEach(el=>button(el,()=>scroll(targetFor(el.textContent||''))));
+  all('navbar__link').filter(el=>!/^(solutions|events)$/i.test((el.textContent||'').trim())).forEach(el=>button(el,()=>scroll(targetFor(el.textContent||''))));
   all('logo_main').forEach(el=>button(el,()=>window.location.assign(import.meta.env.BASE_URL),'Home'));
   const footer=$('footer--window');if(footer)all('footer__links',footer).forEach(group=>Array.from(group.children).forEach((el:HTMLElement)=>{const target=targetFor(el.textContent||'');if(target)button(el,()=>scroll(target));}));
 }
