@@ -111,7 +111,7 @@ function Page(){
 
         {/* 2. Your brand: Technology card, an SF Symbol per row, the site editor beside it */}
         <Platform
-          id="brand" glass="edge" eyebrow="YOUR BRAND" lead="Bring your brand" accent="to life on mobile."
+          id="brand" eyebrow="YOUR BRAND" lead="Bring your brand" accent="to life on mobile."
           body="Your mobile application should give players another reason to recognise and choose your sportsbook. Customisation capabilities allow the app to be shaped around your brand identity, target audience and regional priorities."
           note="Adapt layouts, visual styling, content placement and promotional elements to create a recognisable experience that reflects your wider positioning."
           steps={[
