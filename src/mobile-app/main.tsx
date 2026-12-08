@@ -51,7 +51,7 @@ function Page(){
     mountFooter(footer);
     const background=mountPageGlow();
     mountHeroBackdrop(hero,background);
-    mountSectionGlows();
+    mountSectionGlows({needShell:false});
     mountNavigation();
 
     // Buttons: Home's split button, Turnkey's hero look; the first of each row is the gradient primary.

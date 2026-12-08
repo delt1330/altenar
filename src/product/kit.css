@@ -20,8 +20,9 @@ html[data-product-page] [data-copy-draft]::after{content:'draft copy';position:a
 @media (min-width:768px){html[data-turnkey-product] .tp-features .tp-feature-panel .tp-apple-grid[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1024px){html[data-turnkey-product] .tp-features .tp-feature-panel .tp-apple-grid[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-/* Platform: a closing note inside the card, under the rows (Figma: 72px below, 16px, 80% white). */
-html[data-product-page] .tp-main .pp-platform-note:not(#_){max-width:600px;margin:72px auto 0;text-align:center;color:rgba(255,255,255,.8)!important;-webkit-text-fill-color:rgba(255,255,255,.8)!important;font-size:16px!important;line-height:1.4!important}
+/* Platform: a closing note inside the card, under the rows (Figma: 72px below, 16px, 80% white).
+   The same 72px under it to the card's edge: 52px here plus the section's 40px padding less the card's 20px inset. */
+html[data-product-page] .tp-main .pp-platform-note:not(#_){max-width:600px;margin:72px auto 52px;text-align:center;color:rgba(255,255,255,.8)!important;-webkit-text-fill-color:rgba(255,255,255,.8)!important;font-size:16px!important;line-height:1.4!important}
 /* The 72px count from the art: the last row drops Turnkey's 48px bottom padding. */
 html[data-product-page] .tp-main .tp-component-rows:has(+.pp-platform-note)>.tp-intro-components:last-child:not(#_){padding-bottom:0!important}
 
