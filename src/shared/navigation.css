@@ -261,10 +261,9 @@ html[data-premium][data-altenar-glow] .glow-mega-menu :is(.glow-mega-card,.glow-
 html[data-premium][data-altenar-glow] .glow-mega-menu :is(.glow-mega-card,.glow-mega-all,.glow-mega-promo):is(:hover,:focus-visible) .glow-mega-arrow svg+svg{transform:none}
 
 /* Panels are transparent: one glass shell behind them carries the glass and morphs between them (navigation.ts,
-   createStage). Solutions and Products: black 70%, blur 20, white 20% hairline; Events and Company: black 20%, blur 40. */
+   createStage). One glass for every panel, as Events had: black 20%, blur 40, white 12% hairline. */
 html[data-premium][data-altenar-glow] .glow-mega-menu.glow-mega-menu:not(#_){background:transparent!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;transform-origin:50% 0}
-.glow-mega-shell{position:fixed;z-index:1000;box-sizing:border-box;margin:0;border:1px solid #ffffff33;border-radius:24px;background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 24px 45px rgba(0,0,0,.2);pointer-events:none;transform-origin:50% 0;transition:background-color .35s ease,border-color .35s ease,-webkit-backdrop-filter .35s ease,backdrop-filter .35s ease}
-.glow-mega-shell:is([data-menu='events'],[data-menu='company']){background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px)}
+.glow-mega-shell{position:fixed;z-index:1000;box-sizing:border-box;margin:0;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:rgba(0,0,0,.2);-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px);box-shadow:0 24px 45px rgba(0,0,0,.2);pointer-events:none;transform-origin:50% 0}
 .glow-mega-shell[hidden]{display:none}
 @media(max-width:1080px){.glow-mega-shell{display:none}}
 @media(prefers-reduced-motion:reduce){html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card__cta *{transition:none!important}.glow-mega-shell{transition:none}}
