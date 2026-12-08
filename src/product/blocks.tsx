@@ -57,9 +57,12 @@ export const SectionHead=({eyebrow,lead,accent,body,draft}:Head&{body?:string})=
 const Note=({text}:{text?:string})=>text?<p className="tp-body pp-platform-note" data-entrance="">{text}</p>:null;
 
 export type Proof={icon:string;text:string};
-export function Hero({eyebrow,lead,accent,body,ctas,art,proof,proofDraft,artFit}:Head&{accent:string;body:string;ctas:Cta[];art:string;proof?:Proof[];proofDraft?:boolean;artFit?:'phone'}){
+/** artLayers: the art as stacked pictures of one size, back to front, each rising on its own (kit.ts, mountHeroLayers). */
+export function Hero({eyebrow,lead,accent,body,ctas,art,artLayers,proof,proofDraft,artFit}:Head&{accent:string;body:string;ctas:Cta[];art:string;artLayers?:string[];proof?:Proof[];proofDraft?:boolean;artFit?:'phone'}){
   // Phone variant (Figma, Mobile App): the phones come after the strip and run under the next section.
-  const artNode=<div className="tp-hero-art" aria-hidden="true" data-entrance="media"><img src={artSrc(art,1600,1600)} alt=""/></div>;
+  const artNode=artLayers
+    ?<div className="tp-hero-art" aria-hidden="true" data-layers={artLayers.length}>{artLayers.map(src=><img key={src} src={src} alt=""/>)}</div>
+    :<div className="tp-hero-art" aria-hidden="true" data-entrance="media"><img src={artSrc(art,1600,1600)} alt=""/></div>;
   return <section className="tp-hero tp-section" data-name="section-hero" data-glow-weights="0.15,0.34" data-art-fit={artFit}>
     <div className="tp-hero-copy" data-entrance="now">
       <p className="tp-eyebrow">{eyebrow}</p>

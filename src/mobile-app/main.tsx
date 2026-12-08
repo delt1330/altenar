@@ -12,7 +12,7 @@ import {createRoot} from 'react-dom/client';
 import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {setupCases,node} from '../sections';
 import {Hero,Tools,Platform,Cards,Faq} from '../product/blocks';
-import {prepareNavbar,mountPageGlow,mountHeroBackdrop,mountScrollSteps,mountRisingCards,mountEntrances,mountBlockReveal,fitPhoneStage} from '../product/kit';
+import {prepareNavbar,mountPageGlow,mountHeroBackdrop,mountHeroLayers,mountScrollSteps,mountRisingCards,mountEntrances,mountBlockReveal,fitPhoneStage} from '../product/kit';
 import {softenBorders} from '../shared/border-opacity';
 import {mountFooter} from '../shared/footer';
 import {mountSplitButtons,prepareSplitButtons} from '../shared/split-button';
@@ -83,6 +83,7 @@ function Page(){
     main.querySelectorAll<HTMLElement>('.tp-local .tp-disclosure-list').forEach(mountRisingCards);
     // The hero enters line by line; every block after it glides in whole as it scrolls into view.
     mountEntrances(hero);
+    mountHeroLayers(hero);
     mountBlockReveal([...main.children,...main.parentElement!.children].filter((el):el is HTMLElement=>el instanceof HTMLElement&&el!==main&&el!==hero&&el.offsetHeight>0));
     // Test: Liquid Glass with ?glisse; the library loads only then.
     if(new URLSearchParams(location.search).has('glisse'))import('../shared/glisse').then(m=>m.whenGlassReady());
@@ -100,7 +101,7 @@ function Page(){
           lead="The sportsbook experience" accent="players never close."
           body="Combining the performance of a native mobile app with the capabilities of a premium sportsbook platform ensures your brand can always be at hand when bettors decide to engage."
           ctas={[{label:'Request a demo',target:CONTACT,primary:true}]}
-          art={FIGMA('phones-hero.webp')} artFit="phone"
+          art={FIGMA('phones-hero.webp')} artLayers={[FIGMA('phones-hero-back.webp'),FIGMA('phones-hero-front.webp')]} artFit="phone"
           proof={[
             {icon:SF('paintpalette.fill'),text:'Fully branded interface'},
             {icon:SF('slider.horizontal.3'),text:'Configurable sportsbook content'},

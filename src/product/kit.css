@@ -90,3 +90,7 @@ html[data-product-page] .tp-main .rd-tools .rd-sticky>header .tp-body:not(#_){ma
 html[data-product-page] .tp-main .tp-platform[data-glass="edge"]:not(#_)::before{border-color:transparent;background:rgba(18,18,20,.2);-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);box-shadow:none}
 html[data-product-page] .tp-main .tp-platform[data-glass="edge"]::after{content:'';position:absolute;z-index:-1;top:0;bottom:20px;left:var(--platform-card-inset);right:var(--platform-card-inset);padding:1px;border-radius:34px;background:linear-gradient(150deg,#018dff,rgba(255,255,255,.08) 25%,#0bdaff 50%,rgba(255,255,255,.08) 75%,#018dff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
 @supports (corner-shape:superellipse(1.78)){html[data-product-page] .tp-main .tp-platform[data-glass="edge"]::after{border-radius:54.4px;corner-shape:superellipse(1.78)}}
+
+/* Hero art in layers (artLayers): pictures of one size stacked in the art box, back to front (kit.ts, mountHeroLayers). */
+html[data-product-page] .tp-main .tp-hero .tp-hero-art[data-layers]:not(#_){position:relative}
+html[data-product-page] .tp-main .tp-hero .tp-hero-art[data-layers]:not(#_) img{position:absolute;inset:0;will-change:transform,translate}

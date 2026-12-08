@@ -109,6 +109,45 @@ export function fitPhoneStage(section:HTMLElement){
   fit();
 }
 
+/**
+ * Hero art in layers (.tp-hero-art[data-layers], back to front): on load, or when it scrolls into view, each layer glides
+ * up from below, the front one first and the back one after it; then, while the hero scrolls away, each keeps rising at its own
+ * pace (the front faster), eased so the two drift apart. The entrance uses transform, the scroll drift translate, so they add up.
+ */
+export function mountHeroLayers(hero:HTMLElement){
+  const layers=[...hero.querySelectorAll<HTMLImageElement>('.tp-hero-art[data-layers] img')];
+  if(!layers.length||reducedMotion()||!('animate' in hero))return;
+  const count=layers.length,front=(i:number)=>count-1-i; // 0 for the front layer
+  layers.forEach(el=>{el.style.opacity='0';});
+  const ready=Promise.race([Promise.all(layers.map(el=>el.decode().catch(()=>{}))),new Promise(resolve=>setTimeout(resolve,500))]);
+  const rise=()=>layers.forEach((el,i)=>{
+    el.style.opacity='';
+    el.animate([{opacity:0,transform:'translateY(220px)'},{opacity:1,transform:'translateY(0)'}],
+      {duration:1600,delay:120+front(i)*260,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
+  });
+  // On load if the art is already in view, otherwise as soon as it scrolls in.
+  const art=layers[0].parentElement!;
+  const seen=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;seen.disconnect();ready.then(rise);},{rootMargin:'0px 0px -8% 0px'});
+  seen.observe(art);
+  // Scroll drift: px of extra rise per px scrolled, front to back (at most 132px and 60px).
+  const speed=(i:number)=>[.22,.1,.06][front(i)]??.06;
+  const now=layers.map(()=>0);let frame=0;
+  const tick=()=>{
+    frame=0;
+    const scrolled=Math.max(0,Math.min(600,-hero.getBoundingClientRect().top)); // the drift stops after 600px, clear of the strip above
+    let moving=false;
+    layers.forEach((el,i)=>{
+      const target=-scrolled*speed(i),next=now[i]+(target-now[i])*.14;
+      now[i]=Math.abs(target-next)<.1?target:next;if(now[i]!==target)moving=true;
+      el.style.translate=`0 ${now[i].toFixed(2)}px`;
+    });
+    if(moving)frame=requestAnimationFrame(tick);
+  };
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(tick);};
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);
+  tick();
+}
+
 /** Glass cards over a backdrop rise into place on scroll, as Local market does on Turnkey. */
 export function mountRisingCards(list:HTMLElement){
   const cards=[...list.querySelectorAll<HTMLElement>('.tp-disclosure')];if(!cards.length)return;
