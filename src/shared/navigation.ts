@@ -1,7 +1,5 @@
 import {gamingPlatformUrl,mobileAppUrl,turnkeyProductUrl} from './routes';
-import {mountTextRoll} from './text-roll';
 export function mountNavigation(){
-  mountTextRoll();
   const nav=document.querySelector<HTMLElement>('[data-name="navbar--sketch-a"]');
   const links=Array.from(nav?.querySelectorAll<HTMLElement>('[data-name="navbar__link"]')||[]);
   const link=(name:RegExp)=>links.find(el=>name.test((el.textContent||'').trim()));
@@ -70,10 +68,11 @@ export function mountNavigation(){
     menus.push(mountDropdown(nav,company,burger,stage,{order:order(company),id:'glow-company',variant:'company',align:'right',menu:`${pages}${awards}`,sub:`<div class="glow-mega-group">${pages}</div>`,onButton:()=>{},closeOthers}));
   }
   // Pointing at another link in the bar closes an open panel, so only one link is highlighted at a time.
+  const pill=mountNavPill(nav,links);
   const plain=links.filter(el=>!el.dataset.navSubmenu);
   const closeAll=()=>{if(!matchMedia(COMPACT).matches)menus.forEach(menu=>menu.close());};
   plain.forEach(el=>el.addEventListener('pointerenter',closeAll));
-  return()=>{plain.forEach(el=>el.removeEventListener('pointerenter',closeAll));menus.forEach(menu=>menu.dispose());stage.dispose();burger.dispose();hide();logo?.removeEventListener('click',goHome,true);logo?.removeEventListener('keydown',logoKey,true);delete nav.dataset.sharedNavigation;};
+  return()=>{pill();plain.forEach(el=>el.removeEventListener('pointerenter',closeAll));menus.forEach(menu=>menu.dispose());stage.dispose();burger.dispose();hide();logo?.removeEventListener('click',goHome,true);logo?.removeEventListener('keydown',logoKey,true);delete nav.dataset.sharedNavigation;};
 }
 
 type Dropdown={close:()=>void;closeSub:()=>void;dispose:()=>void};
@@ -87,6 +86,7 @@ function mountDropdown(nav:HTMLElement,trigger:HTMLElement,burger:Burger,stage:S
   if(variant)menu.dataset.menu=variant;
   if(align)menu.dataset.align=align;
   menu.innerHTML=menuHtml;
+  const glide=mountGlide(menu);
   document.body.append(menu);trigger.setAttribute('role','button');trigger.tabIndex=0;trigger.setAttribute('aria-controls',menu.id);trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-haspopup','true');
   const sub=document.createElement('div');sub.className='glow-nav-sub';sub.id=`${id}-sub`;sub.inert=true;
   if(variant)sub.dataset.menu=variant;
@@ -102,7 +102,11 @@ function mountDropdown(nav:HTMLElement,trigger:HTMLElement,burger:Burger,stage:S
   let timer=0,isOpen=false;
   // The stage shows the panel first, so closing the others turns into a morph from theirs rather than a close and reopen.
   const setOpen=(open:boolean)=>{clearTimeout(timer);isOpen=open;if(open){stage.show(menu,order,position);closeOthers(self);}else stage.hide(menu);trigger.setAttribute('aria-expanded',String(open));nav.classList.toggle('glow-menu-open',open);};
-  const enter=()=>{if(!compact())setOpen(true);},leave=()=>{if(compact())return;clearTimeout(timer);timer=window.setTimeout(()=>{if(isOpen)setOpen(false);},180);};
+  // Hover intent as the prototype: a panel opens after 90ms (40ms when another is already open, so moving along the bar
+  // morphs at once) and closes 220ms after the pointer leaves the bar and the panel.
+  const enter=()=>{if(compact())return;clearTimeout(timer);if(!isOpen)timer=window.setTimeout(()=>setOpen(true),stage.isOpen()?40:90);};
+  const cancel=()=>{if(!isOpen)clearTimeout(timer);};
+  const leave=()=>{if(compact())return;clearTimeout(timer);timer=window.setTimeout(()=>{if(isOpen)setOpen(false);},220);};
   const toggle=(e:Event)=>{e.preventDefault();e.stopPropagation();if(compact())setSub(!sub.classList.contains('glow-nav-sub-open'));else setOpen(!isOpen);};
   const click=(e:Event)=>{if(compact())return toggle(e);e.preventDefault();e.stopPropagation();setOpen(true);};
   const key=(e:KeyboardEvent)=>{if(e.key==='Enter'||e.key===' ')toggle(e);else if(e.key==='Escape'&&!compact()){setOpen(false);trigger.focus();}};
@@ -118,10 +122,59 @@ function mountDropdown(nav:HTMLElement,trigger:HTMLElement,burger:Burger,stage:S
   const self:Dropdown={
     close:()=>{if(isOpen)setOpen(false);},
     closeSub:()=>setSub(false),
-    dispose:()=>{clearTimeout(timer);compactQuery.removeEventListener('change',syncMode);delete trigger.dataset.navSubmenu;trigger.removeEventListener('pointerenter',enter);trigger.removeEventListener('click',click);trigger.removeEventListener('keydown',key);nav.removeEventListener('pointerleave',leave);menu.removeEventListener('pointerenter',enter);menu.removeEventListener('pointerleave',leave);window.removeEventListener('resize',position);window.removeEventListener('scroll',position);menu.removeEventListener('keydown',menuKey);menu.removeEventListener('click',pick);sub.removeEventListener('click',pick);document.removeEventListener('pointerdown',outside);menu.remove();sub.remove();nav.classList.remove('glow-menu-open');trigger.removeAttribute('aria-controls');trigger.removeAttribute('aria-expanded');trigger.removeAttribute('aria-haspopup');},
+    dispose:()=>{clearTimeout(timer);compactQuery.removeEventListener('change',syncMode);delete trigger.dataset.navSubmenu;trigger.removeEventListener('pointerenter',enter);trigger.removeEventListener('pointerleave',cancel);trigger.removeEventListener('click',click);trigger.removeEventListener('keydown',key);nav.removeEventListener('pointerleave',leave);menu.removeEventListener('pointerenter',enter);menu.removeEventListener('pointerleave',leave);window.removeEventListener('resize',position);window.removeEventListener('scroll',position);menu.removeEventListener('keydown',menuKey);menu.removeEventListener('click',pick);sub.removeEventListener('click',pick);document.removeEventListener('pointerdown',outside);glide();menu.remove();sub.remove();nav.classList.remove('glow-menu-open');trigger.removeAttribute('aria-controls');trigger.removeAttribute('aria-expanded');trigger.removeAttribute('aria-haspopup');},
   };
-  trigger.addEventListener('pointerenter',enter);trigger.addEventListener('click',click);trigger.addEventListener('keydown',key);nav.addEventListener('pointerleave',leave);menu.addEventListener('pointerenter',enter);menu.addEventListener('pointerleave',leave);window.addEventListener('resize',position);window.addEventListener('scroll',position,{passive:true});menu.addEventListener('keydown',menuKey);menu.addEventListener('click',pick);sub.addEventListener('click',pick);document.addEventListener('pointerdown',outside);compactQuery.addEventListener('change',syncMode);syncMode();
+  trigger.addEventListener('pointerenter',enter);trigger.addEventListener('pointerleave',cancel);trigger.addEventListener('click',click);trigger.addEventListener('keydown',key);nav.addEventListener('pointerleave',leave);menu.addEventListener('pointerenter',enter);menu.addEventListener('pointerleave',leave);window.addEventListener('resize',position);window.addEventListener('scroll',position,{passive:true});menu.addEventListener('keydown',menuKey);menu.addEventListener('click',pick);sub.addEventListener('click',pick);document.addEventListener('pointerdown',outside);compactQuery.addEventListener('change',syncMode);syncMode();
   return self;
+}
+
+// Moves a highlight to an item's box inside a positioned host. The first move after hiding jumps there and fades in;
+// later moves slide (the transition lives in navigation.css).
+function placeHighlight(host:HTMLElement,mark:HTMLElement,item:HTMLElement){
+  const h=host.getBoundingClientRect(),r=item.getBoundingClientRect();
+  const frame={translate:`${r.left-h.left-host.clientLeft}px ${r.top-h.top-host.clientTop}px`,width:`${r.width}px`,height:`${r.height}px`,borderRadius:getComputedStyle(item).borderRadius};
+  if(!mark.classList.contains('is-on')){mark.style.transition='none';Object.assign(mark.style,frame);void mark.offsetWidth;mark.style.transition='';}
+  else Object.assign(mark.style,frame);
+  mark.classList.add('is-on');
+}
+
+// One hover surface per panel glides between its rows instead of each row lighting up on its own (prototype).
+function mountGlide(menu:HTMLElement){
+  const ROWS='.glow-mega-links>:is(button,a),.glow-mega-services>button,.glow-mega-all';
+  const mark=document.createElement('span');mark.className='glow-mega-glide';mark.setAttribute('aria-hidden','true');
+  menu.prepend(mark);menu.dataset.glide='';
+  let hideTimer=0;
+  const row=(t:EventTarget|null)=>t instanceof Element?t.closest<HTMLElement>(ROWS):null;
+  const to=(item:HTMLElement)=>{clearTimeout(hideTimer);placeHighlight(menu,mark,item);};
+  const hide=(ms:number)=>{clearTimeout(hideTimer);hideTimer=window.setTimeout(()=>mark.classList.remove('is-on'),ms);};
+  const over=(e:PointerEvent)=>{const item=row(e.target);if(item&&menu.contains(item))to(item);};
+  const out=(e:PointerEvent)=>{if(row(e.target)&&!row(e.relatedTarget))hide(140);};
+  const leave=()=>hide(60);
+  const focus=(e:FocusEvent)=>{const item=row(e.target);if(item&&(e.target as HTMLElement).matches(':focus-visible'))to(item);};
+  const blur=(e:FocusEvent)=>{if(!menu.contains(e.relatedTarget as Node))hide(0);};
+  menu.addEventListener('pointerover',over);menu.addEventListener('pointerout',out);menu.addEventListener('pointerleave',leave);
+  menu.addEventListener('focusin',focus);menu.addEventListener('focusout',blur);
+  return()=>{clearTimeout(hideTimer);menu.removeEventListener('pointerover',over);menu.removeEventListener('pointerout',out);menu.removeEventListener('pointerleave',leave);menu.removeEventListener('focusin',focus);menu.removeEventListener('focusout',blur);mark.remove();};
+}
+
+// The bar's links share one highlight too: it slides to the link under the pointer and rests on the link whose panel is
+// open. Wide screens only; the burger keeps its own row hover.
+function mountNavPill(nav:HTMLElement,links:HTMLElement[]){
+  const bar=nav.querySelector<HTMLElement>('[data-name="navbar/nav"]');
+  if(!bar)return()=>{};
+  const mark=document.createElement('span');mark.className='glow-nav-pill';mark.setAttribute('aria-hidden','true');
+  bar.append(mark);nav.dataset.navPill='';
+  const wide=()=>!matchMedia(COMPACT).matches;
+  const open=()=>links.find(el=>el.getAttribute('aria-expanded')==='true');
+  const rest=()=>{const el=open();if(el&&wide())placeHighlight(bar,mark,el);else mark.classList.remove('is-on');};
+  const enter=(e:Event)=>{if(wide())placeHighlight(bar,mark,e.currentTarget as HTMLElement);};
+  links.forEach(el=>el.addEventListener('pointerenter',enter));
+  bar.addEventListener('pointerleave',rest);
+  // A panel opening or closing (hover, click, keyboard, scroll-away) moves the highlight unless the pointer is on the bar.
+  const watch=new MutationObserver(()=>{if(!bar.matches(':hover'))rest();});
+  links.forEach(el=>watch.observe(el,{attributes:true,attributeFilter:['aria-expanded']}));
+  addEventListener('resize',rest);
+  return()=>{watch.disconnect();links.forEach(el=>el.removeEventListener('pointerenter',enter));bar.removeEventListener('pointerleave',rest);removeEventListener('resize',rest);mark.remove();delete nav.dataset.navPill;};
 }
 
 // One glass shell sits behind every panel; the panels themselves are transparent. Opening fades the shell and the panel
@@ -133,6 +186,10 @@ function createStage(){
   const EASE='cubic-bezier(.16,1,.3,1)';
   let current:HTMLElement|null=null,order=0,shellRun:Animation[]=[],frame=0;
   const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Labels, cards and rows rise 6px into place one after another, 22ms apart (the first ten).
+  const STAGGER=':is(.glow-mega-label,.glow-mega-card,.glow-mega-links>*,.glow-mega-services>button,.glow-mega-all,.glow-mega-promo)';
+  const stagger=(menu:HTMLElement,delay:number)=>menu.querySelectorAll<HTMLElement>(STAGGER).forEach((el,i)=>el.animate(
+    [{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:420,delay:delay+Math.min(i,10)*22,easing:EASE,fill:'backwards'}));
   const box=(r:DOMRect)=>({left:`${r.left}px`,top:`${r.top}px`,width:`${r.width}px`,height:`${r.height}px`});
   const stopShell=()=>{shellRun.forEach(a=>a.cancel());shellRun=[];};
   // A leaving panel takes no pointer and hides once faded, unless it was opened again meanwhile.
@@ -150,32 +207,37 @@ function createStage(){
       if(current===menu)return;
       const prev=current,dir=ord>=order?1:-1,from=prev?shell.getBoundingClientRect():null;
       current=menu;order=ord;
-      stopShell();menu.getAnimations().forEach(a=>a.cancel());menu.style.pointerEvents='';
+      stopShell();menu.getAnimations({subtree:true}).forEach(a=>a.cancel());menu.style.pointerEvents='';
       menu.hidden=false;position();
       const to=menu.getBoundingClientRect();
       shell.dataset.menu=menu.dataset.menu||'';shell.hidden=false;Object.assign(shell.style,box(to));
       if(still()){if(prev)prev.hidden=true;return;}
       if(prev&&from){
-        const morph=shell.animate([box(from),box(to)],{duration:420,easing:EASE});shellRun=[morph];
+        const morph=shell.animate([box(from),box(to)],{duration:500,easing:EASE});shellRun=[morph];
         morph.finished.then(()=>{shellRun=shellRun.filter(a=>a!==morph);},()=>{});
-        fadeOut(prev,[{opacity:1,translate:'0 0'},{opacity:0,translate:`${-dir*24}px 0`}],160);
-        menu.animate([{opacity:0,translate:`${dir*24}px 0`},{opacity:1,translate:'0 0'}],{duration:420,delay:60,easing:EASE,fill:'backwards'});
+        fadeOut(prev,[{opacity:1,translate:'0 0'},{opacity:0,translate:`${-dir*28}px 0`}],220);
+        menu.animate([{opacity:0,translate:`${dir*28}px 0`},{opacity:1,translate:'0 0'}],{duration:440,delay:70,easing:EASE,fill:'backwards'});
       }else{
-        const frames=[{opacity:0,translate:'0 -8px',scale:'.98'},{opacity:1,translate:'0 0',scale:'1'}];
-        const rise=shell.animate(frames,{duration:340,easing:EASE});shellRun=[rise];
-        rise.finished.then(()=>{shellRun=shellRun.filter(a=>a!==rise);},()=>{});
-        menu.animate(frames,{duration:340,easing:EASE});
+        // As the prototype: the glass fades in quickly while it settles from a little smaller and higher, then the
+        // contents rise one after another.
+        const settle=[{translate:'0 -8px',scale:'.985'},{translate:'0 0',scale:'1'}],appear=[{opacity:0},{opacity:1}];
+        const rise=shell.animate(settle,{duration:500,easing:EASE}),fade=shell.animate(appear,{duration:250,easing:'ease'});
+        shellRun=[rise,fade];
+        rise.finished.then(()=>{shellRun=shellRun.filter(a=>a!==rise&&a!==fade);},()=>{});
+        menu.animate(settle,{duration:500,easing:EASE});menu.animate(appear,{duration:260,easing:'ease'});
+        stagger(menu,40);
       }
     },
     hide(menu:HTMLElement){
       if(menu!==current)return;
       current=null;stopShell();
       if(still()){menu.hidden=true;shell.hidden=true;return;}
-      const frames=[{opacity:1,translate:'0 0'},{opacity:0,translate:'0 -6px'}];
-      const fade=shell.animate(frames,{duration:200,easing:'ease',fill:'forwards'});shellRun=[fade];
+      const frames=[{opacity:1,translate:'0 0',scale:'1'},{opacity:0,translate:'0 -6px',scale:'.985'}];
+      const fade=shell.animate(frames,{duration:260,easing:'ease',fill:'forwards'});shellRun=[fade];
       fade.finished.then(()=>{if(!current)shell.hidden=true;fade.cancel();shellRun=shellRun.filter(a=>a!==fade);},()=>{});
-      fadeOut(menu,frames,200);
+      fadeOut(menu,[{opacity:1,translate:'0 0'},{opacity:0,translate:'0 -6px'}],220);
     },
+    isOpen:()=>!!current,
     dispose(){removeEventListener('scroll',schedule);removeEventListener('resize',schedule);cancelAnimationFrame(frame);shell.remove();},
   };
 }
