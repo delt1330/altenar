@@ -172,8 +172,8 @@ html[data-turnkey-product] .tp-main .tp-hero-copy>.tp-body:not(#_){margin-top:24
    Figma, ALTENAR.COM · Redesign › Product / Mobile App: eyebrow (16px mono, #08B4FF) → 24px → heading
    (hero 71px, section 54px, −3%) → 24px → lead (18px Regular, 60% white). JetBrains Mono elsewhere stays
    Light 2% (mono-type.ts leaves eyebrows alone). */
-/* Hero eyebrow: Medium, white. Contact eyebrow: the same role as every other eyebrow. */
-html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is(.tp-hero .tp-eyebrow,[data-name="hero__main"]>p:first-child):not(#_){font-weight:500!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+/* Hero eyebrow: Regular like every other eyebrow, white. Contact eyebrow: the same role as every other eyebrow. */
+html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is(.tp-hero .tp-eyebrow,[data-name="hero__main"]>p:first-child):not(#_){font-weight:400!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is([data-name="contact__lead"]>p:first-child,[data-name="section-clients__intro"] [data-name="eyebrow"] p):not(#_){font:var(--ui-type-eyebrow)!important;letter-spacing:0!important;text-transform:uppercase!important;color:var(--ui-eyebrow)!important;-webkit-text-fill-color:var(--ui-eyebrow)!important}
 /* Lead: the paragraph right after a section or hero heading. */
 html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is(.tp-section-head h2+.tp-body,.tp-hero-copy>h1+.tp-body,.tp-feature-header h2+.tp-body,.premium-heading+p,[data-name="hero__aside"]>div:first-child p):not(.solution-panel *,[data-name="faq__aside"] *,#_){font:var(--ui-type-lead)!important;letter-spacing:-.02em!important;color:var(--ui-lead)!important;-webkit-text-fill-color:var(--ui-lead)!important}
