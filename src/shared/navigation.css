@@ -279,3 +279,9 @@ html [data-shared-navigation] .glow-nav-pill.is-on{opacity:1}
 @media(min-width:1081px){html [data-shared-navigation][data-nav-pill] [data-name='navbar__link']:is(:hover,[aria-expanded='true']):not(:focus-visible){background:transparent!important}}
 @media(max-width:1080px){html [data-shared-navigation] .glow-nav-pill{display:none}}
 @media(prefers-reduced-motion:reduce){html[data-altenar-glow] .glow-mega-menu .glow-mega-glide,html [data-shared-navigation] .glow-nav-pill{transition:opacity .2s ease}}
+/* Bar links rest dimmed and only the one under the pointer (or with its panel open) turns full white, as gladia.io.
+   The label and chevron fade, not the link, so the sliding pill keeps its own strength. Burger rows stay white. */
+@media(min-width:1081px){
+html [data-shared-navigation] [data-name='navbar/nav']>[data-name='navbar__link']>*{opacity:.6;transition:opacity .3s ease}
+html [data-shared-navigation] [data-name='navbar/nav']>[data-name='navbar__link']:is(:hover,:focus-visible,[aria-expanded='true'])>*{opacity:1}
+}
