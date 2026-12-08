@@ -28,7 +28,7 @@ export function mountNavigation(){
   const services=`<div class="glow-mega-services"><div class="glow-mega-label">Managed services</div>${['Integration','Migration','Implementation','Business support','Risk &amp; trading','Client success'].map(label=>item(label)).join('')}</div>`;
   // Desktop panel (Figma 8095:24466): four solution cards, then the Managed services list. The burger keeps the plain lists above.
   const arrow='<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 6H9.5M6 9.5L9.5 6L6 2.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const card=(tag:string,attrs:string,title:string,sub:string,art:string,cta='See solution')=>`<${tag} class="glow-mega-card" ${attrs}><span class="glow-mega-card__text"><span class="glow-mega-card__title">${title}</span><span class="glow-mega-card__sub">${sub}</span></span><span class="glow-mega-card__art"><img src="/shared/mega-menu/${art}.png" alt="" width="400" height="400" loading="lazy"></span><span class="glow-mega-card__cta"><span>${cta}</span><span class="glow-mega-card__arrow">${arrow}${arrow}</span></span></${tag}>`;
+  const card=(tag:string,attrs:string,title:string,sub:string,art:string,cta='See solution')=>`<${tag} class="glow-mega-card" ${attrs}><span class="glow-mega-card__text"><span class="glow-mega-card__title">${title}</span><span class="glow-mega-card__sub">${sub}</span></span><span class="glow-mega-card__art"><img src="/shared/mega-menu/${art}.png" alt="" width="400" height="400" loading="lazy"></span><span class="glow-mega-card__cta"><span>${cta}</span><span class="glow-mega-arrow">${arrow}${arrow}</span></span></${tag}>`;
   const cards=`<div class="glow-mega-solutions"><div class="glow-mega-label">Solution</div><div class="glow-mega-cards">${card('a',`href="${turnkeyProductUrl}"`,'Turnkey','Find the right way to launch or scale','turnkey')}${card('button','type="button"','Retail','Find the right way to launch','retail')}${card('button','type="button"','White Label','Find the way to launch or scale','white-label')}${card('button','type="button"','Omni Channel','Find the right way to launch or scale','omni')}</div></div>`;
   // Non-link items lead to the Solutions section.
   const toSolutions=()=>document.querySelector<HTMLElement>('[data-name="section-solutions"]')?.scrollIntoView({behavior:reduced(),block:'start'});
@@ -48,7 +48,9 @@ export function mountNavigation(){
     menus.push(mountDropdown(nav,products,burger,stage,{order:order(products),id:'glow-products',variant:'products',menu:`<div class="glow-mega-cards">${productCards}</div>`,sub:`<div class="glow-mega-group"><div class="glow-mega-links">${productLinks}</div></div>`,onButton:()=>{},closeOthers}));
   }
 
-  const longArrow='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.33 8H12.67M8 12.67L12.67 8L8 3.33" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const longSvg='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.33 8H12.67M8 12.67L12.67 8L8 3.33" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // Right arrows in the panels share the cards' roll: two copies, the visible one leaves right as the other comes in from the left.
+  const longArrow=`<span class="glow-mega-arrow">${longSvg}${longSvg}</span>`;
   const group=(label:string,items:string)=>`<div class="glow-mega-group"><div class="glow-mega-label">${label}</div><div class="glow-mega-links">${items}</div></div>`;
   // Events panel (prototype, variant A): the next event card on the left, Expos and Altenar events lists and All events on the right.
   // There are no event pages yet: Book a meeting opens the contact form (as Contact us), the rest only close the menu.

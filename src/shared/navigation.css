@@ -193,7 +193,7 @@ html[data-premium][data-altenar-glow] .glow-mega-menu:is([data-menu='events'],[d
 html[data-premium][data-altenar-glow] .glow-mega-menu:is([data-menu='events'],[data-menu='company']) :is(.glow-mega-links button,.glow-mega-all,.glow-mega-promo):focus-visible{background:rgba(255,255,255,.06);outline:2px solid #08b4ff;outline-offset:2px}
 html[data-premium][data-altenar-glow] .glow-mega-menu:is([data-menu='events'],[data-menu='company']) .glow-mega-all{align-self:flex-start}
 html[data-premium][data-altenar-glow] .glow-mega-menu:is([data-menu='events'],[data-menu='company']) .glow-mega-all svg{flex:none;color:rgba(255,255,255,.6);transition:transform .3s cubic-bezier(.16,1,.3,1),color .3s ease}
-html[data-premium][data-altenar-glow] .glow-mega-menu:is([data-menu='events'],[data-menu='company']) .glow-mega-all:is(:hover,:focus-visible) svg{color:#fff;transform:translateX(4px)}
+html[data-premium][data-altenar-glow] .glow-mega-menu:is([data-menu='events'],[data-menu='company']) .glow-mega-all:is(:hover,:focus-visible) svg{color:#fff}
 /* Next event: label, 16, then the card: photo under a dark fade, date tag at the top, title and place at the bottom. */
 html[data-premium][data-altenar-glow] .glow-mega-menu:is([data-menu='events'],[data-menu='company']) .glow-mega-next{flex:0 0 280px;display:flex;flex-direction:column;gap:16px}
 html[data-premium][data-altenar-glow] .glow-mega-menu:is([data-menu='events'],[data-menu='company']) .glow-mega-promo{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;width:280px;height:264px;margin:0;padding:24px;overflow:hidden;border-radius:12px;background:rgba(255,255,255,.06);text-align:left}
@@ -234,27 +234,31 @@ html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='company'] .glow
 html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='company'] .glow-mega-promo__body{display:flex;flex-direction:column;gap:16px}
 html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='company'] .glow-mega-promo__link{display:flex;align-items:center;gap:12px;font:500 14px/20px Inter,Arial,sans-serif;letter-spacing:-.02em;color:#fff}
 html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='company'] .glow-mega-promo__link svg{flex:none;color:rgba(255,255,255,.6);transition:transform .3s cubic-bezier(.16,1,.3,1),color .3s ease}
-html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='company'] .glow-mega-promo:is(:hover,:focus-visible) .glow-mega-promo__link svg{color:#fff;transform:translateX(4px)}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='company'] .glow-mega-promo:is(:hover,:focus-visible) .glow-mega-promo__link svg{color:#fff}
 
 /* List items in every panel: on hover the row lights up and its label moves 4px right. */
 .glow-mega-item{display:inline-block;transition:transform .3s cubic-bezier(.16,1,.3,1)}
 html[data-altenar-glow] :is(.glow-mega-menu,.glow-nav-sub) :is(button,a):is(:hover,:focus-visible)>.glow-mega-item{transform:translateX(4px)}
 html[data-altenar-glow] [data-shared-navigation] .glow-nav-sub :is(a,button) span.glow-mega-item{display:inline-block}
+/* In the burger the arrow shows its first copy only. */
+html[data-altenar-glow] [data-shared-navigation] .glow-nav-sub :is(a,button) span.glow-mega-arrow{display:block;flex:none;width:16px;height:16px;overflow:hidden}
+html[data-altenar-glow] [data-shared-navigation] .glow-nav-sub .glow-mega-arrow svg+svg{display:none}
 @media(prefers-reduced-motion:reduce){.glow-mega-item{transition:none}}
 /* In the burger the rows keep their own arrow (::after), so the chevron stays hidden there. */
 @media(max-width:1080px){html [data-shared-navigation] [data-nav-submenu] [data-name='navbar__chevron']{display:none!important}}
 /* Company ends under its link (navigation.ts sets left), so it drops the centring shift. */
 html[data-premium][data-altenar-glow] .glow-mega-menu[data-align='right']{transform:none}
 
-/* Card CTA: See solution / See product shows on hover, sliding in from the left; the arrow rolls left to right, as menu
-   link labels roll upwards: the visible copy leaves to the right while the second comes in from the left. */
+/* Card CTA: See solution / See product shows on hover, sliding in from the left. Every right arrow in the panels (cards,
+   All events, See all awards) rolls left to right, as menu link labels roll upwards: the visible copy leaves to the right
+   while the second comes in from the left. */
 html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card__cta>span:first-child{opacity:0;translate:-8px 0;transition:opacity .3s ease,translate .4s cubic-bezier(.16,1,.3,1)}
 html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card:is(:hover,:focus-visible) .glow-mega-card__cta>span:first-child{opacity:1;translate:0 0}
-html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card__arrow{position:relative;display:block;flex:none;width:12px;height:12px;overflow:hidden}
-html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card__arrow svg{position:absolute;inset:0;transition:transform .4s cubic-bezier(.215,.61,.355,1)}
-html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card__arrow svg+svg{transform:translateX(-100%)}
-html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card:is(:hover,:focus-visible) .glow-mega-card__arrow svg{transform:translateX(100%)}
-html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card:is(:hover,:focus-visible) .glow-mega-card__arrow svg+svg{transform:none}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-arrow{position:relative;display:block;flex:none;overflow:hidden}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-arrow svg{display:block;transition:transform .4s cubic-bezier(.215,.61,.355,1),color .3s ease}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-arrow svg+svg{position:absolute;inset:0;transform:translateX(-100%)}
+html[data-premium][data-altenar-glow] .glow-mega-menu :is(.glow-mega-card,.glow-mega-all,.glow-mega-promo):is(:hover,:focus-visible) .glow-mega-arrow svg{transform:translateX(100%)}
+html[data-premium][data-altenar-glow] .glow-mega-menu :is(.glow-mega-card,.glow-mega-all,.glow-mega-promo):is(:hover,:focus-visible) .glow-mega-arrow svg+svg{transform:none}
 
 /* Panels are transparent: one glass shell behind them carries the glass and morphs between them (navigation.ts,
    createStage). Solutions and Products: black 70%, blur 20, white 20% hairline; Events and Company: black 20%, blur 40. */
