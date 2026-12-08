@@ -1,5 +1,5 @@
 /* Turnkey: blue floor glows under the Technology and Features Overview cards (Figma 8505:12671, background__blue-glow-3).
-   Artwork: public/shared/glow/blue-glow.png (exported from the mock-up). The layer sits in <body> before #glow-background, so the page's dynamic gradient is
+   Artwork: drawn in code (code-glow.css), stretched over each half as the mock-up's picture was. The layer sits in <body> before #glow-background, so the page's dynamic gradient is
    painted above it and the cards (foreground) above both. sportsbook-glows.ts puts each glow's bright seam exactly on
    the bottom edge of its card. */
 /* The artwork is opaque with its own near-black backdrop: `lighten` keeps only its light over the page colour, and
@@ -7,7 +7,7 @@
 .tp-section-glows{position:absolute;top:0;left:0;width:100%;height:0;z-index:0;pointer-events:none;mix-blend-mode:lighten}
 .tp-section-glow{position:absolute;left:0;width:100%;height:calc(var(--glow-half) * 2);--glow-half:calc(100vw * 781 / 1439);translate:0 calc(var(--glow-half) * -1)}
 /* The artwork (bright at its bottom edge) above the seam and the same artwork turned 180° below it, as in the mock-up. */
-.tp-section-glow::before,.tp-section-glow::after{content:'';position:absolute;left:0;width:100%;height:50%;background:url('/shared/glow/blue-glow.png') center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 30%);mask-image:linear-gradient(to bottom,transparent 0%,#000 30%)}
+.tp-section-glow::before,.tp-section-glow::after{content:'';position:absolute;left:0;width:100%;height:50%;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 30%);mask-image:linear-gradient(to bottom,transparent 0%,#000 30%)}
 .tp-section-glow::before{top:0}
 .tp-section-glow::after{top:50%;rotate:180deg}
 /* The Technology block gets a card drawn behind its content, in the menu's glass: black 20%, 20px blur, white 16% hairline. */

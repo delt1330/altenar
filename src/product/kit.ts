@@ -33,11 +33,11 @@ export function mountPageGlow(){
   return background;
 }
 
-/** Hero texture and bloom: sit under the gradient, follow the hero, fade as it scrolls away. A page may pass its own texture. */
-export function mountHeroBackdrop(hero:HTMLElement,background:HTMLElement,texture='/_turnkey/premium-media/turnkey/hero-blue-clean.webp'){
+/** Hero glow (code-glow.css) and bloom: sit under the gradient, follow the hero, fade as it scrolls away. */
+export function mountHeroBackdrop(hero:HTMLElement,background:HTMLElement){
   const backdrop=document.createElement('div');
   backdrop.className='tp-hero-backdrop tp-background-active';backdrop.setAttribute('aria-hidden','true');
-  backdrop.innerHTML=`<img class="tp-hero-texture" src="${texture}" alt="" fetchpriority="high"><div class="tp-hero-bloom"></div>`;
+  backdrop.innerHTML='<div class="tp-hero-bloom"></div>';
   const underlay=document.createElement('div');
   underlay.className='tp-hero-underlay';underlay.setAttribute('aria-hidden','true');
   background.before(underlay);underlay.append(backdrop);

@@ -59,12 +59,12 @@ html[data-premium] [data-shared-footer]>[data-name='Vector']{display:none!import
 @media(max-width:1080px){html[data-premium] [data-shared-footer] [data-name='footer__nav']{grid-template-columns:repeat(3,minmax(0,1fr))}html[data-premium] [data-shared-footer] .premium-footer-wordmark{width:100%;margin-bottom:80px}html[data-premium] [data-shared-footer] .premium-footer-legal{gap:16px 48px}}
 @media(max-width:620px){html[data-premium] [data-shared-footer]{padding:64px 20px 48px!important}html[data-premium] [data-shared-footer] .premium-footer-wordmark{margin-bottom:56px}html[data-premium] [data-shared-footer] [data-name='footer__nav']{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px}html[data-premium] [data-shared-footer] [data-name='footer__bottom']{flex-direction:column;align-items:flex-start;margin-top:48px}html[data-premium] [data-shared-footer] .premium-footer-legal{flex-direction:column;align-items:flex-start;gap:16px}html[data-premium] [data-shared-footer] .premium-footer-socials{gap:8px}}
 
-html[data-premium] .premium-footer-transition{height:clamp(260px,38vw,520px);background:center bottom/cover no-repeat;mix-blend-mode:screen;pointer-events:none}
-/* The 2.4 MB artwork is requested only once the footer is near (footer.ts sets data-bg-ready). */
-html[data-premium] .premium-footer-transition[data-bg-ready]{background-image:url('/shared/footer-background.webp')}
+html[data-premium] .premium-footer-transition{height:clamp(260px,38vw,520px);mix-blend-mode:screen;pointer-events:none}
+/* Its glow is drawn in code (code-glow.css). --fh is the layer height. */
+html[data-premium] .premium-footer-transition{--fh:clamp(620px,65vw,900px)}
 /* The supplied backdrop belongs behind the contact form, ending at the footer. */
 html[data-premium] .premium-footer-underlay{position:relative;overflow:visible}
-html[data-premium] .premium-footer-transition{position:absolute;bottom:100%;left:0;right:0;height:clamp(620px,65vw,900px);background-position:center bottom;z-index:0;pointer-events:none}
+html[data-premium] .premium-footer-transition{position:absolute;bottom:100%;left:0;right:0;height:var(--fh);z-index:0;pointer-events:none}
 /* Blend the top of the contact backdrop into the existing page background. */
 html[data-premium] .premium-footer-transition{mask-image:linear-gradient(to bottom,transparent 0%,#000 24%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 24%)}
 /* Bottom row follows the sitemap grid: copyright spans columns 1–2, Altenar's Policies starts column 3

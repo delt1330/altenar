@@ -50,7 +50,7 @@ function Page(){
     prepareNavbar(nav);
     mountFooter(footer);
     const background=mountPageGlow();
-    mountHeroBackdrop(hero,background,FIGMA('hero-backdrop.webp')); // Figma 8566:8244 (Profile=7)
+    mountHeroBackdrop(hero,background);
     mountSectionGlows();
     mountNavigation();
 

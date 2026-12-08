@@ -1,0 +1,20 @@
+/* The blue floor glow, drawn in code instead of a picture (it replaced footer-background.webp, hero-blue-gradient.webp,
+   hero-blue-clean.webp and blue-glow.png: one artwork, all at a 1.845 aspect). Fitted to the artwork's pixels within about
+   1%: a wide low band for the bright edge and a tall dome, screened over black.
+   --glow-w and --glow-h are the size the artwork would be drawn at, bottom-centred; 100% 100% is the stretched picture
+   (object-fit:fill, background-size:100% 100%), the cover values keep its proportions. */
+.premium-footer-transition,.glow-hero-code,.tp-hero-backdrop::before,.tp-section-glow::before,.tp-section-glow::after{
+  --glow-w:100%;--glow-h:100%;
+  background-color:#000;background-image:
+    radial-gradient(calc(var(--glow-w)*.6276) calc(var(--glow-h)*.241) at 50% 100%,rgb(110 220 255) 0%,rgb(81 201 224) 2%,rgb(49 162 210) 5%,rgb(2 125 226) 9%,rgb(0 85 255) 14%,rgb(0 56 199) 20%,rgb(0 35 115) 28%,rgb(0 21 66) 38%,rgb(0 12 36) 50%,rgb(0 6 17) 65%,rgb(0 3 9) 82%,#000 100%),
+    radial-gradient(calc(var(--glow-w)*.7653) calc(var(--glow-h)*1.484) at 50% 100%,rgb(0 110 255) 0%,rgb(0 103 244) 2%,rgb(1 99 255) 5%,rgb(1 78 231) 9%,rgb(0 58 162) 14%,rgb(1 39 106) 20%,rgb(1 23 66) 28%,rgb(1 12 38) 38%,rgb(0 4 21) 50%,rgb(0 2 12) 65%,rgb(1 2 10) 82%,#000 100%);
+  background-size:100% 100%;background-position:0 0;background-repeat:no-repeat;background-blend-mode:screen}
+/* Footer: cover, as its picture was. (Chrome rejects max() of a percentage and a length in a gradient size, hence vw.) */
+html[data-premium] .premium-footer-transition{--glow-w:max(100vw,calc(var(--fh) * 1.845));--glow-h:max(54.2vw,var(--fh))}
+/* Home hero: cover inside the hero's background box (a size container, so the layer knows its height). */
+.premium-hero-background:has(>.glow-hero-code){container-type:size}
+.glow-hero-code{display:block;width:100%;height:100%;--glow-w:max(100cqw,184.5cqh);--glow-h:max(54.2cqw,100cqh)}
+/* Product heroes (Turnkey, Mobile App, Gaming Platform): the glow is the backdrop's first layer, under the bloom; the
+   Turnkey bundle still adds its picture, which stays hidden. */
+.tp-hero-backdrop::before{content:'';position:absolute;inset:0;pointer-events:none}
+.tp-hero-backdrop>.tp-hero-texture{display:none!important}
