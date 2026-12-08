@@ -267,3 +267,6 @@ html[data-premium][data-altenar-glow] .glow-mega-menu.glow-mega-menu:not(#_){bac
 .glow-mega-shell[hidden]{display:none}
 @media(max-width:1080px){.glow-mega-shell{display:none}}
 @media(prefers-reduced-motion:reduce){html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card__cta *{transition:none!important}.glow-mega-shell{transition:none}}
+/* The island's corners are smoothed as the menu panels are (corner-smoothing.ts: radius × 1.6, superellipse 1.78). The
+   script skips the island, whose radii the page writes inline, so the same values are set here. */
+@supports (corner-shape:superellipse(1.78)){html[data-premium][data-altenar-glow] .premium-page>[data-shared-navigation]{border-radius:38.4px!important;corner-shape:superellipse(1.78)!important}}
