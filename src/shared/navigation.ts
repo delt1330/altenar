@@ -70,9 +70,14 @@ export function mountNavigation(){
   // Pointing at another link in the bar closes an open panel, so only one link is highlighted at a time.
   const pill=mountNavPill(nav,links);
   const plain=links.filter(el=>!el.dataset.navSubmenu);
-  const closeAll=()=>{if(!matchMedia(COMPACT).matches)menus.forEach(menu=>menu.close());};
-  plain.forEach(el=>el.addEventListener('pointerenter',closeAll));
-  return()=>{pill();plain.forEach(el=>el.removeEventListener('pointerenter',closeAll));menus.forEach(menu=>menu.dispose());stage.dispose();burger.dispose();hide();logo?.removeEventListener('click',goHome,true);logo?.removeEventListener('keydown',logoKey,true);delete nav.dataset.sharedNavigation;};
+  // Passing over it on the way to the next panel (Products → Events crosses Clients & Cases) keeps the morph, as the prototype:
+  // the close waits 80ms and entering a link with a panel cancels it.
+  let plainTimer=0;
+  const closeAll=()=>{if(matchMedia(COMPACT).matches)return;clearTimeout(plainTimer);plainTimer=window.setTimeout(()=>menus.forEach(menu=>menu.close()),80);};
+  const keep=()=>clearTimeout(plainTimer);
+  const withPanel=links.filter(el=>el.dataset.navSubmenu);
+  plain.forEach(el=>el.addEventListener('pointerenter',closeAll));withPanel.forEach(el=>el.addEventListener('pointerenter',keep));
+  return()=>{clearTimeout(plainTimer);pill();plain.forEach(el=>el.removeEventListener('pointerenter',closeAll));withPanel.forEach(el=>el.removeEventListener('pointerenter',keep));menus.forEach(menu=>menu.dispose());stage.dispose();burger.dispose();hide();logo?.removeEventListener('click',goHome,true);logo?.removeEventListener('keydown',logoKey,true);delete nav.dataset.sharedNavigation;};
 }
 
 type Dropdown={close:()=>void;closeSub:()=>void;dispose:()=>void};
@@ -128,11 +133,12 @@ function mountDropdown(nav:HTMLElement,trigger:HTMLElement,burger:Burger,stage:S
   return self;
 }
 
-// Moves a highlight to an item's box inside a positioned host. The first move after hiding jumps there and fades in;
+// Moves a highlight to an item's box inside a positioned host. Its corners come from navigation.css (and corner smoothing),
+// not from the item. The first move after hiding jumps there and fades in;
 // later moves slide (the transition lives in navigation.css).
 function placeHighlight(host:HTMLElement,mark:HTMLElement,item:HTMLElement){
   const h=host.getBoundingClientRect(),r=item.getBoundingClientRect();
-  const frame={translate:`${r.left-h.left-host.clientLeft}px ${r.top-h.top-host.clientTop}px`,width:`${r.width}px`,height:`${r.height}px`,borderRadius:getComputedStyle(item).borderRadius};
+  const frame={translate:`${r.left-h.left-host.clientLeft}px ${r.top-h.top-host.clientTop}px`,width:`${r.width}px`,height:`${r.height}px`};
   if(!mark.classList.contains('is-on')){mark.style.transition='none';Object.assign(mark.style,frame);void mark.offsetWidth;mark.style.transition='';}
   else Object.assign(mark.style,frame);
   mark.classList.add('is-on');
