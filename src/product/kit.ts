@@ -126,7 +126,7 @@ export function mountBlockReveal(blocks:HTMLElement[]){
   if(reducedMotion()||!('animate' in document.body))return;
   const glassy=(el:Element)=>getComputedStyle(el).backdropFilter!=='none'||getComputedStyle(el,'::before').backdropFilter!=='none';
   const style=document.createElement('style');
-  style.textContent="[data-reveal='waiting']{translate:0 40px}[data-reveal='waiting'] [data-reveal-part],[data-reveal='waiting'][data-reveal-part],[data-reveal='waiting']::before{opacity:0}";
+  style.textContent="[data-reveal='waiting']{translate:0 40px}[data-reveal='waiting'] [data-reveal-part],[data-reveal='waiting'][data-reveal-part],[data-reveal='waiting']::before,[data-reveal='waiting'][data-glass]::after{opacity:0}";
   document.head.append(style);
   const timing={duration:800,easing:'cubic-bezier(0,0,.2,1)',fill:'both' as FillMode};
   const faded=new Map<HTMLElement,Element[]>();
@@ -138,6 +138,8 @@ export function mountBlockReveal(blocks:HTMLElement[]){
     ];
     // A block holding glass keeps its own opacity; its backdrop (::before) fades on its own.
     if(!parts.includes(block))animations.push(block.animate([{opacity:0},{opacity:1}],{...timing,pseudoElement:'::before'}));
+    // A glass card's outline (::after) fades with its backdrop.
+    if(block.dataset.glass)animations.push(block.animate([{opacity:0},{opacity:1}],{...timing,pseudoElement:'::after'}));
     block.dataset.reveal='shown';
     Promise.all(animations.map(a=>a.finished)).then(()=>animations.forEach(a=>a.cancel()),()=>{});
   };

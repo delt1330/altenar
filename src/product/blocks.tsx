@@ -74,9 +74,10 @@ export function Hero({eyebrow,lead,accent,body,ctas,art,proof,proofDraft,artFit}
 }
 
 export type Step={title:string;body:string;art:string;icon?:string};
-export function Platform({id,steps,note,...head}:Head&{id?:string;body?:string;steps:Step[];note?:string}){
+/** glass="edge": the card as glass with a thin blue-gradient outline (Mobile App, Your brand), instead of the menu glass. */
+export function Platform({id,steps,note,glass,...head}:Head&{id?:string;body?:string;steps:Step[];note?:string;glass?:'edge'}){
   const [open,setOpen]=useState(0);
-  return <section id={id} className="tp-section tp-platform" data-glow-weights="0.10,0.22">
+  return <section id={id} className="tp-section tp-platform" data-glass={glass} data-glow-weights="0.10,0.22">
     <SectionHead {...head}/>
     <div className="tp-component-rows"><div className="tp-intro-components" data-smooth="on" data-entrance="">
       <div className="tp-disclosure-list" aria-label={head.eyebrow}>{steps.map((step,i)=><article key={step.title} className="tp-disclosure" data-open={i===open}>

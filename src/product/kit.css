@@ -83,3 +83,10 @@ html[data-product-page] .tp-main .pp-cards:not(#_){padding-top:180px}
    the art gives up the lead's height on desktop, so the pinned stage still fits the screen under the menu. */
 html[data-product-page] .tp-main .rd-tools .rd-sticky>header .tp-body:not(#_){max-width:570px;margin:20px auto 0;text-align:center}
 @media (min-width:1024px){html[data-product-page] .rd-tools:not([data-art-fit="phone"]):has(.rd-sticky>header .tp-body) .rd-art:not(#_){max-height:min(55vh,calc(100vh - 560px))}}
+
+/* Platform with glass="edge" (Mobile App, Your brand; after bequant.com): the card is tinted glass, near-black 20% with a
+   15px blur, and its 1px outline is a diagonal gradient where our blue (#018DFF → #0BDAFF) alternates with a faint white,
+   so the edge lights up in bands. The outline is a ring cut out of a gradient layer (::after) laid over the card (::before). */
+html[data-product-page] .tp-main .tp-platform[data-glass="edge"]:not(#_)::before{border-color:transparent;background:rgba(18,18,20,.2);-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);box-shadow:none}
+html[data-product-page] .tp-main .tp-platform[data-glass="edge"]::after{content:'';position:absolute;z-index:-1;top:0;bottom:20px;left:var(--platform-card-inset);right:var(--platform-card-inset);padding:1px;border-radius:34px;background:linear-gradient(150deg,#018dff,rgba(255,255,255,.08) 25%,#0bdaff 50%,rgba(255,255,255,.08) 75%,#018dff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+@supports (corner-shape:superellipse(1.78)){html[data-product-page] .tp-main .tp-platform[data-glass="edge"]::after{border-radius:54.4px;corner-shape:superellipse(1.78)}}

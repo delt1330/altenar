@@ -15,9 +15,11 @@ export function mountNavigation(){
   logo?.addEventListener('click',goHome,true);
   logo?.addEventListener('keydown',logoKey,true);
   const menus:Dropdown[]=[];
+  const stage=createStage();
   const burger=mountBurger(nav,()=>menus.forEach(menu=>menu.closeSub()));
   const hide=mountScrollHide(nav,()=>{menus.forEach(menu=>menu.close());burger.close();});
   const closeOthers=(self:Dropdown)=>menus.forEach(menu=>{if(menu!==self)menu.close();});
+  const order=(el:HTMLElement)=>links.indexOf(el);
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
 
   // List items carry their label in a span, so hover can move the text 4px right without moving the highlight.
@@ -26,11 +28,11 @@ export function mountNavigation(){
   const services=`<div class="glow-mega-services"><div class="glow-mega-label">Managed services</div>${['Integration','Migration','Implementation','Business support','Risk &amp; trading','Client success'].map(label=>item(label)).join('')}</div>`;
   // Desktop panel (Figma 8095:24466): four solution cards, then the Managed services list. The burger keeps the plain lists above.
   const arrow='<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 6H9.5M6 9.5L9.5 6L6 2.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const card=(tag:string,attrs:string,title:string,sub:string,art:string,cta='See solution')=>`<${tag} class="glow-mega-card" ${attrs}><span class="glow-mega-card__text"><span class="glow-mega-card__title">${title}</span><span class="glow-mega-card__sub">${sub}</span></span><span class="glow-mega-card__art"><img src="/shared/mega-menu/${art}.png" alt="" width="400" height="400" loading="lazy"></span><span class="glow-mega-card__cta"><span>${cta}</span>${arrow}</span></${tag}>`;
+  const card=(tag:string,attrs:string,title:string,sub:string,art:string,cta='See solution')=>`<${tag} class="glow-mega-card" ${attrs}><span class="glow-mega-card__text"><span class="glow-mega-card__title">${title}</span><span class="glow-mega-card__sub">${sub}</span></span><span class="glow-mega-card__art"><img src="/shared/mega-menu/${art}.png" alt="" width="400" height="400" loading="lazy"></span><span class="glow-mega-card__cta"><span>${cta}</span><span class="glow-mega-card__arrow">${arrow}${arrow}</span></span></${tag}>`;
   const cards=`<div class="glow-mega-solutions"><div class="glow-mega-label">Solution</div><div class="glow-mega-cards">${card('a',`href="${turnkeyProductUrl}"`,'Turnkey','Find the right way to launch or scale','turnkey')}${card('button','type="button"','Retail','Find the right way to launch','retail')}${card('button','type="button"','White Label','Find the way to launch or scale','white-label')}${card('button','type="button"','Omni Channel','Find the right way to launch or scale','omni')}</div></div>`;
   // Non-link items lead to the Solutions section.
   const toSolutions=()=>document.querySelector<HTMLElement>('[data-name="section-solutions"]')?.scrollIntoView({behavior:reduced(),block:'start'});
-  menus.push(mountDropdown(nav,solutions,burger,{id:'glow-solutions',menu:`${cards}${services}`,sub:`${sports}${services}`,onButton:toSolutions,closeOthers}));
+  menus.push(mountDropdown(nav,solutions,burger,stage,{order:order(solutions),id:'glow-solutions',menu:`${cards}${services}`,sub:`${sports}${services}`,onButton:toSolutions,closeOthers}));
 
   // Products panel (Figma 9051:75377): five product cards. Mobile App and Gaming Platform have pages; the rest only close the menu.
   if(products){
@@ -43,7 +45,7 @@ export function mountNavigation(){
     ];
     const productCards=list.map(([title,sub,url])=>card(url?'a':'button',url?`href="${url}"`:'type="button"',title,sub,'product','See product')).join('');
     const productLinks=list.map(([title,,url])=>url?`<a href="${url}"><span class="glow-mega-item">${title}</span></a>`:item(title)).join('');
-    menus.push(mountDropdown(nav,products,burger,{id:'glow-products',variant:'products',menu:`<div class="glow-mega-cards">${productCards}</div>`,sub:`<div class="glow-mega-group"><div class="glow-mega-links">${productLinks}</div></div>`,onButton:()=>{},closeOthers}));
+    menus.push(mountDropdown(nav,products,burger,stage,{order:order(products),id:'glow-products',variant:'products',menu:`<div class="glow-mega-cards">${productCards}</div>`,sub:`<div class="glow-mega-group"><div class="glow-mega-links">${productLinks}</div></div>`,onButton:()=>{},closeOthers}));
   }
 
   const longArrow='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.33 8H12.67M8 12.67L12.67 8L8 3.33" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -56,28 +58,29 @@ export function mountNavigation(){
     const all=`<button type="button" class="glow-mega-all"><span class="glow-mega-item">All events</span>${longArrow}</button>`;
     const next=`<div class="glow-mega-next"><div class="glow-mega-label">Next event</div><button type="button" class="glow-mega-promo"><img src="/shared/mega-menu/next-event.webp" alt="" width="560" height="528" loading="lazy"><span class="glow-mega-promo__tag">January 2027</span><span class="glow-mega-promo__text"><span class="glow-mega-promo__title">ICE Barcelona</span><span class="glow-mega-promo__sub">Expo · Barcelona</span></span></button></div>`;
     const contact=()=>nav.querySelector<HTMLElement>("[data-name='navbar__cta']")?.click();
-    menus.push(mountDropdown(nav,events,burger,{id:'glow-events',variant:'events',menu:`${next}<div class="glow-mega-nav"><div class="glow-mega-groups">${expos}${own}</div>${all}</div>`,sub:`${expos}${own}<div class="glow-mega-group">${all}</div>`,onButton:button=>{if(button.dataset.navAction==='contact')contact();},closeOthers}));
+    menus.push(mountDropdown(nav,events,burger,stage,{order:order(events),id:'glow-events',variant:'events',menu:`${next}<div class="glow-mega-nav"><div class="glow-mega-groups">${expos}${own}</div>${all}</div>`,sub:`${expos}${own}<div class="glow-mega-group">${all}</div>`,onButton:button=>{if(button.dataset.navAction==='contact')contact();},closeOthers}));
   }
 
   // Company panel (prototype, variant B): the company pages, then the awards card. No pages yet: items only close the menu.
   if(company){
     const pages=`<div class="glow-mega-links">${['About Us','Gambling Licences','Territories of Expertise','Press &amp; Media'].map(label=>item(label)).join('')}</div>`;
     const awards=`<button type="button" class="glow-mega-promo"><img src="/shared/mega-menu/awards.webp" alt="" width="640" height="857" loading="lazy"><span class="glow-mega-promo__tag">Awards 2026</span><span class="glow-mega-promo__body"><span class="glow-mega-promo__text"><span class="glow-mega-promo__title">5 industry awards this year</span><span class="glow-mega-promo__sub">Including Sportsbook Platform Provider of the Year at BEGE Awards 2026</span></span><span class="glow-mega-promo__link">See all awards${longArrow}</span></span></button>`;
-    menus.push(mountDropdown(nav,company,burger,{id:'glow-company',variant:'company',align:'right',menu:`${pages}${awards}`,sub:`<div class="glow-mega-group">${pages}</div>`,onButton:()=>{},closeOthers}));
+    menus.push(mountDropdown(nav,company,burger,stage,{order:order(company),id:'glow-company',variant:'company',align:'right',menu:`${pages}${awards}`,sub:`<div class="glow-mega-group">${pages}</div>`,onButton:()=>{},closeOthers}));
   }
   // Pointing at another link in the bar closes an open panel, so only one link is highlighted at a time.
   const plain=links.filter(el=>!el.dataset.navSubmenu);
   const closeAll=()=>{if(!matchMedia(COMPACT).matches)menus.forEach(menu=>menu.close());};
   plain.forEach(el=>el.addEventListener('pointerenter',closeAll));
-  return()=>{plain.forEach(el=>el.removeEventListener('pointerenter',closeAll));menus.forEach(menu=>menu.dispose());burger.dispose();hide();logo?.removeEventListener('click',goHome,true);logo?.removeEventListener('keydown',logoKey,true);delete nav.dataset.sharedNavigation;};
+  return()=>{plain.forEach(el=>el.removeEventListener('pointerenter',closeAll));menus.forEach(menu=>menu.dispose());stage.dispose();burger.dispose();hide();logo?.removeEventListener('click',goHome,true);logo?.removeEventListener('keydown',logoKey,true);delete nav.dataset.sharedNavigation;};
 }
 
 type Dropdown={close:()=>void;closeSub:()=>void;dispose:()=>void};
 type Burger=ReturnType<typeof mountBurger>;
-type DropdownOptions={id:string;variant?:string;align?:'right';menu:string;sub:string;onButton:(button:HTMLElement)=>void;closeOthers:(self:Dropdown)=>void};
+type Stage=ReturnType<typeof createStage>;
+type DropdownOptions={id:string;order:number;variant?:string;align?:'right';menu:string;sub:string;onButton:(button:HTMLElement)=>void;closeOthers:(self:Dropdown)=>void};
 
 // A nav link with a dropdown: a glass panel under the island on wide screens, an accordion under its row in the burger.
-function mountDropdown(nav:HTMLElement,trigger:HTMLElement,burger:Burger,{id,variant,align,menu:menuHtml,sub:subHtml,onButton,closeOthers}:DropdownOptions):Dropdown{
+function mountDropdown(nav:HTMLElement,trigger:HTMLElement,burger:Burger,stage:Stage,{id,order,variant,align,menu:menuHtml,sub:subHtml,onButton,closeOthers}:DropdownOptions):Dropdown{
   const menu=document.createElement('div');menu.className='glow-mega-menu';menu.id=`${id}-menu`;menu.hidden=true;
   if(variant)menu.dataset.menu=variant;
   if(align)menu.dataset.align=align;
@@ -94,14 +97,15 @@ function mountDropdown(nav:HTMLElement,trigger:HTMLElement,burger:Burger,{id,var
   const compactQuery=matchMedia(COMPACT),compact=()=>compactQuery.matches;
   const setSub=(open:boolean)=>{sub.classList.toggle('glow-nav-sub-open',open);sub.inert=!open;if(compact())trigger.setAttribute('aria-expanded',String(open));};
   trigger.dataset.navSubmenu='true';
-  let timer=0;
-  const setOpen=(open:boolean)=>{clearTimeout(timer);if(open)closeOthers(self);menu.hidden=!open;if(open)position();trigger.setAttribute('aria-expanded',String(open));nav.classList.toggle('glow-menu-open',open);};
-  const enter=()=>{if(!compact())setOpen(true);},leave=()=>{if(compact())return;clearTimeout(timer);timer=window.setTimeout(()=>{if(!menu.hidden)setOpen(false);},180);};
-  const toggle=(e:Event)=>{e.preventDefault();e.stopPropagation();if(compact())setSub(!sub.classList.contains('glow-nav-sub-open'));else setOpen(menu.hidden);};
+  let timer=0,isOpen=false;
+  // The stage shows the panel first, so closing the others turns into a morph from theirs rather than a close and reopen.
+  const setOpen=(open:boolean)=>{clearTimeout(timer);isOpen=open;if(open){stage.show(menu,order,position);closeOthers(self);}else stage.hide(menu);trigger.setAttribute('aria-expanded',String(open));nav.classList.toggle('glow-menu-open',open);};
+  const enter=()=>{if(!compact())setOpen(true);},leave=()=>{if(compact())return;clearTimeout(timer);timer=window.setTimeout(()=>{if(isOpen)setOpen(false);},180);};
+  const toggle=(e:Event)=>{e.preventDefault();e.stopPropagation();if(compact())setSub(!sub.classList.contains('glow-nav-sub-open'));else setOpen(!isOpen);};
   const click=(e:Event)=>{if(compact())return toggle(e);e.preventDefault();e.stopPropagation();setOpen(true);};
   const key=(e:KeyboardEvent)=>{if(e.key==='Enter'||e.key===' ')toggle(e);else if(e.key==='Escape'&&!compact()){setOpen(false);trigger.focus();}};
   const menuKey=(e:KeyboardEvent)=>{if(e.key==='Escape'){setOpen(false);trigger.focus();}};
-  const outside=(e:PointerEvent)=>{if(!menu.hidden&&!nav.contains(e.target as Node)&&!menu.contains(e.target as Node))setOpen(false);};
+  const outside=(e:PointerEvent)=>{if(isOpen&&!nav.contains(e.target as Node)&&!menu.contains(e.target as Node))setOpen(false);};
   // A pick from either list closes everything; buttons then do what the menu says.
   const pick=(e:Event)=>{const target=e.target as HTMLElement;
     if(target.closest('a[href]')){setOpen(false);burger.close();return;}
@@ -110,12 +114,68 @@ function mountDropdown(nav:HTMLElement,trigger:HTMLElement,burger:Burger,{id,var
     onButton(button);};
   const syncMode=()=>{setOpen(false);setSub(false);trigger.setAttribute('aria-controls',compact()?sub.id:menu.id);trigger.setAttribute('aria-expanded','false');if(compact())trigger.removeAttribute('aria-haspopup');else trigger.setAttribute('aria-haspopup','true');};
   const self:Dropdown={
-    close:()=>{if(!menu.hidden)setOpen(false);},
+    close:()=>{if(isOpen)setOpen(false);},
     closeSub:()=>setSub(false),
     dispose:()=>{clearTimeout(timer);compactQuery.removeEventListener('change',syncMode);delete trigger.dataset.navSubmenu;trigger.removeEventListener('pointerenter',enter);trigger.removeEventListener('click',click);trigger.removeEventListener('keydown',key);nav.removeEventListener('pointerleave',leave);menu.removeEventListener('pointerenter',enter);menu.removeEventListener('pointerleave',leave);window.removeEventListener('resize',position);window.removeEventListener('scroll',position);menu.removeEventListener('keydown',menuKey);menu.removeEventListener('click',pick);sub.removeEventListener('click',pick);document.removeEventListener('pointerdown',outside);menu.remove();sub.remove();nav.classList.remove('glow-menu-open');trigger.removeAttribute('aria-controls');trigger.removeAttribute('aria-expanded');trigger.removeAttribute('aria-haspopup');},
   };
   trigger.addEventListener('pointerenter',enter);trigger.addEventListener('click',click);trigger.addEventListener('keydown',key);nav.addEventListener('pointerleave',leave);menu.addEventListener('pointerenter',enter);menu.addEventListener('pointerleave',leave);window.addEventListener('resize',position);window.addEventListener('scroll',position,{passive:true});menu.addEventListener('keydown',menuKey);menu.addEventListener('click',pick);sub.addEventListener('click',pick);document.addEventListener('pointerdown',outside);compactQuery.addEventListener('change',syncMode);syncMode();
   return self;
+}
+
+// One glass shell sits behind every panel; the panels themselves are transparent. Opening fades the shell and the panel
+// in, a little scaled and raised (as gladia.io). Moving to another link morphs the shell to the new panel's box while the
+// contents cross-fade sideways, in the direction of travel (as linear.app). Closing fades both out.
+function createStage(){
+  const shell=document.createElement('div');shell.className='glow-mega-shell';shell.hidden=true;shell.setAttribute('aria-hidden','true');
+  document.body.append(shell);
+  const EASE='cubic-bezier(.16,1,.3,1)';
+  let current:HTMLElement|null=null,order=0,shellRun:Animation[]=[],frame=0;
+  const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const box=(r:DOMRect)=>({left:`${r.left}px`,top:`${r.top}px`,width:`${r.width}px`,height:`${r.height}px`});
+  const stopShell=()=>{shellRun.forEach(a=>a.cancel());shellRun=[];};
+  // A leaving panel takes no pointer and hides once faded, unless it was opened again meanwhile.
+  const fadeOut=(el:HTMLElement,frames:Keyframe[],duration:number)=>{
+    el.getAnimations().forEach(a=>a.cancel());el.style.pointerEvents='none';
+    const a=el.animate(frames,{duration,easing:'ease',fill:'forwards'});
+    const done=()=>{a.cancel();el.style.pointerEvents='';if(el!==current)el.hidden=true;};
+    a.finished.then(done,done);
+  };
+  const sync=()=>{frame=0;if(current&&!shellRun.length)Object.assign(shell.style,box(current.getBoundingClientRect()));};
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(sync);};
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);
+  return{
+    show(menu:HTMLElement,ord:number,position:()=>void){
+      if(current===menu)return;
+      const prev=current,dir=ord>=order?1:-1,from=prev?shell.getBoundingClientRect():null;
+      current=menu;order=ord;
+      stopShell();menu.getAnimations().forEach(a=>a.cancel());menu.style.pointerEvents='';
+      menu.hidden=false;position();
+      const to=menu.getBoundingClientRect();
+      shell.dataset.menu=menu.dataset.menu||'';shell.hidden=false;Object.assign(shell.style,box(to));
+      if(still()){if(prev)prev.hidden=true;return;}
+      if(prev&&from){
+        const morph=shell.animate([box(from),box(to)],{duration:420,easing:EASE});shellRun=[morph];
+        morph.finished.then(()=>{shellRun=shellRun.filter(a=>a!==morph);},()=>{});
+        fadeOut(prev,[{opacity:1,translate:'0 0'},{opacity:0,translate:`${-dir*24}px 0`}],160);
+        menu.animate([{opacity:0,translate:`${dir*24}px 0`},{opacity:1,translate:'0 0'}],{duration:420,delay:60,easing:EASE,fill:'backwards'});
+      }else{
+        const frames=[{opacity:0,translate:'0 -8px',scale:'.98'},{opacity:1,translate:'0 0',scale:'1'}];
+        const rise=shell.animate(frames,{duration:340,easing:EASE});shellRun=[rise];
+        rise.finished.then(()=>{shellRun=shellRun.filter(a=>a!==rise);},()=>{});
+        menu.animate(frames,{duration:340,easing:EASE});
+      }
+    },
+    hide(menu:HTMLElement){
+      if(menu!==current)return;
+      current=null;stopShell();
+      if(still()){menu.hidden=true;shell.hidden=true;return;}
+      const frames=[{opacity:1,translate:'0 0'},{opacity:0,translate:'0 -6px'}];
+      const fade=shell.animate(frames,{duration:200,easing:'ease',fill:'forwards'});shellRun=[fade];
+      fade.finished.then(()=>{if(!current)shell.hidden=true;fade.cancel();shellRun=shellRun.filter(a=>a!==fade);},()=>{});
+      fadeOut(menu,frames,200);
+    },
+    dispose(){removeEventListener('scroll',schedule);removeEventListener('resize',schedule);cancelAnimationFrame(frame);shell.remove();},
+  };
 }
 
 // Below this width the links collapse behind a burger: logo, language,
