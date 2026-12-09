@@ -13,6 +13,8 @@
 /* The Technology block gets a card drawn behind its content, in the menu's glass: black 20%, 20px blur, white 16% hairline. */
 html[data-turnkey-product] .tp-main .tp-platform::before{content:'';position:absolute;z-index:-1;top:0;bottom:20px;left:var(--platform-card-inset);right:var(--platform-card-inset);border:1px solid rgba(255,255,255,.16);border-radius:34px;background:rgba(0,0,0,.2);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 8px 28px rgba(0,0,0,.08);pointer-events:none}
 @supports (corner-shape:superellipse(1.78)){html[data-turnkey-product] .tp-main .tp-platform::before{border-radius:54.4px;corner-shape:superellipse(1.78)}}
+/* Features Overview card: same glass as the Technology card. Border is .2 here because softenBorders lowers it to .16. */
+html[data-turnkey-product] .tp-main .tp-feature-shell{border-color:rgba(255,255,255,.2)!important;background:rgba(0,0,0,.2)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 8px 28px rgba(0,0,0,.08)}
 /* The card has the same side margins as the Features Overview shell (1280px wide, centred); its content follows. */
 html[data-turnkey-product] .tp-main .tp-platform{--platform-card-inset:max(5.5556vw,calc((100vw - 1280px)/2))}
 html[data-turnkey-product] .tp-main .tp-platform>.tp-component-rows{width:min(100%,calc(100vw - var(--platform-card-inset) * 2));margin-left:auto;margin-right:auto}
