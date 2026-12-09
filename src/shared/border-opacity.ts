@@ -7,7 +7,8 @@ export function softenBorders() {
       if (!(el instanceof HTMLElement) || seen.has(el)) continue;
       seen.add(el);
       // Tabs switch their underline by state; an inline colour would freeze the first active tab's underline.
-      if (el.matches('[role="tab"], [aria-selected], .tp-feature-tabs > *')) continue;
+      // Case cards turn their outline blue on hover.
+      if (el.matches('[role="tab"], [aria-selected], .tp-feature-tabs > *, .case-card')) continue;
       const style = getComputedStyle(el);
       for (const side of ['top','right','bottom','left'] as const) {
         if (style.getPropertyValue(`border-${side}-style`) === 'none' || parseFloat(style.getPropertyValue(`border-${side}-width`)) === 0) continue;

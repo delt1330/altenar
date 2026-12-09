@@ -8,6 +8,7 @@ import countrySource from '../country-popup-data.json';
 import partners from './partners.json';
 import cases from './cases.json';
 import {transitionCase} from './case-motion';
+import {mountCaseGlow} from './shared/case-glow';
 
 export const $=(name:string,scope:ParentNode=document)=>scope.querySelector<HTMLElement>(`[data-name="${name}"]`);
 export const all=(name:string,scope:ParentNode=document)=>Array.from(scope.querySelectorAll<HTMLElement>(`[data-name="${name}"]`));
@@ -152,22 +153,28 @@ export function setupTabs(){
 // limit: how many cases from cases.json to show (Sportsbook shows only the first).
 export function setupCases({limit=cases.length}:{limit?:number}={}){
   const section=node('4011:41475'),slide=$('cases__slide');if(!section||!slide)return ()=>{};
+  const disposers:(()=>void)[]=[];
   const viewport=document.createElement('div');viewport.className='cases-viewport';slide.before(viewport);
   const track=document.createElement('div');track.className='cases-track';viewport.append(track);track.append(slide);
   for(let i=1;i<Math.min(limit,cases.length);i++){const copy=slide.cloneNode(true) as HTMLElement;copy.removeAttribute('data-node-id');copy.querySelectorAll('[data-node-id],[id]').forEach(n=>{n.removeAttribute('data-node-id');n.removeAttribute('id');});track.append(copy);}
   const slides=Array.from(track.children) as HTMLElement[];
-  slides.forEach((card,i)=>{const item=cases[i];card.dataset.caseSlug=item.slug;card.dataset.caseIndex=String(i);const photoWrap=document.createElement('div');photoWrap.className='glow-case-photo';photoWrap.setAttribute('aria-hidden','true');const caseImage=document.createElement('img');caseImage.decoding='async';whenNear(section,()=>{caseImage.src=item.photo;});caseImage.alt='';photoWrap.append(caseImage);card.append(photoWrap);
-    const logoBox=$('case__logo',card)!;if(item.logo){const logo=logoBox.querySelector('img')!;logo.src=item.logo;logo.alt=item.name;}else{logoBox.replaceChildren();logoBox.textContent=item.name;logoBox.classList.add('case-wordmark-pending');card.dataset.missingLogo='true';}
-    $('case__top',card)!.querySelector('p')!.textContent=item.heading;
-    $('case__tag',card)!.querySelector('p')!.textContent=item.label;
-    const metric=$('case__metric--media',card)!.querySelectorAll('p');metric[0].textContent=item.metric;metric[1].textContent=item.metricDescription;
-    // Card layout (Figma 8809:23231): tag, heading and metric on the left; logo and CTA on the photo.
-    const content=$('case__content',card)!,tag=$('case__tag',card)!,metricBox=$('case__metric--media',card)!,bottom=$('case__bottom',card)!;
-    const tagText=tag.querySelector('p')!;tagText.replaceChildren(Object.assign(document.createElement('span'),{className:'case-tag__kind',textContent:'Case'}),Object.assign(document.createElement('span'),{className:'case-tag__label',textContent:`/ ${item.label}`}));
-    const value=document.createElement('div');value.className='case-metric__value';metricBox.append(value);value.append(metric[0]);
-    if(item.metric.startsWith('+')){const up=document.createElement('img');up.src='/cases/metric-up.svg';up.alt='';up.width=36;up.height=36;up.className='case-metric__trend';value.append(up);}
-    content.prepend(tag);content.append(metricBox);photoWrap.append(logoBox,bottom);
-    const cta=$('button-split__label',$('case__bottom',card)!)!;cta.querySelector('p')!.textContent='View cases';
+  // Card (Figma marketing/case-card 9059:10843): tags, title and highlight on the left; the glow media with the client
+  // logo on the right (on top in the vertical layout), and Read case over it. The template's containers keep their
+  // data-name for the entrance motion; their generated classes go, so only src/shared/cases.css lays them out.
+  const make=(tag:string,className:string,text?:string)=>{const el=document.createElement(tag);el.className=className;if(text!==undefined)el.textContent=text;return el;};
+  const restyle=(el:HTMLElement,className:string)=>{el.removeAttribute('class');el.removeAttribute('style');el.className=className;return el;};
+  slides.forEach((card,i)=>{const item=cases[i] as (typeof cases)[number]&{tags?:string[];caption?:string};card.dataset.caseSlug=item.slug;card.dataset.caseIndex=String(i);card.classList.add('case-card');['top','right','bottom','left'].forEach(side=>card.style.removeProperty(`border-${side}-color`));
+    const content=restyle($('case__content',card)!,'case-card__content'),top=restyle($('case__top',card)!,'case-card__heading'),tags=restyle($('case__tag',card)!,'case-card__tags'),highlight=restyle($('case__metric--media',card)!,'case-card__highlight'),logo=restyle($('case__logo',card)!,'case-card__logo'),bottom=$('case__bottom',card)!;
+    tags.replaceChildren(...(item.tags??[item.label]).map(t=>make('span','case-card__tag',t)));
+    top.replaceChildren(make('p','case-card__title',item.heading.replace(/\.$/,'')));
+    const row=make('div','case-card__highlight-row');row.append(make('p','case-card__metric',item.metric));
+    if(item.metric.startsWith('+')){const badge=make('span','case-card__badge');const up=document.createElement('img');up.src='/cases/arrow-up.svg';up.alt='';up.width=20;up.height=20;badge.append(up);row.append(badge);}
+    highlight.replaceChildren(make('p','case-card__label',item.metricDescription),row,...(item.caption?[make('p','case-card__caption',item.caption)]:[]));
+    content.replaceChildren(tags,top,highlight);
+    if(item.logo){const img=document.createElement('img');img.src=item.logo;img.alt=item.name;logo.replaceChildren(img);}else{logo.textContent=item.name;logo.classList.add('case-wordmark-pending');card.dataset.missingLogo='true';}
+    const media=make('div','glow-case-photo case-card__media');media.setAttribute('aria-hidden','true');const glow=make('div','case-card__shader');media.append(glow,logo,bottom);card.append(media);
+    whenNear(section,()=>disposers.push(mountCaseGlow(glow)));
+    const cta=$('button-split__label',bottom)!;cta.querySelector('p')!.textContent='Read case';
     const root=cta.parentElement!;root.dataset.caseLinkMissing='true';root.setAttribute('role','link');root.setAttribute('aria-disabled','true');root.tabIndex=0;root.classList.add('interactive');
     root.setAttribute('aria-description','Case study destination has not been supplied.');
     root.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();root.click();}});
@@ -185,7 +192,7 @@ export function setupCases({limit=cases.length}:{limit?:number}={}){
   };
   controls.forEach((c,i)=>button(c,()=>viewport.scrollTo({left:Math.max(0,Math.min(viewport.scrollWidth-viewport.clientWidth,viewport.scrollLeft+(i===0?-step():step()))),behavior:reduced()?'instant':'smooth'}),i===0?'Previous case':'Next case'));
   viewport.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update,{passive:true});update();
-  return ()=>{viewport.removeEventListener('scroll',update);window.removeEventListener('resize',update);};
+  return ()=>{viewport.removeEventListener('scroll',update);window.removeEventListener('resize',update);disposers.forEach(fn=>fn());};
 }
 
 export function setupAwards(){
