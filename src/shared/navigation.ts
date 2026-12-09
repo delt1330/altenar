@@ -58,7 +58,7 @@ export function mountNavigation(){
     const all=`<button type="button" class="glow-mega-all"><span class="glow-mega-item">All events</span>${longArrow}</button>`;
     const next=`<div class="glow-mega-next"><div class="glow-mega-label">Next event</div><button type="button" class="glow-mega-promo"><img src="/shared/mega-menu/next-event.webp" alt="" width="560" height="528" loading="lazy"><span class="glow-mega-promo__tag">January 2027</span><span class="glow-mega-promo__text"><span class="glow-mega-promo__title">ICE Barcelona</span><span class="glow-mega-promo__sub">Expo · Barcelona</span></span></button></div>`;
     const contact=()=>nav.querySelector<HTMLElement>("[data-name='navbar__cta']")?.click();
-    menus.push(mountDropdown(nav,events,burger,stage,{order:order(events),id:'glow-events',variant:'events',menu:`${next}<div class="glow-mega-nav"><div class="glow-mega-groups">${expos}${own}</div>${all}</div>`,sub:`${expos}${own}<div class="glow-mega-group">${all}</div>`,onButton:button=>{if(button.dataset.navAction==='contact')contact();},closeOthers}));
+    menus.push(mountDropdown(nav,events,burger,stage,{order:order(events),id:'glow-events',variant:'events',menu:`<div class="glow-mega-nav"><div class="glow-mega-groups">${expos}${own}</div>${all}</div>${next}`,sub:`${expos}${own}<div class="glow-mega-group">${all}</div>`,onButton:button=>{if(button.dataset.navAction==='contact')contact();},closeOthers}));
   }
 
   // Company panel (prototype, variant B): the company pages, then the awards card. No pages yet: items only close the menu.
