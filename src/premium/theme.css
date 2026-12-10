@@ -188,7 +188,7 @@ html[data-premium] .premium-solutions .eyebrow{font-family:'JetBrains Mono',mono
 html[data-premium] .premium-solutions .section-heading h2{font-family:Inter,sans-serif;font-size:64px;line-height:1.1;letter-spacing:-1.92px;font-weight:400;white-space:normal;margin:0;color:#141a22;text-wrap:balance}
 html[data-premium] .premium-solutions .solutions-content{display:grid;grid-template-columns:min(280px,24%) minmax(0,1fr) min(280px,24%);grid-template-rows:minmax(0,1fr);column-gap:clamp(24px,3.333333vw,48px);align-items:start;flex:1;min-height:0;max-height:642px;width:min(100%,1200px);align-self:center;margin-top:calc(clamp(20px,4.5vh,56px) * -1 + 8px)}
 /* Product tabs above the three columns (Figma 9572:54688): underline tabs on a hairline. */
-html[data-premium] .premium-solutions .solution-nav{position:relative;flex:none;display:flex;justify-content:center;gap:44px;width:min(100%,1220px);align-self:center;border-bottom:1px solid rgba(255,255,255,.18)}
+html[data-premium] .premium-solutions .solution-nav{position:relative;flex:none;display:flex;justify-content:center;gap:44px;width:min(100% - var(--page-gutter) * 2,1200px);align-self:center;border-bottom:1px solid rgba(255,255,255,.18)}
 html[data-premium] .premium-solutions .solution-nav-button{border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;text-align:center;padding:16px 20px;font:inherit;color:#fff;opacity:.4;cursor:pointer;transition:opacity .28s ease,border-color .28s ease}
 html[data-premium] .premium-solutions .solution-nav-button:hover{opacity:.8}
 html[data-premium] .premium-solutions .solution-nav-button.is-active{opacity:1;border-bottom-color:#fff}

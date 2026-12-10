@@ -15,7 +15,7 @@
  html[data-premium][data-altenar-glow] .premium-solutions .solutions-sticky{height:auto!important}
  html[data-premium][data-altenar-glow] .premium-solutions .solutions-inner{padding:100px 40px!important;gap:40px!important}
  html[data-premium][data-altenar-glow] .premium-solutions .solutions-content{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;row-gap:32px;max-height:none!important;margin-top:0!important}
- html[data-premium][data-altenar-glow] .premium-solutions .solution-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0!important;margin-top:0!important}
+ html[data-premium][data-altenar-glow] .premium-solutions .solution-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0!important;margin-top:0!important;width:100%!important}
  html[data-premium][data-altenar-glow] .premium-solutions .solution-nav-button{padding:12px 4px!important}
  html[data-premium][data-altenar-glow] .premium-solutions .nav-name{white-space:normal!important;text-wrap:balance}
 
