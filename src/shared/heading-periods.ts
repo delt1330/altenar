@@ -12,6 +12,7 @@ const SKIP=[
   '[data-name="faq-item__header"]',               // FAQ questions end with "?"
   '[data-name="contact__panel"] form,[data-name="contact__group"]', // form steps
   '[data-name="section-news"]',                   // news headlines are article titles
+  '.solution-panel',                              // Home Solutions: the product name is a name
   '[aria-hidden="true"]',
 ].join(',');
 const ENDS=/[.?!…:;,]$/;

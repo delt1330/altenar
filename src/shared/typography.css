@@ -106,10 +106,17 @@ html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specifi
   letter-spacing: -.025em !important;
   text-transform: none !important;
 }
-html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is(.rd-copy h3,.solution-panel h2,[data-ui-type="subheading"]) {
+html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is(.rd-copy h3,[data-ui-type="subheading"]) {
   font: var(--ui-type-subheading) !important;
   letter-spacing: normal !important;
   text-transform: none !important;
+}
+/* Home Solutions: the product name over the left column (Figma 9572:54581), 40px on desktop. */
+html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) .solution-panel h2 {
+  font: 400 clamp(32px,2.777778vw,40px)/1.1 var(--ui-sans-heading) !important;
+  letter-spacing: -.02em !important;
+  text-transform: none !important;
+  text-wrap: balance;
 }
 html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is([data-name="faq-item__header"]>p,[data-ui-type="faq"]) {
   font: var(--ui-type-faq) !important;

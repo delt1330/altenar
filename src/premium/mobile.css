@@ -10,16 +10,17 @@
  html[data-premium][data-altenar-glow] .partner-details{grid-column:1!important;grid-row:3!important;height:auto!important;min-height:180px}
 
  /* Solutions: not pinned (turnkey-stack.ts assembles faster); tabs in one row
-    with a horizontal indicator, then the art, then the copy. */
+    of three, then the art, the copy and the components list. */
  html[data-premium][data-altenar-glow] .premium-solutions[data-name='section-solutions'],
  html[data-premium][data-altenar-glow] .premium-solutions .solutions-sticky{height:auto!important}
  html[data-premium][data-altenar-glow] .premium-solutions .solutions-inner{padding:100px 40px!important;gap:40px!important}
- html[data-premium][data-altenar-glow] .premium-solutions .solutions-content{grid-template-columns:minmax(0,1fr)!important;row-gap:32px;max-height:none!important}
- html[data-premium][data-altenar-glow] .premium-solutions .solution-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px!important;padding-bottom:16px}
- html[data-premium][data-altenar-glow] .premium-solutions .solution-nav-button{padding:0!important}
- html[data-premium][data-altenar-glow] .premium-solutions .nav-name{font-size:20px!important;line-height:1.3!important;letter-spacing:-.4px!important}
- html[data-premium][data-altenar-glow] .premium-solutions .nav-indicator{top:auto!important;bottom:0!important;left:0!important;right:0!important;width:auto!important;height:3px!important}
- html[data-premium][data-altenar-glow] .premium-solutions .nav-indicator>span{width:33.333333%!important;height:100%!important;transform:translateX(calc(var(--active-index,0)*100%))!important}
+ html[data-premium][data-altenar-glow] .premium-solutions .solutions-content{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;row-gap:32px;max-height:none!important;margin-top:0!important}
+ html[data-premium][data-altenar-glow] .premium-solutions .solution-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0!important;margin-top:0!important}
+ html[data-premium][data-altenar-glow] .premium-solutions .solution-nav-button{padding:12px 4px!important}
+ html[data-premium][data-altenar-glow] .premium-solutions .nav-name{white-space:normal!important;text-wrap:balance}
+
+ /* One column: the art, the copy, then the components list. */
+ html[data-premium][data-altenar-glow] .premium-solutions :is(.solution-art,.solution-copy,.solution-layers){grid-column:1!important;grid-row:auto!important;padding-top:0!important}
  html[data-premium][data-altenar-glow] .premium-solutions .solution-art{height:auto!important;aspect-ratio:1/1;max-height:none!important;max-width:480px;margin-bottom:32px;justify-self:center}
 
  /* Markets: globe on top, then the country list (scrolls inside), then the selected country. */
@@ -44,7 +45,6 @@
 
  html[data-premium][data-altenar-glow] [data-name='section-partners']{padding:80px 24px!important}
  html[data-premium][data-altenar-glow] .premium-solutions .solutions-inner{padding:80px 24px!important}
- html[data-premium][data-altenar-glow] .premium-solutions .nav-name{font-size:16px!important;letter-spacing:-.32px!important}
  html[data-premium][data-altenar-glow] .premium-solutions .solution-art{max-width:400px}
  html[data-premium][data-altenar-glow] .premium-solutions .solution-panel h2{font-size:24px!important}
  html[data-premium][data-altenar-glow] [data-name='markets/map']{height:320px!important}
