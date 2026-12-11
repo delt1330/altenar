@@ -1,5 +1,5 @@
 import {gsap} from 'gsap';
-import {linkLayerList, overLayerList, type SolutionLayer} from './solution-layers';
+import {keepBelowTabs} from './solution-tooltip';
 
 // The seven layers contract symmetrically around Promotions & Bonuses.
 // Timeline progress follows section entry; no timer or automatic playback.
@@ -53,8 +53,6 @@ const layers = [
   ['back-office-v2', 'Back Office', 'Operator tools for configuring content, themes, trading, risk and promotions.', 263],
   ['operations-v2', '24/7 Operations', 'Round-the-clock feed monitoring, settlement and bet operations.', 290],
 ] as const;
-// The same titles and descriptions as the hover hints: the list in the right column of Solutions.
-export const turnkeyLayers: SolutionLayer[] = layers.map(([, title, description]) => ({title, description}));
 
 // Layers with a looping clip on hover: the clip frames the tray exactly like
 // the still, so it plays over it. Safari takes HEVC with alpha (.mov), the
@@ -95,12 +93,6 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
   layout();
   const masks: (ImageData | undefined)[] = [];
   let state: 'idle' | 'assembling' | 'ready' = 'idle', active = -1, disposed = false;
-  // The list in the right column (solution-layers.ts): its open item follows the highlighted layer, and
-  // pointing at an item opens the stack and highlights its layer, as pointing at the layer does.
-  const list = linkLayerList(container.querySelector<HTMLElement>('.solution-layer-list[data-panel="0"]'), index => {
-    list.mark(index); if (state === 'ready') {setExpanded(true); setActive(index);}
-  }, () => leave());
-  list.mark(0);
   let assembly: gsap.core.Timeline | undefined, frame = 0, loaded = false;
   let restoreAnimation: gsap.core.Tween | undefined;
   let initialPositionApplied = false;
@@ -132,7 +124,6 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
     tooltip.classList.toggle('is-visible', index >= 0);
     playClip(index);
     if (index < 0) return;
-    list.mark(index);
     tooltip.querySelector('strong')!.textContent = layers[index][1];
     const description = tooltip.querySelector<HTMLElement>('span')!;
     description.textContent = layers[index][2];
@@ -150,7 +141,7 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
     }
     const anchor = layerRect.top - rect.top + layerRect.height * firstRow / 256 - 20;
     tooltip.style.left = `${x}px`;
-    tooltip.style.top = `${anchor}px`;
+    tooltip.style.top = `${keepBelowTabs(tooltip, canvas, anchor)}px`;
   };
   const finish = () => {
     restoreAnimation?.kill(); restoreAnimation = undefined;
@@ -221,7 +212,7 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
   window.addEventListener('scroll', schedule, {passive: true});
   window.addEventListener('resize', resize);
   const move = (event: PointerEvent) => {
-    if (state !== 'ready' || !root.classList.contains('is-active') || overLayerList(event)) return;
+    if (state !== 'ready' || !root.classList.contains('is-active')) return;
     const rect = canvas.getBoundingClientRect();
     const expanded = root.classList.contains('is-expanded');
     // A generous envelope keeps the layers open while the pointer crosses gaps.
@@ -242,10 +233,10 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
     if (hit >= 0) setExpanded(true);
     setActive(hit);
   };
-  function leave() {
+  const leave = () => {
     setExpanded(false);
     setActive(-1);
-  }
+  };
   const focus = (event: FocusEvent) => {
     const button = (event.target as HTMLElement).closest<HTMLElement>('[data-layer]');
     if (button?.tagName === 'BUTTON') {setExpanded(true); setActive(Number(button.dataset.layer));}
@@ -261,7 +252,7 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
     if (sectionStyle === null) container.removeAttribute('style'); else container.setAttribute('style', sectionStyle);
     if (stageStyle === null) stage.removeAttribute('style'); else stage.setAttribute('style', stageStyle);
     playClip(-1); rewinds.forEach(id => window.clearTimeout(id));
-    disposed = true; list.dispose(); cancelAnimationFrame(frame); restoreAnimation?.kill(); assembly?.kill(); gsap.killTweensOf(buttons); selection.disconnect();
+    disposed = true; cancelAnimationFrame(frame); restoreAnimation?.kill(); assembly?.kill(); gsap.killTweensOf(buttons); selection.disconnect();
     window.removeEventListener('scroll', schedule); window.removeEventListener('resize', resize);
     window.removeEventListener('pointermove', move); document.removeEventListener('pointerleave', leave);
     root.removeEventListener('focusin', focus); root.removeEventListener('focusout', blur); query.removeEventListener('change', reduced);

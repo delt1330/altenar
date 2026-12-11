@@ -10,7 +10,7 @@
  html[data-premium][data-altenar-glow] .partner-details{grid-column:1!important;grid-row:3!important;height:auto!important;min-height:180px}
 
  /* Solutions: not pinned (turnkey-stack.ts assembles faster); tabs in one row
-    of three, then the art, the copy and the components list. */
+    of three, then the art and the copy. */
  html[data-premium][data-altenar-glow] .premium-solutions[data-name='section-solutions'],
  html[data-premium][data-altenar-glow] .premium-solutions .solutions-sticky{height:auto!important}
  html[data-premium][data-altenar-glow] .premium-solutions .solutions-inner{padding:100px 40px!important;gap:40px!important}
@@ -19,8 +19,8 @@
  html[data-premium][data-altenar-glow] .premium-solutions .solution-nav-button{padding:12px 4px!important}
  html[data-premium][data-altenar-glow] .premium-solutions .nav-name{white-space:normal!important;text-wrap:balance}
 
- /* One column: the art, the copy, then the components list. */
- html[data-premium][data-altenar-glow] .premium-solutions :is(.solution-art,.solution-copy,.solution-layers){grid-column:1!important;grid-row:auto!important;padding-top:0!important}
+ /* One column: the art, then the copy. */
+ html[data-premium][data-altenar-glow] .premium-solutions :is(.solution-art,.solution-copy){grid-column:1!important;grid-row:auto!important;padding-top:0!important}
  html[data-premium][data-altenar-glow] .premium-solutions .solution-art{height:auto!important;margin-top:0!important;aspect-ratio:1/1;max-height:none!important;max-width:480px;margin-bottom:32px;justify-self:center}
 
  /* Markets: globe on top, then the country list (scrolls inside), then the selected country. */
