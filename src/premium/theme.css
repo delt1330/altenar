@@ -195,8 +195,12 @@ html[data-premium] .premium-solutions .solution-nav-button.is-active{opacity:1;b
 html[data-premium] .premium-solutions .solution-nav-button:focus-visible{outline:2px solid #019cfc;outline-offset:6px;border-radius:4px}
 html[data-premium] .premium-solutions .nav-name{display:block;font-family:Inter,sans-serif;font-size:14px;font-weight:500;line-height:1.4;letter-spacing:0;white-space:nowrap}
 html[data-premium] .premium-solutions .solution-art{grid-row:1;grid-column:2;position:relative;width:100%;height:calc(100% + clamp(20px,4vh,64px));max-height:none;min-height:0;aspect-ratio:auto;overflow:visible;justify-self:center}
-/* The stack can grow into the bottom padding of the pinned block. */
-html[data-premium] .premium-solutions :is(.turnkey-stack-canvas,.glow-retail-canvas){max-width:780px;width:min(100%,780px,100cqh)}
+/* Every product's trays are as wide as White Label's slabs: the column, up to 780px. The Turnkey layers are
+   1120/998 of their canvas (turnkey-stack.ts), the Retail trays the width of theirs (retail.ts). The stacks hang
+   from the top of the column. */
+html[data-premium] .premium-solutions :is(.turnkey-stack,.glow-retail,.glow-white-label){place-items:start center}
+html[data-premium] .premium-solutions .turnkey-stack-canvas{max-width:none;width:calc(min(100%,780px) * 998 / 1120)}
+html[data-premium] .premium-solutions .glow-retail-canvas{max-width:780px;width:min(100%,780px)}
 html[data-premium] .premium-solutions .white-label-stack{width:min(100%,780px)}
 html[data-premium] .premium-solutions .solution-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;opacity:0;transform:translateY(24px) scale(.967);transition:opacity .54s ease,transform .65s cubic-bezier(.22,1,.36,1);pointer-events:none}
 html[data-premium] .premium-solutions .solution-img.is-active{opacity:1;transform:translateY(0) scale(1)}

@@ -31,12 +31,13 @@ export function setupRetail(container:HTMLElement){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const masks:(ImageData|undefined)[]=Array(6), bottoms=Array(6).fill(.86), tops=Array(6).fill(.15);
  let selected=false,inView=false,started=false,timer=0,frame=0,active=-1,disposed=false;
- const sizes=[.82,.82,.82,1.122,.82,.82];
+ // Every tray is the canvas width, as the White Label slabs are the width of theirs.
+ const sizes=[1,1,1,1,1,1];
  // Where each layer's lower edge sits (share of the canvas width). The three
  // upper trays and the two lower ones each form a tight stack, like the
  // Turnkey Sportsbook slabs. The upper stack rests on the platform, leaving its
  // front edge with the cables open; the lower stack sits right under it.
- const targets=[.575,.643,.731,.945,.995,1.085];
+ const targets=[.70,.784,.891,1.0,1.09,1.2];
  const layout=()=>{const w=canvas.getBoundingClientRect().width;if(!w)return;
   imgs.forEach((img,i)=>{const size=w*sizes[i];const target=w*targets[i];img.style.width=`${size}px`;img.style.height=`${size}px`;img.style.left=`${(w-size)/2}px`;img.style.top=`${target-size*bottoms[i]}px`;img.style.setProperty('--retail-shift',String(i-2.5));});
  };
