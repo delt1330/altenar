@@ -21,7 +21,7 @@
 
  /* One column: the art, the copy, then the components list. */
  html[data-premium][data-altenar-glow] .premium-solutions :is(.solution-art,.solution-copy,.solution-layers){grid-column:1!important;grid-row:auto!important;padding-top:0!important}
- html[data-premium][data-altenar-glow] .premium-solutions .solution-art{height:auto!important;aspect-ratio:1/1;max-height:none!important;max-width:480px;margin-bottom:32px;justify-self:center}
+ html[data-premium][data-altenar-glow] .premium-solutions .solution-art{height:auto!important;margin-top:0!important;aspect-ratio:1/1;max-height:none!important;max-width:480px;margin-bottom:32px;justify-self:center}
 
  /* Markets: globe on top, then the country list (scrolls inside), then the selected country. */
  html[data-premium][data-altenar-glow] [data-name='markets__body'],

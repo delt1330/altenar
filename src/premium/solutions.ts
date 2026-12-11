@@ -29,9 +29,33 @@ export function replaceSolutions(){
   // Right column: the components of Turnkey and Retail (White Label has no hints, so its column stays empty).
   const layers=section.querySelector<HTMLElement>('.solution-layers')!;
   [turnkeyLayers,retailLayers].forEach((items,index)=>{const list=createLayerList(index,items);list.id=`solution-layers-${index}`;if(index)list.setAttribute('aria-hidden','true');layers.append(list);});
+  mountVersionSwitch(section);
   previous.replaceWith(section);
   // Move the existing benefits carousel, preserving its nodes and handlers.
   section.after($('section-benefits')!);
+}
+
+// Two layouts of the block for review, switched in its corner (?solutions=2 opens the second):
+//   1  Figma 9572:54553 — tabs, product name and See solution on the left, the components list on the right
+//   2  Figma 9572:27908 — narrower tabs, a descriptive headline on the left, a larger illustration with the
+//      hover hints instead of the list
+// Temporary: once one is chosen, keep its markup and styles and delete the other with the switch.
+const VERSIONS=['Layers list','Large art'];
+function mountVersionSwitch(section:HTMLElement){
+  const headings=Array.from(section.querySelectorAll<HTMLElement>('.solution-panel h2')).map(h=>({h,names:[h.textContent!,h.dataset.v2!]}));
+  const bar=document.createElement('div');bar.className='solutions-version-switch';bar.setAttribute('role','group');bar.setAttribute('aria-label','Solutions layout');
+  const label=document.createElement('span');
+  const buttons=VERSIONS.map((name,i)=>{const b=document.createElement('button');b.type='button';b.textContent=String(i+1);b.title=name;b.setAttribute('aria-label',name);b.addEventListener('click',()=>set(i+1,true));return b;});
+  bar.append(...buttons,label);section.querySelector('.solutions-sticky')!.append(bar);
+  function set(version:number,remember:boolean){
+    section.dataset.solutionsVersion=String(version);
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===version)));label.textContent=VERSIONS[version-1];
+    headings.forEach(({h,names})=>{h.textContent=names[version-1];});
+    if(remember){const url=new URL(location.href);if(version===1)url.searchParams.delete('solutions');else url.searchParams.set('solutions',String(version));history.replaceState(history.state,'',url);}
+    // The illustrations size themselves on resize (turnkey-stack.ts, retail.ts).
+    requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+  }
+  set(new URLSearchParams(location.search).get('solutions')==='2'?2:1,false);
 }
 
 // Product selection is click-only. Page scrolling never changes the active
