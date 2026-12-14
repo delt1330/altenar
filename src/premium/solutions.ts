@@ -56,5 +56,15 @@ export function setupSolutions(){
   const gradient=container.querySelector<HTMLElement>('.premium-gradient')!;
   const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;gradient.dataset.gradientFilled='true';gradient.dispatchEvent(new Event('premium:gradient-state',{bubbles:true}));observer.disconnect();},{threshold:.12});observer.observe(stage);
   activate(0);
-  return()=>{disposeWhiteLabel();disposeRetail();disposeStack();observer.disconnect();clicks.forEach(fn=>fn());};
+  // The stacks are wider than the pinned screen is tall, so their lower tiers hang below it. Once the block
+  // unpins, the next section (its own top padding included) starts STACK_GAP below the lowest stack.
+  const artColumn=container.querySelector<HTMLElement>('.solution-art')!,STACK_DEPTH=1.12,STACK_GAP=120;
+  const fitBottom=()=>{
+    const next=container.nextElementSibling as HTMLElement|null,stageBox=stage.getBoundingClientRect(),art=artColumn.getBoundingClientRect();
+    const overhang=art.top-stageBox.top+Math.min(art.width,780)*STACK_DEPTH-stageBox.height;
+    const space=Math.ceil(overhang+STACK_GAP-(next?parseFloat(getComputedStyle(next).paddingTop)||0:0));
+    container.style.marginBottom=space>0?`${space}px`:'';
+  };
+  const resize=new ResizeObserver(fitBottom);resize.observe(stage);resize.observe(artColumn);fitBottom();
+  return()=>{disposeWhiteLabel();disposeRetail();disposeStack();observer.disconnect();resize.disconnect();container.style.marginBottom='';clicks.forEach(fn=>fn());};
 }
