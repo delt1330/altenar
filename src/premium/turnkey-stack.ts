@@ -1,5 +1,5 @@
 import {gsap} from 'gsap';
-import {keepBelowTabs} from './solution-tooltip';
+import {keepBelowHeading} from './solution-tooltip';
 
 // The seven layers contract symmetrically around Promotions & Bonuses.
 // Timeline progress follows section entry; no timer or automatic playback.
@@ -141,7 +141,7 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
     }
     const anchor = layerRect.top - rect.top + layerRect.height * firstRow / 256 - 20;
     tooltip.style.left = `${x}px`;
-    tooltip.style.top = `${keepBelowTabs(tooltip, canvas, anchor)}px`;
+    tooltip.style.top = `${keepBelowHeading(tooltip, canvas, anchor)}px`;
   };
   const finish = () => {
     restoreAnimation?.kill(); restoreAnimation = undefined;

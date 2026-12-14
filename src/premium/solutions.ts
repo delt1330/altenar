@@ -15,15 +15,20 @@ export function replaceSolutions(){
   section.querySelectorAll<HTMLImageElement>('.solution-img').forEach(img=>{img.src='/premium-media/solutions/'+img.getAttribute('src')!.split('/').at(-1);img.removeAttribute('fetchpriority');img.decoding='async';});
   section.querySelector('.solution-img[data-panel="0"]')!.replaceWith(createTurnkeyStack());section.querySelector('.solution-img[data-panel="1"]')!.replaceWith(createRetail());section.querySelector('.solution-img[data-panel="2"]')!.replaceWith(createWhiteLabel());
   section.querySelectorAll<HTMLElement>('.solution-panel').forEach((panel,index)=>{
-    const h2=panel.querySelector('h2')!,description=panel.querySelector('p')!,copy=document.createElement('div');copy.className='solution-panel-copy';copy.append(h2,description);panel.prepend(copy);
+    // Accordion item (Figma 9572:27908): the product name is the toggle; the description and See solution
+    // open under it. The art on the right follows the open item.
+    const h2=panel.querySelector('h2')!,description=panel.querySelector('p')!,toggle=document.createElement('button');
+    toggle.type='button';toggle.className='solution-panel-toggle';toggle.dataset.target=String(index);toggle.textContent=h2.textContent;h2.replaceChildren(toggle);
+    const body=document.createElement('div'),copy=document.createElement('div');body.className='solution-panel-body';body.id=`solution-panel-${index}-body`;copy.className='solution-panel-copy';
+    toggle.setAttribute('aria-controls',body.id);
     const placeholder=panel.querySelector('[data-placeholder-link]')!,cta=template.cloneNode(true) as HTMLElement;
     cta.querySelectorAll('[data-node-id],[id]').forEach(n=>{n.removeAttribute('data-node-id');n.removeAttribute('id');});cta.removeAttribute('data-node-id');
     // Only reuse the button internals. The old instance's root classes carried
     // position:absolute/top/left from the former illustration canvas.
     cta.className='premium-solution-cta premium-primary';cta.removeAttribute('style');
     cta.dataset.solutionLinkMissing='true';cta.dataset.premiumSplit='true';cta.setAttribute('aria-label',placeholder.getAttribute('aria-label')!);cta.setAttribute('aria-description','Solution destination has not been supplied.');cta.setAttribute('aria-disabled','true');cta.setAttribute('role','link');cta.tabIndex=0;
-    $('button-split__label',cta)!.querySelector('p')!.textContent='SEE SOLUTION';placeholder.replaceWith(cta);panel.id=`solution-panel-${index}`;
-    const nav=section.querySelector<HTMLElement>(`[data-target="${index}"]`)!;nav.setAttribute('aria-controls',panel.id);
+    $('button-split__label',cta)!.querySelector('p')!.textContent='SEE SOLUTION';placeholder.remove();copy.append(description,cta);body.append(copy);h2.after(body);panel.id=`solution-panel-${index}`;
+    panel.removeAttribute('inert');panel.removeAttribute('aria-hidden');
   });
   previous.replaceWith(section);
   // Move the existing benefits carousel, preserving its nodes and handlers.
@@ -37,12 +42,12 @@ export function setupSolutions(){
   const disposeStack=setupTurnkeyStack(container,stage),disposeRetail=setupRetail(container),disposeWhiteLabel=setupWhiteLabel(container);
   // Illustrations are lazy so they skip the first screen; fetch them right after it (when-near.ts).
   eagerAfterFirstScreen(container.querySelectorAll<HTMLImageElement>('img[loading="lazy"]'));
-  const nav=Array.from(container.querySelectorAll<HTMLElement>('.solution-nav-button')),art=Array.from(container.querySelectorAll<HTMLElement>('.solution-img')),panels=Array.from(container.querySelectorAll<HTMLElement>('.solution-panel'));
+  const nav=Array.from(container.querySelectorAll<HTMLElement>('.solution-panel-toggle')),art=Array.from(container.querySelectorAll<HTMLElement>('.solution-img')),panels=Array.from(container.querySelectorAll<HTMLElement>('.solution-panel'));
   let active=-1;
   function activate(index:number){
     index=Math.max(0,Math.min(2,index));if(index===active)return;active=index;container.dataset.solution=String(index+1);
-    nav.forEach((item,i)=>{item.classList.toggle('is-active',i===index);if(i===index)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');});
-    art.forEach((item,i)=>{item.classList.toggle('is-active',i===index);item.toggleAttribute('inert',i!==index);item.setAttribute('aria-hidden',String(i!==index));});panels.forEach((panel,i)=>{const shown=i===index;panel.classList.toggle('is-active',shown);panel.toggleAttribute('inert',!shown);panel.setAttribute('aria-hidden',String(!shown));});
+    nav.forEach((item,i)=>item.setAttribute('aria-expanded',String(i===index)));
+    art.forEach((item,i)=>{item.classList.toggle('is-active',i===index);item.toggleAttribute('inert',i!==index);item.setAttribute('aria-hidden',String(i!==index));});panels.forEach((panel,i)=>{const shown=i===index,body=panel.querySelector<HTMLElement>('.solution-panel-body')!;panel.classList.toggle('is-active',shown);body.toggleAttribute('inert',!shown);body.setAttribute('aria-hidden',String(!shown));});
   }
   const clicks=nav.map((button,index)=>{
     const choose=()=>activate(index);

@@ -1,4 +1,4 @@
-import {keepBelowTabs} from '../solution-tooltip';
+import {keepBelowHeading} from '../solution-tooltip';
 const media='/glow-media/retail/';
 export function createRetail(){
  const root=document.createElement('div');root.className='solution-img glow-retail';root.dataset.panel='1';root.setAttribute('aria-label','Altenar Platform connected to retail software, payments and content management');
@@ -44,7 +44,7 @@ export function setupRetail(container:HTMLElement){
  Promise.all(imgs.map(async(img,i)=>{try{await img.decode();const c=document.createElement('canvas');c.width=128;c.height=128;const ctx=c.getContext('2d',{willReadFrequently:true})!;ctx.drawImage(img,0,0,128,128);const data=ctx.getImageData(0,0,128,128);masks[i]=data;let min=128,max=0;for(let j=3;j<data.data.length;j+=4)if(data.data[j]>80){const y=Math.floor((j-3)/512);min=Math.min(min,y);max=Math.max(max,y);}tops[i]=min/128;bottoms[i]=(max+1)/128;}catch{} })).then(()=>{if(!disposed)layout();});
  const hide=()=>{active=-1;root.classList.remove('has-active-layer');imgs.forEach(img=>img.classList.remove('is-highlighted'));tooltip.classList.remove('is-visible');};
  const show=(index:number)=>{if(root.dataset.retailState!=='ready'||!root.classList.contains('is-active'))return;if(index!==active){active=index;root.classList.add('has-active-layer');imgs.forEach((img,i)=>img.classList.toggle('is-highlighted',i===index));tooltip.querySelector('strong')!.textContent=buttons[index].dataset.tipTitle!;tooltip.querySelector('span')!.textContent=buttons[index].dataset.tipDescription!;tooltip.classList.add('is-visible');}
-  const c=canvas.getBoundingClientRect(),r=imgs[index].getBoundingClientRect();tooltip.style.left=`${Math.max(142-c.left,Math.min(r.left+r.width/2-c.left,innerWidth-c.left-142))}px`;tooltip.style.top=`${keepBelowTabs(tooltip,canvas,r.top-c.top+r.height*tops[index]-20)}px`;
+  const c=canvas.getBoundingClientRect(),r=imgs[index].getBoundingClientRect();tooltip.style.left=`${Math.max(142-c.left,Math.min(r.left+r.width/2-c.left,innerWidth-c.left-142))}px`;tooltip.style.top=`${keepBelowHeading(tooltip,canvas,r.top-c.top+r.height*tops[index]-20)}px`;
  };
  const collapse=()=>{root.classList.remove('is-expanded');hide();};
  const move=(event:PointerEvent)=>{if(root.dataset.retailState!=='ready'||!root.classList.contains('is-active'))return;
