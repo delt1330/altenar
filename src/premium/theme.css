@@ -186,7 +186,7 @@ html[data-premium] .premium-solutions .solutions-inner{width:100%;height:100%;mi
 html[data-premium] .premium-solutions .section-heading{flex:none;display:flex;flex-direction:column;align-items:center;gap:clamp(20px,3vh,32px);text-align:center;margin:0}
 html[data-premium] .premium-solutions .eyebrow{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:16px;line-height:1.2;letter-spacing:0;color:rgba(20,26,34,.6)}
 html[data-premium] .premium-solutions .section-heading h2{font-family:Inter,sans-serif;font-size:64px;line-height:1.1;letter-spacing:-1.92px;font-weight:400;white-space:normal;margin:0;color:#141a22;text-wrap:balance}
-html[data-premium] .premium-solutions .solutions-content{display:grid;grid-template-columns:min(384px,32%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);column-gap:clamp(24px,2.5vw,40px);align-items:start;flex:1;min-height:0;max-height:800px;width:min(100%,1200px);align-self:center;margin-top:clamp(0px,3.5vh,40px)}
+html[data-premium] .premium-solutions .solutions-content{display:grid;grid-template-columns:min(320px,30%) minmax(0,780px);grid-template-rows:minmax(0,1fr);column-gap:16px;justify-content:center;align-items:start;flex:1;min-height:0;max-height:800px;width:min(100%,1116px);align-self:center;margin-top:clamp(0px,3.5vh,40px)}
 /* Solutions (Figma 9572:27908): 660px underline tabs on a hairline, then the copy beside a large illustration. */
 html[data-premium] .premium-solutions .solution-nav{position:relative;z-index:5;flex:none;display:flex;justify-content:center;gap:44px;width:min(100% - var(--page-gutter) * 2,660px);align-self:center;border-bottom:1px solid rgba(255,255,255,.18)}
 html[data-premium] .premium-solutions .solution-nav-button{border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;text-align:center;padding:16px 20px;font:inherit;color:#fff;opacity:.4;cursor:pointer;transition:opacity .28s ease,border-color .28s ease}
@@ -204,7 +204,7 @@ html[data-premium] .premium-solutions .glow-retail-canvas{max-width:780px;width:
 html[data-premium] .premium-solutions .white-label-stack{width:min(100%,780px)}
 html[data-premium] .premium-solutions .solution-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;opacity:0;transform:translateY(24px) scale(.967);transition:opacity .54s ease,transform .65s cubic-bezier(.22,1,.36,1);pointer-events:none}
 html[data-premium] .premium-solutions .solution-img.is-active{opacity:1;transform:translateY(0) scale(1)}
-/* Left column: headline, description and See solution, 384px at most (Figma 9572:29925). */
+/* Left column: headline, description and See solution, 320px, with the art centred as one group (Figma 9572:29925). */
 html[data-premium] .premium-solutions .solution-copy{grid-row:1;grid-column:1;position:relative;display:grid;width:100%;height:auto;min-width:0;align-self:start;padding-top:clamp(24px,8vh,80px)}
 html[data-premium] .premium-solutions .solution-panel{position:relative;grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;align-self:start;gap:24px;opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none;transition:opacity .37s ease,transform .54s cubic-bezier(.22,1,.36,1),visibility 0s .54s}
 html[data-premium] .premium-solutions .solution-panel.is-active{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;transition-delay:0s}
