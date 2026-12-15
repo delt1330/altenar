@@ -72,6 +72,11 @@ if (!applyTurnkeyChanges()) {
 
 softenBorders();
 
+// Features Overview: switch between the accepted icons and the previous set. The bundle may re-render the panel, so keep watching.
+import {mountFeatureIconCompare} from './feature-icon-compare';
+mountFeatureIconCompare();
+new MutationObserver(()=>{mountFeatureIconCompare();}).observe(document.documentElement,{childList:true,subtree:true});
+
 // Section glows need the bundle's sections and #glow-background, both mounted asynchronously.
 if (!mountSectionGlows()) {
   const glowObserver = new MutationObserver(() => {if (mountSectionGlows()) glowObserver.disconnect();});

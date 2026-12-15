@@ -40,3 +40,35 @@ html[data-turnkey-product] .tp-main .tp-proof svg.tp-soft-icon[data-icon-name$='
    the active underline sits on the divider. */
 html[data-turnkey-product] .tp-main .tp-feature-shell .tp-feature-tabs{width:100%!important;margin-left:0!important;margin-right:0!important;justify-content:center}
 html[data-turnkey-product] .tp-main .tp-feature-shell .tp-feature-tabs>button{margin-bottom:-1px}
+/* Accepted icons from the icon review (lab/features, decisions.json) — public/shared/feature-icons/accepted/.
+   Solar Bold (CC BY 4.0), Phosphor Fill (MIT), IconPark Solid (Apache 2.0), Streamline Plump/Flex Solid (CC BY 4.0), MingCute Fill (Apache 2.0)
+   and glyphs composed from them. Shown by default; the compare switch (feature-icon-compare.ts) sets data-feature-icons="old" to bring
+   the previous set back. Micro markets has no accepted icon yet and keeps the previous one. */
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='acceptance-feature']{--feature-icon:url('/shared/feature-icons/accepted/acceptance.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='boredraw-feature']{--feature-icon:url('/shared/feature-icons/accepted/boredraw.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='builder-feature']{--feature-icon:url('/shared/feature-icons/accepted/builder.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='cashout-feature']{--feature-icon:url('/shared/feature-icons/accepted/cashout.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='casino-feature']{--feature-icon:url('/shared/feature-icons/accepted/casino.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='early-feature']{--feature-icon:url('/shared/feature-icons/accepted/early.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='freeplay-feature']{--feature-icon:url('/shared/feature-icons/accepted/freeplay.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='growth-feature']{--feature-icon:url('/shared/feature-icons/accepted/growth.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='management-feature']{--feature-icon:url('/shared/feature-icons/accepted/management.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='multiple-feature']{--feature-icon:url('/shared/feature-icons/accepted/multiple.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='newmarket-feature']{--feature-icon:url('/shared/feature-icons/accepted/newmarket.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='odds-feature']{--feature-icon:url('/shared/feature-icons/accepted/odds.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='profiling-feature']{--feature-icon:url('/shared/feature-icons/accepted/profiling.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='rewards-feature']{--feature-icon:url('/shared/feature-icons/accepted/rewards.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='riskfree-feature']{--feature-icon:url('/shared/feature-icons/accepted/riskfree.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='specials-feature']{--feature-icon:url('/shared/feature-icons/accepted/specials.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='streaming-feature']{--feature-icon:url('/shared/feature-icons/accepted/streaming.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='tags-feature']{--feature-icon:url('/shared/feature-icons/accepted/tags.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='tournament-feature']{--feature-icon:url('/shared/feature-icons/accepted/tournament.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='tracker-feature']{--feature-icon:url('/shared/feature-icons/accepted/tracker.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='trading-feature']{--feature-icon:url('/shared/feature-icons/accepted/trading.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='virtual-feature']{--feature-icon:url('/shared/feature-icons/accepted/virtual.svg')}
+html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='winnings-feature']{--feature-icon:url('/shared/feature-icons/accepted/winnings.svg')}
+/* Compare switch: a small pill in the corner of the Features Overview panel. */
+.feature-icon-compare{position:absolute;top:16px;right:16px;z-index:2;display:flex;gap:2px;padding:2px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font:500 11px/1 inherit;letter-spacing:.02em}
+.feature-icon-compare button{appearance:none;border:0;border-radius:999px;padding:6px 10px;background:none;color:rgba(255,255,255,.55);font:inherit;cursor:pointer;transition:background .2s,color .2s}
+.feature-icon-compare button[aria-pressed='true']{background:rgba(255,255,255,.14);color:#fff}
+.feature-icon-compare button:focus-visible{outline:2px solid #0bdaff;outline-offset:1px}
