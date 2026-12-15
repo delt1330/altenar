@@ -1,4 +1,5 @@
-/** Progressive content entrances: opacity + a short, eased lift; no layout movement. */
+/** Progressive content entrances in Home's manner (walrus.xyz): opacity + a 30px lift over 1s (power2.out), .2s apart;
+ headings come out of a 20px blur over 1.2s; a group starts when it has risen a fifth of the screen. No layout movement. */
 export function setupContentEntrance(main) {
  if(main.dataset.contentEntrance) return ()=>{};
  main.dataset.contentEntrance='ready';
@@ -11,11 +12,12 @@ export function setupContentEntrance(main) {
  style.textContent=`.tp-main [data-entrance-state='waiting'],.premium-foreground>[data-entrance-state='waiting']{opacity:0}
  @media(prefers-reduced-motion:reduce){[data-entrance-state='waiting']{opacity:1!important}}`;
  document.head.append(style);
- const easing='cubic-bezier(.22,1,.36,1)';
- function motion(el,{delay=0,lift=30,duration=850,media=false}={}) {
+ const easing='cubic-bezier(.215,.61,.355,1)';
+ function motion(el,{delay=0,lift=30,duration=1000,media=false,soft=true}={}) {
   if(stopped||reduced.matches||!el.animate){el.dataset.entranceState='shown';return;}
   el.dataset.entranceState='entering';
-  const frames=media?[{opacity:0,translate:'0px 16px',scale:'.985'},{opacity:1,translate:'0px 0px',scale:'1'}]:lift?[{opacity:0,translate:`0px ${lift}px`},{opacity:1,translate:'0px 0px'}]:[{opacity:0},{opacity:1}];
+  const heading=soft&&!media&&el.matches('h1,h2');if(heading)duration=1200;else if(soft&&!media)delay+=300;
+  const frames=heading?[{opacity:0,filter:'blur(20px)',translate:'0px 20px'},{opacity:1,filter:'blur(0px)',translate:'0px 0px'}]:media?[{opacity:0,translate:'0px 16px',scale:'.985'},{opacity:1,translate:'0px 0px',scale:'1'}]:lift?[{opacity:0,translate:`0px ${lift}px`},{opacity:1,translate:'0px 0px'}]:[{opacity:0},{opacity:1}];
   const animation=el.animate(frames,{duration,delay,easing,fill:'both'});animations.add(animation);
   animation.finished.then(()=>{el.dataset.entranceState='shown';animation.cancel();animations.delete(animation);},()=>animations.delete(animation));
   return animation;
@@ -32,19 +34,21 @@ export function setupContentEntrance(main) {
   if(group.done)return;group.done=true;observer.unobserve(group.container);group.container.dataset.entranceGroup='shown';
   group.items.forEach((item,i)=>{
    if(instant||reduced.matches)item.el.dataset.entranceState='shown';
-   else motion(item.el,{delay:(group.delay||0)+i*(group.stagger??100),duration:group.duration||850,lift:item.lift??group.lift??30});
+   else motion(item.el,{delay:(group.delay||0)+Math.min(i,6)*(group.stagger??200),duration:1000,lift:item.lift===0?0:30});
   });
   if(!instant&&!reduced.matches)group.images?.forEach((img,i)=>imageEntrance(img,120+i*60));
  }
  const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{if(entry.isIntersecting){const group=groups.get(entry.target);if(group)show(group);}});
- },{rootMargin:'0px 0px -10% 0px',threshold:0});
+ },{rootMargin:'0px 0px -20% 0px',threshold:0});
  function register(container,items,options={}){
   if(!container)return;
   const rows=items.filter(Boolean).map(item=>item.el?item:{el:item}).filter(item=>{if(owned.has(item.el))return false;owned.add(item.el);return true;});
   const group={container,items:rows,...options,done:false};groups.set(container,group);
   if(reduced.matches||container.getBoundingClientRect().bottom<0){show(group,true);return;}
   container.dataset.entranceGroup='waiting';rows.forEach(item=>item.el.dataset.entranceState='waiting');observer.observe(container);
+  // On screen at load but below the start line (the strip under the hero): play at once instead of waiting for a scroll.
+  setTimeout(()=>{if(container.getBoundingClientRect().top<innerHeight)show(group);},600);
  }
  const hero=main.querySelector('.tp-hero'),heroCopy=hero.querySelector('.tp-hero-copy');
  const heroItems=[...heroCopy.children];
@@ -53,11 +57,11 @@ export function setupContentEntrance(main) {
   heroItems.forEach(el=>{el.dataset.entranceState='waiting';owned.add(el);});
   Promise.race([document.fonts?.ready||Promise.resolve(),new Promise(resolve=>setTimeout(resolve,800))]).then(()=>{
    if(stopped)return;
-   heroItems.forEach((el,i)=>motion(el,{delay:i*110,duration:900,lift:30}));
+   heroItems.forEach((el,i)=>motion(el,{delay:i*200,lift:30}));
    if(scrollY<innerHeight*.6)main.querySelectorAll('.tp-travel-layer>img').forEach((img,i)=>imageEntrance(img,200+i*55));
   });
  }
- main.querySelectorAll('.tp-section-head').forEach(head=>register(head,[...head.children],{stagger:110}));
+ main.querySelectorAll('.tp-section-head').forEach(head=>register(head,[...head.children],{stagger:200}));
  const proof=main.querySelector('.tp-proof');register(proof,[{el:proof,lift:0}],{duration:1000,images:[]});
  main.querySelectorAll('.tp-intro-components,.tp-local-reference-card,.tp-component-row,.tp-pair-card').forEach(card=>{
   const copy=card.querySelector('.tp-component-copy,.tp-pair-copy');
@@ -66,15 +70,15 @@ export function setupContentEntrance(main) {
   card.querySelectorAll('[data-layer-destination]').forEach(slot=>{
    const img=main.querySelector(`[data-story-layer='${slot.dataset.layerDestination}']>img`);if(img)images.push(img);
   });
-  register(card,[{el:card,lift:0},...content.map(el=>({el,lift:22}))],{stagger:85,duration:950,images});
+  register(card,[{el:card,lift:0},...content.map(el=>({el,lift:22}))],{stagger:200,images});
  });
  const features=main.querySelector('.tp-features'),shell=features.querySelector('.tp-feature-shell'),tabs=features.querySelector('.tp-feature-tabs');
  const featureItems=()=>[...features.querySelectorAll('.tp-feature-panel:not([hidden]) .tp-feature-tile')];
- register(features,[{el:shell,lift:0},...features.querySelectorAll('.tp-feature-header .tp-eyebrow,.tp-feature-header h2'),{el:tabs,lift:18},...featureItems().map(el=>({el,lift:22}))],{stagger:85,duration:850});
+ register(features,[{el:shell,lift:0},...features.querySelectorAll('.tp-feature-header .tp-eyebrow,.tp-feature-header h2'),{el:tabs,lift:18},...featureItems().map(el=>({el,lift:22}))],{stagger:200});
  let selected=features.querySelector('[aria-selected=true]')?.id;
  function tabChange(){queueMicrotask(()=>{
   const current=features.querySelector('[aria-selected=true]')?.id;if(current===selected)return;selected=current;
-  featureItems().forEach((el,i)=>motion(el,{delay:i*65,duration:600,lift:18}));
+  featureItems().forEach((el,i)=>motion(el,{delay:i*65,duration:600,lift:18,soft:false}));
  });}
  tabs.addEventListener('click',tabChange);tabs.addEventListener('keydown',tabChange);
  const faq=document.querySelector('[data-name="section-faq"]'),contact=document.querySelector('.premium-contact');

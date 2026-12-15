@@ -14,6 +14,8 @@ import {setupCases,node} from '../sections';
 import {Hero,Tools,Platform,Cards,Faq} from '../product/blocks';
 import {prepareNavbar,mountPageGlow,mountHeroBackdrop,mountHeroLayers,mountScrollSteps,mountRisingCards,mountEntrances,mountBlockReveal,fitPhoneStage} from '../product/kit';
 import {softenBorders} from '../shared/border-opacity';
+import {setupSmoothScroll} from '../premium/smooth-scroll';
+import {revealGroups,FOOTER_GROUP} from '../premium/block-reveal';
 import {mountFooter} from '../shared/footer';
 import {mountSplitButtons,prepareSplitButtons} from '../shared/split-button';
 import {mountNavigation} from '../shared/navigation';
@@ -49,6 +51,8 @@ function Page(){
     root.querySelector('.pp-after-faq')!.nextElementSibling!.id=CONTACT.slice(1);
     prepareNavbar(nav);
     mountFooter(footer);
+    // Home's smooth wheel scroll; started before the page glow, which follows it.
+    setupSmoothScroll();
     const background=mountPageGlow();
     mountHeroBackdrop(hero,background);
     mountSectionGlows({needShell:false});
@@ -82,6 +86,8 @@ function Page(){
     main.querySelectorAll<HTMLElement>('.rd-tools[data-art-fit="phone"]').forEach(fitPhoneStage);
     main.querySelectorAll<HTMLElement>('.tp-local .tp-disclosure-list').forEach(mountRisingCards);
     // The hero enters line by line; every block after it glides in whole as it scrolls into view.
+    // The footer enters part by part as on Home.
+    revealGroups([FOOTER_GROUP]);
     mountEntrances(hero);
     mountHeroLayers(hero);
     mountBlockReveal([...main.children,...main.parentElement!.children].filter((el):el is HTMLElement=>el instanceof HTMLElement&&el!==main&&el!==hero&&el.offsetHeight>0));

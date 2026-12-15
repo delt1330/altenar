@@ -1,0 +1,19 @@
+/* Backdrop from Figma 9786:64332 (ecosystem-glow.tsx). The design frame is 1440×782; the layer keeps that height at
+   most and fades out at its top and bottom so no edge shows against the neighbouring sections. `lighten` keeps only
+   the light of the opaque shader over the page colour. */
+.ecosystem-glow{position:absolute;top:0;left:0;width:100%;height:min(100%,max(782px,100vh));z-index:0;overflow:hidden;pointer-events:none;mix-blend-mode:lighten;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 70%,transparent 100%)}
+.ecosystem-glow__shader{position:absolute;inset:0}
+.ecosystem-glow__canvas{display:block;width:100%;height:100%}
+/* ecosystem__exploded-view: 496×542, centred; its parts keep their Figma offsets. */
+.ecosystem-glow__view{position:absolute;top:50%;left:50%;width:496px;height:542px;translate:-50% -50%}
+.ecosystem-glow__view>*{position:absolute;display:block}
+.ecosystem-glow__light{mix-blend-mode:screen}
+.ecosystem-glow__light:nth-child(1){left:-260px;top:-190px;width:1040px;height:940px;background:radial-gradient(closest-side,rgba(1,141,255,.21) 0,rgba(1,141,255,.0966) 42%,rgba(1,141,255,0) 100%)}
+.ecosystem-glow__light:nth-child(2){left:-73px;top:49px;width:646px;height:534px;background:radial-gradient(closest-side,rgba(11,218,255,.15) 0,rgba(11,218,255,.069) 42%,rgba(11,218,255,0) 100%)}
+.ecosystem-glow__matrix{left:-100px;top:-38.7px;width:703.1px;height:609.4px;max-width:none}
+.ecosystem-glow__signal{width:5px;height:5px;border-radius:50%;background:#08b4ff}
+.ecosystem-glow__signal:nth-child(4){left:34.5px;top:298.5px}
+.ecosystem-glow__signal:nth-child(5){left:454.5px;top:300.5px}
+.ecosystem-glow__signal:nth-child(6){left:244.5px;top:417.5px}
+/* Hosts: the content stays above the layer. The pinned ALL YOU NEED stage has unpositioned children. */
+.rd-sticky[data-ecosystem-glow]>:not(.ecosystem-glow){position:relative;z-index:1}

@@ -72,6 +72,22 @@ if (!applyTurnkeyChanges()) {
 
 softenBorders();
 
+// The bundle creates the page's dynamic gradient with its own colours; give it the shared set once it exists.
+import {GLOW_COLORS} from './glow-colors';
+{
+  type Glow={setColors(colors:string[]):unknown};
+  const page=window as unknown as {altenarPrototypeGlow?:Glow};
+  let painted:Glow|undefined;
+  const paint=()=>{const glow=page.altenarPrototypeGlow;if(glow&&glow!==painted){painted=glow;glow.setColors(GLOW_COLORS);}};
+  paint();new MutationObserver(paint).observe(document.documentElement,{childList:true,subtree:true});
+}
+
+// Figma 9786:64332: the glow backdrop under the hero text and under the ALL YOU NEED stage. The bundle mounts both later.
+import {mountEcosystemGlow} from './ecosystem-glow';
+const mountEcosystemGlows=()=>document.querySelectorAll<HTMLElement>('.tp-main .tp-hero,.rd-tools .rd-sticky').forEach(mountEcosystemGlow);
+mountEcosystemGlows();
+new MutationObserver(mountEcosystemGlows).observe(document.documentElement,{childList:true,subtree:true});
+
 // Features Overview: switch between the accepted icons and the previous set. The bundle may re-render the panel, so keep watching.
 import {mountFeatureIconCompare} from './feature-icon-compare';
 mountFeatureIconCompare();
@@ -134,6 +150,10 @@ import {SectionCases} from '../Design';
 import {setupCases} from '../sections';
 import {prepareSplitButtons} from './split-button';
 import './cases.css';
+import {setupSmoothScroll} from '../premium/smooth-scroll';
+import {revealGroups,FOOTER_GROUP} from '../premium/block-reveal';
+// Home's smooth wheel scroll.
+setupSmoothScroll();
 const mountCases = () => {
   const main = document.querySelector<HTMLElement>('.tp-main');
   if (!main?.nextElementSibling) return false;
@@ -153,6 +173,8 @@ const mountCases = () => {
   section.querySelectorAll('[data-name="cases__controls"],[data-name="pagination__dot"]').forEach(el => el.remove());
   prepareSplitButtons(section);
   document.fonts.ready.then(() => mountSplitButtons(section));
+  // Home's first entrance on scroll for the blocks the Turnkey entrance script does not cover: the case and the footer.
+  revealGroups([['[data-cases-layout]','[data-name="cases__header"],[data-name="cases__slide"]'],FOOTER_GROUP]);
   return true;
 };
 if (!mountCases()) {

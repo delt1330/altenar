@@ -19,16 +19,25 @@ function play(el:HTMLElement,type:'heading'|'body'|'label'|'control',delay:numbe
   if(seen.has(el))return;seen.add(el);el.style.visibility='';
   if(reduced())return;
   let tween:gsap.core.Tween;
-  if(type==='label'){tween=gsap.from(el,{clipPath:'inset(0 100% 0 0)',opacity:0,duration:.7,delay,ease:'power2.out',clearProps:'clipPath,opacity',onComplete:()=>pending.delete(tween)});}else if(type==='heading'&&(el.dataset.nodeId==='I4011:36550;3933:58747'||el.querySelector('.premium-gradient'))){
+  // Some of these elements carry CSS transitions (opacity, transform, filter).
+  // Left on, they chase every value the tween sets: the text shows for a moment
+  // before it hides and then lags behind. Off for the length of the entrance.
+  const eased=el.style.transition;el.style.transition='none';
+  const restore=()=>{el.style.transition=eased;};
+  // Entrances in the manner of walrus.xyz: long, soft, power2.out. Headings come
+  // out of a 20px blur letter by letter (1.2s each, .03s apart); everything
+  // else fades in while rising 30px over 1s, .3s after its turn.
+  const soft={opacity:0,filter:'blur(20px)',y:20,duration:1.2,ease:'power2.out'};
+  if(type==='heading'&&(el.dataset.nodeId==='I4011:36550;3933:58747'||el.querySelector('.premium-gradient'))){
     // This Figma heading paints its clipped gradient on the parent and its
     // type on direct child spans. Animate that single painted unit: splitting
     // its children separates the background/text layers and changes their CSS.
-    tween=gsap.from(el,{y:26,opacity:0,duration:.74,delay,ease:'power3.out',clearProps:'transform,opacity',onComplete:()=>{pending.delete(tween);el.querySelectorAll<HTMLElement>('.premium-gradient').forEach(g=>{g.dataset.gradientFilled='true';g.dispatchEvent(new Event('premium:gradient-state',{bubbles:true}));});}});
+    tween=gsap.from(el,{...soft,delay,clearProps:'transform,opacity,filter',onComplete:()=>{restore();pending.delete(tween);el.querySelectorAll<HTMLElement>('.premium-gradient').forEach(g=>{g.dataset.gradientFilled='true';g.dispatchEvent(new Event('premium:gradient-state',{bubbles:true}));});}});
   }else if(type==='heading'){
-    const split=SplitText.create(el,{type:'lines',mask:'lines',linesClass:'entrance-line'});splits.add(split);
-    tween=gsap.from(split.lines,{y:26,opacity:0,duration:.74,stagger:.045,delay,ease:'power3.out',onComplete:()=>{split.revert();splits.delete(split);pending.delete(tween);}});
+    const split=SplitText.create(el,{type:'words,chars',tag:'span'});splits.add(split);
+    tween=gsap.from(split.chars,{...soft,stagger:.03,delay,onComplete:()=>{restore();split.revert();splits.delete(split);pending.delete(tween);}});
   }else{
-    tween=gsap.from(el,{opacity:0,y:type==='label'?0:14,duration:type==='label'?.35:.52,delay,ease:type==='label'?'power1.out':'power2.out',clearProps:'transform,opacity',onComplete:()=>pending.delete(tween)});
+    tween=gsap.from(el,{opacity:0,y:30,duration:1,delay:delay+.3,ease:'power2.out',clearProps:'transform,opacity',onComplete:()=>{restore();pending.delete(tween);}});
   }
   pending.add(tween);el.dataset.textEntrance=type;
 }
@@ -41,9 +50,9 @@ export function revealText(scope:HTMLElement,delay=0){
     if(el.closest(exclude)||seen.has(el))return;
     const style=getComputedStyle(el),size=fontSize(el),label=style.textTransform==='uppercase'&&size<=20;
     if(label){el.classList.add('motion-eyebrow');el.parentElement?.classList.add('motion-label-container');}
-    play(el,label?'label':size>=28?'heading':'body',delay+(caseContent?.08:0)+Math.min(order++*.035,.14));
+    play(el,label?'label':size>=28?'heading':'body',delay+(caseContent?.08:0)+Math.min(order++*.2,.8));
   });
-  scope.querySelectorAll<HTMLElement>('.split-button,.choice-chip,[data-name="case__logo"]').forEach(el=>!el.closest(owned)&&play(el,'control',delay+(caseContent?(el.matches('.split-button')?.18:0):.08)));
+  scope.querySelectorAll<HTMLElement>('.split-button,.choice-chip,[data-name="case__logo"]').forEach(el=>!el.closest(owned)&&play(el,'control',delay+(caseContent?(el.matches('.split-button')?.4:0):.4)));
   if(scope.matches('.split-button,.choice-chip,[data-name="case__logo"]'))play(scope,'control',delay);
 }
 export function setupGlobalText(){
@@ -58,7 +67,8 @@ export function setupGlobalText(){
     scope.querySelectorAll<HTMLElement>('p,.split-button,.choice-chip,[data-name="case__logo"]').forEach(el=>{if(!el.closest(exclude)){el.style.visibility='hidden';prepared.push(el);}});
     const run=()=>revealText(scope);
     if(typeof IntersectionObserver!=='undefined'){
-      const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.12)){run();observer.disconnect();}},{threshold:.12});observer.observe(section);observers.push(observer);
+      // Starts when the block's top is a fifth of the screen up from the bottom edge, so the entrance is seen and not spent at the very edge.
+      const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){run();observer.disconnect();}},{rootMargin:'0px 0px -20% 0px'});observer.observe(section);observers.push(observer);
     }else run();
   });
   return ()=>{observers.forEach(o=>o.disconnect());pending.forEach(t=>t.kill());splits.forEach(s=>s.revert());prepared.forEach(el=>el.style.visibility='');pending.clear();splits.clear();};

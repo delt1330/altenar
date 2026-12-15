@@ -1,3 +1,4 @@
+import {GLOW_COLORS} from '../../shared/glow-colors';
 import {mountNavigation} from '../../shared/navigation';
 import {setupCenteredHero} from './hero';
 import {setupPartnershipCards} from './partnership';
@@ -67,20 +68,15 @@ export function setupGlow(){
   gradient.id='glow-faq-glass';gradient.setAttribute('x1','0%');gradient.setAttribute('y1','0%');gradient.setAttribute('x2','100%');gradient.setAttribute('y2','100%');
   [['0%','0.28'],['50%','0.07'],['100%','0.16']].forEach(([offset,opacity])=>{const stop=document.createElementNS(ns,'stop');stop.setAttribute('offset',offset);stop.setAttribute('stop-color','#fff');stop.setAttribute('stop-opacity',opacity);gradient.append(stop);});
   defs.append(gradient);glassSvg.append(defs);background.append(glassSvg);
-  // Sections omitted by the global entrance controller still get the same quiet reveal.
-  const labelObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-    if(entry.isIntersecting){const el=entry.target as HTMLElement;if(!motion.matches)el.animate([{opacity:0,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],{duration:700,easing:'cubic-bezier(.22,1,.36,1)'});labelObserver.unobserve(el);}
-  }),{threshold:.12});
-  document.querySelectorAll<HTMLElement>('[data-name="statement__plate"]>p:first-child,.premium-solutions .eyebrow,[data-name="contact__lead"]>p:first-child').forEach(el=>labelObserver.observe(el));
   const glow=new window.AltenarGlow(background,{
-    colors:['#018DFF','#1C5DE6','#0CD8FF'],background:'#03080E',
+    colors:GLOW_COLORS,background:'#03080E',
     scroll:true,smoothScroll:false,scrollEngine:window.lenis,motion:'auto',
   });
   window.altenarPrototypeGlow=glow;
   let disposed=false;
   document.fonts.ready.then(()=>{if(!disposed)glow.refreshSections();});
   return()=>{
-    disposeMenu();disposed=true;labelObserver.disconnect();newsSizer.disconnect();newsOutlines.forEach(el=>el.remove());disposeHero();
+    disposeMenu();disposed=true;newsSizer.disconnect();newsOutlines.forEach(el=>el.remove());disposeHero();
     glow.destroy();background.remove();
     if(window.altenarPrototypeGlow===glow)delete window.altenarPrototypeGlow;
     delete html.dataset.altenarGlow;

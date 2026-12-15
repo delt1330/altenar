@@ -2,6 +2,7 @@
 // Turnkey section classes (tp-*, rd-*). Layout and type come from the Turnkey
 // stylesheet and src/shared; this file only wires behaviour.
 import {risePanels} from '../shared/panel-rise';
+import {GLOW_COLORS} from '../shared/glow-colors';
 
 type Glow={destroy():void};
 declare global{interface Window{AltenarGlow:new(target:HTMLElement,options:Record<string,unknown>)=>Glow;altenarPrototypeGlow?:Glow;lenis?:unknown}}
@@ -27,7 +28,7 @@ export function mountPageGlow(){
   background.id='glow-background';background.setAttribute('aria-hidden','true');
   document.body.prepend(background);
   if(window.AltenarGlow)window.altenarPrototypeGlow=new window.AltenarGlow(background,{
-    colors:['#018DFF','#1C5DE6','#0CD8FF'],background:'#03080E',
+    colors:GLOW_COLORS,background:'#03080E',
     scroll:true,smoothScroll:false,scrollEngine:window.lenis,motion:'auto',
   });
   return background;
@@ -157,22 +158,23 @@ export function mountRisingCards(list:HTMLElement){
 }
 
 /**
- * Blocks after the hero glide in whole as they scroll into view (as gladia.io does): 40px up and from transparent,
- * .8s, ease-out, once. The block itself only moves; the fade goes to the parts inside that hold no glass, so the
+ * Blocks after the hero glide in whole the first time they scroll into view, in Home's manner (walrus.xyz): 30px up and
+ * from transparent, 1s, power2.out, once, when the block has risen a fifth of the screen; its headings come out of a 20px blur. The block itself only moves; the fade goes to the parts inside that hold no glass, so the
  * glass (backdrop-filter) keeps its blur while fading instead of snapping to it at the end.
  */
 export function mountBlockReveal(blocks:HTMLElement[]){
   if(reducedMotion()||!('animate' in document.body))return;
   const glassy=(el:Element)=>getComputedStyle(el).backdropFilter!=='none'||getComputedStyle(el,'::before').backdropFilter!=='none';
   const style=document.createElement('style');
-  style.textContent="[data-reveal='waiting']{translate:0 40px}[data-reveal='waiting'] [data-reveal-part],[data-reveal='waiting'][data-reveal-part],[data-reveal='waiting']::before,[data-reveal='waiting'][data-glass]::after{opacity:0}";
+  style.textContent="[data-reveal='waiting']{translate:0 30px}[data-reveal='waiting'] [data-reveal-part],[data-reveal='waiting'][data-reveal-part],[data-reveal='waiting']::before,[data-reveal='waiting'][data-glass]::after{opacity:0}";
   document.head.append(style);
-  const timing={duration:800,easing:'cubic-bezier(0,0,.2,1)',fill:'both' as FillMode};
+  const timing={duration:1000,delay:300,easing:'cubic-bezier(.215,.61,.355,1)',fill:'both' as FillMode};
   const faded=new Map<HTMLElement,Element[]>();
   const play=(block:HTMLElement)=>{
     const parts=faded.get(block)!;
     const animations=[
-      block.animate([{translate:'0 40px'},{translate:'0 0'}],timing),
+      block.animate([{translate:'0 30px'},{translate:'0 0'}],timing),
+      ...[...block.querySelectorAll('h2')].map(el=>el.animate([{filter:'blur(20px)'},{filter:'blur(0px)'}],{...timing,duration:1200})),
       ...parts.map(el=>el.animate([{opacity:0},{opacity:1}],timing)),
     ];
     // A block holding glass keeps its own opacity; its backdrop (::before) fades on its own.
@@ -184,7 +186,7 @@ export function mountBlockReveal(blocks:HTMLElement[]){
   };
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
     if(!entry.isIntersecting)return;observer.unobserve(entry.target);play(entry.target as HTMLElement);
-  }),{threshold:.08});
+  }),{rootMargin:'0px 0px -20% 0px'});
   blocks.forEach(block=>{
     if(block.getBoundingClientRect().bottom<0)return;
     // Parts to fade: the largest elements with no glass below them (a glass element fades itself and keeps its blur).
@@ -199,8 +201,8 @@ export function mountBlockReveal(blocks:HTMLElement[]){
 }
 
 /**
- * Content entrances with Turnkey's timing: opacity plus a short eased lift,
- * staggered inside each [data-entrance] group, once, when the group scrolls in.
+ * Content entrances in Home's manner (walrus.xyz): each part fades in rising 30px over 1s (power2.out), .2s apart;
+ * headings come out of a 20px blur over 1.2s. Once, when the [data-entrance] group scrolls in.
  * [data-entrance="now"] plays right after fonts are ready (hero).
  */
 export function mountEntrances(root:HTMLElement){
@@ -209,24 +211,28 @@ export function mountEntrances(root:HTMLElement){
   const style=document.createElement('style');
   style.textContent="[data-entrance-state='waiting']{opacity:0}@media(prefers-reduced-motion:reduce){[data-entrance-state='waiting']{opacity:1!important}}";
   document.head.append(style);
-  const easing='cubic-bezier(.22,1,.36,1)';
+  const easing='cubic-bezier(.215,.61,.355,1)';
   const items=(group:HTMLElement)=>[...group.children].filter((el):el is HTMLElement=>el instanceof HTMLElement);
   const play=(group:HTMLElement)=>{
     const media=group.dataset.entrance==='media';
     items(group).forEach((el,i)=>{
       el.dataset.entranceState='entering';
-      const frames=media?[{opacity:0,translate:'0px 16px',scale:'.985'},{opacity:1,translate:'0px 0px',scale:'1'}]:[{opacity:0,translate:'0px 30px'},{opacity:1,translate:'0px 0px'}];
-      const animation=el.animate(frames,{duration:media?1100:850,delay:(media?120:0)+i*110,easing,fill:'both'});
+      const heading=!media&&el.matches('h1,h2');
+      const frames=media?[{opacity:0,translate:'0px 16px',scale:'.985'},{opacity:1,translate:'0px 0px',scale:'1'}]
+        :heading?[{opacity:0,filter:'blur(20px)',translate:'0px 20px'},{opacity:1,filter:'blur(0px)',translate:'0px 0px'}]
+        :[{opacity:0,translate:'0px 30px'},{opacity:1,translate:'0px 0px'}];
+      const animation=el.animate(frames,{duration:heading?1200:media?1100:1000,delay:(heading?0:300)+i*200,easing,fill:'both'});
       animation.finished.then(()=>{el.dataset.entranceState='shown';animation.cancel();},()=>{});
     });
   };
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
     if(!entry.isIntersecting)return;observer.unobserve(entry.target);play(entry.target as HTMLElement);
-  }),{rootMargin:'0px 0px -10% 0px',threshold:0});
+  }),{rootMargin:'0px 0px -20% 0px',threshold:0});
   groups.forEach(group=>{
     if(group.getBoundingClientRect().bottom<0)return;
     items(group).forEach(el=>{el.dataset.entranceState='waiting';});
-    if(group.dataset.entrance==='now')Promise.race([document.fonts?.ready??Promise.resolve(),new Promise(resolve=>setTimeout(resolve,800))]).then(()=>play(group));
+    // On screen at load (the hero copy, the strip under it): play at once instead of waiting for a scroll.
+    if(group.dataset.entrance==='now'||group.getBoundingClientRect().top<innerHeight)Promise.race([document.fonts?.ready??Promise.resolve(),new Promise(resolve=>setTimeout(resolve,800))]).then(()=>play(group));
     else observer.observe(group);
   });
 }

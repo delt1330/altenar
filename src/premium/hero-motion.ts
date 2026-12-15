@@ -1,21 +1,44 @@
 import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
+import {SplitText} from 'gsap/SplitText';
 import {$,all} from '../sections';
 import './hero-motion.css';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger,SplitText);
 
 // Home hero motion.
 // First load (reference: roomandpillar.com): the page is covered, the menu bar
 // appears in the middle of the screen collapsed to the logo, opens out to its
 // full width with the items, then rises to its place; the cover fades and
-// shows the hero, whose text has no motion of its own.
-// Scroll: the stats panel under the hero fades in.
+// the hero text enters (reference: walrus.xyz/products/walrus-memory): the
+// slogan comes out of a blur letter by letter (each letter fades in, sharpens
+// from 20px of blur and rises 20px over 1.2s, .03s apart); the eyebrow, then
+// the description, then the button fade in and rise 30px over 1s.
+// The cards under the hero have their own entrance (stats-motion.ts).
 // Runs before first paint (Design.tsx layout effect), so nothing flashes;
 // the load sequence starts once fonts are ready. Off for reduced motion.
 export function setupHeroMotion(){
   const hero=$('section-hero'),nav=$('navbar--sketch-a');
-  if(!hero||!nav||matchMedia('(prefers-reduced-motion: reduce)').matches)return()=>{};
+  const heading=hero?.querySelector<HTMLElement>('[data-node-id="4001:111760"]');
+  const main=hero&&$('hero__main',hero),aside=hero&&$('hero__aside',hero);
+  if(!hero||!nav||!heading||!main||!aside||matchMedia('(prefers-reduced-motion: reduce)').matches)return()=>{};
+
+  // Hero text, hidden before paint.
+  const split=SplitText.create(heading,{type:'words,chars',tag:'span'});
+  const chars=split.chars as HTMLElement[];
+  const eyebrow=main.querySelector<HTMLElement>(':scope>p:first-child');
+  const [text,button]=Array.from(aside.children) as HTMLElement[];
+  const rise=[eyebrow,text,button].filter((el):el is HTMLElement=>!!el);
+  // CSS transitions on these would chase the tween's values; off until the entrance ends.
+  const eased=rise.map(el=>el.style.transition);rise.forEach(el=>{el.style.transition='none';});
+  gsap.set(chars,{opacity:0,filter:'blur(20px)',y:20});
+  gsap.set(rise,{opacity:0,y:30});
+  let shown=false;
+  const show=()=>{if(shown)return;shown=true;split.revert();gsap.set(rise,{clearProps:'opacity,transform'});rise.forEach((el,i)=>{el.style.transition=eased[i];});};
+  const intro=gsap.timeline({paused:true,defaults:{ease:'power2.out'},onComplete:show})
+    .to(chars,{opacity:1,filter:'blur(0px)',y:0,duration:1.2,stagger:.03},0)
+    .to(rise[0],{opacity:1,y:0,duration:1},.3)
+    .to(rise.slice(1),{opacity:1,y:0,duration:1,stagger:.25},.8);
 
   const logo=$('logo_main',nav);
   const navItems=[...all('navbar__link',nav),$('language-trigger--slant',nav),$('navbar__cta',nav),nav.querySelector<HTMLElement>('.glow-nav-burger')].filter((el):el is HTMLElement=>!!el);
@@ -70,7 +93,8 @@ export function setupHeroMotion(){
       .to(nav,{'--intro-logo':'0px','--intro-side':'0px',duration:1},1.4)
       .fromTo(navItems,{autoAlpha:0},{autoAlpha:1,duration:.5,stagger:.04,ease:'power1.out',clearProps:'opacity,visibility'},'<.35')
       .to(nav,{'--intro-y':'0px',duration:.9},'+=.1')
-      .fromTo(cover,{autoAlpha:1},{autoAlpha:0,duration:.8,ease:'power1.out'},'-=.25');
+      .fromTo(cover,{autoAlpha:1},{autoAlpha:0,duration:.8,ease:'power1.out'},'-=.25')
+      .add(()=>{intro.play();},'<.1');
     if(at)entrance.time(at);
   };
   let fit=0;
@@ -84,12 +108,8 @@ export function setupHeroMotion(){
   Promise.resolve(document.fonts?.ready).then(start);
   const fallback=window.setTimeout(start,1500);
 
-  // Stats under the hero fade in from transparent as they scroll in.
-  const panel=document.querySelector<HTMLElement>('.premium-stats-cards'),stats=$('section-stats');
-  const fade=panel&&stats?gsap.fromTo(panel,{autoAlpha:0},{autoAlpha:1,ease:'none',scrollTrigger:{trigger:stats,start:'top bottom',end:'top 55%',scrub:1.2}}):null;
-
   return()=>{
-    window.clearTimeout(fallback);entrance?.kill();settle();cancelAnimationFrame(fit);fade?.scrollTrigger?.kill();fade?.kill();if(panel)gsap.set(panel,{clearProps:'all'});
+    window.clearTimeout(fallback);entrance?.kill();intro.kill();show();settle();cancelAnimationFrame(fit);
     gsap.set(navItems,{clearProps:'all'});
   };
 }
