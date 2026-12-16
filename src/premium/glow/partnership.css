@@ -1,5 +1,5 @@
 /* Text and icons only; retain the existing carousel and per-card hover lighting. */
-html[data-premium][data-altenar-glow] .glow-partnership-card{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:0;flex:0 0 400px;width:400px;height:408px;min-height:408px;padding:40px;box-sizing:border-box}
+html[data-premium][data-altenar-glow] .glow-partnership-card{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:0;flex:0 0 auto;width:min(352px,78vw);height:408px;min-height:408px;padding:40px;box-sizing:border-box}
 html[data-premium][data-altenar-glow] .glow-partnership-card>.glow-partnership-icon{position:static;display:block;flex:0 0 36px;width:36px;height:36px;min-width:36px;max-width:36px;margin:0;background:linear-gradient(89deg,#018dff,#0bdaff);-webkit-mask:var(--partnership-icon) center/contain no-repeat;mask:var(--partnership-icon) center/contain no-repeat}
 html[data-premium][data-altenar-glow] .glow-partnership-card>.glow-partnership-copy{display:flex;flex-direction:column;gap:22px;width:100%;min-width:0;margin-top:auto}
 html[data-premium][data-altenar-glow] .glow-partnership-card .glow-partnership-copy>p{position:static;inset:auto;flex:none;width:100%!important;min-width:0!important;max-width:none;height:auto;margin:0;white-space:normal}

@@ -1,0 +1,22 @@
+/* Home, "Partnership that performs": coverflow (benefits-coverflow.ts).
+   No mask on the track or its wrapper: a mask there turns off the cards' backdrop blur. */
+[data-carousel='coverflow'] [data-name='benefits__header']:not(#_){justify-content:center;width:100%}
+[data-carousel='coverflow'] [data-name='benefits__heading']:not(#_){align-items:center;text-align:center;width:100%;max-width:none}
+[data-carousel='coverflow'] [data-name='benefits__heading']:not(#_)>p{width:auto;max-width:100%;text-align:center}
+.benefits-coverflow{position:relative;align-self:stretch;width:calc(100% + 2 * var(--page-gutter));margin-inline:calc(-1 * var(--page-gutter));overflow:hidden;padding-block:28px;box-sizing:border-box}
+.benefits-coverflow [data-name='benefits__track']:not(#_){position:relative;display:block;width:100%!important;height:408px;gap:0;outline:none;touch-action:pan-y;user-select:none}
+.benefits-coverflow [data-name='benefit-card']:not(#_){position:absolute;top:0;left:50%;margin:0;transform:translateX(-50%) translate3d(var(--cover-x,0px),var(--cover-y,0px),var(--cover-z,0px)) rotateY(var(--cover-tilt,0deg));transition:transform .75s cubic-bezier(.22,1,.36,1),opacity .55s ease;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Blur only where a card can lie over another one and is wholly on screen (set in benefits-coverflow.ts). A blurred card
+   seen through a blurred card, with the blurred arrow on top, flickered — so the far cards and the
+   arrows here carry no backdrop blur and no layer is ever blurred twice. */
+.benefits-coverflow [data-name='benefit-card'][data-cover-blur]:not(#_){-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.benefits-coverflow [data-name='benefits__arrows'] *:not(#_){-webkit-backdrop-filter:none;backdrop-filter:none}
+.benefits-coverflow [data-name='benefit-card']:not([data-block-reveal]):not(#_){opacity:var(--cover-fade,1)}
+.benefits-coverflow [data-name='benefit-card']:not([data-cover-offset='0']){cursor:pointer}
+.benefits-coverflow [data-name='benefits__arrows']:not(#_){position:absolute;z-index:20;top:50%;left:var(--page-gutter);right:var(--page-gutter);width:auto;display:flex;justify-content:space-between;gap:0;transform:translateY(-50%);pointer-events:none}
+.benefits-coverflow [data-name='benefits__arrows']>*{pointer-events:auto;margin:0!important}
+[data-carousel='coverflow'] [data-name='pagination__dot']:not(#_){align-self:center;margin-inline:auto}
+[data-carousel='coverflow'] [data-name='pagination__progress']{transition:width .6s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){.benefits-coverflow [data-name='benefit-card']:not(#_),[data-carousel='coverflow'] [data-name='pagination__progress']{transition:none}}
+/* Phone: the card fills the row, so the arrows sit under it instead of over its text. */
+@media (max-width:767px){.benefits-coverflow [data-name='benefits__arrows']:not(#_){position:static;transform:none;justify-content:center;gap:8px;margin-top:24px}}

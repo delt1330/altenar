@@ -9,6 +9,7 @@ import partners from './partners.json';
 import cases from './cases.json';
 import {transitionCase} from './case-motion';
 import {mountCaseGlow} from './shared/case-glow';
+import {setupCoverflow} from './benefits-coverflow';
 
 export const $=(name:string,scope:ParentNode=document)=>scope.querySelector<HTMLElement>(`[data-name="${name}"]`);
 export const all=(name:string,scope:ParentNode=document)=>Array.from(scope.querySelectorAll<HTMLElement>(`[data-name="${name}"]`));
@@ -64,7 +65,7 @@ export function setupCarousels(){
     viewport.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update,{passive:true});update();
   };
   const benefits=$('section-benefits'),news=$('section-news');
-  if(benefits)carousel(benefits,$('benefits__track',benefits)!,$('benefits__arrows',benefits)!,true);
+  if(benefits)setupCoverflow(benefits,$('benefits__track',benefits)!,$('benefits__arrows',benefits)!);
   if(news)carousel(news,$('news-grid',news)!,$('news__arrows',news)!,false);
 }
 
