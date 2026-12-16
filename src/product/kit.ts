@@ -3,6 +3,7 @@
 // stylesheet and src/shared; this file only wires behaviour.
 import {risePanels} from '../shared/panel-rise';
 import {GLOW_COLORS} from '../shared/glow-colors';
+import {softHeading,softDelays,markTitles,TITLE} from '../shared/soft-heading';
 
 type Glow={destroy():void};
 declare global{interface Window{AltenarGlow:new(target:HTMLElement,options:Record<string,unknown>)=>Glow;altenarPrototypeGlow?:Glow;lenis?:unknown}}
@@ -166,7 +167,7 @@ export function mountBlockReveal(blocks:HTMLElement[]){
   if(reducedMotion()||!('animate' in document.body))return;
   const glassy=(el:Element)=>getComputedStyle(el).backdropFilter!=='none'||getComputedStyle(el,'::before').backdropFilter!=='none';
   const style=document.createElement('style');
-  style.textContent="[data-reveal='waiting']{translate:0 30px}[data-reveal='waiting'] [data-reveal-part],[data-reveal='waiting'][data-reveal-part],[data-reveal='waiting']::before,[data-reveal='waiting'][data-glass]::after{opacity:0}";
+  style.textContent="[data-reveal='waiting']{translate:0 30px}[data-reveal='waiting'] [data-reveal-part],[data-reveal='waiting'][data-reveal-part],[data-reveal='waiting']::before,[data-reveal='waiting'][data-glass]::after,[data-reveal='waiting'] [data-reveal-head]>*{opacity:0}";
   document.head.append(style);
   const timing={duration:1000,delay:300,easing:'cubic-bezier(.215,.61,.355,1)',fill:'both' as FillMode};
   const faded=new Map<HTMLElement,Element[]>();
@@ -174,13 +175,20 @@ export function mountBlockReveal(blocks:HTMLElement[]){
     const parts=faded.get(block)!;
     const animations=[
       block.animate([{translate:'0 30px'},{translate:'0 0'}],timing),
-      ...[...block.querySelectorAll('h2')].map(el=>el.animate([{filter:'blur(20px)'},{filter:'blur(0px)'}],{...timing,duration:1200})),
       ...parts.map(el=>el.animate([{opacity:0},{opacity:1}],timing)),
     ];
     // A block holding glass keeps its own opacity; its backdrop (::before) fades on its own.
     if(!parts.includes(block))animations.push(block.animate([{opacity:0},{opacity:1}],{...timing,pseudoElement:'::before'}));
     // A glass card's outline (::after) fades with its backdrop.
     if(block.dataset.glass)animations.push(block.animate([{opacity:0},{opacity:1}],{...timing,pseudoElement:'::after'}));
+    // Heading groups enter as Home's hero does: the heading letter by letter out of a blur, the lines around it rising after it.
+    block.querySelectorAll<HTMLElement>('[data-reveal-head]').forEach(head=>{
+      const items=[...head.children].filter((el):el is HTMLElement=>el instanceof HTMLElement),delays=softDelays(items);
+      items.forEach((el,i)=>{
+        if(el.matches(TITLE))softHeading(el,delays[i]);
+        else animations.push(el.animate([{opacity:0,translate:'0 30px'},{opacity:1,translate:'0 0'}],{...timing,delay:delays[i]*1000}));
+      });
+    });
     block.dataset.reveal='shown';
     Promise.all(animations.map(a=>a.finished)).then(()=>animations.forEach(a=>a.cancel()),()=>{});
   };
@@ -190,10 +198,13 @@ export function mountBlockReveal(blocks:HTMLElement[]){
   blocks.forEach(block=>{
     if(block.getBoundingClientRect().bottom<0)return;
     // Parts to fade: the largest elements with no glass below them (a glass element fades itself and keeps its blur).
-    const glass=[...block.querySelectorAll('*')].filter(glassy);
+    // A heading's group (the parent of an h2) is not faded with its surroundings: it has its own entrance.
+    const heads=[...new Set(markTitles(block).map(h=>h.parentElement!))].filter(head=>head!==block);
+    heads.forEach(head=>head.setAttribute('data-reveal-head',''));
+    const glass=[...block.querySelectorAll('*')].filter(el=>heads.includes(el as HTMLElement)||glassy(el));
     const holdsGlass=(el:Element)=>glass.some(g=>g!==el&&el.contains(g));
     const parts=(el:Element):Element[]=>holdsGlass(el)?[...el.children].flatMap(parts):[el];
-    faded.set(block,glassy(block)||holdsGlass(block)?[...block.children].flatMap(parts):[block]);
+    faded.set(block,(glassy(block)||holdsGlass(block)?[...block.children].flatMap(parts):[block]).filter(el=>!heads.includes(el as HTMLElement)));
     faded.get(block)!.forEach(el=>el.setAttribute('data-reveal-part',''));
     block.dataset.reveal='waiting';
     observer.observe(block);
@@ -214,14 +225,14 @@ export function mountEntrances(root:HTMLElement){
   const easing='cubic-bezier(.215,.61,.355,1)';
   const items=(group:HTMLElement)=>[...group.children].filter((el):el is HTMLElement=>el instanceof HTMLElement);
   const play=(group:HTMLElement)=>{
-    const media=group.dataset.entrance==='media';
+    const media=group.dataset.entrance==='media',delays=softDelays(items(group));
     items(group).forEach((el,i)=>{
       el.dataset.entranceState='entering';
-      const heading=!media&&el.matches('h1,h2');
-      const frames=media?[{opacity:0,translate:'0px 16px',scale:'.985'},{opacity:1,translate:'0px 0px',scale:'1'}]
-        :heading?[{opacity:0,filter:'blur(20px)',translate:'0px 20px'},{opacity:1,filter:'blur(0px)',translate:'0px 0px'}]
-        :[{opacity:0,translate:'0px 30px'},{opacity:1,translate:'0px 0px'}];
-      const animation=el.animate(frames,{duration:heading?1200:media?1100:1000,delay:(heading?0:300)+i*200,easing,fill:'both'});
+      const heading=!media&&el.matches(TITLE);
+      // The heading as on Home's hero: letter by letter out of a blur.
+      if(heading){softHeading(el,delays[i],()=>{el.dataset.entranceState='shown';});return;}
+      const frames=media?[{opacity:0,translate:'0px 16px',scale:'.985'},{opacity:1,translate:'0px 0px',scale:'1'}]:[{opacity:0,translate:'0px 30px'},{opacity:1,translate:'0px 0px'}];
+      const animation=el.animate(frames,{duration:media?1100:1000,delay:media?120+i*200:delays[i]*1000,easing,fill:'both'});
       animation.finished.then(()=>{el.dataset.entranceState='shown';animation.cancel();},()=>{});
     });
   };

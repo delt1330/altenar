@@ -13,10 +13,16 @@ export function setupContentEntrance(main) {
  @media(prefers-reduced-motion:reduce){[data-entrance-state='waiting']{opacity:1!important}}`;
  document.head.append(style);
  const easing='cubic-bezier(.215,.61,.355,1)';
- function motion(el,{delay=0,lift=30,duration=1000,media=false,soft=true}={}) {
+ const ui=()=>window.AltenarUI||{};
+ // Delays around a heading as on Home's hero (shared soft-heading.ts): the heading first, the lines after it.
+ const delaysOf=(els,step=200)=>ui().softDelays?ui().softDelays(els).map(s=>s*1000):els.map((_,i)=>Math.min(i,6)*step);
+ function motion(el,{delay=0,lift=30,duration=1000,media=false,soft=true,exact=false}={}) {
   if(stopped||reduced.matches||!el.animate){el.dataset.entranceState='shown';return;}
   el.dataset.entranceState='entering';
-  const heading=soft&&!media&&el.matches('h1,h2');if(heading)duration=1200;else if(soft&&!media)delay+=300;
+  const heading=soft&&!media&&el.matches('h1,h2');
+  // Headings: letter by letter out of a blur, as on Home's hero.
+  if(heading&&ui().softHeading){el.dataset.entranceState='entering';ui().softHeading(el,delay/1000,()=>{el.dataset.entranceState='shown';});return;}
+  if(heading)duration=1200;else if(soft&&!media&&!exact)delay+=300;
   const frames=heading?[{opacity:0,filter:'blur(20px)',translate:'0px 20px'},{opacity:1,filter:'blur(0px)',translate:'0px 0px'}]:media?[{opacity:0,translate:'0px 16px',scale:'.985'},{opacity:1,translate:'0px 0px',scale:'1'}]:lift?[{opacity:0,translate:`0px ${lift}px`},{opacity:1,translate:'0px 0px'}]:[{opacity:0},{opacity:1}];
   const animation=el.animate(frames,{duration,delay,easing,fill:'both'});animations.add(animation);
   animation.finished.then(()=>{el.dataset.entranceState='shown';animation.cancel();animations.delete(animation);},()=>animations.delete(animation));
@@ -32,9 +38,10 @@ export function setupContentEntrance(main) {
  }
  function show(group,instant=false){
   if(group.done)return;group.done=true;observer.unobserve(group.container);group.container.dataset.entranceGroup='shown';
+  const delays=delaysOf(group.items.map(item=>item.el),group.stagger??200);
   group.items.forEach((item,i)=>{
    if(instant||reduced.matches)item.el.dataset.entranceState='shown';
-   else motion(item.el,{delay:(group.delay||0)+Math.min(i,6)*(group.stagger??200),duration:1000,lift:item.lift===0?0:30});
+   else motion(item.el,{delay:(group.delay||0)+delays[i],duration:1000,lift:item.lift===0?0:30,exact:!!ui().softDelays});
   });
   if(!instant&&!reduced.matches)group.images?.forEach((img,i)=>imageEntrance(img,120+i*60));
  }
@@ -57,7 +64,7 @@ export function setupContentEntrance(main) {
   heroItems.forEach(el=>{el.dataset.entranceState='waiting';owned.add(el);});
   Promise.race([document.fonts?.ready||Promise.resolve(),new Promise(resolve=>setTimeout(resolve,800))]).then(()=>{
    if(stopped)return;
-   heroItems.forEach((el,i)=>motion(el,{delay:i*200,lift:30}));
+   const heroDelays=delaysOf(heroItems);heroItems.forEach((el,i)=>motion(el,{delay:heroDelays[i],lift:30,exact:!!ui().softDelays}));
    if(scrollY<innerHeight*.6)main.querySelectorAll('.tp-travel-layer>img').forEach((img,i)=>imageEntrance(img,200+i*55));
   });
  }

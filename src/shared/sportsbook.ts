@@ -15,11 +15,13 @@ import {mountHeadingPeriods} from './heading-periods';
 import {mountCornerSmoothing} from './corner-smoothing';
 import {mountReview} from '../review';
 import {mountContactDock} from './contact-dock';
+import {softHeading,softDelays,mountSoftTitles} from './soft-heading';
 mountMonoType();mountCornerSmoothing();mountReview();mountHeadingPeriods();
 // The nav, Contact and Footer are mounted by the Turnkey bundle; the dock waits for them.
 if(!mountContactDock()){const dockWait=new MutationObserver(()=>{if(mountContactDock())dockWait.disconnect();});dockWait.observe(document.body,{childList:true,subtree:true});}
 
-window.AltenarUI = {mountNavigation,mountSplitButtons,createFaqItem,createContactSection,mountFooter};
+// softHeading/softDelays: Home's hero entrance for headings, used by the Turnkey entrance script.
+window.AltenarUI = {mountNavigation,mountSplitButtons,createFaqItem,createContactSection,mountFooter,softHeading,softDelays};
 
 // Load the portable export after shared component APIs are registered.
 const turnkey = document.createElement('script');
@@ -174,7 +176,9 @@ const mountCases = () => {
   prepareSplitButtons(section);
   document.fonts.ready.then(() => mountSplitButtons(section));
   // Home's first entrance on scroll for the blocks the Turnkey entrance script does not cover: the case and the footer.
-  revealGroups([['[data-cases-layout]','[data-name="cases__header"],[data-name="cases__slide"]'],FOOTER_GROUP]);
+  revealGroups([['[data-cases-layout]','[data-name="cases__slide"]'],FOOTER_GROUP]);
+  // Titles the Turnkey entrance script does not cover: Client cases, Contact, ALL YOU NEED.
+  document.fonts.ready.then(()=>document.querySelectorAll<HTMLElement>('[data-cases-layout] [data-name="cases__header"],.premium-contact,.rd-tools .rd-sticky>header').forEach(mountSoftTitles));
   return true;
 };
 if (!mountCases()) {

@@ -24,8 +24,9 @@
   --ui-type-contact: 400 64px/1.05 var(--ui-sans-heading);
   --ui-type-body: 400 14px/1.65 var(--ui-sans);
   --ui-type-support: 400 14px/1.65 var(--ui-sans);
-  --ui-type-eyebrow: 400 16px/1.2 var(--ui-mono);
-  --ui-eyebrow: #08B4FF;
+  /* Eyebrows are set as the header's menu items: 14px Light with 2% tracking; white everywhere (the header keeps its own colours). */
+  --ui-type-eyebrow: 300 14px/1.2 var(--ui-mono);
+  --ui-eyebrow: #fff;
   /* Section lead under a heading: 18px Regular, 60% white. True Regular through the heading alias:
      plain Inter 400 renders as Light here (see base.css). */
   --ui-type-lead: 400 18px/1.4 var(--ui-sans-heading);
@@ -86,7 +87,7 @@ html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specifi
 }
 html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is(.tp-eyebrow,[data-name="hero__main"]>p:first-child,.premium-solutions .eyebrow,.premium-page p.d87:not([data-name="navbar--sketch-a"] *,[data-name="contact__panel"] *,[data-name="footer--window"] *,[data-name="faq__aside"] *),[data-ui-type="eyebrow"]) {
   font: var(--ui-type-eyebrow) !important;
-  letter-spacing: 0 !important;
+  letter-spacing: .02em !important;
   text-transform: uppercase !important;
   color: var(--ui-eyebrow) !important;
   -webkit-text-fill-color: var(--ui-eyebrow) !important;
@@ -180,8 +181,8 @@ html[data-turnkey-product] .tp-main .tp-hero-copy>.tp-body:not(#_){margin-top:24
    (hero 71px, section 54px, −3%) → 24px → lead (18px Regular, 60% white). JetBrains Mono elsewhere stays
    Light 2% (mono-type.ts leaves eyebrows alone). */
 /* Hero eyebrow: Regular like every other eyebrow, white. Contact eyebrow: the same role as every other eyebrow. */
-html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is(.tp-hero .tp-eyebrow,[data-name="hero__main"]>p:first-child):not(#_){font-weight:400!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is([data-name="contact__lead"]>p:first-child,[data-name="section-clients__intro"] [data-name="eyebrow"] p):not(#_){font:var(--ui-type-eyebrow)!important;letter-spacing:0!important;text-transform:uppercase!important;color:var(--ui-eyebrow)!important;-webkit-text-fill-color:var(--ui-eyebrow)!important}
+html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is(.tp-hero .tp-eyebrow,[data-name="hero__main"]>p:first-child):not(#_){font-weight:300!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is([data-name="contact__lead"]>p:first-child,[data-name="section-clients__intro"] [data-name="eyebrow"] p):not(#_){font:var(--ui-type-eyebrow)!important;letter-spacing:.02em!important;text-transform:uppercase!important;color:var(--ui-eyebrow)!important;-webkit-text-fill-color:var(--ui-eyebrow)!important}
 /* Lead: the paragraph right after a section or hero heading. */
 html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is(.tp-section-head h2+.tp-body,.tp-hero-copy>h1+.tp-body,.tp-feature-header h2+.tp-body,.premium-heading+p,[data-name="hero__aside"]>div:first-child p):not(.solution-panel *,[data-name="faq__aside"] *,#_){font:var(--ui-type-lead)!important;letter-spacing:-.02em!important;color:var(--ui-lead)!important;-webkit-text-fill-color:var(--ui-lead)!important}
 /* 24px between eyebrow, heading and lead. Turnkey sections stack them with margins… */

@@ -75,7 +75,7 @@ html[data-altenar-glow] [data-name='cases__slide']{flex:0 0 calc((100% - var(--p
 @media(min-width:801px){html[data-altenar-glow] [data-name='cases__slide']{height:540px!important;aspect-ratio:auto!important}}
 html[data-altenar-glow] [data-name='cases__arrows'] .nav-arrow{margin:0!important;overflow:visible!important}
 html[data-altenar-glow] [data-name='cases__arrows']{gap:0!important}
-html[data-altenar-glow] [data-name='cases__controls'] .slant-button p{font:var(--ui-type-eyebrow)!important;letter-spacing:.91px!important;text-transform:uppercase!important}
+html[data-altenar-glow] [data-name='cases__controls'] .slant-button p{font:400 16px/1.2 var(--ui-mono)!important;letter-spacing:.91px!important;text-transform:uppercase!important}
 
 /* from src/premium/mobile.css */
 @media(max-width:767px){

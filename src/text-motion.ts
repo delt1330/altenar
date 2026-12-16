@@ -1,6 +1,7 @@
 import {gsap} from 'gsap';
 import {SplitText} from 'gsap/SplitText';
 import {$,node,reduced} from './sections';
+import {softHeading} from './shared/soft-heading';
 gsap.registerPlugin(SplitText);
 const seen=new WeakSet<HTMLElement>();
 const pending=new Set<gsap.core.Tween>();
@@ -28,7 +29,11 @@ function play(el:HTMLElement,type:'heading'|'body'|'label'|'control',delay:numbe
   // out of a 20px blur letter by letter (1.2s each, .03s apart); everything
   // else fades in while rising 30px over 1s, .3s after its turn.
   const soft={opacity:0,filter:'blur(20px)',y:20,duration:1.2,ease:'power2.out'};
-  if(type==='heading'&&(el.dataset.nodeId==='I4011:36550;3933:58747'||el.querySelector('.premium-gradient'))){
+  if(type==='heading'&&el.dataset.nodeId!=='I4011:36550;3933:58747'&&el.querySelector('.premium-gradient')){
+    // A heading with a gradient word: letter by letter as the others, each letter carrying its slice of the gradient.
+    const stop=softHeading(el,delay,()=>{restore();pending.delete(tween);el.querySelectorAll<HTMLElement>('.premium-gradient').forEach(g=>{g.dataset.gradientFilled='true';g.dispatchEvent(new Event('premium:gradient-state',{bubbles:true}));});});
+    tween={kill:stop} as unknown as gsap.core.Tween;
+  }else if(type==='heading'&&el.dataset.nodeId==='I4011:36550;3933:58747'){
     // This Figma heading paints its clipped gradient on the parent and its
     // type on direct child spans. Animate that single painted unit: splitting
     // its children separates the background/text layers and changes their CSS.
