@@ -15,6 +15,7 @@
 // team confirms them (review, note p14). FAQ is Home's; Contact, menu and footer are shared.
 // The page is in English and Russian (?lang=ru): the switch in the corner, lang.tsx. Menu, Contact, footer and the case
 // card are shared and stay in English.
+import '../shared/font-trial';
 import React,{useLayoutEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';

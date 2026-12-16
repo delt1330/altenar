@@ -7,6 +7,7 @@
 //   the player's side       → Tools ("The tools to engage players": an app screen per point)
 //   launch and compliance   → Platform ("Technology": numbered rows beside a UI illustration)
 // FAQ is Home's; Contact, menu and footer are shared.
+import '../shared/font-trial';
 import React,{useLayoutEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';

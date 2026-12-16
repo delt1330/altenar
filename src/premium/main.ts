@@ -1,3 +1,4 @@
+import '../shared/font-trial';
 import '../main';
 import './theme.css';
 

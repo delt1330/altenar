@@ -1,3 +1,4 @@
+import './font-trial';
 import {softenBorders} from './border-opacity';
 import {mountFooter} from './footer';
 import {createContactSection} from './contact';
