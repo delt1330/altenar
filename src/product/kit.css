@@ -67,13 +67,14 @@ html[data-product-page] .tp-main .tp-hero[data-art-fit="wide"] .tp-proof:not(#_)
 @media (max-width:1023px){html[data-product-page] .tp-main .tp-hero[data-art-fit="wide"] .tp-proof:not(#_){margin-top:calc(var(--pp-art-w)*-.14)}}
 @media (max-width:767px){html[data-product-page] .tp-main .tp-hero[data-art-fit="wide"] .tp-proof:not(#_){margin-top:8px!important}}
 /* Tools with a phone (data-art-fit="phone"; Figma: nav · phone 520 × 1001 · copy, 79px apart, the columns start
-   240px down the phone). On desktop the title scrolls away and the row stays pinned in the middle of the screen
-   (kit.ts, fitPhoneStage), 16px clear of the site menu above (it comes back on every scroll up and covered the phone's top,
-   19.12) and of the contact dock below (it shows on every scroll down); kit.ts measures both into --pp-clear (224px at
-   the usual sizes). The phone takes the rest of the screen height, up to its Figma size. */
+   240px down the phone). The block scrolls by like any other, with no pin (Boris, 21.12); a click on the nav switches the
+   step (kit.ts, mountScrollSteps). The phone takes the screen height less the site menu and the contact dock, 16px clear of
+   each (kit.ts, fitPhoneStage, --pp-clear: 224px at the usual sizes), up to its Figma size. */
+/* Turnkey gives the section 400vh to scroll the steps through; with no pin it is as tall as its content. */
+html[data-product-page] .tp-main .rd-tools:not(#_){height:auto}
 @media (min-width:1024px){
   html[data-product-page] .rd-tools[data-art-fit="phone"]{--pp-phone-h:min(1001px,calc(100vh - var(--pp-clear,224px)))}
-  html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-sticky:not(#_){height:auto;top:var(--pp-pin,0px);overflow:visible;justify-content:flex-start;padding:0 var(--pp-field);max-width:none;margin:0 auto}
+  html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-sticky:not(#_){position:static;height:auto;overflow:visible;justify-content:flex-start;padding:0 var(--pp-field);max-width:none;margin:0 auto}
   html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-sticky>header:not(#_){margin-bottom:72px}
   html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-grid:not(#_){grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:79px;align-items:start}
   html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-art:not(#_){width:calc(var(--pp-phone-h)*520/1001);height:var(--pp-phone-h);max-height:none;aspect-ratio:auto}
@@ -169,7 +170,8 @@ html[data-product-page]{--pp-field:max(5.55%,calc((100% - 1200px) / 2));--pp-acc
 html[data-product-page] .tp-main .pp-steps{position:relative;z-index:3;margin-top:40px}
 /* Turnkey's own sections (hero, local, grow, features, ...) take the same field instead of their 5.55% with a 1600px box. */
 html[data-product-page] .tp-main :is(.tp-section,.tp-features):not(#_){max-width:none;padding-left:var(--pp-field);padding-right:var(--pp-field)}
-html[data-product-page] .pp-steps__sticky{position:sticky;top:96px;padding:0 var(--pp-field)}
+/* No pin (Boris, 21.12): the block scrolls by, its steps switch on click (kit.ts, mountPlatformSteps). */
+html[data-product-page] .pp-steps__sticky{padding:0 var(--pp-field)}
 html[data-product-page] .pp-steps__card{position:relative;box-sizing:border-box;max-width:1200px;margin:0 auto;padding:0}
 html[data-product-page] .tp-main .pp-steps .tp-section-head:not(#_){margin-bottom:80px}
 html[data-product-page] .pp-steps__head{display:flow-root;padding:0 var(--pp-field)}
@@ -307,7 +309,6 @@ html[data-product-page] .pp-ui__match[data-compact] .pp-ui__odds span:not(#_){ju
 html[data-product-page] .pp-ui__match[data-compact] .pp-ui__odds small{display:none}
 @media (max-width:1023px){
   html[data-product-page] .tp-main .pp-steps{margin-top:0;padding:80px 0}
-  html[data-product-page] .pp-steps__sticky{position:static}
   html[data-product-page] .tp-main .pp-steps .tp-section-head:not(#_){margin-bottom:56px}
   html[data-product-page] .pp-steps__stage{grid-template-columns:minmax(0,1fr);gap:48px}
   html[data-product-page] .pp-steps__art{justify-self:center}

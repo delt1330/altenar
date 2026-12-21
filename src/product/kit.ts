@@ -61,21 +61,18 @@ export function mountHeroBackdrop(hero:HTMLElement,background:HTMLElement){
 }
 
 /**
- * Scroll-stepped section (.rd-tools): the stage is pinned while the page scrolls
- * through one screen per step; nav, art and copy switch together.
+ * Stepped section (.rd-tools): the page scrolls through it like any block, no pin and no steps by scroll (Boris, 21.12);
+ * a click on a nav item switches nav, art and copy together.
  */
 export function mountScrollSteps(section:HTMLElement){
   const buttons=[...section.querySelectorAll<HTMLElement>('.rd-grid nav button')];
   const art=[...section.querySelectorAll<HTMLElement>('.rd-art>*')],panels=[...section.querySelectorAll<HTMLElement>('.rd-copy>*')];
   const count=buttons.length;if(!count)return;
-  section.style.height=`${count*100}vh`;
   art.forEach((el,i)=>el.style.setProperty('--index',String(i)));
   let last=-1;
   // Where the active nav item sits, for an indicator that follows it (Tools with a phone).
   const mark=()=>{if(last>=0)section.style.setProperty('--rd-active-top',`${buttons[last].offsetTop}px`);};
-  const update=()=>{
-    const distance=Math.max(1,section.offsetHeight-innerHeight);
-    const progress=Math.max(0,Math.min(.999,-section.getBoundingClientRect().top/distance)),index=Math.floor(progress*count);
+  const show=(index:number)=>{
     if(index===last)return;last=index;
     buttons.forEach((el,i)=>{el.classList.toggle('active',i===index);el.setAttribute('aria-current',String(i===index));});
     art.forEach((el,i)=>el.classList.toggle('active',i===index));
@@ -83,49 +80,32 @@ export function mountScrollSteps(section:HTMLElement){
     section.style.setProperty('--progress',String((index+1)/count));section.style.setProperty('--step',String(index));
     mark();
   };
-  buttons.forEach((button,i)=>button.addEventListener('click',()=>scrollTo({
-    top:section.getBoundingClientRect().top+scrollY+i*(section.offsetHeight-innerHeight)/count+10,
-    behavior:reducedMotion()?'instant':'smooth',
-  })));
-  addEventListener('scroll',update,{passive:true});addEventListener('resize',()=>{update();mark();});
-  update();document.fonts?.ready.then(mark);
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>show(i)));
+  addEventListener('resize',mark);
+  show(0);document.fonts?.ready.then(mark);
 }
 
 /**
- * Tools with a phone (data-art-fit="phone"), desktop: pin the stage so its row (nav · phone · copy) sits in the
- * middle of the screen above the contact dock; the title above scrolls away. Narrow screens keep fitToolsStage.
+ * Tools with a phone (data-art-fit="phone"), desktop: the phone keeps the height it had pinned, the screen less the site
+ * menu and the contact dock, 16px clear of each (kit.css sizes it from --pp-clear), so the whole row can be seen at once.
+ * Narrow screens keep fitToolsStage.
  */
 export function fitPhoneStage(section:HTMLElement){
-  const stage=section.querySelector<HTMLElement>('.rd-sticky'),grid=section.querySelector<HTMLElement>('.rd-grid');
-  if(!stage||!grid)return;
+  const grid=section.querySelector<HTMLElement>('.rd-grid');
+  if(!grid)return;
   const wide=matchMedia('(min-width: 1024px)');
-  const menu=document.querySelector<HTMLElement>('[data-name^="navbar"]');
-  const head=stage.querySelector<HTMLElement>(':scope>header');
-  const menuBottom=()=>menu?menu.offsetTop+menu.offsetHeight:0;
   const fit=()=>{
-    if(!wide.matches){section.style.removeProperty('--pp-pin');section.style.removeProperty('--pp-clear');return;}
-    // The site menu comes back on every scroll up, the contact dock shows on every scroll down: the phone stands still, so
-    // it keeps clear of both, 16px from each (the dock hides by translate, its offsetTop stays). kit.css sizes the phone
-    // to the space left (--pp-clear); the row is centred in it.
-    const dock=document.querySelector<HTMLElement>('.glow-contact-dock');
-    const top=menu?menuBottom()+16:16,bottom=dock?innerHeight-dock.offsetTop+16:110;
+    if(!wide.matches){section.style.removeProperty('--pp-clear');return;}
+    // The dock hides by translate, its offsetTop stays.
+    const menu=document.querySelector<HTMLElement>('[data-name^="navbar"]'),dock=document.querySelector<HTMLElement>('.glow-contact-dock');
+    const top=menu?menu.offsetTop+menu.offsetHeight+16:16,bottom=dock?innerHeight-dock.offsetTop+16:110;
     section.style.setProperty('--pp-clear',`${top+bottom}px`);
-    section.style.setProperty('--pp-pin',`${Math.round(top+(innerHeight-bottom-top-grid.offsetHeight)/2-grid.offsetTop)}px`);
   };
-  // The title scrolls away above the pinned row, and its last line would stay at the screen's top edge, by the menu, for
-  // the whole pin: it fades out over its last 140px before the menu and is gone while the row is pinned.
-  const fade=()=>{
-    if(!head)return;
-    if(!wide.matches){head.style.removeProperty('opacity');return;}
-    const bottom=head.getBoundingClientRect().bottom,from=menuBottom()+24;
-    head.style.opacity=String(Math.min(1,Math.max(0,(bottom-from)/140)));
-  };
-  let frame=0,fadeFrame=0;
-  const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{fit();fade();});};
+  let frame=0;
+  const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(fit);};
   addEventListener('resize',schedule);wide.addEventListener('change',schedule);document.fonts?.ready.then(schedule);
-  addEventListener('scroll',()=>{cancelAnimationFrame(fadeFrame);fadeFrame=requestAnimationFrame(fade);},{passive:true});
   new ResizeObserver(schedule).observe(grid);
-  fit();fade();
+  fit();
 }
 
 /**
@@ -267,29 +247,21 @@ export function mountEntrances(root:HTMLElement){
   });
 }
 
-/** Scrolls the page to `top` through the smooth scroll when it runs (the page glow follows it), else natively. */
-function scrollPage(top:number){
-  const lenis=window.lenis as {scrollTo?:(target:number,options?:Record<string,unknown>)=>void}|undefined;
-  if(lenis?.scrollTo)lenis.scrollTo(top);else scrollTo({top,behavior:reducedMotion()?'instant':'smooth'});
-}
-
 /**
- * Pinned stepper (.pp-steps; the AGP prototype's script): the section is a screen plus three quarters of a screen per step;
- * its card sticks 112px from the top, clear of the menu (less if it is taller than the screen) while the steps go by one per three quarters
- * of a screen. The open step, its mark on the back panel and its front panel switch together; the bar on the track
- * grows through the open item. A click on an item scrolls to its step. Under 1024px and for reduced motion there is no
- * pin: the items open on click, as an accordion.
+ * Stepper (.pp-steps; the AGP prototype's script): the page scrolls through it like any block, no pin and no steps by
+ * scroll (Boris, 21.12: «не должно быть принудительного скролла»). A click on an item opens it: the item, its mark on the
+ * back panel and its front panel switch together, and the bar on the track grows through the open item.
  */
 export function mountPlatformSteps(section:HTMLElement){
-  const sticky=section.querySelector<HTMLElement>('.pp-steps__sticky'),card=section.querySelector<HTMLElement>('.pp-steps__card');
+  const card=section.querySelector<HTMLElement>('.pp-steps__card');
   const items=[...section.querySelectorAll<HTMLElement>('.pp-steps__item')],bar=section.querySelector<HTMLElement>('.pp-steps__bar');
   const marks=[...section.querySelectorAll<HTMLElement>('.pp-ui__modules li')],panels=[...section.querySelectorAll<HTMLElement>('.pp-steps__panels>*')];
   // A back screen's zones light up for the steps their data-mark lists ("0 2").
   const zones=[...section.querySelectorAll<HTMLElement>('.pp-ui--back [data-mark]')];
   // A stage (Figma geometry) scales down as a whole in a narrower column, from 768px; below that only the front panel shows.
   const art=section.querySelector<HTMLElement>('.pp-steps__art[data-stage]'),staged=matchMedia('(min-width: 768px)');
-  const count=items.length;if(!count||!sticky||!card||!bar)return;
-  const pinned=matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
+  const count=items.length;if(!count||!card||!bar)return;
+  const wide=matchMedia('(min-width: 1024px)');
   let open=0;
   const show=(index:number)=>{
     open=index;
@@ -298,45 +270,22 @@ export function mountPlatformSteps(section:HTMLElement){
     panels.forEach((el,i)=>{el.dataset.active=String(i===index);});
     zones.forEach(el=>el.classList.toggle('active',el.dataset.mark!.split(' ').includes(String(index))));
   };
-  // Pinned, only the stage sticks (the heading, .pp-steps__head, scrolls by): centred in the band between the menu (shown on
-  // scroll up) and the contact dock (shown on scroll down), 16px clear of each, like the Mobile phone (fitPhoneStage).
-  const head=section.querySelector<HTMLElement>(':scope>.pp-steps__head');
+  // On desktop the stage keeps the size it had pinned: it fits the band between the menu and the contact dock, 16px clear of
+  // each, so the whole block can be seen at once.
   const menuBottom=()=>{const menu=document.querySelector<HTMLElement>('[data-name^="navbar"]');return menu?menu.offsetTop+menu.offsetHeight:0;};
   // The dock (70px, 24px off the bottom) may mount after this runs: until then, count its usual place.
   const dockClear=()=>{const dock=document.querySelector<HTMLElement>('.glow-contact-dock');return dock?innerHeight-dock.offsetTop+16:110;};
-  let headSpace=0,stickyTop=0,range=1;
-  const scale=(band=Infinity)=>{
+  const fit=()=>{
     if(!art)return;
+    const band=wide.matches?innerHeight-menuBottom()-16-dockClear():Infinity;
     const width=parseFloat(art.style.getPropertyValue('--art-w'))||1,height=parseFloat(art.style.getPropertyValue('--art-h'))||1;
     art.style.setProperty('--k',staged.matches?String(Math.min(1,art.clientWidth/width,band/height)):'1');
   };
-  const fit=()=>{
-    section.dataset.pinned=String(pinned.matches);
-    if(!pinned.matches){scale();section.style.height='';sticky.style.top='';return;}
-    const top=menuBottom()+16,band=innerHeight-top-dockClear();
-    scale(band);
-    headSpace=head?head.offsetHeight:0;
-    const height=sticky.offsetHeight;
-    stickyTop=height<=band?Math.round(top+(band-height)/2):Math.max(16,Math.round((innerHeight-height)/2));
-    section.style.height=`${Math.round(headSpace+height+innerHeight*count*.75)}px`;
-    sticky.style.top=`${stickyTop}px`;
-    range=Math.max(1,section.offsetHeight-headSpace-height);
-  };
-  const update=()=>{
-    if(!pinned.matches){const item=items[open];bar.style.height=`${item.offsetTop+item.offsetHeight}px`;return;}
-    const progress=Math.max(0,Math.min(.9999,(stickyTop-headSpace-section.getBoundingClientRect().top)/range));
-    const index=Math.min(count-1,Math.floor(progress*count)),part=progress*count-index;
-    if(index!==open)show(index);
-    const item=items[index];bar.style.height=`${Math.round(item.offsetTop+Math.max(12,part*item.offsetHeight))}px`;
-  };
+  const update=()=>{const item=items[open];bar.style.height=`${item.offsetTop+item.offsetHeight}px`;};
   let frame=0;
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;update();});};
-  items.forEach((item,i)=>item.querySelector('button')!.addEventListener('click',()=>{
-    if(!pinned.matches){show(i);schedule();return;}
-    scrollPage(section.getBoundingClientRect().top+scrollY+headSpace-stickyTop+(i+.15)/count*range);
-  }));
-  addEventListener('scroll',schedule,{passive:true});
-  addEventListener('resize',()=>{fit();schedule();});pinned.addEventListener('change',()=>{fit();schedule();});
+  items.forEach((item,i)=>item.querySelector('button')!.addEventListener('click',()=>{show(i);schedule();}));
+  addEventListener('resize',()=>{fit();schedule();});wide.addEventListener('change',()=>{fit();schedule();});
   new ResizeObserver(()=>{fit();schedule();}).observe(card);
   if(art)new ResizeObserver(()=>{fit();schedule();}).observe(art);
   addEventListener('load',()=>{fit();schedule();});document.fonts?.ready.then(()=>{fit();schedule();});

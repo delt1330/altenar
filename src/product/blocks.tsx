@@ -9,7 +9,7 @@
 //   Local     — .tp-local "Local market": two glass cards over a large backdrop (the globe's place)
 //   Tools     — .rd-tools "The tools to engage players": pinned stage, nav · art · copy per step
 //   Accordion — section head over an accordion beside a large picture that follows the open item (Figma, Turnkey: More ways to grow)
-//   PlatformSteps    — pinned stepper: items on a growing track, a UI panel per step beside a back panel (AGP prototype, rule 3)
+//   PlatformSteps    — stepper (no pin, steps on click): items on a growing track, a UI panel per step beside a back panel (AGP prototype, rule 3)
 //   IntegrationStack — a sticky summary card with the CTA beside a stack of glass cards, each with its own object (rule 4)
 //   Benefits  — a list of rows that slide in with the scroll (Figma AGP section-benefits; ethiack «Core Highlights»)
 //   Features  — .tp-features "Features Overview": icon tiles, optional tabs; shell="light" for the light glass card
