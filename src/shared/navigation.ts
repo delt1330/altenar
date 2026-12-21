@@ -27,22 +27,23 @@ export function mountNavigation(){
   // Desktop panel (Figma 8095:24466): three solution cards (Boris 20.12: White Label and Omni Channel out, Full Gaming in, with
   // the prototype's picture, 21.12), then the Managed services list. The burger keeps the plain lists above.
   const arrow='<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 6H9.5M6 9.5L9.5 6L6 2.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const card=(tag:string,attrs:string,title:string,sub:string,art:string,cta='See solution')=>`<${tag} class="glow-mega-card" ${attrs}><span class="glow-mega-card__text"><span class="glow-mega-card__title">${title}</span><span class="glow-mega-card__sub">${sub}</span></span><span class="glow-mega-card__art">${art?`<img src="/shared/mega-menu/${art}.png" alt="" width="400" height="400" loading="lazy">`:''}</span><span class="glow-mega-card__cta"><span>${cta}</span><span class="glow-mega-arrow">${arrow}${arrow}</span></span></${tag}>`;
+  const card=(tag:string,attrs:string,title:string,sub:string,art:string,cta='See solution')=>`<${tag} class="glow-mega-card" ${attrs}><span class="glow-mega-card__text"><span class="glow-mega-card__title">${title}</span><span class="glow-mega-card__sub">${sub}</span></span><span class="glow-mega-card__art">${art?`<img src="/shared/mega-menu/${art.includes('.')?art:`${art}.png`}" alt="" width="400" height="400" loading="lazy">`:''}</span><span class="glow-mega-card__cta"><span>${cta}</span><span class="glow-mega-arrow">${arrow}${arrow}</span></span></${tag}>`;
   const cards=`<div class="glow-mega-solutions"><div class="glow-mega-label">Solution</div><div class="glow-mega-cards">${card('a',`href="${turnkeyProductUrl}"`,'Turnkey','Find the right way to launch or scale','turnkey')}${card('a',`href="${retailUrl}"`,'Retail','Find the right way to launch','retail')}${card('button','type="button"','Full Gaming','Sportsbook and casino on one platform','omni')}</div></div>`;
   // Non-link items lead to the Solutions section.
   const toSolutions=()=>document.querySelector<HTMLElement>('[data-name="section-solutions"]')?.scrollIntoView({behavior:reduced(),block:'start'});
   menus.push(mountDropdown(nav,solutions,burger,stage,{order:order(solutions),id:'glow-solutions',menu:`${cards}${services}`,sub:`${sports}${services}`,onButton:toSolutions,closeOthers}));
 
-  // Products panel (Figma 9051:75377): five product cards, each with its page.
+  // Products panel (Figma 9051:75377): five product cards, each with its page and, small, the illustration of that page's
+  // hero (Boris 21.12): stills of the hero scenes taken at 1440, on transparency (public/shared/mega-menu/product-*.webp).
   if(products){
-    const list:[string,string,string?][]=[
-      ['Native Mobile App','Branded sportsbook apps for iOS and Android.',mobileAppUrl],
-      ['Altenar Gaming Platform','Sportsbook, casino and player accounts in one platform.',gamingPlatformUrl],
-      ['Sportsbook Front-End Widgets Library','Build your front end with configurable widgets.',widgetsLibraryUrl],
-      ['Sportsbook Front-End API','Build and control your own sportsbook front end.',frontEndApiUrl],
-      ['SSBT Monitoring Software','Monitor self-service betting terminals remotely.',ssbtMonitoringUrl],
+    const list:[string,string,string,string][]=[
+      ['Native Mobile App','Branded sportsbook apps for iOS and Android.',mobileAppUrl,'product-mobile.webp'],
+      ['Altenar Gaming Platform','Sportsbook, casino and player accounts in one platform.',gamingPlatformUrl,'product-agp.webp'],
+      ['Sportsbook Front-End Widgets Library','Build your front end with configurable widgets.',widgetsLibraryUrl,'product-widgets.webp'],
+      ['Sportsbook Front-End API','Build and control your own sportsbook front end.',frontEndApiUrl,'product-api.webp'],
+      ['SSBT Monitoring Software','Monitor self-service betting terminals remotely.',ssbtMonitoringUrl,'product-ssbt.webp'],
     ];
-    const productCards=list.map(([title,sub,url])=>card(url?'a':'button',url?`href="${url}"`:'type="button"',title,sub,'product','See product')).join('');
+    const productCards=list.map(([title,sub,url,art])=>card('a',`href="${url}"`,title,sub,art,'See product')).join('');
     const productLinks=list.map(([title,,url])=>url?`<a href="${url}"><span class="glow-mega-item">${title}</span></a>`:item(title)).join('');
     menus.push(mountDropdown(nav,products,burger,stage,{order:order(products),id:'glow-products',variant:'products',menu:`<div class="glow-mega-cards">${productCards}</div>`,sub:`<div class="glow-mega-group"><div class="glow-mega-links">${productLinks}</div></div>`,onButton:()=>{},closeOthers}));
   }
