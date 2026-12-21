@@ -92,7 +92,7 @@ function Page(){
   useLayoutEffect(()=>{
     mountAgpScene(); // the hero scene from Boris's prototype (21.12), before the page wiring
     mountProductPage({
-      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases.','клиентов.')+'</span>',count:1,slug:'betmotion',picture:'/premium-media/turnkey/back-office-v2.webp'},
+      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases.','клиентов.')+'</span>',count:1,slug:'betmotion'},
       languages:true,
     });
   },[]);

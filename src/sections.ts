@@ -152,8 +152,9 @@ export function setupTabs(){
 
 // limit: how many cases from cases.json to show (Sportsbook shows only the first).
 // pick: which cases and in what order, by slug (a product page shows the one that fits its topic); all of them by default.
-// picture: a picture on the page's topic in place of the Altenar Glow still behind the logo (product pages); the card is
-// marked data-case-picture="theme" so cases.css darkens it under the logo.
+// picture: a picture in place of the Altenar Glow still behind the logo; 'photo' takes the case's own photo from cases.json
+// (product pages, Boris 21.12: abstract live sports shots). The card is marked data-case-picture="theme" so cases.css
+// darkens it under the logo.
 export function setupCases({limit,pick,picture:themePicture}:{limit?:number;pick?:string[];picture?:string}={}){
   const list=pick?pick.map(slug=>cases.find(item=>item.slug===slug)).filter((item):item is (typeof cases)[number]=>!!item):cases;
   limit??=list.length;
@@ -183,8 +184,9 @@ export function setupCases({limit,pick,picture:themePicture}:{limit?:number;pick
     const picture=document.createElement('picture'),narrow=document.createElement('source'),still=document.createElement('img');
     narrow.media='(max-width: 1024px)';still.className='case-card__picture';still.alt='';still.width=900;still.height=900;still.decoding='async';
     picture.append(narrow,still);image.append(picture);
-    if(themePicture)card.dataset.casePicture='theme';
-    whenNear(section,()=>{narrow.srcset=themePicture??'/cases/case-media-vertical.webp';still.src=themePicture??'/cases/case-media.webp';});
+    const own=themePicture==='photo'?item.photo:themePicture;
+    if(own)card.dataset.casePicture='theme';
+    whenNear(section,()=>{narrow.srcset=own??'/cases/case-media-vertical.webp';still.src=own??'/cases/case-media.webp';});
     // Read case: core/arrow-slant, always shown; on card hover its plate turns light and the glyph rolls over.
     // The case URLs are not supplied yet, so it stays an aria-disabled link.
     const arrow=restyle(bottom.firstElementChild as HTMLElement,'case-card__arrow'),shape=arrow.querySelector<HTMLImageElement>(':scope > img'),icon=$('button__icon',arrow);

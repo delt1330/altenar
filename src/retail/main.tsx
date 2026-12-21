@@ -72,7 +72,7 @@ const CODE=query.has('code')?[
 function Page(){
   useLayoutEffect(()=>{
     mountProductPage({
-      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases.','клиентов.')+'</span>',count:1,slug:'golden-palace',picture:'/ssbt-monitoring/object-shop.webp'},
+      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases.','клиентов.')+'</span>',count:1,slug:'golden-palace'},
       languages:true,
     });
   },[]);

@@ -119,7 +119,7 @@ function Page(){
   useLayoutEffect(()=>{
     mountSsbtScene(); // the hero scene from Boris's prototype (21.12), before the page wiring
     mountProductPage({
-      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases.','клиентов.')+'</span>',count:1,slug:'golden-palace',picture:'/retail/hero-terminals.webp'},
+      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases.','клиентов.')+'</span>',count:1,slug:'golden-palace'},
       languages:true,
     });
   },[]);

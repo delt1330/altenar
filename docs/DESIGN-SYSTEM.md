@@ -39,7 +39,7 @@
 | Features overview | `Features` (`blocks.tsx`) | Все продуктовые |
 | Карточки | `Cards` (`blocks.tsx`) | Retail, SSBT |
 | Local market с глобусом | `Local` (`blocks.tsx`); глобус `public/shared/globe.js`, `globe.css` | Sportsbook; глобус также на Home |
-| Client cases | `SectionCases` (`src/Design.tsx`), `setupCases` (`src/sections.ts`), `src/shared/cases.css` | Home — карусель всех кейсов; продуктовые — один кейс по центру с тематической картинкой (`cases: {slug, picture}`) |
+| Client cases | `SectionCases` (`src/Design.tsx`), `setupCases` (`src/sections.ts`), `src/shared/cases.css` | Home — карусель всех кейсов; продуктовые — один кейс по центру, за логотипом собственное фото кейса из `cases.json` (абстрактный живой спортивный кадр, Борис 21.12), не рендер продукта; `cases: {slug}` |
 | FAQ (без надписи над заголовком) | `Faq` (`blocks.tsx`), `src/shared/faq.ts`, `faq.css` | Все |
 | Contact: форма в три шага и благодарность, плашка Contact us внизу | `src/shared/contact.ts`, `contact.css`; `mountContactDock`. Шаг 1 — продукт, регион, лицензия; шаг 2 — имя, компания, должность, канал связи и контакт; шаг 3 — есть ли спортсбук, откуда узнали, сообщение (поля формы altenar.com, выбор — чипами). Шаги лежат в одной ячейке, высота формы и место кнопки не меняются. Отправки на сервер пока нет | Все |
 | UI-панели в иллюстрациях | `Ui*` (`blocks.tsx`) | Продуктовые |
