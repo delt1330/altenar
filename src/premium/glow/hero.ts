@@ -10,7 +10,7 @@ export function setupCenteredHero(glowLayer:HTMLElement){
   const aside=stage.querySelector<HTMLElement>('[data-name="hero__aside"]')!;
   const heading=main.querySelector<HTMLElement>('[data-node-id="4001:111760"]')!;
   const originalTitle=heading.innerHTML;
-  heading.innerHTML='Stability meets<br>flexibility';
+  heading.innerHTML='Stability meets flexibility';
   const copy=document.createElement('div');copy.className='glow-centered-hero-copy';
   stage.append(copy);copy.append(main,aside);
   // The texture follows the hero, but the shared Glow canvas always stays fixed
