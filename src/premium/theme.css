@@ -93,7 +93,7 @@ html[data-premium] [data-name='markets/status-row']+[data-name='markets/status-r
 html[data-premium] [data-name='country-row__text']{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px;overflow:visible}
 html[data-premium] [data-name='country-row__text']>p{width:100%;white-space:normal;line-height:1.4;font-size:16px;letter-spacing:-.32px;color:#0f1b22}
 html[data-premium] [data-name='country-row__text']>p:nth-child(2){font-size:14px;letter-spacing:-.28px;color:rgba(15,27,34,.62)}
-html[data-premium] [data-name='country-row__status']{display:flex;align-items:center;flex:none;min-height:36px;height:36px;padding:0 12px;border-radius:999px;background:#e4eaee}
+html[data-premium] [data-name='country-row__status']{display:flex;align-items:center;flex:none;min-height:36px;height:36px;padding:0 12px;border-radius:8px;background:#e4eaee}
 html[data-premium] [data-name='country-row__status']>p{font-size:14px;font-weight:500;line-height:1.4}
 html[data-premium] .country-card-cta{width:100%;display:flex;align-items:center;gap:16px;padding:16px;border-radius:16px;background:#f7f7f9}
 html[data-premium] .country-card-cta>p:first-child{font-family:'JetBrains Mono',monospace;font-size:16px;line-height:normal;white-space:normal;flex:1;min-width:0}

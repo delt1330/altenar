@@ -368,7 +368,8 @@ export function useTicker(count:number,ms:number,still=count-1){
   return [ref,step] as const;
 }
 /** A hub (AGP «Established operators», Mobile «Flexible API connections»): a core joined by dashed links to the modules on
- *  each side; a dot runs along each link in turn. Two or three modules a side. */
+ *  each side; a dot runs along each link in turn. Two or three modules a side, every bubble as wide as the longest
+ *  (Boris 21.12; integration-bento.css). */
 export function Hub({core,left,right}:{core:ReactNode;left:string[];right:string[]}){
   const rows=left.length===2?[58,142]:[34,100,166];
   const link=(side:'l'|'r',y:number)=>side==='l'?`M70 ${y}C108 ${y} 104 100 112 100`:`M210 ${y}C172 ${y} 176 100 168 100`;
@@ -379,8 +380,9 @@ export function Hub({core,left,right}:{core:ReactNode;left:string[];right:string
       <i className="ib-spark" style={{offsetPath:`path('${link('r',y)}')`,animationDelay:`${.4+i*.8}s`}}/>
     </React.Fragment>)}
     <div className="ib-hub__core">{core}</div>
-    {left.map((label,i)=><b key={label} className="ib-pill ib-pill--l" style={{top:rows[i]}}>{label}</b>)}
-    {right.map((label,i)=><b key={label} className="ib-pill ib-pill--r" style={{top:rows[i]}}>{label}</b>)}
+    {([['l',left],['r',right]] as const).map(([side,labels])=>labels.map((label,i)=><b key={label} className={`ib-pill ib-pill--${side}`} style={{top:rows[i]}}>
+      {[...left,...right].map(text=><i key={text} data-on={text===label?'':undefined}>{text}</i>)}
+    </b>))}
   </div>;
 }
 export function IntegrationBento({id,tiles,lead,chips,...head}:Head&{id?:string;body?:string;tiles:IntegrationTile[];lead:string;chips:IntegrationChip[]}){

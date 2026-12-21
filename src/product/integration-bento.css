@@ -27,7 +27,7 @@ html[data-product-page] .ib-art :is(b,i,em,small){font-style:normal}
 
 /* The lead: its line and the chips under it. */
 html[data-product-page] .ib-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-html[data-product-page] .tp-main .ib-chips li:not(#_){display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;height:36px;padding:0 14px 0 12px;border:1px solid #ffffff24;border-radius:999px;font:400 14px/20px Inter,system-ui,sans-serif;color:#fff}
+html[data-product-page] .tp-main .ib-chips li:not(#_){display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;height:36px;padding:0 14px 0 12px;border:1px solid #ffffff24;border-radius:8px;font:400 14px/20px Inter,system-ui,sans-serif;color:#fff}
 html[data-product-page] .ib-chips .ib-glyph{width:20px;height:20px;background:var(--ui-accent-gradient)}
 
 /* Shared parts of the visuals. */
@@ -53,7 +53,11 @@ html[data-product-page] .ib-spark{position:absolute;top:0;left:0;width:6px;heigh
 html[data-product-page] .ib-hub__core{position:absolute;top:72px;left:112px;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--ui-accent-gradient);color:var(--ui-on-accent)}
 html[data-product-page] .tp-main .ib-hub__core b:not(#_){font:700 14px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;color:var(--ui-on-accent)}
 html[data-product-page] .ib-hub__core .ib-glyph{width:26px;height:26px;background:var(--ui-on-accent)}
-html[data-product-page] .tp-main .ib-pill:not(#_){position:absolute;translate:0 -50%;padding:7px 12px;border:1px solid #ffffff24;border-radius:999px;background:var(--ui-row);font:500 12px/16px Inter,system-ui,sans-serif;white-space:nowrap;color:#ffffffd9}
+/* Every bubble is as wide as the longest one (Boris 21.12): each carries all the labels stacked in one grid cell and shows
+   only its own, so the two columns line up and the diagram is symmetric about the core, whatever the language. */
+html[data-product-page] .tp-main .ib-pill:not(#_){position:absolute;display:grid;justify-items:center;translate:0 -50%;padding:7px 12px;border:1px solid #ffffff24;border-radius:8px;background:var(--ui-row);font:500 12px/16px Inter,system-ui,sans-serif;white-space:nowrap;color:#ffffffd9}
+html[data-product-page] .ib-pill>i{grid-area:1/1;font-style:normal;visibility:hidden}
+html[data-product-page] .ib-pill>i[data-on]{visibility:visible}
 html[data-product-page] .ib-pill--l{right:210px}
 html[data-product-page] .ib-pill--r{left:210px}
 

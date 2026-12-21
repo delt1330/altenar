@@ -100,7 +100,7 @@ html[data-product-page] .pb-app__cta svg{width:22px;height:22px;color:var(--pb-a
 html[data-product-page] .pb-app__cta em{position:absolute;top:-6px;right:-7px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#f8fafc;box-shadow:0 0 0 2px #05080d;color:#02050a;font-size:10px;font-weight:600;line-height:1}
 
 /* The brand palette on the screen's corner (a theme panel); the ring follows the active brand. */
-html[data-product-page] .pb-swatches{position:absolute;top:-18px;right:-22px;display:flex;gap:8px;padding:9px 11px;border:1px solid var(--ui-panel-border);border-radius:999px;background:var(--ui-panel-bg-over);-webkit-backdrop-filter:var(--ui-panel-blur);backdrop-filter:var(--ui-panel-blur);box-shadow:var(--ui-panel-shadow)}
+html[data-product-page] .pb-swatches{position:absolute;top:-18px;right:-22px;display:flex;gap:8px;padding:9px 11px;border:1px solid var(--ui-panel-border);border-radius:var(--ui-radius-chip);background:var(--ui-panel-bg-over);-webkit-backdrop-filter:var(--ui-panel-blur);backdrop-filter:var(--ui-panel-blur);box-shadow:var(--ui-panel-shadow)}
 html[data-product-page] .pb-swatches i{width:16px;height:16px;border-radius:50%;background:var(--c)}
 html[data-product-page] .pb-swatches b{position:absolute;top:5px;left:7px;width:24px;height:24px;border:1.5px solid #fff;border-radius:50%;translate:calc(var(--pb-i)*24px) 0;transition:translate .7s cubic-bezier(.16,1,.3,1)}
 
