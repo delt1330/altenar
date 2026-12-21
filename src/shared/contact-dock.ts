@@ -1,6 +1,8 @@
-// Bottom "Contact us" island (Turnkey only). It takes over from the top nav:
+// Bottom island on the product pages. It takes over from the top nav:
 // shown while the nav is hidden by scrolling down, past the hero, and away from
 // the Contact section and Footer, so one CTA is on screen at a time.
+// Its button is the hero's main one (Boris, 21.12): the slanted split button with the arrow, "Book a demo" in the page's
+// language. Mount the dock before mountSplitButtons, so the copy gets its own shape and hover.
 import './contact-dock.css';
 
 const NAV='.premium-page>[data-shared-navigation]';
@@ -14,11 +16,15 @@ export function mountContactDock(){
 
   const dock=document.createElement('div');dock.className='glow-contact-dock';
   const label=document.createElement('p');label.className='glow-contact-dock__label';label.textContent="Ready to grow? Let's talk";
-  // The clone keeps the nav CTA's look and text roll; clicks go to the real CTA.
-  const button=cta.cloneNode(true) as HTMLElement;
+  // A copy of the hero's main button (the nav CTA where a page has none); clicks go to the original.
+  const source=hero.querySelector<HTMLElement>('.premium-primary[data-premium-split]:not([data-shared-split])')??cta;
+  const button=source.cloneNode(true) as HTMLElement;
   button.querySelectorAll('[data-node-id]').forEach(el=>el.removeAttribute('data-node-id'));button.removeAttribute('data-node-id');
-  button.addEventListener('click',()=>cta.click());
-  button.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cta.click();}});
+  // The hero may still be entering: its button's inline entrance state is not the copy's.
+  ['opacity','transform','translate','visibility','filter'].forEach(name=>button.style.removeProperty(name));
+  button.classList.add('glow-contact-dock__cta');
+  button.addEventListener('click',()=>source.click());
+  button.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();source.click();}});
   dock.append(label,button);document.body.append(dock);
 
   const near=new Set<Element>();

@@ -107,5 +107,5 @@ export function mountProductPage({cases:caseOptions,ecosystemGlow,languages}:Pro
   // Test: Liquid Glass with ?glisse; the library loads only then.
   if(new URLSearchParams(location.search).has('glisse'))import('../shared/glisse').then(m=>m.whenGlassReady());
   mountMonoType();mountHeadingPeriods();mountCornerSmoothing();softenBorders();mountReview();
-  document.fonts.ready.then(()=>{mountSplitButtons();mountContactDock();document.documentElement.classList.add('ready');if(languages)restoreScroll();});
+  document.fonts.ready.then(()=>{mountContactDock();mountSplitButtons();document.documentElement.classList.add('ready');if(languages)restoreScroll();});
 }

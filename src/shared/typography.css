@@ -53,6 +53,13 @@ html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specifi
   letter-spacing: -.04em !important;
   text-transform: none !important;
 }
+/* Item titles: the heading of a card, tile, row, step, accordion item or FAQ question, on every block and page, is Inter
+   Medium (Boris, 21.12), like the proof strip under the hero; body copy stays Regular. "Inter Heading" has no 500, so these
+   take Inter. UI drawn in illustrations keeps its own weights. */
+html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is(.tp-main :is(h3,h4),.tp-main :is(h3,h4) *,[data-name="faq-item__header"]>p,.case-card__title,.solution-panel-toggle,.glow-partnership-copy>p:first-child,[data-name="news-card__body"]>p:first-of-type,[data-name="awards__row"]>p:nth-child(2),[data-name="country-card__header"]>p,[data-ui-type="title"]):not(#_) {
+  font-family: var(--ui-sans) !important;
+  font-weight: 500 !important;
+}
 /* Section heading: one rule for every block on every page (see --ui-type-section). */
 html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is(.tp-main h2,.premium-solutions > .solutions-sticky h2:not(.solution-panel h2),.premium-heading:not([data-name="contact__lead"] *),[data-name="contact__lead"] .premium-heading p,[data-ui-type="section"],[data-ui-type="tools"],[data-ui-type="library"],[data-ui-type="editorial"],[data-ui-type="contact"]) {
   font: var(--ui-type-section) !important;
