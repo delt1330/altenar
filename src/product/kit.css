@@ -156,10 +156,8 @@ html[data-product-page] :is([data-node-id='4011:41475'],[data-name='section-faq'
 /* Boris 18.12, round 1: no fill after all; the card keeps only its white hairline. */
 html[data-product-page] .tp-main .tp-feature-shell[data-shell='light']:not(#_){background:transparent!important;border-color:rgba(255,255,255,.16)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
 
-/* ── FAQ heading in the product pages' section-head style (Boris 18.12, round 1): the h2 size and face of .tp-main h2
-   (Turnkey), the accent on its own line. No FAQ line over it on any page (Boris, 21.12): faq.css keeps it hidden. Home's FAQ
-   is untouched. */
-html[data-product-page] [data-name='section-faq'] .premium-heading:not(#_){font-family:Inter,Arial,sans-serif!important;font-size:clamp(48px,4.1vw,66px)!important;line-height:1.12!important}
+/* ── FAQ heading (Boris 18.12, round 1): the accent on its own line; its size is every section heading's (typography.css,
+   --ui-type-section). No FAQ line over it on any page (Boris, 21.12): faq.css keeps it hidden. */
 html[data-product-page] [data-name='section-faq'] .premium-heading .premium-gradient:not(#_){display:block}
 
 /* ── Pinned stepper (.pp-steps; the AGP prototype's agp-platform, kit.ts mountPlatformSteps). */

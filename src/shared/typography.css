@@ -15,13 +15,16 @@
   --icon-mid: #06B6FF;
   --icon-end: #0BDAFF;
   --ui-mono: "JetBrains Mono", monospace;
-  /* Headings follow Figma (ALTENAR.COM · Redesign › Product / Mobile App): hero 71px, sections 54px. */
+  /* Two heading sizes on every page (Boris, 21.12): only the hero's heading is large (71px); every section heading — steps,
+     tools, features, client cases, FAQ, Contact, Home's sections — is one size, that of «One sportsbook. Every point of
+     sale.» (Turnkey's .tp-main h2): 59px at 1440, Inter Regular, line 1.12, tracking −2%. */
   --ui-type-hero: 400 clamp(45px,4.933vw,71px)/1.1 var(--ui-sans-heading);
-  --ui-type-section: 400 clamp(40px,3.75vw,54px)/1.1 var(--ui-sans-heading);
+  --ui-type-section: 400 clamp(48px,4.1vw,66px)/1.12 var(--ui-sans);
+  --ui-track-section: -.02em;
   --ui-type-tools: var(--ui-type-section);
   --ui-type-library: var(--ui-type-section);
-  --ui-type-editorial: 400 64px/1.1 var(--ui-sans-heading);
-  --ui-type-contact: 400 64px/1.05 var(--ui-sans-heading);
+  --ui-type-editorial: var(--ui-type-section);
+  --ui-type-contact: var(--ui-type-section);
   --ui-type-body: 400 14px/1.65 var(--ui-sans);
   --ui-type-support: 400 14px/1.65 var(--ui-sans);
   /* Eyebrows are set as the header's menu items: 14px Light with 2% tracking; white everywhere (the header keeps its own colours). */
@@ -50,29 +53,10 @@ html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specifi
   letter-spacing: -.04em !important;
   text-transform: none !important;
 }
-html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is(.tp-platform h2,.tp-local h2,.premium-solutions > .solutions-sticky h2:not(.solution-panel h2),.premium-heading:not([data-name="contact__lead"] *,[data-name="faq__aside"] *),[data-ui-type="section"]) {
+/* Section heading: one rule for every block on every page (see --ui-type-section). */
+html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is(.tp-main h2,.premium-solutions > .solutions-sticky h2:not(.solution-panel h2),.premium-heading:not([data-name="contact__lead"] *),[data-name="contact__lead"] .premium-heading p,[data-ui-type="section"],[data-ui-type="tools"],[data-ui-type="library"],[data-ui-type="editorial"],[data-ui-type="contact"]) {
   font: var(--ui-type-section) !important;
-  letter-spacing: -.03em !important;
-  text-transform: none !important;
-}
-html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is(.rd-tools h2,[data-ui-type="tools"]) {
-  font: var(--ui-type-tools) !important;
-  letter-spacing: -.03em !important;
-  text-transform: none !important;
-}
-html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is(.tp-feature-header h2,[data-ui-type="library"]) {
-  font: var(--ui-type-library) !important;
-  letter-spacing: -.03em !important;
-  text-transform: none !important;
-}
-html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is([data-name="faq__aside"] .premium-heading,[data-ui-type="editorial"]) {
-  font: var(--ui-type-editorial) !important;
-  letter-spacing: -.03em !important;
-  text-transform: none !important;
-}
-html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is([data-name="contact__lead"] .premium-heading p,[data-ui-type="contact"]) {
-  font: var(--ui-type-contact) !important;
-  letter-spacing: -.03em !important;
+  letter-spacing: var(--ui-track-section) !important;
   text-transform: none !important;
 }
 html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is(.tp-body,.tp-disclosure-body p,.tp-feature-description,[data-name="hero__aside"]>div:first-child p,.solution-panel-copy>p,[data-name="benefit-card"] p:nth-of-type(2),[data-node-id="I4011:36550;3933:80293"],[data-ui-type="body"]) {

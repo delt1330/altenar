@@ -1,16 +1,45 @@
-# Общие элементы Altenar
+# Дизайн-система Altenar.com
 
-Обе страницы собирает Vite: `index.html` открывает Home, `Sportsbook/index.html` — Turnkey. Turnkey сохраняет экспортированную разметку и загружает общие модули через `src/shared/sportsbook.ts` до запуска исходного бандла. Уникальные блоки, тексты и обработчики остаются в страницах.
+Восемь страниц: Home (`/`) и семь продуктовых (`/Sportsbook/`, `/Retail/`, `/Mobile-app/`, `/Gaming-platform/`, `/Widgets-library/`, `/SSBT-monitoring/`, `/Front-end-API/`). Однотипные блоки на них — экземпляры одного компонента; страница передаёт только контент и явные опции.
 
-| Элемент | Источник и общий файл | Подключение |
+## Как менять (Борис, 21.12)
+
+1. Каждый тип блока живёт в одном месте (таблица ниже). Страница его не переопределяет: различие оформляется опцией компонента или `data-*`-вариантом.
+2. Правка блока делается в общем компоненте или общем стиле. Пока Борис её не подтвердил, она может касаться одной страницы.
+3. Когда Борис подтверждает изменение блока, оно переносится на все страницы, где этот блок есть. Каждую такую страницу проверяю на 1440.
+4. Новое единое правило записывается сюда и в «Единые правила блоков» в `AGENTS.md`.
+
+## Основы
+
+| Что | Правило | Где |
 | --- | --- | --- |
-| Типографика | Turnkey, `src/shared/typography.css` | Обе страницы. Свойства `--ui-type-*` и роли `data-ui-type` для новых элементов. Цвет и ручные переносы остаются в разметке. |
-| Меню | Turnkey, `navigation.ts` и `navigation.css` | Обе страницы. `mountNavigation()` принимает существующие пункты страницы через её разметку; управляет раскрытием Solutions и переходом на Home по логотипу. |
-| Кнопка со скосом | Home, `split-button.ts` и `controls.css` | Обе страницы. `mountSplitButtons(scope)` оформляет узлы с `data-premium-split`; ссылка, действие и состояние disabled задаются страницей. `data-split-variant="light"` сохраняет светлый вариант Home hero. |
-| Стрелки | Home, `arrows.ts` и `controls.css` | Карусели Home. `mountArrow` задаёт направление и оформление; `mountArrowRollover` подключает анимацию к существующему действию. На Turnkey в Tools используется отдельная пагинация по шагам. |
-| Глобус | Turnkey, `public/shared/globe.js` и `globe.css` | `data-ui-globe` отмечает контейнер на каждой странице. `mountGlobe(host, options)` использует общий рендерер Mappo. Поиск и выбор страны принадлежат Home. |
-| FAQ | Home, `faq.ts` и `faq.css` | Обе страницы передают свои `question`, `answer` и начальное `state` в общий компонент. У каждой страницы свой экземпляр React. |
-| Контактный блок | Home, `contact.ts` и `contact.css` | Обе страницы используют `createContactSection(React)`: общий заголовок, текст, группы выбора и разметка `Next step`. Кнопка использует общий `mountSplitButtons` для цветов, контура и движения стрелки. Без обработчика `onNext` кнопка отключена, как в текущем прототипе. |
-| Подвал | `footer.ts` и `footer.css` | Обе страницы передают свою разметку ссылок и юридического текста; общий модуль оформляет поток страницы, фон и ряд логотипов. |
+| Заголовки | Две ступени. Крупный только заголовок hero: 71px на 1440. Все остальные заголовки секций (шаги, Tools, Features, Client cases, FAQ, Contact, секции Home) — один размер, как «One sportsbook. Every point of sale.»: 59px на 1440 (`clamp(48px, 4.1vw, 66px)`), Inter Regular, межстрочный 1.12, трекинг −2%. Своих размеров заголовков у блоков нет | `src/shared/typography.css`: `--ui-type-hero`, `--ui-type-section`, одно правило на все заголовки секций |
+| Остальные роли текста | Надпись над заголовком, лид, текст, подписи, кнопки — токены `--ui-type-*` и роли `data-ui-type` | `src/shared/typography.css` |
+| Боковые поля | Одно поле на всех страницах: `max(5.55vw, (100vw − 1200px) / 2)` | Home — `--page-gutter` (`src/premium/theme.css`); продуктовые — `--pp-field` / `--pp-gutter` (`src/product/kit.css`) |
+| UI-иллюстрации кодом | Тема Figma 9914:13592: почти чёрные панели, обводка 1px, радиус 24, синий только у активного | Токены `--ui-*` в `src/product/kit.css` |
+| Шрифты | Пробный Aeonik со свитчером в подвале | `src/shared/font-trial.ts` |
 
-Для нового раздела используйте существующие роли и подключайте нужный модуль в точке входа страницы. В Turnkey меняйте только адаптеры в активном бандле и правки в подключённых к нему CSS и JS, если изменение нельзя сделать в общей части.
+## Блоки
+
+| Блок | Компонент и стили | Страницы |
+| --- | --- | --- |
+| Меню и выпадающие панели | `SiteNavbar` (`src/Design.tsx`), `src/shared/navigation.ts`, `navigation.css` | Все |
+| Подвал, свитчеры шрифта и языка под копирайтом | `SiteFooter`, `src/shared/footer.ts`, `footer.css`; `src/shared/font-trial.ts`; `src/product/lang.ts`, `lang.css` | Все; язык — только страницы с переводом (Mobile, AGP, Widgets, SSBT, API) |
+| Кнопка со скосом | `src/shared/split-button.ts`, `controls.css`; на продуктовых `CtaButton` / `CtaRow` | Все |
+| Hero с полосой иконок `.tp-proof` | `Hero` (`src/product/blocks.tsx`); анимированные сцены — опция `scene`, `src/product/hero-scene.*` и `src/<страница>/hero-scene.*` | Продуктовые; у Home свой hero (`src/premium`) |
+| Заголовок секции | `SectionHead` (`blocks.tsx`) | Продуктовые |
+| Блок с шагами (список слева, панели справа, без рамки и без закрепления) | `PlatformSteps` (`blocks.tsx`), `mountPlatformSteps` (`src/product/kit.ts`) | Sportsbook, AGP, Widgets, SSBT, API |
+| Tools с телефоном (без закрепления) | `Tools` (`blocks.tsx`), `mountScrollSteps`, `fitPhoneStage` (`kit.ts`) | Mobile |
+| Аккордеон с картинкой | `Accordion` (`blocks.tsx`) | Sportsbook, Retail |
+| Вкладки с шагами | `TabSteps` (`blocks.tsx`) | Retail |
+| Стопка интеграций | `IntegrationStack` (`blocks.tsx`) | API, AGP, Mobile, Widgets |
+| Преимущества | `Benefits` (`blocks.tsx`) | API, AGP, Mobile, SSBT, Widgets |
+| Features overview | `Features` (`blocks.tsx`) | Все продуктовые |
+| Карточки | `Cards` (`blocks.tsx`) | Retail, SSBT |
+| Local market с глобусом | `Local` (`blocks.tsx`); глобус `public/shared/globe.js`, `globe.css` | Sportsbook; глобус также на Home |
+| Client cases | `SectionCases` (`src/Design.tsx`), `setupCases` (`src/sections.ts`), `src/shared/cases.css` | Home — карусель всех кейсов; продуктовые — один кейс по центру с тематической картинкой (`cases: {slug, picture}`) |
+| FAQ (без надписи над заголовком) | `Faq` (`blocks.tsx`), `src/shared/faq.ts`, `faq.css` | Все |
+| Contact и Next step, плашка Contact us внизу | `src/shared/contact.ts`, `contact.css`; `mountContactDock` | Все |
+| UI-панели в иллюстрациях | `Ui*` (`blocks.tsx`) | Продуктовые |
+
+Блоки Home, которых нет на других страницах (Solutions, Partnership, Awards, News, Statement), живут в `src/premium` и `src/Design.tsx`. Если такой блок появится на второй странице, его выносят в общий компонент.
