@@ -53,7 +53,7 @@ html[data-premium][data-altenar-glow] [data-shared-navigation] [data-name='navba
  height:44px;min-height:44px;border-radius:12px!important;padding:0 20px;
  background:var(--ui-accent-gradient)!important;
 }
-html[data-premium][data-altenar-glow] [data-shared-navigation] [data-name='navbar__cta'] p{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html[data-premium][data-altenar-glow] [data-shared-navigation] [data-name='navbar__cta'] p{color:var(--ui-on-accent)!important;-webkit-text-fill-color:var(--ui-on-accent)!important}
 html[data-premium][data-altenar-glow] .glow-mega-menu{
  margin-top:12px;left:50%!important;transform:translateX(-50%);width:min(943px,90vw)!important;
  border:1px solid #ffffff33!important;border-radius:24px;
