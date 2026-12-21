@@ -35,7 +35,8 @@
 | Tools с телефоном (без закрепления) | `Tools` (`blocks.tsx`), `mountScrollSteps`, `fitPhoneStage` (`kit.ts`) | Mobile |
 | Аккордеон с картинкой | `Accordion` (`blocks.tsx`) | Sportsbook, Retail |
 | Вкладки с пунктами | `TabSteps` (`blocks.tsx`), стили в `kit.css`. Figma 10265:76645 (Борис, 21.12): одна карточка во всю ширину поля, моно-табы сверху, слева заголовок и лид таба, справа три пункта с иконкой Solar (`public/shared/solar/`, из UI-кита Figma). Высота карточки — по самому высокому табу; при переключении пункты поднимаются на место | Retail |
-| Стопка интеграций | `IntegrationStack` (`blocks.tsx`) | API, AGP, Mobile, Widgets |
+| Стопка интеграций | `IntegrationStack` (`blocks.tsx`) | API, Mobile, Widgets |
+| Бенто интеграций | `IntegrationBento` (`src/gaming-platform/integration.tsx`, `integration.css`). Прототип AGP (Борис, 21.12): три колонки на поле 1200, ряды 276 и 324 (растут под текст), зазор 12; стеклянные плитки `--pp-glass-*`, радиус 24, поля 40. Плитки: высокая слева — слои платформы собираются до бренда и Live; широкая — модули вокруг ядра AGP с бегущими точками; кошелёк игрока с новой строкой раз в 1,6 с, пока виден; лид с чипсами услуг. Иллюстрации в теме `--ui-*`, без свечения | AGP |
 | Преимущества | `Benefits` (`blocks.tsx`) | API, AGP, Mobile, SSBT, Widgets |
 | Features overview | `Features` (`blocks.tsx`) | Все продуктовые |
 | Карточки | `Cards` (`blocks.tsx`) | Retail, SSBT |
