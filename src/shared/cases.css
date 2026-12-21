@@ -113,6 +113,10 @@ html[data-altenar-glow] [data-name='cases__slide'] .case-card__media .case-card_
 html[data-altenar-glow] [data-name='cases__slide'] .case-card__media .case-card__logo{position:relative!important;inset:auto!important;z-index:1;width:min(295px,100%);height:49px;display:grid;place-items:center;translate:none}
 html[data-altenar-glow] [data-name='cases__slide'] .case-card__media .case-card__logo>img{display:block;width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1)}
 html[data-altenar-glow] .premium-page [data-name='cases__slide'] .case-card__media .case-wordmark-pending:not(#_){width:auto;height:auto;font:500 36px/1 var(--ui-sans-heading)!important;letter-spacing:-.02em;color:#fff!important;-webkit-text-fill-color:#fff!important}
+/* Picture on the page's topic (product pages, Boris 21.12: setupCases picture, data-case-picture="theme") in place of the
+   glow still: a render on the dark plate, dimmed so the white logo over its middle reads. */
+html[data-altenar-glow] [data-name='cases__slide'][data-case-picture='theme'] .case-card__image::after{content:'';position:absolute;inset:0;background:radial-gradient(closest-side,rgb(3 8 14/.72),rgb(3 8 14/.38));pointer-events:none}
+html[data-altenar-glow] [data-name='cases__slide'][data-case-picture='theme'] .case-card__media .case-card__logo{opacity:.9}
 /* Read case (case-card__arrow 9742:9397 = core/arrow-slant): 51 × 44 in the media's corner, the glyph 16px. Default: a 12%
    white plate, white glyph; card hover: #F1F6FB plate, #1A2C42 glyph. The slant never flips; the glyph rolls over.
    It is an aria-disabled link until the case URLs arrive; pointer-events beats base.css (.interactive[aria-disabled]),

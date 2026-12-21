@@ -16,6 +16,7 @@ import {createRoot} from 'react-dom/client';
 import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
+import {mountMobileScene} from './hero-scene';
 import {Hero,IntegrationStack,Tools,Benefits,Features,Faq} from '../product/blocks';
 import {BrandBento} from './brand';
 import {ScreenBrowse,ScreenLive,ScreenPush} from './screens';
@@ -33,7 +34,6 @@ import '../shared/card-pattern.css';
 // Icons: the accepted ones (lab/features) and, until Boris picks, the lab's candidate for the tile.
 const ICON=(name:string)=>`/shared/feature-icons/accepted/${name}.svg`;
 const DRAFT=(name:string)=>`/shared/feature-icons/draft/mobile/${name}.svg`;
-const FIGMA=(name:string)=>`/mobile-app/figma/${name}`;
 const DEMO={label:t('Book a demo','Записаться на демо'),target:CONTACT,primary:true};
 
 // Mono lines on the hero's sides: neutral demo lines (refs.md), no endpoints, intervals or figures.
@@ -49,8 +49,9 @@ const CODE=[
 
 function Page(){
   useLayoutEffect(()=>{
+    mountMobileScene(); // the hero scene from Boris's prototype (21.12), before the page wiring
     mountProductPage({
-      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases.','клиентов.')+'</span>',count:2,
+      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases.','клиентов.')+'</span>',count:1,slug:'golden-palace',picture:'/mobile-app/figma/phone-hero.webp',
         tags:{'golden-palace':[t('Case','Кейс'),t('Localised UX','Локализованный UX')]}},
       languages:true,
     });
@@ -68,7 +69,7 @@ function Page(){
           body={t('The performance of a native app and the capabilities of a full sportsbook platform keep your brand at hand whenever players decide to bet.','Скорость нативного приложения и все возможности спортсбук-платформы: ваш бренд под рукой, когда игрок решает сделать ставку.')}
           tags={[{label:'iOS',glyph:'apple'},{label:'Android',glyph:'android'}]}
           ctas={[DEMO]}
-          art={FIGMA('phones-hero.webp')} artLayers={[FIGMA('phones-hero-back.webp'),FIGMA('phones-hero-front.webp')]} artFit="phone"
+          scene="mobile"
           code={CODE}
           proof={[
             {icon:DRAFT('fully-branded-interface'),text:t('Fully branded interface','Полностью ваш брендинг')},

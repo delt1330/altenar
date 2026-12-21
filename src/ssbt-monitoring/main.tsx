@@ -13,6 +13,7 @@ import {createRoot} from 'react-dom/client';
 import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
+import {mountSsbtScene} from './hero-scene';
 import {retailUrl} from '../shared/routes';
 import {Hero,PlatformSteps,Cards,Benefits,Features,Faq} from '../product/blocks';
 import '../shared/controls.css';
@@ -116,8 +117,9 @@ const CODE=[
 
 function Page(){
   useLayoutEffect(()=>{
+    mountSsbtScene(); // the hero scene from Boris's prototype (21.12), before the page wiring
     mountProductPage({
-      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases.','клиентов.')+'</span>',count:2},
+      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases.','клиентов.')+'</span>',count:1,slug:'golden-palace',picture:'/retail/hero-terminals.webp'},
       languages:true,
     });
   },[]);
@@ -130,7 +132,7 @@ function Page(){
           lead={t('SSBT monitoring.','Мониторинг SSBT.')} accent={t('Your whole network in view.','Вся сеть на виду.')}
           body={t('Monitor, configure and update every self-service betting terminal from one central platform, and respond to issues as soon as they occur.','Отслеживайте, настраивайте и обновляйте все терминалы самообслуживания из одной системы и реагируйте на сбои сразу, как они случаются.')}
           ctas={[DEMO]}
-          art="/ssbt-monitoring/hero.webp" artFit="wide"
+          scene="ssbt"
           code={CODE}
           proof={[
             {icon:DRAFT('real-time-terminal-status'),text:t('Real-time terminal status','Статус терминалов в реальном времени')},

@@ -1,0 +1,7 @@
+/* Hero scene of the Front-End API page, 1:1 from Boris's prototype «Front-End API · hero» (claude.ai artifact, 21.12):
+   a steel plate whose front-end skins lift off and change in a loop, a blue line sweeping the plate and a glow on the floor.
+   The art box and its layers are set in src/product/hero-scene.css; hero-scene.ts runs the loop. Rules as in the prototype. */
+html[data-product-page] .tp-main .tp-hero .tp-hero-art[data-scene="api"]:not(#_) img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;will-change:transform,opacity}
+@property --fe-r{syntax:"<percentage>";inherits:false;initial-value:110%}
+html[data-product-page] .tp-main .tp-hero .tp-hero-art[data-scene="api"]:not(#_) img.fe-plate-lines{opacity:0;mix-blend-mode:screen;filter:brightness(1.5)drop-shadow(0 0 6px #3c96ffe6);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 49.96% 44.3%,transparent calc(var(--fe-r) - 20%),#000 calc(var(--fe-r) - 6%),#000 var(--fe-r),transparent calc(var(--fe-r) + 5%));-webkit-mask-image:radial-gradient(ellipse 50% 50% at 49.96% 44.3%,transparent calc(var(--fe-r) - 20%),#000 calc(var(--fe-r) - 6%),#000 var(--fe-r),transparent calc(var(--fe-r) + 5%));mask-image:radial-gradient(ellipse 50% 50% at 49.96% 44.3%,transparent calc(var(--fe-r) - 20%),#000 calc(var(--fe-r) - 6%),#000 var(--fe-r),transparent calc(var(--fe-r) + 5%))}
+html[data-product-page] .tp-main .tp-hero .tp-hero-art[data-scene="api"]:not(#_) img.fe-floor-glow{opacity:0;mix-blend-mode:screen}

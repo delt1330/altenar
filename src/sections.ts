@@ -151,12 +151,17 @@ export function setupTabs(){
 }
 
 // limit: how many cases from cases.json to show (Sportsbook shows only the first).
-export function setupCases({limit=cases.length}:{limit?:number}={}){
+// pick: which cases and in what order, by slug (a product page shows the one that fits its topic); all of them by default.
+// picture: a picture on the page's topic in place of the Altenar Glow still behind the logo (product pages); the card is
+// marked data-case-picture="theme" so cases.css darkens it under the logo.
+export function setupCases({limit,pick,picture:themePicture}:{limit?:number;pick?:string[];picture?:string}={}){
+  const list=pick?pick.map(slug=>cases.find(item=>item.slug===slug)).filter((item):item is (typeof cases)[number]=>!!item):cases;
+  limit??=list.length;
   const section=node('4011:41475'),slide=$('cases__slide');if(!section||!slide)return ()=>{};
   const disposers:(()=>void)[]=[];
   const viewport=document.createElement('div');viewport.className='cases-viewport';slide.before(viewport);
   const track=document.createElement('div');track.className='cases-track';viewport.append(track);track.append(slide);
-  for(let i=1;i<Math.min(limit,cases.length);i++){const copy=slide.cloneNode(true) as HTMLElement;copy.removeAttribute('data-node-id');copy.querySelectorAll('[data-node-id],[id]').forEach(n=>{n.removeAttribute('data-node-id');n.removeAttribute('id');});track.append(copy);}
+  for(let i=1;i<Math.min(limit,list.length);i++){const copy=slide.cloneNode(true) as HTMLElement;copy.removeAttribute('data-node-id');copy.querySelectorAll('[data-node-id],[id]').forEach(n=>{n.removeAttribute('data-node-id');n.removeAttribute('id');});track.append(copy);}
   const slides=Array.from(track.children) as HTMLElement[];
   // Card (Figma marketing/case-card 9059:10843): tags, title and highlight on the left; the media on the right (on top in
   // the vertical layout): a still of the Altenar Glow picture with a notch cut out of its bottom-right corner, the client
@@ -164,7 +169,7 @@ export function setupCases({limit=cases.length}:{limit?:number}={}){
   // entrance motion; their generated classes go, so only src/shared/cases.css lays them out.
   const make=(tag:string,className:string,text?:string)=>{const el=document.createElement(tag);el.className=className;if(text!==undefined)el.textContent=text;return el;};
   const restyle=(el:HTMLElement,className:string)=>{el.removeAttribute('class');el.removeAttribute('style');el.className=className;return el;};
-  slides.forEach((card,i)=>{const item=cases[i] as (typeof cases)[number]&{tags?:string[];caption?:string};card.dataset.caseSlug=item.slug;card.dataset.caseIndex=String(i);card.classList.add('case-card');['top','right','bottom','left'].forEach(side=>card.style.removeProperty(`border-${side}-color`));
+  slides.forEach((card,i)=>{const item=list[i] as (typeof cases)[number]&{tags?:string[];caption?:string};card.dataset.caseSlug=item.slug;card.dataset.caseIndex=String(i);card.classList.add('case-card');['top','right','bottom','left'].forEach(side=>card.style.removeProperty(`border-${side}-color`));
     const content=restyle($('case__content',card)!,'case-card__content'),top=restyle($('case__top',card)!,'case-card__heading'),tags=restyle($('case__tag',card)!,'case-card__tags'),highlight=restyle($('case__metric--media',card)!,'case-card__highlight'),logo=restyle($('case__logo',card)!,'case-card__logo'),bottom=$('case__bottom',card)!;
     tags.replaceChildren(...(item.tags??[item.label]).map(t=>make('span','case-card__tag',t)));
     top.replaceChildren(make('p','case-card__title',item.heading.replace(/\.$/,'')));
@@ -173,12 +178,13 @@ export function setupCases({limit=cases.length}:{limit?:number}={}){
     highlight.replaceChildren(make('p','case-card__label',item.metricDescription),row,...(item.caption?[make('p','case-card__caption',item.caption)]:[]));
     content.replaceChildren(tags,top,highlight);
     if(item.logo){const img=document.createElement('img');img.src=item.logo;img.alt=item.name;logo.replaceChildren(img);}else{logo.textContent=item.name;logo.classList.add('case-wordmark-pending');card.dataset.missingLogo='true';}
-    // The picture is the same for every case (only the logo changes); it loads once the section is near.
+    // The picture is the same for every case (only the logo changes) unless the page gives its own; it loads once the section is near.
     const media=make('div','glow-case-photo case-card__media'),image=make('div','case-card__image');image.setAttribute('aria-hidden','true');
     const picture=document.createElement('picture'),narrow=document.createElement('source'),still=document.createElement('img');
     narrow.media='(max-width: 1024px)';still.className='case-card__picture';still.alt='';still.width=900;still.height=900;still.decoding='async';
     picture.append(narrow,still);image.append(picture);
-    whenNear(section,()=>{narrow.srcset='/cases/case-media-vertical.webp';still.src='/cases/case-media.webp';});
+    if(themePicture)card.dataset.casePicture='theme';
+    whenNear(section,()=>{narrow.srcset=themePicture??'/cases/case-media-vertical.webp';still.src=themePicture??'/cases/case-media.webp';});
     // Read case: core/arrow-slant, always shown; on card hover its plate turns light and the glyph rolls over.
     // The case URLs are not supplied yet, so it stays an aria-disabled link.
     const arrow=restyle(bottom.firstElementChild as HTMLElement,'case-card__arrow'),shape=arrow.querySelector<HTMLImageElement>(':scope > img'),icon=$('button__icon',arrow);

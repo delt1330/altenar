@@ -14,6 +14,7 @@ import {createRoot} from 'react-dom/client';
 import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
+import {mountAgpScene} from './hero-scene';
 import {Hero,PlatformSteps,IntegrationStack,Benefits,Features,Faq,UiTabs,UiRow,UiCheck} from '../product/blocks';
 import '../shared/controls.css';
 import '../shared/navigation.css';
@@ -89,8 +90,9 @@ const CODE=[
 
 function Page(){
   useLayoutEffect(()=>{
+    mountAgpScene(); // the hero scene from Boris's prototype (21.12), before the page wiring
     mountProductPage({
-      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases.','клиентов.')+'</span>',count:2},
+      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases.','клиентов.')+'</span>',count:1,slug:'betmotion',picture:'/premium-media/turnkey/back-office-v2.webp'},
       languages:true,
     });
   },[]);
@@ -103,7 +105,7 @@ function Page(){
           lead={t('iGaming platform.','iGaming-платформа.')} accent={t('All your tech in sync.','Все системы в синхроне.')}
           body={t('AGP brings sportsbook, casino, player management, payments and compliance onto one platform built around your brand. Run the whole operation from one place, with lower technology overheads and simpler day-to-day management.','AGP объединяет спортсбук, казино, управление игроками, платежи и комплаенс на одной платформе под вашим брендом. Весь бизнес управляется из одного места: ниже затраты на технологии, проще ежедневная работа.')}
           ctas={[DEMO]}
-          art="/gaming-platform/hero.webp" artFit="wide"
+          scene="agp"
           code={CODE}
           proof={[
             {icon:DRAFT('player-account-management'),text:t('Player account management','Управление аккаунтами игроков')},

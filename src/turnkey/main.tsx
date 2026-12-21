@@ -52,7 +52,7 @@ const CODE=new URLSearchParams(location.search).has('code')?[
 function Page(){
   useLayoutEffect(()=>{
     mountProductPage({
-      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases.','клиентов.')+'</span>',count:2},
+      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases.','клиентов.')+'</span>',count:1,slug:'wplay',picture:'/premium-media/turnkey/sports-content-v2.webp'},
       ecosystemGlow:true,languages:true,
     });
   },[]);

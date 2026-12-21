@@ -91,12 +91,17 @@ function twoLines(text:string){
 /** Hero. `sub` is a short caps line under the lead; `tags` lists items as pills (Mobile: iOS, Android with platform glyphs). */
 /** screen: a UI drawn in code over the art (AGP's tablet until 20.12, now a render), so its text stays sharp and
  *  translated. The page's own component places it on the device; the layer covers the art box. */
-export function Hero({eyebrow,lead,accent,body,sub,tags,ctas,art,artLayers,proof,proofDraft,artFit,code,screen}:Head&{accent:string;body:string;sub?:string;tags?:HeroTag[];ctas:Cta[];art:string;artLayers?:string[];proof?:Proof[];proofDraft?:boolean;artFit?:'phone'|'wide'|'square';code?:string[][];screen?:ReactNode}){
+/** scene: an animated scene from Boris's hero prototype (21.12) instead of the art: an empty box (data-art-fit="scene")
+ *  that the page fills from its hero-scene.ts; src/product/hero-scene.css places it between the copy and the strip. */
+export function Hero({eyebrow,lead,accent,body,sub,tags,ctas,art='',artLayers,proof,proofDraft,artFit,code,screen,scene}:Head&{accent:string;body:string;sub?:string;tags?:HeroTag[];ctas:Cta[];art?:string;artLayers?:string[];proof?:Proof[];proofDraft?:boolean;artFit?:'phone'|'wide'|'square';code?:string[][];screen?:ReactNode;scene?:'api'|'ssbt'|'agp'|'mobile'}){
   // Phone variant (Figma, Mobile App): the phones come after the strip and run under the next section.
-  const artNode=artLayers
+  const fit=scene?'scene':artFit;
+  const artNode=scene
+    ?<div className="tp-hero-art" aria-hidden="true" data-scene={scene}/>
+    :artLayers
     ?<div className="tp-hero-art" aria-hidden="true" data-layers={artLayers.length}>{artLayers.map(src=><img key={src} src={src} alt=""/>)}</div>
     :<div className="tp-hero-art" aria-hidden="true" data-entrance="media"><img src={artSrc(art,1600,1600)} alt=""/>{screen&&<div className="pp-hero-screen">{screen}</div>}</div>;
-  return <section className="tp-hero tp-section" data-name="section-hero" data-glow-weights="0.15,0.34" data-art-fit={artFit}>
+  return <section className="tp-hero tp-section" data-name="section-hero" data-glow-weights="0.15,0.34" data-art-fit={fit}>
     {code&&<div className="pp-code" aria-hidden="true" data-pool={JSON.stringify(code)}/>}
     <div className="tp-hero-copy" data-entrance="now">
       <p className="tp-eyebrow">{eyebrow}</p>
@@ -106,9 +111,9 @@ export function Hero({eyebrow,lead,accent,body,sub,tags,ctas,art,artLayers,proof
       {tags&&<ul className="pp-hero-tags">{tags.map(tag=><li key={tag.label}>{tag.glyph&&<svg viewBox="0 0 24 24" aria-hidden="true"><path d={GLYPHS[tag.glyph]}/></svg>}{tag.label}</li>)}</ul>}
       <CtaRow className="tp-hero-cta" items={ctas}/>
     </div>
-    {artFit!=='phone'&&artNode}
+    {fit!=='phone'&&artNode}
     {proof&&<div className="tp-proof" data-count={proof.length} data-smooth="on" data-entrance="" data-copy-draft={draftMark(proofDraft)}>{proof.map(item=><div key={item.text}><Icon src={item.icon}/><span>{twoLines(item.text)}</span></div>)}</div>}
-    {artFit==='phone'&&artNode}
+    {fit==='phone'&&artNode}
   </section>;
 }
 

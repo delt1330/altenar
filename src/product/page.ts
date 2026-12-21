@@ -27,6 +27,8 @@ export type ProductPageOptions={
   /** Client cases: the heading (HTML, the accent in .premium-gradient), the eyebrow above it, how many cases.
    *  One case stands centred without carousel controls (cases.css, data-cases-layout="single"). */
   cases:{title:string;eyebrow?:string;count?:number;
+    /** The case to show, by slug (cases.json), and a picture on the page's topic in place of the glow still behind its logo. */
+    slug?:string;picture?:string;
     /** Tags for a case on this page instead of the shared ones, by slug (cases.json). */
     tags?:Record<string,string[]>};
   /** Hero backdrop: Turnkey's shader glow (Figma 9786:64332) over the code glow. */
@@ -60,7 +62,7 @@ export function mountProductPage({cases:caseOptions,ecosystemGlow,languages}:Pro
   const heading=cases.querySelectorAll<HTMLElement>('[data-name="cases__heading"]>p');
   if(caseOptions.eyebrow&&heading[0])heading[0].textContent=caseOptions.eyebrow;
   heading[1].innerHTML=caseOptions.title;heading[1].classList.add('premium-heading');
-  setupCases({limit:count});
+  setupCases({limit:count,pick:caseOptions.slug?[caseOptions.slug]:undefined,picture:caseOptions.picture});
   Object.entries(caseOptions.tags??{}).forEach(([slug,tags])=>cases.querySelector(`[data-case-slug="${slug}"] .case-card__tags`)?.replaceChildren(...tags.map(text=>{const tag=document.createElement('span');tag.className='case-card__tag';tag.textContent=text;return tag;})));
   if(count===1)cases.querySelectorAll('[data-name="cases__controls"],[data-name="pagination__dot"]').forEach(el=>el.remove());
   // View all cases: Home's text button (cases.css styles it as .slant-button, set on Home by setupButtonStates).

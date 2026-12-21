@@ -13,6 +13,7 @@ import {createRoot} from 'react-dom/client';
 import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
+import {mountApiScene} from './hero-scene';
 import {Hero,PlatformSteps,IntegrationStack,Benefits,Features,Faq,UiTabs,UiRow,UiCheck,UiPair,UiOdds,UiMatch} from '../product/blocks';
 import '../shared/controls.css';
 import '../shared/navigation.css';
@@ -134,8 +135,9 @@ const CODE=[
 
 function Page(){
   useLayoutEffect(()=>{
+    mountApiScene(); // the hero scene from Boris's prototype (21.12), before the page wiring
     mountProductPage({
-      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases.','клиентов.')+'</span>',count:2},
+      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases.','клиентов.')+'</span>',count:1,slug:'lottoland',picture:'/premium-media/turnkey/frontend-v2.webp'},
       languages:true,
     });
   },[]);
@@ -148,7 +150,7 @@ function Page(){
           lead={t('Front-end API.','Фронтенд-API.')} accent={t('Your interface, our sportsbook.','Ваш интерфейс, наш спортсбук.')}
           body={t('Build your own sportsbook interface and connect it to Altenar’s content, trading and betting engine through one API. You own the design and the roadmap.','Создайте свой интерфейс спортсбука и подключите его к контенту, трейдингу и движку ставок Altenar через один API. Дизайн и роадмап — ваши.')}
           ctas={[DEMO]}
-          art="/front-end-api/hero.webp" artFit="wide"
+          scene="api"
           code={CODE}
           proof={[
             {icon:DRAFT('full-front-end-ownership'),text:t('Full front-end ownership','Фронтенд полностью ваш')},

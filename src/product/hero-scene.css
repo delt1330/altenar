@@ -1,0 +1,22 @@
+/* Hero with a scene drawn in code over device renders (Hero scene="…", data-art-fit="scene"), 1:1 from Boris's prototype
+   «Front-End API · hero» (claude.ai artifact, 21.12): Front-End API, SSBT Monitoring, AGP, Mobile App. Each page builds its
+   scene (src/<page>/hero-scene.ts and .css); this file places the box as in the prototype and holds what the scenes share.
+   As in the prototype: the box 1072 × 771 (the API plate 960 wide at 2304:1856) right under the CTA, drawn 50px lower
+   (the API plate 50px higher); the strip 345px over the box's bottom, its glass over the scene's lower part. The box
+   floats 14px (7s) and grows 3% over the first 900px scrolled (hero-scene.ts, floatArt). */
+html[data-product-page] .tp-main .tp-hero[data-art-fit="scene"]{--pp-scene-shift:50px;--pp-scene-w:min(1072px,100%);--pp-scene-h:771px}
+html[data-product-page] .tp-main .tp-hero[data-art-fit="scene"]:has([data-scene="api"]){--pp-scene-shift:-50px;--pp-scene-w:min(960px,100%);--pp-scene-h:auto}
+html[data-product-page] .tp-main .tp-hero[data-art-fit="scene"] .tp-hero-art:not(#_){position:relative;width:var(--pp-scene-w);height:var(--pp-scene-h);max-width:none;aspect-ratio:auto;margin:0 auto;overflow:visible;translate:0 var(--pp-scene-shift)}
+html[data-product-page] .tp-main .tp-hero[data-art-fit="scene"] .tp-hero-art[data-scene="api"]:not(#_){aspect-ratio:2304/1856}
+html[data-product-page] .tp-main .tp-hero[data-art-fit="scene"] .tp-proof:not(#_){margin-top:-345px;transform:none}
+/* The Mobile App phones run on under the next section, which stays on top (as the phones hero before). */
+html[data-product-page] .tp-main .tp-hero[data-art-fit="scene"]+.tp-section{position:relative;z-index:3}
+
+html[data-product-page] .tp-main .tp-hero .tp-hero-art.pp-scene-float{animation:7s ease-in-out infinite pp-scene-float}
+@keyframes pp-scene-float{0%,to{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){html[data-product-page] .tp-main .tp-hero .tp-hero-art.pp-scene-float{animation:none}}
+
+/* Tablet stage (SSBT and AGP): the render 1512 × 1299 scaled to 660 wide, the screen clipped by its mask. */
+.s2-stage{transform-origin:0 0;width:1512px;height:1299px;position:absolute;top:0;left:0}
+.s2-stage>img.s2-tablet:not(#_){z-index:1;object-fit:fill;filter:drop-shadow(0 40px 60px #0000008c);width:100%;max-width:none;height:100%;position:absolute;inset:0}
+.s2-clip{z-index:2;-webkit-mask-image:var(--s2-mask);mask-image:var(--s2-mask);position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
