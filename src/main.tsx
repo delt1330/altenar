@@ -40,7 +40,7 @@ function App(){
     let alive=true;
     const heroNav=(event:MouseEvent)=>{if((event.target as Element).closest('[data-name="section-hero"] #node-3962_24892')){event.preventDefault();event.stopImmediatePropagation();window.location.assign(turnkeyProductUrl);}};
     document.addEventListener('click',heroNav,true);
-    setupLayout();setupPartners();const disposeCases=setupCases();setupTabs();setupAwards();
+    setupLayout();setupPartners();const disposeCases=setupCases({picture:'photo'});setupTabs();setupAwards();
     const disposeMorph=setupMorphSections();const disposeVideos=setupSectionVideos();let disposeControls=()=>{},disposeText=()=>{},disposeArrows=()=>{},disposeBenefits=()=>{},disposeStatement=()=>{};
     Promise.resolve(document.fonts.ready).then(()=>{
       if(!alive)return;setupCarousels();setupButtonStates();const disposeDefaultControls=setupControlMotion(),disposeSplitControls=mountSplitButtons();disposeControls=()=>{disposeDefaultControls();disposeSplitControls();};disposeBenefits=()=>{};setupNavigation();setupMarkets();disposeArrows=setupArrowRollovers();disposeText=setupGlobalText();disposeStatement=setupMotion();document.documentElement.classList.add('ready');
