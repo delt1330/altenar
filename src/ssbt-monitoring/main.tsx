@@ -3,7 +3,7 @@
 //   hero        → Hero: chrome terminal and a tablet with the network map (stand-in until the render), mono status lines
 //   platform    → PlatformSteps at the Figma geometry: the network summary behind, a monitoring screen per step in front (demo data)
 //   control     → Cards: Network / Region / Shop / Terminal, each with its object, so the block differs from Platform (17.12)
-//   benefits    → Benefits fit: the heading beside five tighter rows, the block within one screen; the Retail Sportsbook link stays
+//   benefits    → Benefits as on AGP: the heading above, the rows below sliding in with the scroll (Boris 21.12); the Retail Sportsbook link stays
 //   features    → Features in light glass, three tabs of six
 // Client cases (Home's two, temporary), FAQ, Contact with Retail / Land-based chosen (copy.js); menu and footer are shared.
 // English and Russian (?lang=ru): Contact, menu and footer stay English. Answers waiting for product data stay off the page.
@@ -165,7 +165,7 @@ function Page(){
         />
 
         <Benefits
-          id="benefits" fit eyebrow={t('Benefits','Выгоды')} lead={t('Less downtime.','Меньше простоев.')} accent={t('Less legwork.','Меньше рутины.')}
+          id="benefits" eyebrow={t('Benefits','Выгоды')} lead={t('Less downtime.','Меньше простоев.')} accent={t('Less legwork.','Меньше рутины.')}
           body={t('Centralised monitoring, configuration and maintenance reduce manual workloads and unnecessary site visits, so a growing terminal estate doesn’t bring growing costs and complexity.','Централизованный мониторинг, настройка и обслуживание сокращают ручную работу и лишние выезды — растущая сеть терминалов не тянет за собой рост затрат и сложности.')}
           items={[
             {icon:DRAFT('higher-terminal-availability'),title:t('Higher terminal availability','Терминалы чаще в работе'),body:t('Faster responses to faults keep more terminals taking bets. Less downtime means fewer interruptions for players and more value from the retail infrastructure you already have.','Быстрая реакция на сбои — больше терминалов принимают ставки. Меньше простоев — меньше перерывов для игроков и больше отдачи от розничной инфраструктуры, которая у вас уже есть.')},

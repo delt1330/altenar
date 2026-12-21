@@ -352,10 +352,10 @@ export function IntegrationStack({id,summary,cards,...head}:Head&{id?:string;bod
 /* ── Benefits (rule 5): rows under the heading; each row's content slides in from 25px right with the scroll and back
    (shared/panel-rise.ts, scrubRows). The row's glass stays put, only [data-row-content] moves. */
 export type Benefit={icon:string;title:string;body:string;link?:{label:string;href:string}};
-/** fit: the heading beside the rows and tighter rows, so the block fits one screen (SSBT 17.12: «вместить в один экран»).
- *  A row can end with a link (SSBT: «Retail Sportsbook →»). */
-export function Benefits({id,items,fit,...head}:Head&{id?:string;body?:string;items:Benefit[];fit?:boolean}){
-  return <section id={id} className="tp-section pp-benefits" data-glow-weights="0.06,0.16" data-entrance-own="" data-fit={fit?'':undefined}>
+/** One look on every page, as on AGP (Boris 21.12: SSBT lost its side-by-side variant). A row can end with a link
+ *  (SSBT: «Retail Sportsbook →»). */
+export function Benefits({id,items,...head}:Head&{id?:string;body?:string;items:Benefit[]}){
+  return <section id={id} className="tp-section pp-benefits" data-glow-weights="0.06,0.16" data-entrance-own="">
     <SectionHead {...head}/>
     <ul className="pp-benefits__list" data-scroll-rows="">{items.map(item=><li key={item.title} className="pp-benefit">
       <div data-row-content=""><Icon src={item.icon}/><div><h3>{item.title}</h3><p>{item.body}</p>{item.link&&<a className="pp-benefit__link" href={item.link.href}>{item.link.label}</a>}</div></div>
