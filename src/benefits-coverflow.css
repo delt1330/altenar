@@ -9,14 +9,12 @@
 /* Blur only where a card can lie over another one and is wholly on screen (set in benefits-coverflow.ts). A blurred card
    seen through a blurred card, with the blurred arrow on top, flickered — so the far cards and the
    arrows here carry no backdrop blur and no layer is ever blurred twice. */
+/* Cards without blur are opaque instead, so the card behind does not show through. */
+.benefits-coverflow [data-name='benefit-card']:not([data-cover-blur]):not(#_){background:#03080e!important}
 .benefits-coverflow [data-name='benefit-card'][data-cover-blur]:not(#_){-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
-.benefits-coverflow [data-name='benefits__arrows'] *:not(#_){-webkit-backdrop-filter:none;backdrop-filter:none}
 .benefits-coverflow [data-name='benefit-card']:not([data-block-reveal]):not(#_){opacity:var(--cover-fade,1)}
 .benefits-coverflow [data-name='benefit-card']:not([data-cover-offset='0']){cursor:pointer}
-.benefits-coverflow [data-name='benefits__arrows']:not(#_){position:absolute;z-index:20;top:50%;left:var(--page-gutter);right:var(--page-gutter);width:auto;display:flex;justify-content:space-between;gap:0;transform:translateY(-50%);pointer-events:none}
-.benefits-coverflow [data-name='benefits__arrows']>*{pointer-events:auto;margin:0!important}
-[data-carousel='coverflow'] [data-name='pagination__dot']:not(#_){align-self:center;margin-inline:auto}
+.benefits-coverflow-nav{display:flex;align-items:center;justify-content:center;gap:24px;align-self:center;margin-inline:auto}
+.benefits-coverflow-nav>*:not(#_){margin:0;flex:none}
 [data-carousel='coverflow'] [data-name='pagination__progress']{transition:width .6s cubic-bezier(.22,1,.36,1)}
 @media (prefers-reduced-motion:reduce){.benefits-coverflow [data-name='benefit-card']:not(#_),[data-carousel='coverflow'] [data-name='pagination__progress']{transition:none}}
-/* Phone: the card fills the row, so the arrows sit under it instead of over its text. */
-@media (max-width:767px){.benefits-coverflow [data-name='benefits__arrows']:not(#_){position:static;transform:none;justify-content:center;gap:8px;margin-top:24px}}

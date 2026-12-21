@@ -4,6 +4,7 @@ import './theme.css';
 
 import './glow/theme.css';
 import '../shared/cases.css';
+import '../shared/card-pattern.css';
 
 import '../shared/typography.css';
 import '../shared/navigation.css';

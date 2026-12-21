@@ -35,3 +35,17 @@ export function risePanels(trigger:HTMLElement,panels:HTMLElement[],steps:RiseSt
     });
   });
 }
+
+// List rows that come in with the scroll (ethiack.com/hackian, «Core Highlights», measured at 1440 × 900): each row's
+// content fades in and slides 25px from the right while the row's top travels from 85% to 50% of the screen, linear,
+// tied to the scroll (Lenis smooths it); on the way back it fades out again. Dividers and the row's glass stay put:
+// only [data-row-content] moves. Off for reduced motion (rows stay as they are).
+export function scrubRows(list:HTMLElement){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  watchPageHeight();
+  list.querySelectorAll<HTMLElement>(':scope > li').forEach(row=>{
+    const content=row.querySelector<HTMLElement>('[data-row-content]');if(!content)return;
+    gsap.fromTo(content,{autoAlpha:0,x:25},{autoAlpha:1,x:0,ease:'none',
+      scrollTrigger:{trigger:row,start:'top 85%',end:'top 50%',scrub:true}});
+  });
+}

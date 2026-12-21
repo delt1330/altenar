@@ -1,4 +1,4 @@
-import {gamingPlatformUrl,mobileAppUrl,turnkeyProductUrl} from './routes';
+import {gamingPlatformUrl,mobileAppUrl,turnkeyProductUrl,frontEndApiUrl,widgetsLibraryUrl,ssbtMonitoringUrl,retailUrl} from './routes';
 export function mountNavigation(){
   const nav=document.querySelector<HTMLElement>('[data-name="navbar--sketch-a"]');
   const links=Array.from(nav?.querySelectorAll<HTMLElement>('[data-name="navbar__link"]')||[]);
@@ -22,24 +22,25 @@ export function mountNavigation(){
 
   // List items carry their label in a span, so hover can move the text 4px right without moving the highlight.
   const item=(label:string,attrs='')=>`<button type="button"${attrs}><span class="glow-mega-item">${label}</span></button>`;
-  const sports=`<div class="glow-mega-sports"><div class="glow-mega-label">Sportsbook</div><a href="${turnkeyProductUrl}"><strong>Turnkey Sportsbook</strong><span>Find the right way to launch or scale</span></a><button type="button"><strong>Retail</strong><span>Find the right way to launch</span></button><button type="button"><strong>White label</strong><span>Find the way to launch or scale</span></button><button type="button"><strong>Omni channel</strong><span>Find the right way to launch or scale</span></button></div>`;
+  const sports=`<div class="glow-mega-sports"><div class="glow-mega-label">Sportsbook</div><a href="${turnkeyProductUrl}"><strong>Turnkey Sportsbook</strong><span>Find the right way to launch or scale</span></a><a href="${retailUrl}"><strong>Retail</strong><span>Find the right way to launch</span></a><button type="button"><strong>Full Gaming</strong><span>Sportsbook and casino on one platform</span></button></div>`;
   const services=`<div class="glow-mega-services"><div class="glow-mega-label">Managed services</div>${['Integration','Migration','Implementation','Business support','Risk &amp; trading','Client success'].map(label=>item(label)).join('')}</div>`;
-  // Desktop panel (Figma 8095:24466): four solution cards, then the Managed services list. The burger keeps the plain lists above.
+  // Desktop panel (Figma 8095:24466): three solution cards (Boris 20.12: White Label and Omni Channel out, Full Gaming in, its
+  // picture still to come), then the Managed services list. The burger keeps the plain lists above.
   const arrow='<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 6H9.5M6 9.5L9.5 6L6 2.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const card=(tag:string,attrs:string,title:string,sub:string,art:string,cta='See solution')=>`<${tag} class="glow-mega-card" ${attrs}><span class="glow-mega-card__text"><span class="glow-mega-card__title">${title}</span><span class="glow-mega-card__sub">${sub}</span></span><span class="glow-mega-card__art"><img src="/shared/mega-menu/${art}.png" alt="" width="400" height="400" loading="lazy"></span><span class="glow-mega-card__cta"><span>${cta}</span><span class="glow-mega-arrow">${arrow}${arrow}</span></span></${tag}>`;
-  const cards=`<div class="glow-mega-solutions"><div class="glow-mega-label">Solution</div><div class="glow-mega-cards">${card('a',`href="${turnkeyProductUrl}"`,'Turnkey','Find the right way to launch or scale','turnkey')}${card('button','type="button"','Retail','Find the right way to launch','retail')}${card('button','type="button"','White Label','Find the way to launch or scale','white-label')}${card('button','type="button"','Omni Channel','Find the right way to launch or scale','omni')}</div></div>`;
+  const card=(tag:string,attrs:string,title:string,sub:string,art:string,cta='See solution')=>`<${tag} class="glow-mega-card" ${attrs}><span class="glow-mega-card__text"><span class="glow-mega-card__title">${title}</span><span class="glow-mega-card__sub">${sub}</span></span><span class="glow-mega-card__art">${art?`<img src="/shared/mega-menu/${art}.png" alt="" width="400" height="400" loading="lazy">`:''}</span><span class="glow-mega-card__cta"><span>${cta}</span><span class="glow-mega-arrow">${arrow}${arrow}</span></span></${tag}>`;
+  const cards=`<div class="glow-mega-solutions"><div class="glow-mega-label">Solution</div><div class="glow-mega-cards">${card('a',`href="${turnkeyProductUrl}"`,'Turnkey','Find the right way to launch or scale','turnkey')}${card('a',`href="${retailUrl}"`,'Retail','Find the right way to launch','retail')}${card('button','type="button"','Full Gaming','Sportsbook and casino on one platform','')}</div></div>`;
   // Non-link items lead to the Solutions section.
   const toSolutions=()=>document.querySelector<HTMLElement>('[data-name="section-solutions"]')?.scrollIntoView({behavior:reduced(),block:'start'});
   menus.push(mountDropdown(nav,solutions,burger,stage,{order:order(solutions),id:'glow-solutions',menu:`${cards}${services}`,sub:`${sports}${services}`,onButton:toSolutions,closeOthers}));
 
-  // Products panel (Figma 9051:75377): five product cards. Mobile App and Gaming Platform have pages; the rest only close the menu.
+  // Products panel (Figma 9051:75377): five product cards, each with its page.
   if(products){
     const list:[string,string,string?][]=[
       ['Native Mobile App','Branded sportsbook apps for iOS and Android.',mobileAppUrl],
       ['Altenar Gaming Platform','Sportsbook, casino and player accounts in one platform.',gamingPlatformUrl],
-      ['Sportsbook Front-End Widgets Library','Build your front end with configurable widgets.'],
-      ['Sportsbook Front-End API','Build and control your own sportsbook front end.'],
-      ['SSBT Monitoring Software','Monitor self-service betting terminals remotely.'],
+      ['Sportsbook Front-End Widgets Library','Build your front end with configurable widgets.',widgetsLibraryUrl],
+      ['Sportsbook Front-End API','Build and control your own sportsbook front end.',frontEndApiUrl],
+      ['SSBT Monitoring Software','Monitor self-service betting terminals remotely.',ssbtMonitoringUrl],
     ];
     const productCards=list.map(([title,sub,url])=>card(url?'a':'button',url?`href="${url}"`:'type="button"',title,sub,'product','See product')).join('');
     const productLinks=list.map(([title,,url])=>url?`<a href="${url}"><span class="glow-mega-item">${title}</span></a>`:item(title)).join('');

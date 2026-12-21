@@ -232,8 +232,8 @@ html[data-premium] [data-premium-split] .premium-arrow-panel{overflow:visible;tr
 html[data-premium] [data-premium-split] [data-name='button-split__label']>p{white-space:nowrap}
 html[data-premium] .premium-solutions :is(.eyebrow){text-box-trim:trim-both;text-box-edge:cap alphabetic}
 html[data-premium] .premium-globe>img{object-position:center bottom}
-/* Home: content is at most 1200px wide and centred. Sections take their side padding from --page-gutter and
-   full-bleed blocks (carousels, marquees) cancel it with negative margins, so those still reach the screen edges. */
-html[data-premium]{--page-gutter:max(clamp(24px,2.777778vw,64px),calc((100vw - 1200px) / 2));
- /* The same cap for the blocks with their own, wider side padding (stats cards, the shared footer) and for the menu bar. */
- --wide-gutter:max(clamp(24px,5vw,72px),calc((100vw - 1200px) / 2));--footer-gutter:var(--wide-gutter);--nav-max:1200px}
+/* Side field, the same on every page (Boris, 20.12): 5.55% of the screen on each side (Turnkey's .tp-section, 80px at 1440)
+   and never wider than the centred 1200px column. Sections take their side padding from --page-gutter and full-bleed blocks
+   (carousels, marquees) cancel it with negative margins, so those still reach the screen edges. The blocks that had their own,
+   wider field (stats cards, the shared footer) now use the same one; --wide-gutter stays as its alias. */
+html[data-premium]{--page-gutter:max(5.55vw,calc((100vw - 1200px) / 2));--wide-gutter:var(--page-gutter);--footer-gutter:var(--page-gutter);--nav-max:1200px}

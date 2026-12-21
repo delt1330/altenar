@@ -1,0 +1,50 @@
+/* SSBT Monitoring, Platform panels (main.tsx: Summary, Network, Alerts, Updates, Promo). Figma 9911:8143: the network
+   summary 9911:10518 behind, the Terminals panel 9911:10560 in front; sizes from there. The panel chrome and the stage
+   geometry are shared (src/product/kit.css); this styles only the markup inside this page's panels. Demo data.
+   Theme: the UI illustration theme of kit.css (Figma 9914:13592; Boris 20.12), its --ui-* tokens: dark, quiet, monochrome.
+   Status lives only in the small dots and text: online / on in white, needs attention in the toned-down red, offline /
+   off in grey (as the status dots of kit.css); the accent stays for the active tab, the SSBT word and the Update / Live label. No tinted fills or rings; the notice bar and the lit tile are the brighter row of the theme. */
+html[data-product-page] #ssbt-monitoring :is(.ssbt-net,.ssbt-screen){display:flex;flex-direction:column;gap:16px;letter-spacing:0;font:500 11.75px/1.2 var(--ui-font)}
+html[data-product-page] #ssbt-monitoring :is(.ssbt-net,.ssbt-screen) :is(b,span,i){font-style:normal;letter-spacing:0}
+html[data-product-page] #ssbt-monitoring .ssbt-dot{flex:none;display:block;width:8px;height:8px;border-radius:50%;background:var(--ui-text)}
+html[data-product-page] #ssbt-monitoring [data-tone="alert"]>.ssbt-dot{background:var(--ui-down)}
+html[data-product-page] #ssbt-monitoring :is([data-tone="off"],[data-tone="idle"])>.ssbt-dot{background:var(--ui-text-muted)}
+
+/* Back: Network · SSBT ● Live, the terminals online, Alerts and Offline, the last sync. */
+html[data-product-page] #ssbt-monitoring .ssbt-net__head{display:flex;flex-direction:column;gap:8px}
+html[data-product-page] #ssbt-monitoring .ssbt-net__title:not(#_){color:var(--ui-text)!important;font:500 19px/1.21 var(--ui-font)}
+html[data-product-page] #ssbt-monitoring .ssbt-net__sub:not(#_){display:flex;align-items:center;gap:6px;color:var(--ui-text-2)!important;font:400 10.4px/12px var(--ui-font)}
+html[data-product-page] #ssbt-monitoring .ssbt-net__sub b:not(#_){color:var(--ui-accent)!important;font-weight:400}
+html[data-product-page] #ssbt-monitoring .ssbt-tile{display:flex;flex-direction:column;gap:6px;min-width:0;padding:12px;border-radius:var(--ui-radius-row);background:var(--ui-row);transition:background .4s}
+html[data-product-page] #ssbt-monitoring .ssbt-tile.active{background:var(--ui-row-on)}
+html[data-product-page] #ssbt-monitoring .ssbt-tile__label:not(#_){display:flex;align-items:center;gap:6px;color:var(--ui-text-3)!important;white-space:nowrap;transition:color .4s}
+html[data-product-page] #ssbt-monitoring .ssbt-tile.active .ssbt-tile__label:not(#_){color:var(--ui-text)!important}
+html[data-product-page] #ssbt-monitoring .ssbt-tile b:not(#_){color:var(--ui-text)!important;font:500 19px/1.21 var(--ui-font)}
+html[data-product-page] #ssbt-monitoring .ssbt-tile--lg b:not(#_){font-size:24px}
+html[data-product-page] #ssbt-monitoring .ssbt-net__counts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html[data-product-page] #ssbt-monitoring .ssbt-net__sync{display:flex;justify-content:space-between;gap:12px;white-space:nowrap}
+html[data-product-page] #ssbt-monitoring .ssbt-net__sync span:not(#_){color:var(--ui-text-muted)!important;font:400 10.4px/1.25 var(--ui-font)}
+html[data-product-page] #ssbt-monitoring .ssbt-net__sync span+span:not(#_){color:var(--ui-text-2)!important;font:300 10.4px/14px var(--ui-mono)}
+
+/* Front: tabs, the notice bar, the column head and the rows. */
+html[data-product-page] #ssbt-monitoring .ssbt-tabs{display:flex;gap:8px}
+html[data-product-page] #ssbt-monitoring .ssbt-tabs span:not(#_){color:var(--ui-text)!important;font:500 16.6px/21.08px var(--ui-font);white-space:nowrap}
+html[data-product-page] #ssbt-monitoring .ssbt-tabs span[data-on]:not(#_){color:var(--ui-accent)!important}
+html[data-product-page] #ssbt-monitoring .ssbt-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--ui-radius-row);background:var(--ui-row-on)}
+html[data-product-page] #ssbt-monitoring .ssbt-bar b:not(#_){flex:none;color:var(--ui-down)!important;font-weight:500;white-space:nowrap}
+html[data-product-page] #ssbt-monitoring .ssbt-bar[data-tone="on"] b:not(#_){color:var(--ui-accent)!important}
+html[data-product-page] #ssbt-monitoring .ssbt-bar span:not(#_){min-width:0;color:var(--ui-text)!important}
+html[data-product-page] #ssbt-monitoring .ssbt-bar .ssbt-id{white-space:nowrap}
+html[data-product-page] #ssbt-monitoring .ssbt-head{display:flex;justify-content:space-between;gap:12px;padding:0 12px;white-space:nowrap}
+html[data-product-page] #ssbt-monitoring .ssbt-head span:not(#_){color:var(--ui-text-muted)!important;font:400 10.4px/1.25 var(--ui-font)}
+html[data-product-page] #ssbt-monitoring .ssbt-list{display:flex;flex-direction:column;gap:6px}
+html[data-product-page] #ssbt-monitoring .ssbt-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--ui-radius-row);background:var(--ui-row)}
+html[data-product-page] #ssbt-monitoring .ssbt-row__text{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+html[data-product-page] #ssbt-monitoring .ssbt-row__text>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-product-page] #ssbt-monitoring .ssbt-row__text b:not(#_){color:var(--ui-text)!important;font-weight:500}
+html[data-product-page] #ssbt-monitoring .ssbt-row__text span:not(#_){color:var(--ui-text-muted)!important;font:400 10.4px/1.25 var(--ui-font)}
+html[data-product-page] #ssbt-monitoring .ssbt-row__value:not(#_){flex:none;color:var(--ui-text-2)!important;font:400 10.4px/1.25 var(--ui-font);white-space:nowrap}
+html[data-product-page] #ssbt-monitoring .ssbt-row[data-tone="alert"] .ssbt-row__value:not(#_){color:var(--ui-down)!important}
+html[data-product-page] #ssbt-monitoring .ssbt-row[data-tone="off"] .ssbt-row__text b:not(#_){color:var(--ui-text-2)!important}
+html[data-product-page] #ssbt-monitoring .ssbt-row:is([data-tone="off"],[data-tone="idle"]) .ssbt-row__value:not(#_){color:var(--ui-text-3)!important}
+@media (prefers-reduced-motion:reduce){html[data-product-page] #ssbt-monitoring :is(.ssbt-tile,.ssbt-tile__label){transition:none}}

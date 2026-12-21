@@ -1,0 +1,9 @@
+/* Language switch in the footer (lang.ts): set as the font switch beside it — 11px mono, uppercase, 60% white; the current
+   language in white. On desktop the slot takes the font switch's place, column 4 of the bottom row. */
+[data-shared-footer] .footer-switches{display:flex;align-items:center;gap:24px}
+@media(min-width:1180px){[data-shared-footer] [data-name='footer__bottom'] .footer-switches{grid-column:4;grid-row:1;justify-self:start}}
+[data-shared-footer] .footer-lang{display:inline-flex;align-items:center;gap:6px;font:400 11px/1 'JetBrains Mono',monospace;letter-spacing:.02em;text-transform:uppercase;color:rgba(255,255,255,.35);white-space:nowrap}
+[data-shared-footer] .footer-lang button{padding:0;border:0;background:none;color:rgba(255,255,255,.6);font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;transition:color .2s ease}
+[data-shared-footer] .footer-lang button:hover{color:#fff}
+[data-shared-footer] .footer-lang button[aria-pressed='true']{color:#fff;cursor:default}
+[data-shared-footer] .footer-lang button:focus-visible{outline:1px solid #0bdaff;outline-offset:3px;border-radius:2px}

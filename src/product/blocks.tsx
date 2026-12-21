@@ -8,12 +8,16 @@
 //   Platform  — .tp-platform "Technology": numbered rows beside an illustration that follows the open row
 //   Local     — .tp-local "Local market": two glass cards over a large backdrop (the globe's place)
 //   Tools     — .rd-tools "The tools to engage players": pinned stage, nav · art · copy per step
-//   Features  — .tp-features "Features Overview": icon tiles, optional tabs
+//   Accordion — section head over an accordion beside a large picture that follows the open item (Figma, Turnkey: More ways to grow)
+//   PlatformSteps    — pinned stepper: items on a growing track, a UI panel per step beside a back panel (AGP prototype, rule 3)
+//   IntegrationStack — a sticky summary card with the CTA beside a stack of glass cards, each with its own object (rule 4)
+//   Benefits  — a list of rows that slide in with the scroll (Figma AGP section-benefits; ethiack «Core Highlights»)
+//   Features  — .tp-features "Features Overview": icon tiles, optional tabs; shell="light" for the light glass card
 //   Cards     — section head over a grid of glass cards (Figma, Product / Mobile App: Integration, Launch)
 //   Platform, Features and Cards take an optional closing `note` under their content.
 //   Faq       — Home's FAQ section (layout in shared/faq.css); only the heading and questions change
 //   Closing   — centred heading with CTAs (no Turnkey equivalent; built from its section head)
-import React,{useState,type CSSProperties,type ReactNode} from 'react';
+import React,{useEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
 import {ButtonSplit} from '../Design';
 import {GlowFaqItem} from '../premium/glow/faq';
 import '../shared/sportsbook-feature-icons.css';
@@ -23,7 +27,7 @@ import './kit.css';
 
 export type Cta={label:string;target:string;primary?:boolean};
 
-type Head={eyebrow:string;lead:string;accent?:string;draft?:boolean};
+export type Head={eyebrow:string;lead:string;accent?:string;draft?:boolean};
 
 export const Gradient=({children}:{children:ReactNode})=><span className="premium-gradient" data-gradient-filled="true">{children}</span>;
 const draftMark=(draft?:boolean)=>draft?'true':undefined;
@@ -36,8 +40,9 @@ export function artSlot(label:string,width=800,height=800){
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
-/** A real asset (a path from the site root) or, until there is one, a labelled stand-in. */
-const artSrc=(art:string,width?:number,height?:number)=>art.startsWith('/')?art:artSlot(art,width,height);
+/** A real asset (a path from the site root), a picture already made (a data: URI, e.g. artSlot at its own size) or, until
+ *  there is one, a label for a stand-in drawn at the given size. */
+const artSrc=(art:string,width?:number,height?:number)=>/^(\/|data:)/.test(art)?art:artSlot(art,width,height);
 
 /** A filled symbol (any PNG/SVG with alpha, e.g. public/shared/sf-symbols) painted with the site's icon gradient. */
 export const Icon=({src}:{src:string})=><svg className="tp-icon tp-soft-icon" viewBox="0 0 256 256" aria-hidden="true" data-icon-name="app-feature" style={{'--feature-icon':`url(${src})`} as CSSProperties}/>;
@@ -58,36 +63,69 @@ const Note=({text}:{text?:string})=>text?<p className="tp-body pp-platform-note"
 
 export type Proof={icon:string;text:string};
 /** artLayers: the art as stacked pictures of one size, back to front, each rising on its own (kit.ts, mountHeroLayers). */
-export function Hero({eyebrow,lead,accent,body,ctas,art,artLayers,proof,proofDraft,artFit}:Head&{accent:string;body:string;ctas:Cta[];art:string;artLayers?:string[];proof?:Proof[];proofDraft?:boolean;artFit?:'phone'}){
+/** code: fragments of mono lines typed over the hero's sides (kit.ts, mountCodeBackdrop); each fragment is a list of lines.
+ *  sub: a blue mono line under the lead (Figma, Mobile App).
+ *  artFit 'wide': a landscape render 1233 × 822 (Figma, AGP 18.12) with the strip's glass over its lower part.
+ *  artFit 'square': the copy higher up, a square render 900 × 900 tucked under the CTA and the strip over its middle, its top
+ *  on the first screen (Figma, Turnkey 9910:6726; desktop only, kit.css «Turnkey»).
+ *  props: a wider picture of themed objects behind the art layers, rising with them as the back layer (Mobile App). */
+// Platform glyphs for the hero tags (monochrome, currentColor).
+const GLYPHS:Record<string,string>={
+  apple:'M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.14.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.19 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.56-1.21z',
+  android:'M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22A11.4 11.4 0 0 0 12 8.1c-1.77 0-3.43.39-4.92 1.04L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z',
+};
+export type HeroTag={label:string;glyph?:keyof typeof GLYPHS};
+/** A strip name always on two lines (Boris 20.12: every name in the proof strips): broken at the space that leaves the two
+ *  lines closest in length, in either language. A one-word name stays one line. */
+function twoLines(text:string){
+  const words=text.split(' ');
+  if(words.length<2)return text;
+  let best=1,diff=Infinity;
+  for(let i=1;i<words.length;i++){
+    const d=Math.abs(words.slice(0,i).join(' ').length-words.slice(i).join(' ').length);
+    if(d<diff){diff=d;best=i;}
+  }
+  return <>{words.slice(0,best).join(' ')}<br/>{words.slice(best).join(' ')}</>;
+}
+
+/** Hero. `sub` is a short caps line under the lead; `tags` lists items as pills (Mobile: iOS, Android with platform glyphs). */
+/** screen: a UI drawn in code over the art (AGP's tablet until 20.12, now a render), so its text stays sharp and
+ *  translated. The page's own component places it on the device; the layer covers the art box. */
+export function Hero({eyebrow,lead,accent,body,sub,tags,ctas,art,artLayers,proof,proofDraft,artFit,code,screen}:Head&{accent:string;body:string;sub?:string;tags?:HeroTag[];ctas:Cta[];art:string;artLayers?:string[];proof?:Proof[];proofDraft?:boolean;artFit?:'phone'|'wide'|'square';code?:string[][];screen?:ReactNode}){
   // Phone variant (Figma, Mobile App): the phones come after the strip and run under the next section.
   const artNode=artLayers
     ?<div className="tp-hero-art" aria-hidden="true" data-layers={artLayers.length}>{artLayers.map(src=><img key={src} src={src} alt=""/>)}</div>
-    :<div className="tp-hero-art" aria-hidden="true" data-entrance="media"><img src={artSrc(art,1600,1600)} alt=""/></div>;
+    :<div className="tp-hero-art" aria-hidden="true" data-entrance="media"><img src={artSrc(art,1600,1600)} alt=""/>{screen&&<div className="pp-hero-screen">{screen}</div>}</div>;
   return <section className="tp-hero tp-section" data-name="section-hero" data-glow-weights="0.15,0.34" data-art-fit={artFit}>
+    {code&&<div className="pp-code" aria-hidden="true" data-pool={JSON.stringify(code)}/>}
     <div className="tp-hero-copy" data-entrance="now">
       <p className="tp-eyebrow">{eyebrow}</p>
       <h1><span className="rd-hero-line">{lead}</span><span className="rd-hero-line premium-gradient" data-gradient-filled="true">{accent}</span></h1>
       <p className="tp-body">{body}</p>
+      {sub&&<p className="pp-hero-sub">{sub}</p>}
+      {tags&&<ul className="pp-hero-tags">{tags.map(tag=><li key={tag.label}>{tag.glyph&&<svg viewBox="0 0 24 24" aria-hidden="true"><path d={GLYPHS[tag.glyph]}/></svg>}{tag.label}</li>)}</ul>}
       <CtaRow className="tp-hero-cta" items={ctas}/>
     </div>
     {artFit!=='phone'&&artNode}
-    {proof&&<div className="tp-proof" data-count={proof.length} data-smooth="on" data-entrance="" data-copy-draft={draftMark(proofDraft)}>{proof.map(item=><div key={item.text}><Icon src={item.icon}/><span>{item.text}</span></div>)}</div>}
+    {proof&&<div className="tp-proof" data-count={proof.length} data-smooth="on" data-entrance="" data-copy-draft={draftMark(proofDraft)}>{proof.map(item=><div key={item.text}><Icon src={item.icon}/><span>{twoLines(item.text)}</span></div>)}</div>}
     {artFit==='phone'&&artNode}
   </section>;
 }
 
 export type Step={title:string;body:string;art:string;icon?:string};
 /** glass="edge": the card as glass with a thin blue-gradient outline (Mobile App, Your brand), instead of the menu glass. */
-export function Platform({id,steps,note,glass,...head}:Head&{id?:string;body?:string;steps:Step[];note?:string;glass?:'edge'}){
+/** plain: the rows without numbers and icons (Figma, Turnkey 18.12); the open row is marked by a bar on the left. */
+/** bare: the illustration stands on the card itself, without the placeholder frame, fill and glow, at the column's width (Figma Turnkey). */
+export function Platform({id,steps,note,glass,plain,bare,...head}:Head&{id?:string;body?:string;steps:Step[];note?:string;glass?:'edge';plain?:boolean;bare?:boolean}){
   const [open,setOpen]=useState(0);
-  return <section id={id} className="tp-section tp-platform" data-glass={glass} data-glow-weights="0.10,0.22">
+  return <section id={id} className="tp-section tp-platform" data-glass={glass} data-plain={plain?'':undefined} data-art={bare?'bare':undefined} data-glow-weights="0.10,0.22">
     <SectionHead {...head}/>
     <div className="tp-component-rows"><div className="tp-intro-components" data-smooth="on" data-entrance="">
       <div className="tp-disclosure-list" aria-label={head.eyebrow}>{steps.map((step,i)=><article key={step.title} className="tp-disclosure" data-open={i===open}>
-        <h3><button type="button" aria-expanded={i===open} data-step={String(i+1).padStart(2,'0')} data-step-icon={step.icon?'':undefined} style={step.icon?{'--step-icon':`url(${step.icon})`} as CSSProperties:undefined} data-smooth="on" onClick={()=>setOpen(i)}><span>{step.title}</span></button></h3>
+        <h3><button type="button" aria-expanded={i===open} data-step={plain?undefined:String(i+1).padStart(2,'0')} data-step-icon={step.icon&&!plain?'':undefined} style={step.icon?{'--step-icon':`url(${step.icon})`} as CSSProperties:undefined} data-smooth="on" onClick={()=>setOpen(i)}><span>{step.title}</span></button></h3>
         <div className="tp-disclosure-body" inert={i!==open}><div><p>{step.body}</p></div></div>
       </article>)}</div>
-      <div className="rd-placeholder tp-platform-illustrations" aria-hidden="true" data-smooth="on">{steps.map((step,i)=><img key={step.title} src={artSrc(step.art,584,303)} alt="" hidden={i!==open}/>)}</div>
+      <div className="rd-placeholder tp-platform-illustrations" aria-hidden="true" data-smooth={bare?undefined:'on'}>{steps.map((step,i)=><img key={step.title} src={artSrc(step.art,584,303)} alt="" hidden={i!==open}/>)}</div>
     </div></div>
     <Note text={note}/>
   </section>;
@@ -103,47 +141,235 @@ export function PlatformSlots({slots,...head}:Head&{body?:string;slots:[string,s
   </section>;
 }
 
-export type Card={title:string;body:string[];list?:string[]};
-export function Local({art,cards,...head}:Head&{body?:string;art:string;cards:Card[]}){
-  return <section className="tp-section tp-local" data-glow-weights="0.1,0.22">
+/** A list item is plain text or a link (href: a page of the site, from the root). */
+export type ListItem=string|{label:string;href:string};
+export type Card={title:string;body:string[];list?:ListItem[]};
+/** globe: Turnkey's interactive globe (public/shared/globe.js, loaded by the page) instead of the art.
+ *  still: the cards side by side at one height, as Figma draws them (Turnkey 9910:6813): no stagger, no rise on scroll
+ *  (page.ts leaves them out of mountRisingCards); the cards keep their own opaque surface (Boris 20.12). */
+export function Local({art,globe,still,cards,...head}:Head&{body?:string;art?:string;globe?:boolean;still?:boolean;cards:Card[]}){
+  return <section className="tp-section tp-local" data-glow-weights="0.1,0.22" data-cards={still?'still':undefined}>
     <SectionHead {...head}/>
-    <div className="tp-local-reference-card shared-globe-host has-interactive-globe" data-smooth="on" data-entrance="media">
-      <div className="rd-interactive-globe" aria-hidden="true"><img src={artSlot(art,880,880)} alt=""/></div>
+    <div className={`tp-local-reference-card${globe?'':' shared-globe-host has-interactive-globe'}`} data-ui-globe={globe?'':undefined} data-smooth="on" data-entrance="media">
+      {!globe&&<div className="rd-interactive-globe" aria-hidden="true"><img src={artSlot(art??'Backdrop',880,880)} alt=""/></div>}
       <div className="tp-disclosure-list" aria-label={head.eyebrow}>{cards.map(card=><article key={card.title} className="tp-disclosure" data-open="true" data-smooth="on">
         <h3><button type="button" aria-expanded="true"><span>{card.title}</span></button></h3>
-        <div className="tp-disclosure-body"><div>{card.body.map(p=><p key={p}>{p}</p>)}</div>{card.list&&<ul className="rd-local-list">{card.list.map(li=><li key={li}>{li}</li>)}</ul>}</div>
+        <div className="tp-disclosure-body"><div>{card.body.map(p=><p key={p}>{p}</p>)}</div>{card.list&&<ul className="rd-local-list">{card.list.map(li=>typeof li==='string'?<li key={li}>{li}</li>:<li key={li.label}><a href={li.href}>{li.label}</a></li>)}</ul>}</div>
       </article>)}</div>
     </div>
   </section>;
 }
 
-export type ToolStep={nav:string;title:string;body:string;art:string};
-export function Tools({id,eyebrow,lead,accent,body,draft,items,artFit}:Head&{id?:string;body?:string;items:ToolStep[];artFit?:'phone'}){
+/** screen: an app screen built in HTML (demo data) shown inside the phone frame instead of a picture (Mobile App:
+ *  phone-player.webp carries generated text). */
+export type ToolStep={nav:string;title:string;body:string;art?:string;screen?:ReactNode};
+/** screenSwitch 'inner' (Mobile App): the phone stays and only the interface inside it changes. .rd-art gets
+ *  data-screen-switch="inner": kit.css keeps the step screens opaque and without a frame of their own, and the screens
+ *  animate their own content on .active (the page's styles draw the frame and the background under the active screen:
+ *  src/mobile-app/screens.css). Without it the screens crossfade, as before. */
+export function Tools({id,eyebrow,lead,accent,body,draft,items,artFit,screenSwitch}:Head&{id?:string;body?:string;items:ToolStep[];artFit?:'phone';screenSwitch?:'inner'}){
   return <section id={id} className="rd-tools" data-glow-weights="0.08,0.18" data-art-fit={artFit}>
     <div className="rd-sticky">
       <header data-copy-draft={draftMark(draft)}><p className="tp-eyebrow">{eyebrow}</p><h2>{lead}{accent&&<><br/><span>{accent}</span></>}</h2>{body&&<p className="tp-body">{body}</p>}</header>
       <div className="rd-grid">
         <nav aria-label={eyebrow}>{items.map(item=><button key={item.nav} type="button">{item.nav}</button>)}</nav>
-        <div className="rd-art">{items.map(item=><img key={item.nav} src={artSrc(item.art,1000,1000)} alt=""/>)}</div>
+        {items.some(item=>item.screen)
+          ?<div className="rd-art" data-screens="" data-screen-switch={screenSwitch} aria-hidden="true">{items.map(item=><div key={item.nav} className="pp-screen"><div className="pp-screen__ui">{item.screen}</div></div>)}</div>
+          :<div className="rd-art">{items.map(item=><img key={item.nav} src={artSrc(item.art??item.title,1000,1000)} alt=""/>)}</div>}
         <div className="rd-copy">{items.map(item=><div key={item.nav}><h3>{item.title}</h3><p className="tp-body">{item.body}</p></div>)}</div>
       </div>
     </div>
   </section>;
 }
 
+/** tray (with stack): the tray's outline in the render, px of the picture: its left and right edge, the top of its side and
+ *  its bottom at the front corner. The stack docks the trays by it, side on side (kit.ts mountAccordionStack). */
+export type AccordionItem={title:string;body:string;art:string;tray?:[number,number,number,number]};
+/** One item open at a time (the first at the start); the picture beside the list follows the open item.
+ *  stack: all the pictures show as one stack, collapsed at rest; pointing at a picture or at an item spreads them and lights
+ *  that picture, and the list opens its item, as Home's Turnkey stack does (Figma, Turnkey 9910:6959; kit.css «Turnkey»,
+ *  kit.ts mountAccordionStack). At rest the list is closed too, on desktop: no item open at the start, and all close when
+ *  the pointer leaves the block (kit.ts sends pp-accordion:close; Boris 21.12). */
+export function Accordion({id,items,stack,...head}:Head&{id?:string;body?:string;items:AccordionItem[];stack?:boolean}){
+  const [open,setOpen]=useState(()=>stack&&matchMedia('(min-width: 1024px)').matches?-1:0);
+  const section=useRef<HTMLElement>(null);
+  useEffect(()=>{
+    const el=section.current;if(!stack||!el)return;
+    const close=()=>setOpen(-1);el.addEventListener('pp-accordion:close',close);return()=>el.removeEventListener('pp-accordion:close',close);
+  },[stack]);
+  return <section ref={section} id={id} className="tp-section pp-accordion" data-glow-weights="0.08,0.18" data-art={stack?'stack':undefined}>
+    <SectionHead {...head}/>
+    <div className="pp-accordion__grid" data-entrance="">
+      <div className="pp-accordion__list" aria-label={head.eyebrow}>{items.map((item,i)=><article key={item.title} className="pp-accordion__item" data-open={i===open}>
+        <h3><button type="button" aria-expanded={i===open} onClick={()=>setOpen(i)}><span>{item.title}</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></button></h3>
+        <div className="pp-accordion__body" inert={i!==open}><div><p>{item.body}</p></div></div>
+      </article>)}</div>
+      <div className="pp-accordion__art" aria-hidden="true">{items.map((item,i)=><img key={item.title} src={artSrc(item.art,1000,1000)} alt="" data-active={i===open} data-tray={stack&&item.tray?item.tray.join(' '):undefined} style={stack?{'--i':i,'--n':items.length} as CSSProperties:undefined}/>)}</div>
+    </div>
+  </section>;
+}
+
+/* ── Pinned stepper (Platform, rule 3). Markup and layout from the AGP prototype (agp-platform), behaviour in kit.ts
+   (mountPlatformSteps). Each step brings its own panel (demo data); the back panel lists the steps and marks the active one,
+   or shows a screen of its own (`screen`), where elements with data-mark="<step indexes>" light up for those steps. */
+export type PlatformStep={title:string;body:string;panel:ReactNode;link?:{label:string;href:string}};
+export type BackPanel={title:string;sub:ReactNode;items?:string[]}|{screen:ReactNode};
+/** stage: the art's geometry from Figma, in design px: the art's size, then [width, left, top] of the back panel and of the
+ *  front panels. Used with a back `screen`, which shows in full with the front panel over its corner (Figma Turnkey 10101:60035,
+ *  Widgets 9910:5646, SSBT 9911:8143). The scene scales down as a whole in a narrower column (mountPlatformSteps); below 768px
+ *  only the front panel shows, at the column's width. */
+export type Stage={w:number;h:number;back:[number,number,number];front:[number,number,number]};
+/** No frame or glass card around the block on any page (Boris 20.12): the heading scrolls by, the list and the art pin.
+ *  device 'phone': the front panels are narrow app screens (Figma, Mobile App 18.12).
+ *  device 'pair': each panel is a pair, a code card in front of the screen it builds (Figma, Front-end API: «code + screen»).
+ *  device 'object': each panel is a 3D object on its own, without the glass (Retail, variant A: «с 3дшками»).
+ *  A step can end with a link (Retail: «SSBT Monitoring Software →»). */
+export function PlatformSteps({id,steps,back,device,stage,...head}:Head&{id?:string;body?:string;steps:PlatformStep[];back?:BackPanel;device?:'phone'|'pair'|'object';stage?:Stage}){
+  const screen=back&&'screen' in back;
+  const geometry=stage?{'--art-w':`${stage.w}px`,'--art-h':`${stage.h}px`,'--back-w':`${stage.back[0]}px`,'--back-x':`${stage.back[1]}px`,'--back-y':`${stage.back[2]}px`,'--front-w':`${stage.front[0]}px`,'--front-x':`${stage.front[1]}px`,'--front-y':`${stage.front[2]}px`} as CSSProperties:undefined;
+  const backNode=back&&('screen' in back
+    ?<div className="pp-ui pp-ui--back" data-screen="">{back.screen}</div>
+    :<div className="pp-ui pp-ui--back">
+      <p className="pp-ui__title">{back.title}</p>
+      <p className="pp-ui__sub">{back.sub}</p>
+      <ol className="pp-ui__modules">{(back.items??steps.map(step=>step.title)).map((item,i)=><li key={item} className={i===0?'active':undefined}><span>{String(i+1).padStart(2,'0')}</span>{item}</li>)}</ol>
+    </div>);
+  const panels=<div className="pp-steps__panels">{steps.map((step,i)=><div key={step.title} className="pp-ui pp-ui--front" data-active={i===0}>{step.panel}</div>)}</div>;
+  // The heading scrolls by and only the stage (list and art) is pinned, so the stage fits between the menu and the contact
+  // dock (kit.ts).
+  return <section id={id} className="pp-steps" data-glow-weights="0.10,0.22" data-count={steps.length} data-entrance-own="">
+    <div className="pp-steps__head"><SectionHead {...head}/></div>
+    <div className="pp-steps__sticky"><div className="pp-steps__card">
+      <div className="pp-steps__stage" data-entrance="">
+        <div className="pp-steps__nav">
+          <div className="pp-steps__track" aria-hidden="true"><span className="pp-steps__bar"/></div>
+          <ol className="pp-steps__list">{steps.map((step,i)=><li key={step.title} className="pp-steps__item" data-active={i===0}>
+            <button type="button" className="pp-steps__title" aria-expanded={i===0}>{step.title}</button>
+            <div className="pp-steps__body"><div><p>{step.body}</p>{step.link&&<a className="pp-steps__link" href={step.link.href}>{step.link.label}</a>}</div></div>
+          </li>)}</ol>
+        </div>
+        <div className="pp-steps__art" aria-hidden="true" data-demo="" data-back={back?(screen?'screen':''):undefined} data-device={device} data-stage={stage?'':undefined} style={geometry}>
+          {stage?<div className="pp-steps__scene">{backNode}{panels}</div>:<>{backNode}{panels}</>}
+        </div>
+      </div>
+    </div></div>
+  </section>;
+}
+
+/** A 3D object as a step's panel (device 'object'). */
+export const UiObject=({src}:{src:string})=><img className="pp-ui__object" src={artSrc(src,880,600)} alt=""/>;
+
+/* ── Tabs of steps (Retail, Local market 17.12: «новая сущность… можно ввести»): pill tabs; each tab has a title and lead,
+   a wide picture and three steps side by side, so the block reads differently from the stepper. `ordered` numbers the steps
+   when they follow one another (a journey). */
+export type TabStepsTab={label:string;title:string;body:string;art?:string;ordered?:boolean;items:{title:string;body:string}[]};
+export function TabSteps({id,tabs,...head}:Head&{id?:string;body?:string;tabs:TabStepsTab[]}){
+  const [tab,setTab]=useState(0);
+  return <section id={id} className="tp-section pp-tabsteps" data-glow-weights="0.06,0.16">
+    <SectionHead {...head}/>
+    <div className="pp-tabsteps__body" data-entrance="">
+      <div className="pp-pills" role="tablist" aria-label={head.eyebrow}>{tabs.map((item,i)=><button key={item.label} type="button" role="tab" aria-selected={i===tab} tabIndex={i===tab?0:-1} onClick={()=>setTab(i)}>{item.label}</button>)}</div>
+      {tabs.map((item,i)=><div key={item.label} className="pp-tabsteps__panel" role="tabpanel" hidden={i!==tab} data-smooth="on">
+        <div className="pp-tabsteps__intro"><h3>{item.title}</h3><p>{item.body}</p></div>
+        {item.art&&<img className="pp-tabsteps__art" src={artSrc(item.art,1104,360)} alt="" aria-hidden="true"/>}
+        <ol className="pp-tabsteps__steps" data-ordered={item.ordered?'':undefined}>{item.items.map((step,j)=><li key={step.title}>
+          {item.ordered&&<span className="pp-tabsteps__index">{String(j+1).padStart(2,'0')}</span>}<h4>{step.title}</h4><p>{step.body}</p>
+        </li>)}</ol>
+      </div>)}
+    </div>
+  </section>;
+}
+
+/* UI panel parts for the steps (demo data). */
+export const UiTabs=({items,active=0}:{items:string[];active?:number})=><div className="pp-ui__tabs">{items.map((item,i)=>i===active?<b key={item}>{item}</b>:<span key={item}>{item}</span>)}</div>;
+export const UiRow=({meta,label,value,plus}:{meta:string;label:string;value:string;plus?:boolean})=><div className="pp-ui__row"><div><span className="pp-ui__meta">{meta}</span><span className="pp-ui__label">{label}</span></div><span className="pp-ui__value" data-plus={plus?'':undefined}>{value}</span></div>;
+/** A code card in front of the screen it builds (device 'pair'). The JSON is demo data: keys, strings and numbers get their own classes (kit.css: keys in the accent, values white). */
+const jsonLine=(line:string)=>line.split(/("(?:[^"\\]|\\.)*"\s*:|"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?)/).map((part,i)=>i%2?<span key={i} className={part.endsWith(':')?'pp-json-k':part.startsWith('"')?'pp-json-s':'pp-json-n'}>{part}</span>:part);
+export const UiPair=({label,json,children}:{label:string;json:string;children:ReactNode})=><div className="pp-pair">
+  <div className="pp-ui pp-pair__screen">{children}</div>
+  <div className="pp-ui pp-pair__code"><div className="pp-pair__bar"><i/><i/><i/><span>{label}</span></div><pre>{json.trim().split('\n').map((line,i)=><React.Fragment key={i}>{jsonLine(line)}{'\n'}</React.Fragment>)}</pre></div>
+</div>;
+/** Pills for the page and device a panel shows (Figma, Widgets configuration: the first on, light). */
+export const UiPills=({items,on=0}:{items:string[];on?:number})=><div className="pp-ui__pills">{items.map((item,i)=><span key={item} data-on={i===on?'':undefined}>{item}</span>)}</div>;
+/** Widget placement grid (Figma: Turnkey 10101:60067, Widgets 9910:5646): columns of zones, a column's zones share its
+ *  height; one or two zones in a column are centred. `on` lights a zone for good; in a back panel `mark` lists the step
+ *  indexes that light it (mountPlatformSteps). */
+export type UiZone={label:string;on?:boolean;mark?:string};
+export const UiZones=({title,pills,columns}:{title:string;pills:string[];columns:UiZone[][]})=><>
+  <p className="pp-ui__title pp-ui__title--lg">{title}</p>
+  <UiPills items={pills}/>
+  <div className="pp-ui__zones" style={{'--cols':columns.length} as CSSProperties}>{columns.map((column,i)=><div key={i} data-rows={column.length}>{column.map(zone=><span key={zone.label} className={zone.on?'active':undefined} data-mark={zone.mark}>{zone.label}</span>)}</div>)}</div>
+</>;
+/** Sports with their icons in a row (Figma, Turnkey 10101:60040). */
+export const UiSports=({items}:{items:[string,string][]})=><div className="pp-ui__sports">{items.map(([icon,label])=><span key={label}><img src={`/shared/ui/sport-${icon}.svg`} alt=""/>{label}</span>)}</div>;
+/** A titled block of a sportsbook screen (Top Leagues, Live Now, Betslip); `live` adds the blue LIVE mark. */
+export const UiBlock=({title,live,on,children}:{title:string;live?:string;on?:boolean;children?:ReactNode})=><div className="pp-ui__block" data-on={on?'':undefined}>
+  <div className="pp-ui__block-head"><span>{title}</span>{live&&<b>{live}</b>}</div>{children}
+</div>;
+/** An empty bet slip: the receipt icon over two blank lines (Figma, Turnkey 10101:60062). */
+export const UiEmptySlip=()=><div className="pp-ui__slip"><img src="/shared/ui/empty-betslip.svg" alt=""/><i/><i/></div>;
+/** Odds buttons (label over price); `on` marks the chosen one. */
+export const UiOdds=({items,on}:{items:[string,string][];on?:number})=><div className="pp-ui__odds" data-count={items.length}>{items.map(([label,price],i)=><span key={label} data-on={i===on?'':undefined}><small>{label}</small>{price}</span>)}</div>;
+/** A match: competition and clock, two teams with the score, odds. `compact`: the event card of Figma (Turnkey 10101:60058,
+ *  Widgets 9911:10726): a letter crest before each team, the live minute in blue, prices without the 1 X 2 labels. */
+export const UiMatch=({meta,clock,home,away,score,odds,on,compact}:{meta:string;clock?:string;home:string;away:string;score?:[number,number];odds:[string,string][];on?:number;compact?:boolean})=><div className="pp-ui__match" data-compact={compact?'':undefined}>
+  <div className="pp-ui__match-head"><span className="pp-ui__meta">{meta}</span>{clock&&<span className="pp-ui__live">{clock}</span>}</div>
+  <div className="pp-ui__team">{compact&&<i aria-hidden="true">{home[0]}</i>}<span>{home}</span>{score&&<b>{score[0]}</b>}</div>
+  <div className="pp-ui__team">{compact&&<i aria-hidden="true">{away[0]}</i>}<span>{away}</span>{score&&<b>{score[1]}</b>}</div>
+  <UiOdds items={odds} on={on}/>
+</div>;
+export const UiCheck=({label,status,wait}:{label:string;status:string;wait?:boolean})=><div className="pp-ui__check" data-tone={wait?'wait':'ok'}><span className="pp-ui__dot" aria-hidden="true"/><span className="pp-ui__label">{label}</span><span className="pp-ui__status">{status}</span></div>;
+
+/* ── Integration (rule 4): a sticky summary with the CTA beside a stack of glass cards; each card can hold an
+   isometric object at its bottom right (a path from the site root, or a labelled stand-in). kit.ts, mountStack. */
+export type StackCard={title:string;body:string;art?:string};
+export function IntegrationStack({id,summary,cards,...head}:Head&{id?:string;body?:string;summary:{title:string;body?:string;cta:Cta};cards:StackCard[]}){
+  return <section id={id} className="pp-stack" data-glow-weights="0.06,0.16" data-entrance-own="">
+    <SectionHead {...head}/>
+    <div className="pp-stack__body" data-entrance="">
+      <div className="pp-stack__aside"><article className="pp-stack__card pp-stack__card--summary" data-smooth="on">
+        <h3>{summary.title}</h3>{summary.body&&<p>{summary.body}</p>}
+        <div className="pp-stack__cta pp-cta-row"><CtaButton {...summary.cta}/></div>
+      </article></div>
+      <div className="pp-stack__cards">{cards.map(card=><article key={card.title} className="pp-stack__card" data-smooth="on" data-art={card.art?'':undefined}>
+        <div className="pp-stack__text"><h3>{card.title}</h3><p>{card.body}</p></div>
+        {card.art&&<img className="pp-stack__art" src={artSrc(card.art,720,720)} alt="" aria-hidden="true"/>}
+      </article>)}</div>
+    </div>
+  </section>;
+}
+
+/* ── Benefits (rule 5): rows under the heading; each row's content slides in from 25px right with the scroll and back
+   (shared/panel-rise.ts, scrubRows). The row's glass stays put, only [data-row-content] moves. */
+export type Benefit={icon:string;title:string;body:string;link?:{label:string;href:string}};
+/** fit: the heading beside the rows and tighter rows, so the block fits one screen (SSBT 17.12: «вместить в один экран»).
+ *  A row can end with a link (SSBT: «Retail Sportsbook →»). */
+export function Benefits({id,items,fit,...head}:Head&{id?:string;body?:string;items:Benefit[];fit?:boolean}){
+  return <section id={id} className="tp-section pp-benefits" data-glow-weights="0.06,0.16" data-entrance-own="" data-fit={fit?'':undefined}>
+    <SectionHead {...head}/>
+    <ul className="pp-benefits__list" data-scroll-rows="">{items.map(item=><li key={item.title} className="pp-benefit">
+      <div data-row-content=""><Icon src={item.icon}/><div><h3>{item.title}</h3><p>{item.body}</p>{item.link&&<a className="pp-benefit__link" href={item.link.href}>{item.link.label}</a>}</div></div>
+    </li>)}</ul>
+  </section>;
+}
+
 export type Feature={icon:string;title:string;text?:string};
 export type FeatureGroup={label:string;items:Feature[]};
-export function Features({id,eyebrow,lead,accent,body,note,draft,itemsDraft,groups}:Head&{id?:string;body?:string;note?:string;itemsDraft?:boolean;groups:FeatureGroup[]}){
+/** shell="light": the card in light glass, as the menu cards and FAQ items (Figma 18.12, product pages). */
+export function Features({id,eyebrow,lead,accent,body,note,draft,itemsDraft,groups,shell}:Head&{id?:string;body?:string;note?:string;itemsDraft?:boolean;groups:FeatureGroup[];shell?:'light'}){
   const [tab,setTab]=useState(0);
+  // After the first tab click the shown panel's tiles fade up with a stagger (kit.css «Features tabs»); not before, so the
+  // scroll entrance keeps the first reveal.
+  const [switched,setSwitched]=useState(false);
   return <section id={id} className="tp-section tp-features" data-glow-weights="0.06,0.13">
-    <div className="tp-feature-shell" data-smooth="on" data-entrance="">
+    <div className="tp-feature-shell" data-smooth="on" data-entrance="" data-shell={shell}>
       <header className="tp-feature-header" data-copy-draft={draftMark(draft)}><div>
         <p className="tp-eyebrow">{eyebrow}</p>
         <h2>{lead}{accent&&<> <Gradient>{accent}</Gradient></>}</h2>
         {body&&<p className="tp-body">{body}</p>}
       </div></header>
-      {groups.length>1&&<nav className="tp-feature-tabs" role="tablist" aria-label={eyebrow}>{groups.map((group,i)=><button key={group.label} type="button" role="tab" aria-selected={i===tab} tabIndex={i===tab?0:-1} onClick={()=>setTab(i)}>{group.label}</button>)}</nav>}
-      <div className="tp-feature-panels">{groups.map((group,i)=><div key={group.label} className="tp-feature-panel" role={groups.length>1?'tabpanel':undefined} hidden={i!==tab}><div className="tp-apple-grid" data-count={group.items.length} data-copy-draft={draftMark(itemsDraft)}>{group.items.map(item=><article key={item.title} className="tp-feature-tile">
+      {groups.length>1&&<nav className="tp-feature-tabs" role="tablist" aria-label={eyebrow}>{groups.map((group,i)=><button key={group.label} type="button" role="tab" aria-selected={i===tab} tabIndex={i===tab?0:-1} onClick={()=>{setTab(i);setSwitched(true);}}>{group.label}</button>)}</nav>}
+      <div className="tp-feature-panels" data-switched={switched||undefined}>{groups.map((group,i)=><div key={group.label} className="tp-feature-panel" role={groups.length>1?'tabpanel':undefined} hidden={i!==tab}><div className="tp-apple-grid" data-count={group.items.length} data-copy-draft={draftMark(itemsDraft)}>{group.items.map((item,j)=><article key={item.title} className="tp-feature-tile" style={{'--i':j} as CSSProperties}>
         <Icon src={item.icon}/>
         <h4>{item.title}</h4>
         {item.text&&<p className="tp-feature-description">{item.text}</p>}
@@ -155,12 +381,12 @@ export function Features({id,eyebrow,lead,accent,body,note,draft,itemsDraft,grou
 
 /** Glass cards under a section head, row by row (Figma: Integration 3 across; Launch 2 + 1 over 3 across).
  *  A row's cards share its width by `span` (default 1 each). */
-export type GridCard={title:string;body:string;span?:number;art?:string};
+export type GridCard={title:string;body:string;span?:number;art?:string;link?:{label:string;href:string}};
 export function Cards({id,rows,note,...head}:Head&{id?:string;body?:string;note?:string;rows:GridCard[][]}){
   return <section id={id} className="tp-section pp-cards" data-glow-weights="0.06,0.16">
     <SectionHead {...head}/>
     <div className="pp-cards__grid" data-entrance="">{rows.map((row,r)=><div key={r} className="pp-cards__row" style={{gridTemplateColumns:`repeat(${row.reduce((n,card)=>n+(card.span??1),0)},minmax(0,1fr))`}}>
-      {row.map(card=><article key={card.title} className="pp-card" data-smooth="on" style={card.span?{gridColumn:`span ${card.span}`}:undefined}><div><h3>{card.title}</h3><p>{card.body}</p></div>{card.art&&<img className="pp-card__art" src={artSrc(card.art,426,404)} alt="" aria-hidden="true"/>}</article>)}
+      {row.map(card=><article key={card.title} className="pp-card" data-smooth="on" style={card.span?{gridColumn:`span ${card.span}`}:undefined}><div><h3>{card.title}</h3><p>{card.body}</p>{card.link&&<a className="pp-steps__link" href={card.link.href}>{card.link.label}</a>}</div>{card.art&&<img className="pp-card__art" src={artSrc(card.art,426,404)} alt="" aria-hidden="true"/>}</article>)}
     </div>)}</div>
     <Note text={note}/>
   </section>;
@@ -173,15 +399,18 @@ export function Closing({ctas,...head}:Head&{body?:string;ctas:Cta[]}){
   </section>;
 }
 
-/** Home's FAQ section. Lives outside .tp-main, as on Home. Typography finds the heading by position, so the (hidden) eyebrow and lead stay. */
+/** Home's FAQ section. Lives outside .tp-main, as on Home. Typography finds the heading by position, so the (hidden) eyebrow and lead stay.
+ *  accent: the heading's second phrase, in the gradient (Figma: «Questions? Answers.»).
+ *  eyebrow={false}: no FAQ line over the heading (Figma, Turnkey 9910:6887); the line stays in the markup, hidden (kit.css).
+ *  open: the index of the question open at the start (Figma, Turnkey: the first). */
 export type Question={q:string;a:string};
-export const Faq=({title,items}:{title:string;items:Question[]})=><div className="d0 d1 d658 d67 d68 d549 d611 d6 d13 d73" data-name="section-faq">
+export const Faq=({title,accent,items,eyebrow=true,open}:{title:string;accent?:string;items:Question[];eyebrow?:boolean;open?:number})=><div className="d0 d1 d658 d67 d68 d549 d611 d6 d13 d73" data-name="section-faq" data-eyebrow={eyebrow?undefined:'off'}>
   <div className="d9 d0 d1 d116 d66 d112 d67 d659 d117 d68 d6" data-name="faq__aside">
     <p className="d7 d8 d87 d61 d88 d6 d13 d89 d110 d91 d17 d18">FAQ</p>
-    <p className="d92 d93 d11 d97 d161 d6 d13 d198 d95 d99 d96 d164 premium-heading">{title}</p>
+    <p className="d92 d93 d11 d97 d161 d6 d13 d198 d95 d99 d96 d164 premium-heading">{title}{accent&&<> <Gradient>{accent}</Gradient></>}</p>
     <p className="d100 d101 d11 d62 d161 d6 d13 d102 d110 d91 d16 d164"/>
   </div>
   <div className="d118 d616 d119 d0 d1 d116 d66 d67 d117 d68 d6" data-name="faq__list">
-    {items.map((item,i)=><GlowFaqItem key={item.q} className={`d118 d119 d120 d0 d1 d66${i?'':' d123'} d67 d121 d6 d13 d73`} question={item.q} answer={item.a}/>)}
+    {items.map((item,i)=><GlowFaqItem key={item.q} className={`d118 d119 d120 d0 d1 d66${i?'':' d123'} d67 d121 d6 d13 d73`} question={item.q} answer={item.a} state={i===open?'Expanded':undefined}/>)}
   </div>
 </div>;

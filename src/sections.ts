@@ -1,5 +1,5 @@
 import {whenNear} from './shared/when-near';
-import {mountArrow} from './shared/arrows';
+import {mountArrow,mountArrowRollover} from './shared/arrows';
 import {prepareSplitButtons} from './shared/split-button';
 import {gsap} from 'gsap';
 import assets from '../assets-map.json';
@@ -8,7 +8,6 @@ import countrySource from '../country-popup-data.json';
 import partners from './partners.json';
 import cases from './cases.json';
 import {transitionCase} from './case-motion';
-import {mountCaseGlow} from './shared/case-glow';
 import {setupCoverflow} from './benefits-coverflow';
 
 export const $=(name:string,scope:ParentNode=document)=>scope.querySelector<HTMLElement>(`[data-name="${name}"]`);
@@ -159,9 +158,10 @@ export function setupCases({limit=cases.length}:{limit?:number}={}){
   const track=document.createElement('div');track.className='cases-track';viewport.append(track);track.append(slide);
   for(let i=1;i<Math.min(limit,cases.length);i++){const copy=slide.cloneNode(true) as HTMLElement;copy.removeAttribute('data-node-id');copy.querySelectorAll('[data-node-id],[id]').forEach(n=>{n.removeAttribute('data-node-id');n.removeAttribute('id');});track.append(copy);}
   const slides=Array.from(track.children) as HTMLElement[];
-  // Card (Figma marketing/case-card 9059:10843): tags, title and highlight on the left; the glow media with the client
-  // logo on the right (on top in the vertical layout), and Read case over it. The template's containers keep their
-  // data-name for the entrance motion; their generated classes go, so only src/shared/cases.css lays them out.
+  // Card (Figma marketing/case-card 9059:10843): tags, title and highlight on the left; the media on the right (on top in
+  // the vertical layout): a still of the Altenar Glow picture with a notch cut out of its bottom-right corner, the client
+  // logo over it, and the slanted Read case arrow in the notch. The template's containers keep their data-name for the
+  // entrance motion; their generated classes go, so only src/shared/cases.css lays them out.
   const make=(tag:string,className:string,text?:string)=>{const el=document.createElement(tag);el.className=className;if(text!==undefined)el.textContent=text;return el;};
   const restyle=(el:HTMLElement,className:string)=>{el.removeAttribute('class');el.removeAttribute('style');el.className=className;return el;};
   slides.forEach((card,i)=>{const item=cases[i] as (typeof cases)[number]&{tags?:string[];caption?:string};card.dataset.caseSlug=item.slug;card.dataset.caseIndex=String(i);card.classList.add('case-card');['top','right','bottom','left'].forEach(side=>card.style.removeProperty(`border-${side}-color`));
@@ -173,12 +173,22 @@ export function setupCases({limit=cases.length}:{limit?:number}={}){
     highlight.replaceChildren(make('p','case-card__label',item.metricDescription),row,...(item.caption?[make('p','case-card__caption',item.caption)]:[]));
     content.replaceChildren(tags,top,highlight);
     if(item.logo){const img=document.createElement('img');img.src=item.logo;img.alt=item.name;logo.replaceChildren(img);}else{logo.textContent=item.name;logo.classList.add('case-wordmark-pending');card.dataset.missingLogo='true';}
-    const media=make('div','glow-case-photo case-card__media');media.setAttribute('aria-hidden','true');const glow=make('div','case-card__shader');media.append(glow,logo,bottom);card.append(media);
-    whenNear(section,()=>disposers.push(mountCaseGlow(glow)));
-    const cta=$('button-split__label',bottom)!;cta.querySelector('p')!.textContent='Read case';
-    const root=cta.parentElement!;root.dataset.caseLinkMissing='true';root.setAttribute('role','link');root.setAttribute('aria-disabled','true');root.tabIndex=0;root.classList.add('interactive');
-    root.setAttribute('aria-description','Case study destination has not been supplied.');
-    root.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();root.click();}});
+    // The picture is the same for every case (only the logo changes); it loads once the section is near.
+    const media=make('div','glow-case-photo case-card__media'),image=make('div','case-card__image');image.setAttribute('aria-hidden','true');
+    const picture=document.createElement('picture'),narrow=document.createElement('source'),still=document.createElement('img');
+    narrow.media='(max-width: 1024px)';still.className='case-card__picture';still.alt='';still.width=900;still.height=900;still.decoding='async';
+    picture.append(narrow,still);image.append(picture);
+    whenNear(section,()=>{narrow.srcset='/cases/case-media-vertical.webp';still.src='/cases/case-media.webp';});
+    // Read case: core/arrow-slant, always shown; on card hover its plate turns light and the glyph rolls over.
+    // The case URLs are not supplied yet, so it stays an aria-disabled link.
+    const arrow=restyle(bottom.firstElementChild as HTMLElement,'case-card__arrow'),shape=arrow.querySelector<HTMLImageElement>(':scope > img'),icon=$('button__icon',arrow);
+    arrow.removeAttribute('id');arrow.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+    if(shape){arrow.style.setProperty('--case-arrow-shape',`url("${shape.getAttribute('src')}")`);shape.remove();}
+    if(icon)disposers.push(mountArrowRollover(arrow,card,'next',icon));
+    arrow.dataset.caseLinkMissing='true';arrow.setAttribute('role','link');arrow.setAttribute('aria-disabled','true');arrow.tabIndex=0;arrow.classList.add('interactive');
+    arrow.setAttribute('aria-label',`Read case: ${item.name}`);arrow.setAttribute('aria-description','Case study destination has not been supplied.');
+    arrow.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();arrow.click();}});
+    bottom.remove();media.append(image,logo,arrow);card.append(media);
   });
 
   const controls=Array.from($('cases__arrows')!.children) as HTMLElement[],painters=controls.map(arrowStates);
@@ -191,9 +201,25 @@ export function setupCases({limit=cases.length}:{limit?:number}={}){
     controls.forEach((el,i)=>{const disabled=i===0?left<1:left>=max-1;el.setAttribute('aria-disabled',String(disabled));el.tabIndex=disabled?-1:0;painters[i]();});
     section.dataset.case=String(current+1);section.dataset.caseTransition='idle';
   };
-  controls.forEach((c,i)=>button(c,()=>viewport.scrollTo({left:Math.max(0,Math.min(viewport.scrollWidth-viewport.clientWidth,viewport.scrollLeft+(i===0?-step():step()))),behavior:reduced()?'instant':'smooth'}),i===0?'Previous case':'Next case'));
+  // Step by card index, not by the current offset: the end of the track (clamped) is not a whole number of steps, so a
+  // relative step back from it would leave every card off the field line. A second click while the track is still
+  // gliding counts from where the first one is heading, so it moves one more card.
+  let aim=0,aimAt=-Infinity;
+  const go=(dir:number)=>{
+    const max=Math.max(0,viewport.scrollWidth-viewport.clientWidth),s=Math.max(1,step());
+    const left=performance.now()-aimAt<600?aim:viewport.scrollLeft;
+    const index=dir>0?Math.floor((left+1)/s)+1:Math.ceil((left-1)/s)-1;
+    aim=Math.max(0,Math.min(max,index*s));aimAt=performance.now();
+    viewport.scrollTo({left:aim,behavior:reduced()?'instant':'smooth'});
+  };
+  controls.forEach((c,i)=>button(c,()=>go(i===0?-1:1),i===0?'Previous case':'Next case'));
+  // Tabbing to a card's Read case arrow brings that card onto the field line, as the arrows do; left alone, the browser
+  // only scrolls the arrow into view and leaves the track between cards. Mouse focus (not :focus-visible) leaves it be.
+  const align=(e:FocusEvent)=>{const target=e.target as HTMLElement,card=target.closest<HTMLElement>('.case-card'),i=card?slides.indexOf(card):-1;if(i<0||!target.matches(':focus-visible'))return;
+    requestAnimationFrame(()=>{const max=Math.max(0,viewport.scrollWidth-viewport.clientWidth);aim=Math.max(0,Math.min(max,i*Math.max(1,step())));aimAt=performance.now();viewport.scrollTo({left:aim,behavior:reduced()?'instant':'smooth'});});};
+  viewport.addEventListener('focusin',align);
   viewport.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update,{passive:true});update();
-  return ()=>{viewport.removeEventListener('scroll',update);window.removeEventListener('resize',update);disposers.forEach(fn=>fn());};
+  return ()=>{viewport.removeEventListener('focusin',align);viewport.removeEventListener('scroll',update);window.removeEventListener('resize',update);disposers.forEach(fn=>fn());};
 }
 
 export function setupAwards(){

@@ -130,16 +130,19 @@ html[data-altenar-glow] [data-premium-split] .glow-continuous-rim{position:absol
 html[data-altenar-glow] [data-name='navbar__cta']::after{content:'';position:absolute;inset:0;border:1px solid rgba(255,255,255,.6);border-radius:inherit;pointer-events:none;mask-image:linear-gradient(105deg,rgba(0,0,0,.22) 0%,#000 22%,rgba(0,0,0,.2) 45%,rgba(0,0,0,.22) 100%);mask-size:240% 100%;animation:glow-rim-shimmer 4s linear infinite}
 @keyframes glow-rim-shimmer{from{mask-position:100% 0}to{mask-position:-100% 0}}
 
-/* Each benefit has a fixed colour field; only its opacity changes on hover. */
+/* Each benefit has a fixed colour field and a dot grid in the opposite corner; hover only brightens them. */
 html[data-altenar-glow] [data-name='benefit-card']{isolation:isolate}
-html[data-altenar-glow] [data-name='benefit-card']::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s ease;background:radial-gradient(ellipse at 10% 100%,rgba(1,141,255,.25),transparent 72%)}
-html[data-altenar-glow] [data-name='benefit-card']:nth-child(2)::before{background:radial-gradient(ellipse at 90% 15%,rgba(0,205,241,.25),transparent 70%)}
-html[data-altenar-glow] [data-name='benefit-card']:nth-child(3)::before{background:radial-gradient(ellipse at 50% 100%,rgba(78,255,131,.2),transparent 70%)}
-html[data-altenar-glow] [data-name='benefit-card']:nth-child(4)::before{background:radial-gradient(ellipse at 85% 100%,rgba(1,141,255,.23),rgba(0,205,241,.06) 40%,transparent 72%)}
-html[data-altenar-glow] [data-name='benefit-card']:nth-child(5)::before{background:radial-gradient(ellipse at 5% 10%,rgba(78,255,131,.18),rgba(0,205,241,.05) 45%,transparent 75%)}
-html[data-altenar-glow] [data-name='benefit-card']:nth-child(6)::before{background:radial-gradient(ellipse at 95% 50%,rgba(0,205,241,.2),rgba(1,141,255,.06) 45%,transparent 75%)}
-html[data-altenar-glow] [data-name='benefit-card']:nth-child(7)::before{background:radial-gradient(ellipse at 25% 80%,rgba(78,255,131,.18),rgba(1,141,255,.08) 45%,transparent 75%)}
-html[data-altenar-glow] [data-name='benefit-card']:is(:hover,:focus-within)::before{opacity:1}
+html[data-altenar-glow] [data-name='benefit-card']::before,html[data-altenar-glow] [data-name='benefit-card']::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;transition:opacity .35s ease}
+html[data-altenar-glow] [data-name='benefit-card']::before{opacity:.8;background:var(--benefit-glow)}
+html[data-altenar-glow] [data-name='benefit-card']::after{opacity:.22;background:radial-gradient(circle,rgba(255,255,255,.7) .6px,transparent 1.1px) 0 0/12px 12px;-webkit-mask-image:radial-gradient(58% 46% at var(--benefit-dots),#000,rgba(0,0,0,.35) 45%,transparent 78%);mask-image:radial-gradient(58% 46% at var(--benefit-dots),#000,rgba(0,0,0,.35) 45%,transparent 78%)}
+html[data-altenar-glow] [data-name='benefit-card']:nth-child(1){--benefit-glow:radial-gradient(85% 70% at 0% 100%,rgba(1,141,255,.85),rgba(1,141,255,.32) 32%,rgba(46,164,255,.1) 62%,transparent 88%);--benefit-dots:100% 0%}
+html[data-altenar-glow] [data-name='benefit-card']:nth-child(2){--benefit-glow:radial-gradient(80% 65% at 100% 8%,rgba(46,164,255,.85),rgba(46,164,255,.32) 32%,rgba(1,141,255,.1) 62%,transparent 88%);--benefit-dots:0% 45%}
+html[data-altenar-glow] [data-name='benefit-card']:nth-child(3){--benefit-glow:radial-gradient(90% 60% at 50% 108%,rgba(20,120,255,.85),rgba(20,120,255,.32) 32%,rgba(1,141,255,.1) 62%,transparent 88%);--benefit-dots:100% 0%}
+html[data-altenar-glow] [data-name='benefit-card']:nth-child(4){--benefit-glow:radial-gradient(85% 70% at 100% 100%,rgba(1,141,255,.85),rgba(1,141,255,.32) 32%,rgba(46,164,255,.1) 62%,transparent 88%);--benefit-dots:0% 42%}
+html[data-altenar-glow] [data-name='benefit-card']:nth-child(5){--benefit-glow:radial-gradient(80% 65% at 0% 0%,rgba(46,164,255,.85),rgba(46,164,255,.32) 32%,rgba(1,141,255,.1) 62%,transparent 88%);--benefit-dots:100% 48%}
+html[data-altenar-glow] [data-name='benefit-card']:nth-child(6){--benefit-glow:radial-gradient(70% 80% at 106% 50%,rgba(20,120,255,.85),rgba(20,120,255,.32) 32%,rgba(1,141,255,.1) 62%,transparent 88%);--benefit-dots:0% 45%}
+html[data-altenar-glow] [data-name='benefit-card']:nth-child(7){--benefit-glow:radial-gradient(90% 65% at 18% 104%,rgba(46,164,255,.85),rgba(46,164,255,.32) 32%,rgba(1,141,255,.1) 62%,transparent 88%);--benefit-dots:100% 0%}
+html[data-altenar-glow] [data-name='benefit-card']:is(:hover,:focus-within)::before,html[data-altenar-glow] [data-name='benefit-card']:is(:hover,:focus-within)::after{opacity:.45}
 
 
 /* One background shape removes the internal seams and equal-height cards stretch together. */

@@ -3,7 +3,7 @@
    headers tighten for phones. */
 @media(max-width:1023px){
  /* Partners: intro, drum and the active partner stack vertically. */
- html[data-premium][data-altenar-glow] [data-name='section-partners']{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto;row-gap:40px;min-height:0!important;padding:100px 40px!important}
+ html[data-premium][data-altenar-glow] [data-name='section-partners']{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto;row-gap:40px;min-height:0!important;padding:100px var(--page-gutter)!important}
  html[data-premium][data-altenar-glow] [data-name='section-clients__intro']{grid-column:1!important;grid-row:1!important;width:100%!important;max-width:none!important;height:auto!important}
  html[data-premium][data-altenar-glow] [data-name='partners / scroll viewport']{grid-column:1!important;grid-row:2!important;height:320px!important}
  html[data-premium][data-altenar-glow] .partner-drum{height:320px!important}
@@ -13,7 +13,7 @@
     the products accordion. */
  html[data-premium][data-altenar-glow] .premium-solutions[data-name='section-solutions'],
  html[data-premium][data-altenar-glow] .premium-solutions .solutions-sticky{height:auto!important}
- html[data-premium][data-altenar-glow] .premium-solutions .solutions-inner{padding:100px 40px!important;gap:40px!important}
+ html[data-premium][data-altenar-glow] .premium-solutions .solutions-inner{padding:100px var(--page-gutter)!important;gap:40px!important}
  html[data-premium][data-altenar-glow] .premium-solutions .solutions-content{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;row-gap:32px;max-height:none!important;margin-top:0!important}
 
  /* One column: the art, then the copy. */
@@ -40,8 +40,8 @@
  /* Statement: the 64px desktop size left one word per line. */
  html[data-premium][data-altenar-glow] [data-name='section-statement'] .premium-heading{font-size:40px!important;line-height:1.12!important;letter-spacing:-1.2px!important;max-width:none!important;width:100%!important}
 
- html[data-premium][data-altenar-glow] [data-name='section-partners']{padding:80px 24px!important}
- html[data-premium][data-altenar-glow] .premium-solutions .solutions-inner{padding:80px 24px!important}
+ html[data-premium][data-altenar-glow] [data-name='section-partners']{padding:80px var(--page-gutter)!important}
+ html[data-premium][data-altenar-glow] .premium-solutions .solutions-inner{padding:80px var(--page-gutter)!important}
  html[data-premium][data-altenar-glow] .premium-solutions .solution-art{max-width:400px}
  html[data-premium][data-altenar-glow] .premium-solutions .solution-panel h2{font-size:24px!important}
  html[data-premium][data-altenar-glow] .premium-solutions .solution-copy{gap:28px}

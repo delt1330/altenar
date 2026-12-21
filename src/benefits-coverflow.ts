@@ -12,10 +12,13 @@ import {$,arrowStates,button} from './sections';
 const SHIFT=[0,1.473,2.73,3.59],DEPTH=[0,-.37,-.927,-1.626],TILT=[0,24.2,48.4,72.6],DROP=[0,4,8,12],FADE=[1,1,1,0],PERSPECTIVE=5.86;
 export function setupCoverflow(section:HTMLElement,track:HTMLElement,controls:HTMLElement){
   const stage=document.createElement('div');stage.className='benefits-coverflow';
-  track.before(stage);stage.append(track,controls);
+  track.before(stage);stage.append(track);
+  // The arrows stand either side of the progress bar, under the cards.
+  const bar=$('pagination__dot',section),nav=document.createElement('div');nav.className='benefits-coverflow-nav';
+  if(bar){const [prev,next]=Array.from(controls.children);bar.before(nav);nav.append(prev,bar,next);controls.remove()}else stage.after(controls);
   section.dataset.carousel='coverflow';
   track.tabIndex=0;track.setAttribute('role','group');track.setAttribute('aria-roledescription','carousel');track.setAttribute('aria-label','Partner benefits carousel');
-  const fill=$('pagination__progress',section),arrows=Array.from(controls.children) as HTMLElement[];
+  const fill=$('pagination__progress',section),arrows=Array.from((bar?nav:controls).children).filter(el=>el!==bar) as HTMLElement[];
   const cards=()=>Array.from(track.children) as HTMLElement[];
   let active=0;
   const layout=()=>{

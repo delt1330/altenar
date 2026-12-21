@@ -4,7 +4,13 @@ import './contact.css';
 type ContactProps = {
   className?: string;
   onNext?: (form: HTMLFormElement) => void;
+  /** Product pages: the first question lists every product (copy.js, common.form) with this page's product chosen.
+   *  Without it (Home, Sportsbook) the list and the choice stay as they are. */
+  product?: string;
 };
+
+// Every product, for the product pages' form (copy.js, common.form).
+const allProducts = ['Turnkey Sportsbook', 'Retail / Land-based', 'White Label', 'Sportsbook API', 'Widgets Library', 'Mobile App', 'iGaming Platform', 'Managed Services'];
 
 const groups = [
   {
@@ -52,7 +58,7 @@ export function createContactSection({createElement: h, useId}: {
       h('div', part('d6 d13 d53', 'button__icon'), image('imgButtonIcon'))));
   }
 
-  return function ContactSection({className, onNext}: ContactProps) {
+  return function ContactSection({className, onNext, product}: ContactProps) {
     const id = useId();
     return h('div', {
       className: `${className ?? 'd44 d0 d1 d66 d67 d68 d69 d70 d6 d13 d71'} premium-contact`,
@@ -80,7 +86,7 @@ export function createContactSection({createElement: h, useId}: {
       },
       h('p', part('d7 d8 d9 d100 d108 d11 d12 d6 d13 d109 d110 d65 d73', undefined, 111625), 'Step 1 of 3'),
       h('div', part('d0 d1 d66 d111 d67 d6 d13 d73', 'contact__groups', 111626),
-        groups.map(({node, question, options, initial}) => {
+        groups.map(group => product && group.node === groups[0].node ? {...group, options: allProducts, initial: product} : group).map(({node, question, options, initial}) => {
           const groupId = `${id}-${node}`;
           return h('div', {...part('d0 d1 d66 d112 d67 d6 d13 d73', 'contact__group', node), key: node},
             h('p', {...part('d7 d8 d9 d87 d61 d88 d6 d13 d89 d110 d91 d17 d73', undefined, node + 1), id: groupId}, question),

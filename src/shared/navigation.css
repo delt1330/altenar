@@ -145,8 +145,9 @@ html[data-premium][data-altenar-glow] .premium-page>[data-shared-navigation].glo
  .glow-nav-burger{width:40px;height:40px;flex-basis:40px}
 }
 
-/* Solutions mega menu (Figma 8095:24466): Managed services list + four solution cards, 1108px panel, 24px padding, 40px gap. */
-html[data-premium][data-altenar-glow] .glow-mega-menu{display:flex!important;align-items:flex-start;gap:40px;width:min(1108px,calc(100vw - 40px))!important;padding:24px;max-height:none;overflow:visible}
+/* Solutions mega menu (Figma 8095:24466): solution cards + Managed services list, 24px padding, 40px gap.
+   Every panel hugs its content: fewer cards, narrower panel (Boris, 20.12). Cards are 200px columns, one per card. */
+html[data-premium][data-altenar-glow] .glow-mega-menu{display:flex!important;align-items:flex-start;gap:40px;width:max-content!important;max-width:calc(100vw - 40px);padding:24px;max-height:none;overflow:visible}
 html[data-premium][data-altenar-glow] .glow-mega-menu[hidden]{display:none!important}
 html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-label{font-size:12px!important;line-height:1.2!important;margin:0;text-box:trim-both cap alphabetic}
 html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-services{flex:0 0 182px;display:flex;flex-direction:column;gap:5px;padding:0}
@@ -155,7 +156,7 @@ html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-services button
 /* One weight for list links in every mega menu (Solutions, Events): Inter Regular. */
 html[data-premium][data-altenar-glow] .glow-mega-menu :is(.glow-mega-services button,.glow-mega-links button,.glow-mega-all){font-weight:400!important}
 html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-solutions{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:32px}
-html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-cards{display:grid;grid-template-columns:repeat(4,minmax(0,200px));gap:12px}
+html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,200px);gap:12px}
 html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card{position:relative;display:flex;flex-direction:column;gap:24px;height:270px;width:auto;margin:0;padding:16px;overflow:hidden;border:1px solid transparent;border-radius:12px;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#fff;text-align:left;transition:background-color .3s ease,border-color .3s ease}
 html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card__text{display:flex;flex-direction:column;gap:12px}
 html[data-premium][data-altenar-glow] .glow-mega-menu .glow-mega-card__title{font:500 14px/1.2 Inter,Arial,sans-serif!important;color:#fff;text-box:trim-both cap alphabetic}
@@ -210,9 +211,7 @@ html[data-premium][data-altenar-glow] .glow-mega-menu:is([data-menu='events'],[d
 html[data-premium][data-altenar-glow] .glow-mega-menu:not([data-menu]),html[data-premium][data-altenar-glow] .glow-mega-menu:is([data-menu='events'],[data-menu='company']){box-sizing:border-box;min-height:361px}
 html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-promo{flex:1 1 auto;height:auto;min-height:0}
 
-/* Products (Figma 9051:75377): five cards 200 × 286, 12px apart, the panel hugs them. Cards as in Solutions, CTA See product. */
-html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='products']{width:max-content!important;max-width:calc(100vw - 40px)}
-html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='products'] .glow-mega-cards{grid-template-columns:repeat(5,minmax(0,200px))}
+/* Products (Figma 9051:75377): cards 200 × 286, 12px apart, the panel hugs them. Cards as in Solutions, CTA See product. */
 html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='products'] .glow-mega-card{height:286px}
 html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='products'] .glow-mega-card__sub{line-height:1.4!important;text-box:normal}
 html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='products'] .glow-mega-card__art{width:168px;height:128px}

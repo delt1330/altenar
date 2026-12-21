@@ -110,9 +110,12 @@ const mountPlatformIllustrations = () => {
   const buttons = section?.querySelectorAll<HTMLButtonElement>('.tp-disclosure button[data-step]');
   if (!placeholder || !buttons || buttons.length !== 5) return false;
   placeholder.classList.add('tp-platform-illustrations');
+  // Art per step. 03 (bet list) and 04 (bonus campaigns) are swapped so loyalty shows the bonus
+  // campaigns and protection the bet list (Boris, 19.12; /Turnkey/ the same).
+  const art = ['01', '02', '04', '03', '05'];
   for (let i = 0; i < buttons.length; i++) {
     const img = document.createElement('img');
-    img.src = `/_turnkey/premium-media/features/0${i + 1}.svg`;
+    img.src = `/_turnkey/premium-media/features/${art[i]}.svg`;
     img.alt = '';
     img.loading = 'eager';
     img.decoding = 'async';
@@ -153,6 +156,7 @@ import {SectionCases} from '../Design';
 import {setupCases} from '../sections';
 import {prepareSplitButtons} from './split-button';
 import './cases.css';
+import './card-pattern.css';
 import {setupSmoothScroll} from '../premium/smooth-scroll';
 import {revealGroups,FOOTER_GROUP} from '../premium/block-reveal';
 // Home's smooth wheel scroll.

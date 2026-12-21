@@ -1,0 +1,38 @@
+/* Widgets Library, Platform (Figma 9910:5646, RU 9911:12336). The front panels speak the language of the Event widget
+   (9911:10726): a 19px title, a status in blue with a grey count, 20px down to the content, compact event cards
+   (kit.css). Steps 2–4 keep its 128px content height, so the scene does not jump between steps. Only this page's markup.
+   Colours and type follow the UI illustration theme (Figma 9914:13592; kit.css --ui-* tokens): grey surfaces, white and
+   greyed text, the one blue accent for the status word, a live minute and the one highlighted price. */
+html[data-product-page] #widgets-library .wl-front{display:flex;flex-direction:column;gap:20px}
+html[data-product-page] #widgets-library .wl-front__head{display:flex;flex-direction:column;gap:8px}
+html[data-product-page] #widgets-library .wl-front__head .pp-ui__title:not(#_){margin:0;color:var(--ui-text)!important;font:500 19px/1.2 var(--ui-font);white-space:nowrap}
+/* The status line as the back panel's sub line (Figma «iOS Android»): 10.4px regular; the line box stays 12px. */
+html[data-product-page] #widgets-library .wl-front__context:not(#_){display:flex;gap:6px;margin:0;font:400 10.4px/12px var(--ui-font);white-space:nowrap}
+html[data-product-page] #widgets-library .wl-front__context b:not(#_){color:var(--ui-accent)!important;-webkit-text-fill-color:var(--ui-accent);font-weight:400}
+html[data-product-page] #widgets-library .wl-front__context span:not(#_){color:var(--ui-text-2)!important;-webkit-text-fill-color:var(--ui-text-2)}
+html[data-product-page] #widgets-library .wl-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+
+/* Discovery and navigation: the sport bar (the chosen sport lit as an active zone) over the competition hubs. */
+html[data-product-page] #widgets-library .wl-nav{display:flex;flex-direction:column;gap:8px}
+html[data-product-page] #widgets-library .wl-nav .pp-ui__sports{grid-template-columns:repeat(3,auto);gap:5px;margin:0}
+html[data-product-page] #widgets-library .wl-nav .pp-ui__sports span:not(#_){gap:5px}
+html[data-product-page] #widgets-library .wl-nav .pp-ui__sports span:first-child:not(#_){background:var(--ui-row-on)}
+html[data-product-page] #widgets-library .wl-hubs span:not(#_){justify-content:space-between;gap:6px;height:40.5px;padding:0 10px;border-radius:var(--ui-radius-row);color:var(--ui-text)!important}
+html[data-product-page] #widgets-library .wl-hubs em:not(#_){color:var(--ui-text-3)!important;font:400 10.4px/1.2 var(--ui-font);font-style:normal}
+
+/* Promotions: on the boost the old price struck through, the new one the chosen price of kit.css (a lighter grey cell with
+   the price in the accent): the panel's one highlighted value. The Bet Card's price is a plain price. Labels that stand in
+   the live minute's place (Boost, Bet Card, Betting Insights) are grey text: only a real minute is blue. */
+html[data-product-page] #widgets-library .wl-offers .pp-ui__match:first-child .pp-ui__odds span:first-child:not(#_){color:var(--ui-text-3)!important;text-decoration:line-through}
+html[data-product-page] #widgets-library .wl-offers .pp-ui__match:last-child .pp-ui__odds span[data-on]:not(#_){background:var(--ui-odds);color:var(--ui-text)!important}
+html[data-product-page] #widgets-library :is(.wl-offers,.wl-insight) .pp-ui__live:not(#_){color:var(--ui-text-2)!important}
+
+/* Insights: one wide event card, the form over five matches per team, then the suggestion with its price. The form in
+   greys only: a win brightest, a draw grey, a loss dimmest; the letters carry the result. */
+html[data-product-page] #widgets-library .wl-form{display:flex;flex:none;gap:3px}
+html[data-product-page] #widgets-library .wl-insight .wl-form i:not(#_){display:grid;place-items:center;flex:none;width:16px;height:16px;border-radius:4.5px;background:var(--ui-row);color:var(--ui-text-2);font:500 9.5px/1 var(--ui-font);font-style:normal}
+html[data-product-page] #widgets-library .wl-insight .wl-form i[data-r=W]:not(#_){background:var(--ui-row-on);color:var(--ui-text)}
+html[data-product-page] #widgets-library .wl-insight .wl-form i[data-r=L]:not(#_){color:var(--ui-text-3)}
+html[data-product-page] #widgets-library .wl-tip{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px}
+html[data-product-page] #widgets-library .wl-tip span:not(#_){color:var(--ui-text)!important;font:500 11.75px/1.2 var(--ui-font)}
+html[data-product-page] #widgets-library .wl-tip b:not(#_){display:grid;place-items:center;flex:none;width:64px;height:22px;border-radius:var(--ui-radius-odds);background:var(--ui-row-on);box-shadow:none;color:var(--ui-accent)!important;font:500 11.75px/1.2 var(--ui-font)}

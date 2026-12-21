@@ -10,6 +10,11 @@ html[data-product-page] .tp-main .tp-feature-header .tp-body:not(#_){max-width:5
 
 /* Hero proof strip: Turnkey sets three columns; four points get four (phones keep the shared one-column list). */
 @media (min-width:768px){html[data-product-page] .tp-main .tp-hero .tp-proof[data-count="4"]:not(#_){grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+/* Hero strip, rule 13: as tall as its content (no fixed height), so the tallest cell sits centred in its 40px padding.
+   Cells start at the top (19.12): the icons stay on one line and the labels start on one line, even when one label takes
+   a line more than the others (centring each cell lifted its icon by a line). Sportsbook keeps its own strip. */
+html[data-product-page] .tp-main .tp-hero .tp-proof:not(#_){min-height:0;height:auto}
+@media (min-width:768px){html[data-product-page] .tp-main .tp-hero .tp-proof:not(#_)>div{justify-content:flex-start}}
 
 /* Draft copy that is not in the approved text yet. */
 html[data-product-page] [data-copy-draft]{outline:1px dashed rgba(255,196,0,.7);outline-offset:12px;position:relative}
@@ -40,22 +45,35 @@ html[data-product-page] .pp-card__art{display:block;width:213px;max-width:100%;h
 /* Hero with phones (data-art-fit="phone"; Figma, Mobile App): copy → 108 → strip → 184 → the two phones (817 × 1181).
    The next section's card covers them 518px down: the art keeps that height in the flow, less the 120px
    of hero padding and section margin between them (--pp-phones-tuck). */
-html[data-product-page] .tp-main .tp-hero[data-art-fit="phone"]{--pp-phones-w:min(817px,100%);--pp-phones-tuck:120px}
+html[data-product-page] .tp-main .tp-hero[data-art-fit="phone"]{--pp-phones-w:min(588px,100%);--pp-phones-tuck:120px}
 html[data-product-page] .tp-main .tp-hero[data-art-fit="phone"] .tp-hero-art:not(#_){width:var(--pp-phones-w);max-width:100%;height:auto;aspect-ratio:817/1181;margin:var(--pp-phones-gap,184px) auto calc(var(--pp-phones-w)*-663/817 - var(--pp-phones-tuck,0px));z-index:1}
 html[data-product-page] .tp-main .tp-hero[data-art-fit="phone"] .tp-hero-art:not(#_) img{width:100%;height:100%;object-fit:contain;filter:none}
-html[data-product-page] .tp-main .tp-hero[data-art-fit="phone"] .tp-proof:not(#_){margin-top:108px;min-height:213px;transform:none}
+html[data-product-page] .tp-main .tp-hero[data-art-fit="phone"] .tp-proof:not(#_){margin-top:108px;transform:none}
 html[data-product-page] .tp-main .tp-hero[data-art-fit="phone"]+.tp-section{position:relative;z-index:3}
 @media (max-width:767px){
   html[data-product-page] .tp-main .tp-hero[data-art-fit="phone"]{--pp-phones-gap:56px}
   html[data-product-page] .tp-main .tp-hero[data-art-fit="phone"] .tp-proof:not(#_){margin-top:56px!important}
 }
 
+/* Hero with a landscape render (data-art-fit="wide"; Figma, AGP 18.12: picture 1233 × 828, the strip's glass over its
+   lower 40%). The render keeps its subject in the upper two thirds, so the strip covers only the bottom of it. */
+html[data-product-page] .tp-main .tp-hero[data-art-fit="wide"]{--pp-art-w:min(1233px,100%)}
+html[data-product-page] .tp-main .tp-hero[data-art-fit="wide"] .tp-hero-art:not(#_){width:var(--pp-art-w);max-width:100%;height:auto;aspect-ratio:3/2;margin-left:auto;margin-right:auto}
+html[data-product-page] .tp-main .tp-hero[data-art-fit="wide"] .tp-hero-art:not(#_) img{width:100%;height:100%;object-fit:contain}
+/* A UI drawn in code over the hero art (Hero `screen`); the page's component places it on the device. */
+html[data-product-page] .tp-main .tp-hero .tp-hero-art:has(>.pp-hero-screen):not(#_){position:relative}
+html[data-product-page] .pp-hero-screen{position:absolute;inset:0;z-index:3;pointer-events:none;container-type:inline-size}
+html[data-product-page] .tp-main .tp-hero[data-art-fit="wide"] .tp-proof:not(#_){margin-top:calc(var(--pp-art-w)*-.28)}
+@media (max-width:1023px){html[data-product-page] .tp-main .tp-hero[data-art-fit="wide"] .tp-proof:not(#_){margin-top:calc(var(--pp-art-w)*-.14)}}
+@media (max-width:767px){html[data-product-page] .tp-main .tp-hero[data-art-fit="wide"] .tp-proof:not(#_){margin-top:8px!important}}
 /* Tools with a phone (data-art-fit="phone"; Figma: nav · phone 520 × 1001 · copy, 79px apart, the columns start
    240px down the phone). On desktop the title scrolls away and the row stays pinned in the middle of the screen
-   (kit.ts, fitPhoneStage), clear of the contact dock; the phone takes the screen height up to its Figma size. */
+   (kit.ts, fitPhoneStage), 16px clear of the site menu above (it comes back on every scroll up and covered the phone's top,
+   19.12) and of the contact dock below (it shows on every scroll down); kit.ts measures both into --pp-clear (224px at
+   the usual sizes). The phone takes the rest of the screen height, up to its Figma size. */
 @media (min-width:1024px){
-  html[data-product-page] .rd-tools[data-art-fit="phone"]{--pp-phone-h:min(1001px,calc(100vh - 168px))}
-  html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-sticky:not(#_){height:auto;top:var(--pp-pin,0px);overflow:visible;justify-content:flex-start;padding:0 72px;max-width:1440px;margin:0 auto}
+  html[data-product-page] .rd-tools[data-art-fit="phone"]{--pp-phone-h:min(1001px,calc(100vh - var(--pp-clear,224px)))}
+  html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-sticky:not(#_){height:auto;top:var(--pp-pin,0px);overflow:visible;justify-content:flex-start;padding:0 var(--pp-field);max-width:none;margin:0 auto}
   html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-sticky>header:not(#_){margin-bottom:72px}
   html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-grid:not(#_){grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:79px;align-items:start}
   html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-art:not(#_){width:calc(var(--pp-phone-h)*520/1001);height:var(--pp-phone-h);max-height:none;aspect-ratio:auto}
@@ -94,3 +112,543 @@ html[data-product-page] .tp-main .tp-platform[data-glass="edge"]::after{content:
 /* Hero art in layers (artLayers): pictures of one size stacked in the art box, back to front (kit.ts, mountHeroLayers). */
 html[data-product-page] .tp-main .tp-hero .tp-hero-art[data-layers]:not(#_){position:relative}
 html[data-product-page] .tp-main .tp-hero .tp-hero-art[data-layers]:not(#_) img{position:absolute;inset:0;will-change:transform,translate}
+
+/* Accordion (Figma, Turnkey: More ways to grow): the list on the left, the picture of the open item on the right, 1200px
+   together. Items between 1px hairlines; the open one shows its text, the chevron turns up. */
+html[data-product-page] .tp-main .pp-accordion .tp-section-head:not(#_){margin-bottom:72px}
+html[data-product-page] .pp-accordion__grid{display:grid;grid-template-columns:minmax(0,424px) minmax(0,656px);justify-content:space-between;align-items:center;gap:48px;max-width:1200px;margin:0 auto}
+html[data-product-page] .pp-accordion__list{border-bottom:1px solid rgba(255,255,255,.12)}
+html[data-product-page] .pp-accordion__item{border-top:1px solid rgba(255,255,255,.12)}
+html[data-product-page] .tp-main .pp-accordion__item h3:not(#_){margin:0;font:inherit}
+html[data-product-page] .pp-accordion__item button{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;padding:24px 0;border:0;background:none;color:rgba(255,255,255,.8);font:400 18px/1.35 Inter,system-ui,sans-serif;letter-spacing:-.01em;text-align:left;cursor:pointer;transition:color .3s ease}
+html[data-product-page] .pp-accordion__item button:hover,html[data-product-page] .pp-accordion__item[data-open='true'] button{color:#fff}
+html[data-product-page] .pp-accordion__item button svg{flex:none;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+html[data-product-page] .pp-accordion__item[data-open='true'] button svg{transform:rotate(180deg)}
+html[data-product-page] .pp-accordion__item button:focus-visible{outline:1px solid #0bdaff;outline-offset:4px;border-radius:4px}
+html[data-product-page] .pp-accordion__body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1)}
+html[data-product-page] .pp-accordion__item[data-open='true'] .pp-accordion__body{grid-template-rows:1fr}
+html[data-product-page] .pp-accordion__body>div{overflow:hidden}
+html[data-product-page] .tp-main .pp-accordion__body p:not(#_){margin:0;padding:0 40px 24px 0;font:400 16px/1.5 Inter,system-ui,sans-serif;color:rgba(255,255,255,.64);-webkit-text-fill-color:rgba(255,255,255,.64)}
+html[data-product-page] .pp-accordion__art{position:relative;aspect-ratio:1/1}
+html[data-product-page] .pp-accordion__art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .5s ease}
+html[data-product-page] .pp-accordion__art img[data-active='true']{opacity:1}
+@media (max-width:1023px){
+  html[data-product-page] .pp-accordion__grid{grid-template-columns:minmax(0,1fr);gap:32px}
+  html[data-product-page] .pp-accordion__art{order:-1;width:min(560px,100%);justify-self:center}
+}
+@media (prefers-reduced-motion:reduce){html[data-product-page] :is(.pp-accordion__body,.pp-accordion__art img,.pp-accordion__item button svg){transition:none}}
+
+/* Local cards: a list item can be a link to another page (Figma, Turnkey: Retail Sportsbook →). */
+html[data-product-page] .tp-main .rd-local-list a{color:inherit;text-decoration:none;transition:color .2s ease}
+html[data-product-page] .tp-main .rd-local-list a:hover{color:#0bdaff}
+
+/* The blocks shared with Home take their side padding from --page-gutter (client cases, FAQ, Contact) and --footer-gutter
+   (footer). On product pages both get the page field, capped to the 1200px column as Home does it (premium/theme.css):
+   --pp-gutter, in vw rather than %, since cases.css also puts it into calc() for the carousel's bleed to the screen edges. */
+html[data-product-page]{--pp-gutter:max(5.55vw,calc((100vw - 1200px) / 2));--footer-gutter:var(--pp-gutter)}
+html[data-product-page] :is([data-node-id='4011:41475'],[data-name='section-faq'],.premium-contact){--page-gutter:var(--pp-gutter)}
+/* Tools below 1024px: Sportsbook's own side padding (40px, then 20px; sportsbook-mobile.css) gives way to the same field. */
+@media (max-width:1023px){html[data-product-page] .rd-tools .rd-sticky:not(#_){padding-left:var(--pp-field)!important;padding-right:var(--pp-field)!important}}
+
+/* ── Features Overview in light glass (shell="light"; Figma 18.12, comments 2052949928 and 2052961705): white 6%, a 24px
+   blur and a white hairline, as the menu cards and FAQ items, instead of Sportsbook's black 20% (sportsbook-glows.css). */
+/* Boris 18.12, round 1: no fill after all; the card keeps only its white hairline. */
+html[data-product-page] .tp-main .tp-feature-shell[data-shell='light']:not(#_){background:transparent!important;border-color:rgba(255,255,255,.16)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+
+/* ── FAQ heading in the product pages' section-head style (Boris 18.12, round 1): the FAQ eyebrow shown, the h2 size and
+   face of .tp-main h2 (Turnkey), the accent on its own line. Home's FAQ is untouched. */
+html[data-product-page] [data-name='section-faq'] [data-name='faq__aside']>p:first-child:not(#_){display:block!important;margin:0 0 24px!important}
+html[data-product-page] [data-name='section-faq'] .premium-heading:not(#_){font-family:Inter,Arial,sans-serif!important;font-size:clamp(48px,4.1vw,66px)!important;line-height:1.12!important}
+html[data-product-page] [data-name='section-faq'] .premium-heading .premium-gradient:not(#_){display:block}
+
+/* ── Pinned stepper (.pp-steps; the AGP prototype's agp-platform, kit.ts mountPlatformSteps). */
+/* --pp-field: the side field of every block, the same on every page (Boris, 20.12): 5.55% on each side (Turnkey's .tp-section,
+   80px at 1440) and never wider than the centred 1200px column (Figma: everything sits 120px in at 1440). A padding, so the %
+   is of the full-width section; the sections that use it drop Turnkey's 1600px/1440px box caps, which would shift that %. */
+html[data-product-page]{--pp-field:max(5.55%,calc((100% - 1200px) / 2));--pp-accent:#0bb4ff;--pp-muted:#ffffff8f;--pp-glass-bg:#03080e6b;--pp-glass-line:#ffffff29;--pp-glass-shadow:0 30px 80px #00000040}
+html[data-product-page] .tp-main .pp-steps{position:relative;z-index:3;margin-top:40px}
+/* Turnkey's own sections (hero, local, grow, features, ...) take the same field instead of their 5.55% with a 1600px box. */
+html[data-product-page] .tp-main :is(.tp-section,.tp-features):not(#_){max-width:none;padding-left:var(--pp-field);padding-right:var(--pp-field)}
+html[data-product-page] .pp-steps__sticky{position:sticky;top:96px;padding:0 var(--pp-field)}
+html[data-product-page] .pp-steps__card{position:relative;box-sizing:border-box;max-width:1200px;margin:0 auto;padding:0}
+html[data-product-page] .tp-main .pp-steps .tp-section-head:not(#_){margin-bottom:80px}
+html[data-product-page] .pp-steps__head{display:flow-root;padding:0 var(--pp-field)}
+html[data-product-page] .pp-steps__stage{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:center;gap:64px}
+/* 1024-1279px: within the page field the picture's column gets narrow, so the list gives up 40px and the gap 16px (the staged
+   pictures would otherwise drop to ~75% of their size). */
+@media (min-width:1024px) and (max-width:1279px){html[data-product-page] .pp-steps__stage{grid-template-columns:280px minmax(0,1fr);gap:48px}}
+html[data-product-page] .pp-steps__nav{position:relative;display:flex;gap:32px}
+html[data-product-page] .pp-steps__track{position:relative;flex:none;width:2px;border-radius:2px;background:#ffffff1f;overflow:hidden}
+html[data-product-page] .pp-steps__bar{position:absolute;top:0;left:0;width:2px;height:0;border-radius:2px;background:linear-gradient(#018dff,#0bdaff);transition:height .12s linear}
+html[data-product-page] .pp-steps__list{display:flex;flex-direction:column;gap:24px;min-width:0;margin:0;padding:0;list-style:none}
+html[data-product-page] .tp-main .pp-steps__title:not(#_){all:unset;display:block;cursor:pointer;color:#fff;opacity:.5;font:500 18px/1.4 Inter,system-ui,sans-serif;letter-spacing:-.01em;transition:opacity .4s}
+html[data-product-page] .pp-steps__item[data-active=true] .pp-steps__title:not(#_){opacity:1}
+html[data-product-page] .pp-steps__title:not(#_):hover{opacity:.8}
+html[data-product-page] .pp-steps__title:focus-visible{outline:2px solid var(--pp-accent);outline-offset:4px;border-radius:4px}
+html[data-product-page] .pp-steps__body{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.16,1,.3,1),opacity .4s}
+html[data-product-page] .pp-steps__body>div{overflow:hidden}
+html[data-product-page] .tp-main .pp-steps__body p:not(#_){margin:0;color:#fff;-webkit-text-fill-color:#fff;font:400 14px/20px Inter,system-ui,sans-serif}
+html[data-product-page] .pp-steps__item[data-active=true] .pp-steps__body{grid-template-rows:1fr;opacity:1}
+html[data-product-page] .pp-steps__item[data-active=true] .pp-steps__body>div{padding-top:12px}
+html[data-product-page] .pp-steps__art{position:relative;justify-self:end;width:min(100%,640px);height:440px}
+/* Front panels stack in one grid cell: the active one shows, the others wait below it, transparent. */
+html[data-product-page] .pp-steps__panels{position:absolute;top:0;right:0;display:grid;align-items:start;width:min(100%,430px)}
+html[data-product-page] .pp-steps__art:not([data-back]) .pp-steps__panels{left:0;margin:0 auto}
+/* ── UI illustration theme (Figma 9914:13592, Mobile App «Ваш бренд»; Boris 20.12). Every UI drawn in code on the product pages
+   (panels, rows, tabs, pills, odds, matches, code cards) is dark, quiet and monochrome; colour lives in the one blue accent:
+   the active word or step number, a live minute, a primary action's text, one highlighted value. No neon, glow, coloured
+   borders, tinted fills or gradients on surfaces; up/down only as small toned-down text. The panel's scrim is denser than
+   Figma's black 20%: the pages' blue glows behind the art would tint that, so this gives the colour Figma renders.
+   Token names stay clear of typography.css (its --ui-muted greys the page copy; --ui-mono comes from there). */
+html[data-product-page]{--ui-font:Inter,system-ui,sans-serif;--ui-panel-bg:#02050ae0;--ui-panel-bg-over:#02050af2;--ui-panel-blur:blur(23.5px);--ui-panel-border:#ffffff1f;--ui-panel-shadow:0 18.8px 56.4px #03080e75;--ui-row:#ffffff0d;--ui-row-on:#ffffff1a;--ui-event:#ffffff12;--ui-odds:#f8fafc0d;--ui-text:#fff;--ui-text-2:#ffffff99;--ui-text-3:#ffffff66;--ui-text-muted:#6b7280;--ui-accent:#08b4ff;--ui-up:#4ade80;--ui-down:#f87171;--ui-chart-1:#ffffff1f;--ui-chart-2:#ffffff3d;--ui-chart-3:#ffffff66;--ui-chart-4:#ffffff99;--ui-radius-panel:24px;--ui-radius-row:11px;--ui-radius-event:13px;--ui-radius-chip:10.4px;--ui-radius-tile:8.3px;--ui-radius-odds:5.5px}
+html[data-product-page] .pp-ui:not(#_){color:var(--ui-text)!important;-webkit-backdrop-filter:var(--ui-panel-blur);backdrop-filter:var(--ui-panel-blur);background:var(--ui-panel-bg);border:1px solid var(--ui-panel-border);border-radius:var(--ui-radius-panel);font-family:var(--ui-font);box-shadow:var(--ui-panel-shadow)}
+html[data-product-page] .pp-ui--back{width:280px;padding:22px;position:absolute;top:72px;left:0}
+html[data-product-page] .pp-ui__title{margin:0;font:500 19px/23.390625px var(--ui-font)}
+html[data-product-page] .pp-ui__sub:not(#_){color:var(--ui-text-2)!important;margin:4px 0 16px;font:400 10.4px/15.390625px var(--ui-font)}
+html[data-product-page] .pp-ui__sub b:not(#_){color:var(--ui-accent)!important;margin-right:6px;font-weight:400}
+html[data-product-page] .pp-ui__modules{flex-direction:column;gap:6px;margin:0;padding:0;list-style:none;display:flex}
+html[data-product-page] .pp-ui__modules li:not(#_){color:var(--ui-text-2)!important;background:var(--ui-row);border-radius:var(--ui-radius-row);align-items:center;gap:10px;padding:9px 10px;font:500 11.75px/14px var(--ui-font);transition:background .4s,color .4s;display:flex}
+html[data-product-page] .pp-ui__modules li span:not(#_){color:var(--ui-text-muted)!important;font:300 12px/11px var(--ui-mono);transition:color .4s}
+html[data-product-page] .pp-ui__modules li.active:not(#_){color:var(--ui-text)!important;background:var(--ui-row-on)}
+html[data-product-page] .pp-ui__modules li.active span:not(#_){color:var(--ui-accent)!important}
+html[data-product-page] .pp-ui--front{opacity:0;pointer-events:none;padding:22px;transition:opacity .5s,transform .6s cubic-bezier(.16,1,.3,1);position:absolute;inset:0 0 auto;transform:translateY(24px)scale(.985)}
+html[data-product-page] .pp-ui--front[data-active=true]{opacity:1;transform:none}
+html[data-product-page] .pp-ui__tabs:not(#_){color:var(--ui-text)!important;gap:10px;margin-bottom:18px;font:500 16.6px/17px var(--ui-font);display:flex}
+html[data-product-page] .pp-ui__tabs b:not(#_){color:var(--ui-accent)!important;font-weight:500}
+html[data-product-page] .pp-ui__tabs span:not(#_){color:var(--ui-text)!important}
+html[data-product-page] .pp-ui__player{align-items:center;gap:12px;margin-bottom:16px;display:flex}
+html[data-product-page] .pp-ui__player>div{flex:1}
+html[data-product-page] .pp-ui__avatar{background:var(--ui-row-on);border-radius:50%;place-items:center;width:38px;height:38px;font:500 11.75px/1 var(--ui-font);display:grid}
+html[data-product-page] .pp-ui__name{margin:0 0 2px;font-size:14px;font-weight:500}
+html[data-product-page] .pp-ui__meta:not(#_){color:var(--ui-text-muted)!important;font-size:10.4px;line-height:14.6875px;display:block}
+html[data-product-page] .pp-ui__pill:not(#_){color:var(--ui-accent)!important;background:var(--ui-row-on);border-radius:var(--ui-radius-odds);padding:3px 8px;font-size:10.5px;font-weight:500}
+html[data-product-page] .pp-ui__tiles{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;display:grid}
+html[data-product-page] .pp-ui__tiles--three{grid-template-columns:repeat(3,1fr)}
+html[data-product-page] .pp-ui__tiles>div{background:var(--ui-row);border-radius:var(--ui-radius-row);padding:12px}
+html[data-product-page] .pp-ui__tiles b{letter-spacing:-.01em;margin-top:4px;font-size:20px;font-weight:500;display:block}
+html[data-product-page] .pp-ui__heading:not(#_){color:var(--ui-text)!important;margin:4px 0 10px;font:500 14px/15px var(--ui-font)}
+html[data-product-page] .pp-ui__row,html[data-product-page] .pp-ui__check{background:var(--ui-row);border-radius:var(--ui-radius-row);justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px;padding:9px 12px;display:flex}
+html[data-product-page] .pp-ui__label:not(#_){color:var(--ui-text)!important;font-size:12px;font-weight:500}
+html[data-product-page] .pp-ui__value:not(#_){color:var(--ui-text-2)!important;white-space:nowrap;font:400 10.4px/1.2 var(--ui-font)}
+html[data-product-page] .pp-ui__value[data-plus]:not(#_){color:var(--ui-up)!important}
+html[data-product-page] .pp-ui__check{justify-content:flex-start}
+html[data-product-page] .pp-ui__dot{background:var(--ui-text);border-radius:50%;width:8px;height:8px}
+html[data-product-page] .pp-ui__check[data-tone=wait] .pp-ui__dot{background:var(--ui-text-muted)}
+html[data-product-page] .pp-ui__status:not(#_){color:var(--ui-text-2)!important;margin-left:auto;font:400 10.4px/1.2 var(--ui-font)}
+html[data-product-page] .pp-ui__chips{flex-wrap:wrap;gap:6px;margin-top:4px;display:flex}
+html[data-product-page] .pp-ui__chips span:not(#_){color:var(--ui-text)!important;background:var(--ui-row);border:1px solid #0000;border-radius:var(--ui-radius-chip);padding:6px 10px;font-size:11px;font-weight:500}
+html[data-product-page] .pp-ui__foot:not(#_){color:var(--ui-text-3)!important;margin:8px 0 0;font-size:10px}
+html[data-product-page] .pp-ui__amount{background:var(--ui-row);border-radius:var(--ui-radius-row);flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:14px;padding:14px;display:flex}
+html[data-product-page] .pp-ui__amount .pp-ui__meta{width:100%}
+html[data-product-page] .pp-ui__amount b{font-size:26px;font-weight:500}
+html[data-product-page] .pp-ui__banner{background:var(--ui-row);border-radius:var(--ui-radius-row);margin-bottom:14px;padding:16px;position:relative;overflow:hidden}
+html[data-product-page] .pp-ui__banner b{margin:6px 0 12px;font-size:18px;font-weight:500;display:block}
+html[data-product-page] .pp-ui__btn:not(#_){background:var(--ui-row-on);color:var(--ui-accent)!important;border-radius:var(--ui-radius-tile);padding:6px 12px;font-size:11px;font-weight:500;display:inline-block}
+html[data-product-page] .pp-ui__flow{grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px;display:grid}
+html[data-product-page] .pp-ui__flow>div{background:var(--ui-row);border-radius:var(--ui-radius-row);padding:12px;position:relative}
+html[data-product-page] .pp-ui__flow>div+div:before{content:"";background:var(--ui-chart-2);width:8px;height:1px;position:absolute;top:50%;left:-8px}
+html[data-product-page] .pp-ui__flow b{margin-top:4px;font-size:12.5px;font-weight:500;display:block}
+html[data-product-page] .pp-ui__meter{grid-template-columns:80px 1fr 36px;align-items:center;gap:10px;margin-bottom:10px;display:grid}
+html[data-product-page] .pp-ui__meter i{background:var(--ui-chart-1);border-radius:6px;height:6px;position:relative;overflow:hidden}
+html[data-product-page] .pp-ui__meter i:after{content:"";width:var(--w);background:var(--ui-accent);border-radius:6px;position:absolute;inset:0 auto 0 0}
+html[data-product-page] .pp-ui__chart{background:var(--ui-row);border-radius:var(--ui-radius-row);align-items:flex-end;gap:10px;height:120px;padding:12px;display:flex}
+html[data-product-page] .pp-ui__chart span{height:var(--h);background:linear-gradient(to top,var(--ui-accent) 0 var(--c),var(--ui-chart-2) var(--c) 100%);border-radius:5px 5px 2px 2px;flex:1}
+html[data-product-page] .pp-ui__legend:not(#_){color:var(--ui-text-2)!important;gap:16px;margin-top:10px;font-size:11px;display:flex}
+html[data-product-page] .pp-ui__legend span:before{content:"";background:var(--ui-accent);border-radius:2px;width:8px;height:8px;margin-right:6px;display:inline-block}
+html[data-product-page] .pp-ui__legend span[data-tone=b]:before{background:var(--ui-chart-2)}
+html[data-product-page] .pp-ui--front{position:relative;inset:auto;grid-area:1/1}
+html[data-product-page] .tp-main .pp-ui p:not(#_){-webkit-text-fill-color:currentColor}
+/* Stage (data-stage; Figma geometry, PlatformSteps `stage`): the back screen shows in full and the front panel stands over its
+   corner, both at the Figma size; kit.ts sets --k to scale the scene down in a narrower column. */
+html[data-product-page] .pp-steps__art[data-stage]{justify-self:center;width:100%;max-width:var(--art-w);height:calc(var(--art-h)*var(--k,1))}
+html[data-product-page] .pp-steps__scene{position:absolute;top:0;right:0;width:var(--art-w);height:var(--art-h);transform:scale(var(--k,1));transform-origin:top right}
+html[data-product-page] .pp-steps__art[data-stage] .pp-ui--back{top:var(--back-y);left:var(--back-x);width:var(--back-w);box-sizing:border-box;padding:28px}
+html[data-product-page] .pp-steps__art[data-stage] .pp-steps__panels{top:var(--front-y);left:var(--front-x);right:auto;width:var(--front-w)}
+html[data-product-page] .pp-steps__art[data-stage] .pp-ui--front{box-sizing:border-box;padding:28px}
+html[data-product-page] .pp-steps__art[data-stage] .pp-ui:not(#_){border-radius:var(--ui-radius-panel)}
+/* The front panel stays readable over the screen behind it even where backdrop blur is not drawn (Figma: scrim + blur 23.5). */
+html[data-product-page] .pp-steps__art[data-back]:not([data-device]) .pp-ui--front:not(#_){background:var(--ui-panel-bg-over)}
+/* Sportsbook screen and widget grid parts (Figma: Turnkey 10101:60035, Widgets 9910:5646 and 9911:10726). Demo data. */
+html[data-product-page] .pp-ui__title--lg:not(#_){font-size:19px;font-weight:500;line-height:1.2}
+html[data-product-page] .pp-ui__pills{display:flex;gap:3px;margin:12px 0 24px}
+html[data-product-page] .pp-ui__pills span:not(#_){display:grid;place-items:center;min-width:62px;height:21px;box-sizing:border-box;padding:0 6px;border-radius:8px;background:var(--ui-row);color:var(--ui-text-2)!important;font:500 10.5px/1.2 var(--ui-font)}
+html[data-product-page] .pp-ui__pills span[data-on]:not(#_){background:var(--ui-row-on);color:var(--ui-accent)!important}
+html[data-product-page] .pp-ui__zones{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:6px;height:170px}
+html[data-product-page] .pp-ui__zones>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+html[data-product-page] .pp-ui__zones span:not(#_){flex:1;display:flex;align-items:center;min-height:0;padding:0 11px;border-radius:var(--ui-radius-row);background:var(--ui-row);color:var(--ui-text)!important;font:500 11.75px/1.2 var(--ui-font);transition:background .4s,box-shadow .4s}
+html[data-product-page] .pp-ui__zones>div:is([data-rows="1"],[data-rows="2"]) span:not(#_){justify-content:center;text-align:center}
+html[data-product-page] .pp-ui__zones span.active:not(#_){background:var(--ui-row-on)}
+/* In a phone-wide panel two-word labels keep to their tiles: smaller type and inset. */
+@media (max-width:767px){html[data-product-page] .pp-ui__zones span:not(#_){padding:0 8px;font-size:10.5px}}
+html[data-product-page] .pp-ui__sports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:24px}
+html[data-product-page] .pp-ui__sports span:not(#_){display:flex;align-items:center;justify-content:center;gap:7px;height:31px;border-radius:var(--ui-radius-chip);background:var(--ui-row);color:var(--ui-text)!important;font:500 11.75px/1.2 var(--ui-font)}
+html[data-product-page] .pp-ui__sports img{width:15px;height:15px}
+html[data-product-page] .pp-ui__block{display:flex;flex-direction:column;gap:11px;min-width:0;padding:11px;border-radius:var(--ui-radius-event);background:var(--ui-row)}
+html[data-product-page] .pp-ui__block[data-on]{background:var(--ui-event)}
+html[data-product-page] .pp-ui__block-head{display:flex;justify-content:space-between;align-items:center}
+html[data-product-page] .pp-ui__block-head span:not(#_){color:var(--ui-text)!important;font:500 14px/1.2 var(--ui-font)}
+html[data-product-page] .pp-ui__block-head b:not(#_){color:var(--ui-accent)!important;font:500 10.5px/1.2 var(--ui-font)}
+html[data-product-page] .pp-ui__cells{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:5px}
+html[data-product-page] .pp-ui__cells span:not(#_){display:flex;align-items:center;height:39px;padding:0 8px;border-radius:var(--ui-radius-tile);background:var(--ui-row);color:var(--ui-text-3)!important;font:500 11.75px/1.2 var(--ui-font);white-space:nowrap;overflow:hidden}
+html[data-product-page] .pp-ui__slip{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:8px}
+html[data-product-page] .pp-ui__slip img{width:31px;height:31px;margin-bottom:6px;opacity:.5}
+html[data-product-page] .pp-ui__slip i{display:block;width:70px;max-width:100%;height:5px;border-radius:3px;background:#ffffff14}
+html[data-product-page] .pp-ui__slip i+i{width:53px}
+html[data-product-page] .pp-ui__match[data-compact]{display:flex;flex-direction:column;gap:11px;min-width:0;margin:0;padding:10px;border-radius:var(--ui-radius-event);background:var(--ui-event)}
+html[data-product-page] .pp-ui__match[data-compact] .pp-ui__match-head{margin:0}
+html[data-product-page] .pp-ui__match[data-compact] .pp-ui__meta:not(#_){color:var(--ui-text-muted)!important;font-size:10.5px;line-height:1.2}
+html[data-product-page] .pp-ui__match[data-compact] .pp-ui__live:not(#_){font:500 10.5px/1.2 Inter,system-ui,sans-serif}
+html[data-product-page] .pp-ui__match[data-compact] .pp-ui__team:not(#_){align-items:center;gap:4px;min-height:19px;margin:0;font:500 11.75px/1.2 Inter,system-ui,sans-serif}
+html[data-product-page] .pp-ui__match[data-compact] .pp-ui__team span{flex:1;min-width:0}
+html[data-product-page] .pp-ui__match[data-compact] .pp-ui__team i{flex:none;display:grid;place-items:center;width:11px;height:11px;border-radius:50%;background:#f8fafc;color:var(--ui-text-muted);font:500 7.5px/1 var(--ui-font);font-style:normal}
+html[data-product-page] .pp-ui__match[data-compact] .pp-ui__team b{font-weight:700}
+html[data-product-page] .pp-ui__match[data-compact] .pp-ui__odds{gap:3px;margin:0}
+html[data-product-page] .pp-ui__match[data-compact] .pp-ui__odds span:not(#_){justify-content:center;align-items:center;height:22px;padding:0;border-radius:var(--ui-radius-odds);background:var(--ui-odds);font-size:11.75px;font-weight:500}
+html[data-product-page] .pp-ui__match[data-compact] .pp-ui__odds small{display:none}
+@media (max-width:1023px){
+  html[data-product-page] .tp-main .pp-steps{margin-top:0;padding:80px 0}
+  html[data-product-page] .pp-steps__sticky{position:static}
+  html[data-product-page] .tp-main .pp-steps .tp-section-head:not(#_){margin-bottom:56px}
+  html[data-product-page] .pp-steps__stage{grid-template-columns:minmax(0,1fr);gap:48px}
+  html[data-product-page] .pp-steps__art{justify-self:center}
+}
+@media (max-width:767px){
+  html[data-product-page] .pp-steps__art{height:auto;width:100%}
+  html[data-product-page] .pp-ui--back{display:none}
+  html[data-product-page] .pp-steps__panels{position:relative;width:100%}
+  html[data-product-page] .pp-steps__art[data-stage]{height:auto;max-width:none}
+  html[data-product-page] .pp-steps__scene{position:relative;width:auto;height:auto;transform:none}
+  html[data-product-page] .pp-steps__art[data-stage] .pp-steps__panels{top:auto;left:auto;width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-product-page] .pp-steps__bar,html[data-product-page] .pp-steps__body,html[data-product-page] .pp-ui--front,html[data-product-page] .pp-ui__modules li{transition:none}
+}
+
+/* ── Integration stack (.pp-stack; the AGP prototype's agp-integration, kit.ts mountStack): the summary with the CTA sticks
+   in the middle of the screen beside the cards; each card can carry an object at its bottom right. */
+html[data-product-page] .tp-main .pp-stack{position:relative;margin-top:120px;padding:0 var(--pp-field)}
+html[data-product-page] .tp-main .pp-stack .tp-section-head:not(#_){margin-bottom:80px}
+html[data-product-page] .pp-stack__body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1200px;margin:0 auto}
+html[data-product-page] .pp-stack__aside{position:relative}
+html[data-product-page] .pp-stack__cards{display:flex;flex-direction:column;gap:12px}
+html[data-product-page] .pp-stack__card{position:relative;box-sizing:border-box;min-height:260px;padding:40px;border-radius:16px;background:var(--pp-glass-bg);border:1px solid var(--pp-glass-line);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:var(--pp-glass-shadow)}
+html[data-product-page] .pp-stack__card[data-art]{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:24px}
+html[data-product-page] .pp-stack__text{align-self:start}
+html[data-product-page] .pp-stack__art{display:block;align-self:end;width:200px;height:auto;aspect-ratio:1;margin:0 -12px -12px 0}
+html[data-product-page] .tp-main .pp-stack__card h3:not(#_){margin:0 0 16px;font:400 24px/1.29 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:#fff}
+html[data-product-page] .tp-main .pp-stack__card p:not(#_){margin:0;font:400 14px/20px Inter,system-ui,sans-serif;color:#fff9;-webkit-text-fill-color:#fff9}
+html[data-product-page] .tp-main .pp-stack__card--summary h3:not(#_){max-width:420px;margin-bottom:32px}
+html[data-product-page] .pp-stack__card--summary .pp-cta-row{justify-content:flex-start}
+@media (min-width:1024px){html[data-product-page] .pp-stack__card--summary{position:sticky;top:calc(50vh - 130px)}}
+@media (max-width:1023px){
+  html[data-product-page] .tp-main .pp-stack{margin-top:80px}
+  html[data-product-page] .pp-stack__body{grid-template-columns:minmax(0,1fr)}
+  html[data-product-page] .pp-stack__aside{order:2}
+}
+@media (max-width:599px){
+  html[data-product-page] .pp-stack__card{padding:28px}
+  html[data-product-page] .pp-stack__card[data-art]{grid-template-columns:minmax(0,1fr)}
+  html[data-product-page] .pp-stack__art{justify-self:end;width:160px;margin:0}
+}
+
+/* ── Benefits as rows (Figma AGP, section-benefits 10101:63598): a 638px column; a row is glass (black 40%, blur 40)
+   over a white 20% divider; inside, a 32px icon 20px before the title (24px) and its text (18/24, white 60%), 40px around.
+   The content slides in with the scroll (panel-rise.ts, scrubRows). */
+html[data-product-page] .pp-benefits__list{width:min(638px,100%);margin:0 auto;padding:0;list-style:none}
+/* Rows without a fill, thin lines only (Boris 18.12). */
+html[data-product-page] .pp-benefit{background:none;border-bottom:1px solid rgba(255,255,255,.2)}
+html[data-product-page] .pp-benefit>[data-row-content]{display:grid;grid-template-columns:32px minmax(0,1fr);gap:20px;padding:40px}
+html[data-product-page] .tp-main .pp-benefit svg.tp-soft-icon:not(#_){display:block;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;background:linear-gradient(89deg,#018dff,#0bdaff);-webkit-mask:var(--feature-icon) center/contain no-repeat;mask:var(--feature-icon) center/contain no-repeat}
+html[data-product-page] .tp-main .pp-benefit svg.tp-soft-icon>*{display:none}
+html[data-product-page] .tp-main .pp-benefit h3:not(#_){margin:0 0 12px;font:400 24px/1.286 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:#fff;-webkit-text-fill-color:#fff}
+html[data-product-page] .tp-main .pp-benefit p:not(#_){margin:0;font:400 18px/24px Inter,system-ui,sans-serif;color:rgba(255,255,255,.6);-webkit-text-fill-color:rgba(255,255,255,.6)}
+@media (max-width:767px){
+  html[data-product-page] .pp-benefit>[data-row-content]{gap:16px;padding:28px 4px}
+  html[data-product-page] .tp-main .pp-benefit h3:not(#_){font-size:20px}
+  html[data-product-page] .tp-main .pp-benefit p:not(#_){font-size:16px;line-height:22px}
+}
+
+/* ── Code on the hero's sides (Hero code; kit.ts mountCodeBackdrop; rule 9, after ethiack.com): mono 10px, uppercase as
+   typed, barely brighter than the page, a blinking block caret while typing. Not below 768px. */
+html[data-product-page] .pp-code{position:absolute;inset:0 0 auto;height:max(720px,100svh);z-index:0;pointer-events:none;user-select:none;opacity:.5;overflow:hidden}
+html[data-product-page] .tp-main .pp-code pre:not(#_){position:absolute;margin:0;font:400 10px/1.2 var(--ui-mono,'JetBrains Mono',monospace)!important;letter-spacing:.02em!important;white-space:pre;color:rgb(150 195 235/.28)}
+html[data-product-page] .pp-code pre[data-typing]::after{content:'█';animation:pp-caret 1s steps(1) infinite}
+@keyframes pp-caret{50%{opacity:0}}
+@media (max-width:767px){html[data-product-page] .pp-code{display:none}}
+@media (prefers-reduced-motion:reduce){html[data-product-page] .pp-code pre[data-typing]::after{display:none}}
+
+/* ── Mobile App (Figma 10112:64168, 18.12) ───────────────────────────────────────────────────────────────────── */
+/* Hero props: themed objects behind the phones, the back layer of artLayers (rises and drifts with them). */
+
+/* Phone-sized front panels (data-device="phone"). */
+html[data-product-page] .pp-steps__art[data-device="phone"]{height:400px}
+html[data-product-page] .pp-steps__art[data-device="phone"] .pp-steps__panels{width:min(100%,300px);right:24px}
+html[data-product-page] .pp-steps__art[data-device="phone"] .pp-ui--front{container-type:inline-size;min-height:380px;padding:18px 16px}
+@media (max-width:767px){html[data-product-page] .pp-steps__art[data-device="phone"]{height:auto}html[data-product-page] .pp-steps__art[data-device="phone"] .pp-steps__panels{right:auto;margin:0 auto}html[data-product-page] .pp-steps__art[data-device="phone"] .pp-ui--front{min-height:0}}
+
+/* Tools with HTML app screens (data-screens): one phone frame, a screen per step crossfades. The frame is
+   phone-player.webp with its screen emptied (public/mobile-app/phone-frame.webp). */
+html[data-product-page] .rd-art[data-screens]:not(#_){background:url(/mobile-app/phone-frame.webp) center/contain no-repeat}
+html[data-product-page] .rd-tools[data-art-fit="phone"] .rd-art[data-screens]:not(#_){width:calc(var(--pp-phone-h)*674/1330)}
+html[data-product-page] .rd-art[data-screens]>.pp-screen:not(#_){position:absolute;inset:0;width:auto;height:auto;opacity:0;transform:none;transition:opacity .5s ease}
+
+html[data-product-page] .rd-art[data-screens]>.pp-screen.active:not(#_){opacity:1}
+/* Variant data-screen-switch="inner" (Tools screenSwitch, Mobile App): the phone stays, the screens do not crossfade as a
+   whole and carry no frame of their own; they animate their own content (src/mobile-app/screens.css). */
+html[data-product-page] .rd-art[data-screens][data-screen-switch="inner"]>.pp-screen:not(#_){opacity:1;transition:none}
+/* Below 1024px Tools keeps Sportsbook's short faded stage (sportsbook-mobile.css): the phone's top shows, centred. */
+@media (max-width:1023px){
+  html[data-product-page] .rd-art[data-screens]:not(#_){background:none}
+  html[data-product-page] .rd-art[data-screens]>.pp-screen:not(#_){inset:0 auto auto 50%;width:min(300px,78vw);height:auto;aspect-ratio:674/1330;transform:translateX(-50%);background:url(/mobile-app/phone-frame.webp) center/contain no-repeat}
+  html[data-product-page] .rd-art[data-screens][data-screen-switch="inner"]>.pp-screen:not(#_){background-image:none}
+}
+html[data-product-page] .pp-screen__ui{position:absolute;left:5.19%;top:1.2%;width:89.6%;height:96.6%;overflow:hidden;border-radius:14.2%/6.7%;background:#070b12;container-type:inline-size}
+html[data-product-page] .pp-screen__ui::before{content:'';position:absolute;z-index:3;top:2.6cqw;left:50%;width:30cqw;height:8.6cqw;transform:translateX(-50%);border-radius:5cqw;background:#000}
+
+/* App screen UI (.ps): demo data in HTML, sized from the screen's width. */
+html[data-product-page] .ps{--ps-accent:#0bb4ff;--ps-ink:#04121c;position:absolute;inset:0;display:flex;flex-direction:column;gap:.75em;box-sizing:border-box;padding:15cqw 5cqw 0;color:#fff;font:400 4cqw/1.35 Inter,system-ui,sans-serif;letter-spacing:0;text-align:left}
+html[data-product-page] .ps[data-brand="orange"]{--ps-accent:#ff7a1a;--ps-ink:#1c0c02}
+html[data-product-page] .pp-ui--front .ps{position:relative;inset:auto;padding:0;font-size:4.4cqw}
+html[data-product-page] .ps *{box-sizing:border-box}
+html[data-product-page] .ps__status{position:absolute;top:3.6cqw;left:9cqw;right:8cqw;display:flex;align-items:center;justify-content:space-between;font:600 3.6cqw/1 Inter,system-ui,sans-serif}
+html[data-product-page] .ps__status i{display:flex;align-items:flex-end;gap:.6cqw;height:2.6cqw}
+html[data-product-page] .ps__status i b{width:.9cqw;border-radius:.3cqw;background:#fff}
+html[data-product-page] .ps__status i b:nth-child(1){height:40%}html[data-product-page] .ps__status i b:nth-child(2){height:65%}html[data-product-page] .ps__status i b:nth-child(3){height:100%}
+html[data-product-page] .ps__status i b:nth-child(4){width:5cqw;height:100%;margin-left:1.2cqw;border-radius:.8cqw}
+html[data-product-page] .ps__bar{display:flex;align-items:center;justify-content:space-between}
+html[data-product-page] .ps__brand{display:flex;align-items:center;gap:.5em;font-weight:600}
+html[data-product-page] .ps__logo{flex:none;width:1.6em;height:1.6em;border-radius:.45em;background:linear-gradient(135deg,var(--ps-accent),color-mix(in srgb,var(--ps-accent) 55%,#fff))}
+html[data-product-page] .ps__pill{padding:.3em .7em;border-radius:1em;background:#ffffff14;font-size:.85em}
+html[data-product-page] .ps__search{padding:.65em .9em;border-radius:.8em;background:#ffffff0f;color:#ffffff73;font-size:.9em}
+html[data-product-page] .ps__tabs{display:flex;gap:1em;font-weight:500}
+html[data-product-page] .ps__tabs b{color:var(--ps-accent);font-weight:500}
+html[data-product-page] .ps__tabs span{color:#ffffffb3}
+html[data-product-page] .ps__chips{display:flex;gap:.45em;overflow:hidden}
+html[data-product-page] .ps__chip{flex:none;padding:.45em .8em;border-radius:1em;background:#ffffff12;font-size:.85em;white-space:nowrap}
+html[data-product-page] .ps__chip[data-on]{background:var(--ps-accent);color:var(--ps-ink);font-weight:500}
+html[data-product-page] .ps__label{color:#ffffff8c;font-size:.72em;letter-spacing:.06em;text-transform:uppercase}
+html[data-product-page] .ps__card{display:flex;flex-direction:column;gap:.55em;padding:.8em;border:1px solid #ffffff12;border-radius:.9em;background:#ffffff0d}
+html[data-product-page] .ps__meta{display:flex;justify-content:space-between;color:#ffffff8c;font-size:.75em}
+html[data-product-page] .ps__live{color:#ff5a5a;font-weight:600}
+html[data-product-page] .ps__team{display:flex;align-items:center;gap:.5em;font-size:.92em}
+html[data-product-page] .ps__team::before{content:'';flex:none;width:.9em;height:.9em;border-radius:50%;background:var(--c,#7a8a9a)}
+html[data-product-page] .ps__team b{margin-left:auto;font-weight:600}
+html[data-product-page] .ps__odds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4em}
+html[data-product-page] .ps__odd{display:flex;justify-content:space-between;padding:.5em .6em;border-radius:.6em;background:#ffffff12;font-size:.85em}
+html[data-product-page] .ps__odd span{color:#ffffff8c}
+html[data-product-page] .ps__odd b{font-weight:600}
+html[data-product-page] .ps__odd[data-on]{background:var(--ps-accent);color:var(--ps-ink)}
+html[data-product-page] .ps__odd[data-on] span{color:inherit;opacity:.7}
+html[data-product-page] .ps__odd[data-up] b{color:#2ee6a6}
+html[data-product-page] .ps__odd[data-down] b{color:#ff6b6b}
+html[data-product-page] .ps__seg{display:grid;grid-template-columns:1fr 1fr;padding:.25em;border-radius:.8em;background:#ffffff0f;font-size:.88em;text-align:center}
+html[data-product-page] .ps__seg>*{padding:.45em}
+html[data-product-page] .ps__seg b{border-radius:.6em;background:#ffffff1f;font-weight:500}
+html[data-product-page] .ps__slip{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding:.75em .9em;border-radius:.9em;background:var(--ps-accent);color:var(--ps-ink);font-size:.9em;font-weight:600}
+html[data-product-page] .ps__tabbar{display:flex;justify-content:space-around;margin:0 -1.25em;padding:.9em 0 1.7em;border-top:1px solid #ffffff12}
+html[data-product-page] .ps>.ps__tabbar{margin-top:auto}
+html[data-product-page] .ps>.ps__slip+.ps__tabbar{margin-top:0}
+html[data-product-page] .ps__tabbar i{width:1.3em;height:1.3em;border-radius:.35em;background:#ffffff33}
+html[data-product-page] .ps__tabbar i:first-child{background:var(--ps-accent)}
+html[data-product-page] .ps__swatches{display:flex;align-items:center;gap:.55em}
+html[data-product-page] .ps__swatches i{width:1.25em;height:1.25em;border-radius:50%;background:var(--c)}
+html[data-product-page] .ps__swatches i[data-on]{outline:2px solid #fff;outline-offset:2px}
+html[data-product-page] .ps__swatches span{margin-left:auto;color:#ffffff8c;font-size:.75em}
+html[data-product-page] .ps__block{display:flex;align-items:center;gap:.6em;padding:.75em .8em;border-radius:.8em;background:#ffffff0d;font-size:.9em}
+html[data-product-page] .ps__block::after{content:'';margin-left:auto;width:.9em;height:.45em;border-top:2px solid #ffffff4d;border-bottom:2px solid #ffffff4d}
+html[data-product-page] .ps__block[data-drag]{position:relative;z-index:1;background:#1a2230;outline:1px solid var(--ps-accent);box-shadow:0 .8em 1.6em #0009;transform:translateX(.5em) rotate(-2deg)}
+html[data-product-page] .ps__block[data-slot]{outline:1px dashed #ffffff40;background:none;color:transparent}
+html[data-product-page] .ps__block[data-slot]::after{content:none}
+html[data-product-page] .ps__lang{display:flex;gap:.3em;font-size:.8em}
+html[data-product-page] .ps__lang>*{padding:.3em .6em;border-radius:.5em;background:#ffffff12}
+html[data-product-page] .ps__lang b{background:var(--ps-accent);color:var(--ps-ink);font-weight:600}
+html[data-product-page] .ps__row{display:flex;align-items:center;gap:.6em;padding:.6em .2em;border-bottom:1px solid #ffffff12;font-size:.9em}
+html[data-product-page] .ps__row::before{content:'';flex:none;width:1.1em;height:1.1em;border-radius:.3em;background:var(--c,#ffffff33)}
+html[data-product-page] .ps__row span{margin-left:auto;color:#ffffff8c;font-size:.85em}
+html[data-product-page] .ps--lock{align-items:center;padding-top:20cqw;background:radial-gradient(120% 70% at 50% 0%,#12305a,#070b12 70%)}
+html[data-product-page] .ps__time{font:300 17cqw/1 Inter,system-ui,sans-serif;letter-spacing:-.02em}
+html[data-product-page] .ps__date{margin:-.3em 0 1.4em;color:#ffffffb3;font-size:.95em}
+html[data-product-page] .ps__note{align-self:stretch;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.15em .6em;padding:.75em .8em;border-radius:1.1em;background:#ffffff1c;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html[data-product-page] .ps__note .ps__logo{grid-row:span 2;width:1.9em;height:1.9em}
+html[data-product-page] .ps__note b{font-size:.88em;font-weight:600}
+html[data-product-page] .ps__note small{color:#ffffff8c;font-size:.75em}
+html[data-product-page] .ps__note>span:not(.ps__logo){grid-column:2/4;color:#ffffffd9;font-size:.85em}
+
+/* Hero sub line: blue mono under the lead (Figma, Mobile App). */
+html[data-product-page] .tp-main .tp-hero .pp-hero-sub:not(#_){margin:20px 0 0!important;color:#0bb4ff!important;-webkit-text-fill-color:#0bb4ff!important;font:400 14px/1.4 var(--ui-mono,'JetBrains Mono'),monospace!important;letter-spacing:0!important}
+/* Rule 13 for the phone hero: the strip starts just below the first screen (copy from 200px, then 108px to the strip). */
+@media (min-width:1024px){html[data-product-page] .tp-main .tp-hero[data-art-fit="phone"] .tp-hero-copy:not(#_){min-height:calc(100svh - 284px)}}
+
+/* Platform, plain rows (Figma, Turnkey 18.12): no numbers or icons; a track on the left, the open row marked by the blue bar. */
+html[data-product-page] .tp-platform[data-plain] .tp-disclosure-list::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:2px;background:#ffffff1f}
+html[data-product-page] .tp-platform[data-plain] .tp-disclosure{position:relative}
+html[data-product-page] .tp-platform[data-plain] .tp-disclosure::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:2px;background:linear-gradient(#018dff,#0bdaff);opacity:0;transition:opacity .3s ease}
+html[data-product-page] .tp-platform[data-plain] .tp-disclosure[data-open=true]::before{opacity:1}
+/* Platform bare (Turnkey, Figma): the UI panels stand on the card, no placeholder frame, fill or glow; the art takes the column's width. */
+html[data-product-page] .tp-main .tp-platform[data-art="bare"] .tp-platform-illustrations:not(#_):not(#_){border:0!important;background:none!important;box-shadow:none!important;padding-inline:0!important}
+html[data-product-page] .tp-main .tp-platform[data-art="bare"] .tp-platform-illustrations img:not([hidden]){width:100%;max-height:100%;object-fit:contain}
+
+/* ── Code + screen pairs (PlatformSteps device="pair", Figma Front-end API 9910:4624): each step shows a JSON card (demo data)
+   in front of the screen built from it. Below 768px the two stack. */
+html[data-product-page] .pp-steps__art[data-device="pair"] .pp-steps__panels{width:100%}
+html[data-product-page] .pp-steps__art[data-device="pair"] .pp-ui--front:not(#_){padding:0;background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-product-page] .pp-pair{position:relative;height:440px}
+html[data-product-page] .pp-pair>.pp-ui{position:absolute;padding:20px}
+/* In a narrow column (1024-1100px) both give up some width, so the code still covers only 20px of the screen. */
+html[data-product-page] .pp-pair__screen{top:0;right:0;width:clamp(320px,calc(100% - 200px),360px);box-sizing:border-box;min-height:404px}
+html[data-product-page] .pp-pair__code{z-index:1;left:0;top:92px;width:clamp(220px,calc(100% - 340px),300px);box-sizing:border-box}
+html[data-product-page] .pp-pair>.pp-pair__code:not(#_){background:var(--ui-panel-bg-over)}
+html[data-product-page] .pp-pair__code pre:not(#_){margin:0;color:var(--ui-text-3)!important;font:400 11px/1.7 var(--ui-mono);white-space:pre;overflow:hidden}
+html[data-product-page] .pp-json-k:not(#_){color:var(--ui-accent)!important}
+html[data-product-page] .pp-json-s:not(#_){color:var(--ui-text)!important}
+html[data-product-page] .pp-json-n:not(#_){color:var(--ui-text)!important}
+html[data-product-page] .pp-pair__bar:not(#_){display:flex;align-items:center;gap:6px;margin-bottom:14px;color:var(--ui-text-muted)!important;font:400 10.5px/1 var(--ui-mono)}
+html[data-product-page] .pp-pair__bar i{width:8px;height:8px;border-radius:50%;background:var(--ui-chart-1)}
+html[data-product-page] .pp-pair__bar span:not(#_){margin-left:auto;color:var(--ui-text-2)!important}
+html[data-product-page] .pp-ui__odds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+html[data-product-page] .pp-ui__odds[data-count="2"]{grid-template-columns:repeat(2,1fr)}
+html[data-product-page] .pp-ui__odds[data-count="1"]{grid-template-columns:1fr}
+html[data-product-page] .pp-ui__odds span:not(#_){display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:8px 10px;border-radius:var(--ui-radius-odds);background:var(--ui-odds);color:var(--ui-text)!important;font-size:12px;font-weight:500}
+html[data-product-page] .pp-ui__odds small:not(#_){color:var(--ui-text-muted)!important;font-size:10.5px}
+html[data-product-page] .pp-ui .pp-ui__odds span[data-on]:not(#_){background:var(--ui-row-on);color:var(--ui-accent)!important}
+html[data-product-page] .pp-ui__match{margin-bottom:10px;padding:12px;border-radius:var(--ui-radius-event);background:var(--ui-event)}
+html[data-product-page] .pp-ui__match-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+html[data-product-page] .pp-ui__live:not(#_){color:var(--ui-accent)!important;font:500 10.5px/1 var(--ui-font)}
+html[data-product-page] .pp-ui__team:not(#_){display:flex;justify-content:space-between;margin-bottom:6px;color:var(--ui-text)!important;font-size:12.5px;font-weight:500}
+html[data-product-page] .pp-ui__team b{font-weight:700}
+html[data-product-page] .pp-ui__team+.pp-ui__odds{margin-top:10px}
+html[data-product-page] .pp-ui__chips span[data-on]:not(#_){color:var(--ui-accent)!important;border-color:#0000;background:var(--ui-row-on)}
+@media (max-width:767px){
+  html[data-product-page] .pp-pair{display:grid;gap:12px;height:auto}
+  html[data-product-page] .pp-pair>.pp-ui{position:relative;inset:auto;width:auto;min-height:0}
+  html[data-product-page] .pp-pair__code{order:2}
+}
+
+/* Widget panels (Widgets Library): a carousel of event cards, a boosted price, a form guide. Demo data. */
+html[data-product-page] .pp-ui__carousel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 16px}
+html[data-product-page] .pp-ui__carousel>div{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:var(--ui-radius-event);background:var(--ui-event)}
+html[data-product-page] .pp-ui__carousel b{color:#fff;font-size:12px;font-weight:400}
+html[data-product-page] .pp-ui__carousel .pp-ui__odds{grid-template-columns:1fr;margin-top:6px}
+html[data-product-page] .pp-ui__boost:not(#_){display:inline-flex;gap:8px;align-items:baseline;padding:6px 12px;border-radius:var(--ui-radius-tile);background:var(--ui-row-on);color:var(--ui-accent)!important;font-size:13px}
+html[data-product-page] .pp-ui__boost s:not(#_){color:var(--ui-text-3)!important}
+html[data-product-page] .pp-ui__form{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+html[data-product-page] .pp-ui__form span:not(#_){width:72px;color:#ffffffb3!important;font-size:12px}
+html[data-product-page] .pp-ui__form i{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--ui-row);color:var(--ui-text);font:400 10.5px/1 var(--ui-mono);font-style:normal}
+html[data-product-page] .pp-ui__form i[data-r=W]{color:var(--ui-up)}
+html[data-product-page] .pp-ui__form i[data-r=L]{color:var(--ui-down)}
+
+/* Benefits fit (SSBT): the heading on the left, tighter rows on the right, the whole block within one screen. */
+html[data-product-page] .pp-benefit__link:not(#_){display:inline-block;margin-top:14px;color:var(--pp-accent)!important;-webkit-text-fill-color:var(--pp-accent);font:400 14px/1 JetBrains Mono,monospace;letter-spacing:.02em;text-transform:uppercase;text-decoration:none}
+html[data-product-page] .pp-benefit__link:not(#_):hover{color:#fff!important;-webkit-text-fill-color:#fff}
+@media (min-width:1024px){
+  html[data-product-page] .tp-main .pp-benefits[data-fit]:not(#_){display:grid;grid-template-columns:minmax(0,1fr) 638px;gap:64px;align-items:center;max-width:1200px;margin-left:auto;margin-right:auto}
+  html[data-product-page] .tp-main .pp-benefits[data-fit] .tp-section-head:not(#_){margin:0;max-width:none;text-align:left;align-items:flex-start}
+  html[data-product-page] .tp-main .pp-benefits[data-fit] .tp-section-head .tp-body:not(#_){margin-left:0;margin-right:0}
+  html[data-product-page] .pp-benefits[data-fit] .pp-benefit>[data-row-content]{padding:20px 28px}
+  html[data-product-page] .tp-main .pp-benefits[data-fit] .pp-benefit h3:not(#_){margin-bottom:8px;font-size:20px}
+  html[data-product-page] .tp-main .pp-benefits[data-fit] .pp-benefit p:not(#_){font-size:16px;line-height:22px}
+}
+html[data-product-page] .pp-ui__alert{margin-bottom:14px;padding:14px;border-radius:var(--ui-radius-row);background:var(--ui-row)}
+html[data-product-page] .pp-ui__alert b{display:block;margin-top:6px;font-size:15px;font-weight:500}
+
+/* Stepper with objects (PlatformSteps device="object", Retail variant A): the panel is the object alone. A step's link. */
+html[data-product-page] .pp-steps__art[data-device="object"] .pp-steps__panels{width:100%}
+html[data-product-page] .pp-steps__art[data-device="object"] .pp-ui--front:not(#_){padding:0;background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-product-page] .pp-ui__object{display:block;width:100%;height:540px;margin:-50px 0;object-fit:contain}
+html[data-product-page] .pp-steps__link:not(#_){display:inline-block;margin-top:12px;color:var(--pp-accent)!important;-webkit-text-fill-color:var(--pp-accent);font:400 13px/1 JetBrains Mono,monospace;letter-spacing:.02em;text-transform:uppercase;text-decoration:none}
+html[data-product-page] .pp-steps__link:not(#_):hover{color:#fff!important;-webkit-text-fill-color:#fff}
+@media (max-width:767px){html[data-product-page] .pp-ui__object{height:auto;margin:0;aspect-ratio:3/2}}
+
+/* Tabs of steps (TabSteps, Retail Local market): glass pills, a light-glass panel with the tab's title and lead, a wide
+   picture and three steps side by side (one column below 768px). */
+html[data-product-page] .pp-tabsteps__body{max-width:1200px;margin:0 auto}
+html[data-product-page] .pp-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 40px}
+html[data-product-page] .tp-main .pp-pills button:not(#_){all:unset;cursor:pointer;padding:12px 22px;border-radius:999px;border:1px solid #ffffff24;background:#ffffff0a;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#ffffffb3!important;-webkit-text-fill-color:currentColor;font:500 15px/1.2 Inter,system-ui,sans-serif;transition:background .3s,color .3s,border-color .3s}
+html[data-product-page] .tp-main .pp-pills button:not(#_):hover{color:#fff!important;border-color:#ffffff47}
+html[data-product-page] .tp-main .pp-pills button[aria-selected=true]:not(#_){background:linear-gradient(90deg,#018dff,#0bdaff);border-color:transparent;color:#03080e!important}
+html[data-product-page] .tp-main .pp-pills button:focus-visible{outline:2px solid var(--pp-accent);outline-offset:3px}
+html[data-product-page] .pp-tabsteps__panel{padding:48px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid #ffffff1f;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+html[data-product-page] .pp-tabsteps__panel[hidden]{display:none}
+html[data-product-page] .pp-tabsteps__intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:32px}
+html[data-product-page] .tp-main .pp-tabsteps__intro h3:not(#_){margin:0;color:#fff;font:400 32px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.02em}
+html[data-product-page] .tp-main .pp-tabsteps p:not(#_){margin:0;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6);font:400 16px/24px Inter,system-ui,sans-serif}
+html[data-product-page] .pp-tabsteps__art{display:block;width:100%;height:auto;aspect-ratio:1104/360;object-fit:cover;border-radius:16px;margin-bottom:32px}
+html[data-product-page] .pp-tabsteps__steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
+html[data-product-page] .pp-tabsteps__steps li{position:relative;padding-top:24px;border-top:1px solid #ffffff26}
+html[data-product-page] .pp-tabsteps__steps li::before{content:"";position:absolute;left:0;top:-1px;width:48px;height:2px;border-radius:2px;background:linear-gradient(90deg,#018dff,#0bdaff)}
+html[data-product-page] .pp-tabsteps__index:not(#_){display:block;margin-bottom:12px;color:var(--pp-accent)!important;font:400 12px/1 JetBrains Mono,monospace}
+html[data-product-page] .tp-main .pp-tabsteps__steps h4:not(#_){margin:0 0 8px;color:#fff;font:400 20px/1.3 Inter,system-ui,sans-serif;letter-spacing:-.01em}
+@media (max-width:767px){
+  html[data-product-page] .pp-tabsteps__panel{padding:24px}
+  html[data-product-page] .pp-tabsteps__intro,html[data-product-page] .pp-tabsteps__steps{grid-template-columns:minmax(0,1fr);gap:16px}
+  html[data-product-page] .tp-main .pp-tabsteps__intro h3:not(#_){font-size:24px}
+  html[data-product-page] .pp-pills{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin-left:-4px;padding:4px}
+  html[data-product-page] .tp-main .pp-pills button:not(#_){flex:none}
+}
+
+/* Hero, round 1 (Boris 18.12): the line under the lead in caps; tags as transparent pills with a thin outline; strip icons 40px. */
+html[data-product-page] .tp-main .tp-hero .pp-hero-sub:not(#_){text-transform:uppercase;letter-spacing:.04em!important}
+html[data-product-page] .tp-main .tp-hero .pp-hero-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+html[data-product-page] .tp-main .tp-hero .pp-hero-tags li:not(#_){display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px solid rgb(255 255 255/.24);border-radius:999px;background:none;color:#fff!important;-webkit-text-fill-color:#fff;font:400 12px/1 var(--ui-mono,'JetBrains Mono'),monospace!important;letter-spacing:.04em!important;text-transform:uppercase}
+html[data-product-page] .tp-main .tp-hero .pp-hero-tags svg{width:15px;height:15px;fill:currentColor;flex:none}
+/* Proof strip icons (Boris 18.12: under 56): 36px like the Sportsbook strip; beats the shared 56px rule in hero-proof.css, min sizes included. */
+html[data-product-page] .tp-main .tp-hero .tp-proof svg.tp-soft-icon:not(#_):not(#_){width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex:0 0 36px!important}
+
+/* Features tabs (Boris 18.12): after a tab click the shown tiles fade up with a stagger, faster than the scroll entrance.
+   The panel goes from display:none to shown, which restarts the animation on every switch, back and forth. */
+@keyframes pp-tile-in{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
+html[data-product-page] .tp-feature-panels[data-switched] .tp-feature-panel:not([hidden]) .tp-feature-tile{animation:pp-tile-in .32s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*40ms)}
+@media (prefers-reduced-motion:reduce){html[data-product-page] .tp-feature-panels[data-switched] .tp-feature-panel:not([hidden]) .tp-feature-tile{animation:none}}
+/* Hero headline: a line never clips; it wraps, balanced (Turnkey sets .rd-hero-line nowrap above 767px). */
+html[data-product-page] .tp-main .tp-hero .rd-hero-line:not(#_){white-space:normal!important;text-wrap:balance}
+
+/* ── Turnkey Sportsbook variants (Figma 9910:6718, the /Sportsbook/ page; 20.12). Each is an option of a block
+   (blocks.tsx), so the other pages keep their look. Desktop only for now (Boris 20.12): below 1024px the blocks fall back. */
+@media (min-width:1024px){
+  /* Hero artFit="square" (9910:6726; also Retail, Boris 21.12): the eyebrow 156px from the top, a 900 × 900 render from 14px above the CTA's top,
+     the strip over its lower part: the strip's bottom 195px above the render's (Boris 21.12: the tile's front corner shows
+     under the strip). The render and the strip share one grid row, the strip at its end, so the section ends
+     with the render whatever the strip's height (EN, RU), and the next block starts 60px below it (20px here + the 40px
+     top margin of .pp-steps), as in Figma. */
+  html[data-product-page] .tp-main .tp-hero[data-art-fit="square"]:not(#_){--pp-sq:min(900px,62.5vw);display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:center;align-items:start;gap:0!important;min-height:0!important;padding-top:156px!important;padding-bottom:20px!important}
+  html[data-product-page] .tp-main .tp-hero[data-art-fit="square"] .tp-hero-copy:not(#_){grid-area:1/1;position:relative;z-index:2;padding-top:0!important}
+  html[data-product-page] .tp-main .tp-hero[data-art-fit="square"] .tp-hero-art:not(#_){grid-area:2/1;width:var(--pp-sq)!important;height:var(--pp-sq)!important;min-height:0!important;max-width:100%;margin:-58px 0 0!important}
+  html[data-product-page] .tp-main .tp-hero[data-art-fit="square"] .tp-hero-art:not(#_) img{width:100%!important;height:100%!important;object-fit:contain}
+  html[data-product-page] .tp-main .tp-hero[data-art-fit="square"] .tp-proof:not(#_){grid-area:2/1;justify-self:stretch;align-self:end;margin:0 0 calc(var(--pp-sq)*195/900)!important;transform:none!important}
+
+  /* Local still (9910:6802): the intro 224px under the steps block, the cards 151px under the intro, two 392 × 470 cards
+     17px apart, top-aligned, 40px inside. The cards keep the Local cards' own surface (opaque, with their pattern): Figma's
+     40% black glass let the globe show through and the text was hard to read (Boris 20.12). The globe stands 83px above the
+     cards and is cut at the section's end, as in Figma. */
+  html[data-product-page] .tp-main .tp-local[data-cards="still"]:not(#_){padding-top:224px;padding-bottom:147px;overflow:clip}
+  html[data-product-page] .tp-main .tp-local[data-cards="still"] .tp-section-head:not(#_){margin-bottom:48px}
+  html[data-product-page] .tp-main .tp-local[data-cards="still"] .tp-local-reference-card:not(#_){min-height:0!important;padding:103px 0 17px!important;align-items:flex-start!important}
+  html[data-product-page] .tp-main .tp-local[data-cards="still"] .rd-interactive-globe:not(#_){top:20px;transform:translate(-50%,0)}
+  html[data-product-page] body .tp-main .tp-local[data-cards="still"] .tp-local-reference-card .tp-disclosure-list:not(#_){grid-template-columns:repeat(2,392px)!important;gap:17px!important;align-items:stretch}
+  html[data-product-page] body .tp-main .tp-local[data-cards="still"] .tp-local-reference-card .tp-disclosure-list>.tp-disclosure:not(#_){box-sizing:border-box;min-height:470px!important;margin-top:0!important;padding:40px!important;transform:none!important}
+
+  /* Accordion stack (9910:6959) in the manner of Home's Turnkey stack (src/premium/turnkey-stack.*; Boris 21.12): the four
+     renders, 700px wide beside the 424px list, the upper over the lower. At rest they lie docked into one block, each tray's
+     side right under the one above, the edges in line (Boris 21.12: kit.ts scales and places them from each item's tray
+     outline, --dx, --s, --y); pointing at a render or at an item of the list spreads them, a --gap (of the render's size)
+     between each (--y-open), and lights that render over the others, which dim as on Home, while the list opens its item
+     (kit.ts, mountAccordionStack). Renders without a tray outline stand in even steps instead (--rest, --spread). The list
+     is centred in the 859px row, 33px under the heading. */
+  html[data-product-page] .tp-main .pp-accordion[data-art="stack"] .tp-section-head:not(#_){margin-bottom:33px}
+  html[data-product-page] .pp-accordion[data-art="stack"] .pp-accordion__grid{grid-template-columns:minmax(0,424px) minmax(0,700px)}
+  html[data-product-page] .pp-accordion[data-art="stack"] .pp-accordion__art{aspect-ratio:700/859;--rest:.05714;--spread:.14286;--gap:.06}
+  html[data-product-page] .pp-accordion[data-art="stack"] .pp-accordion__art img{inset:auto;top:calc(82/859*100%);left:0;width:100%;height:auto;aspect-ratio:1;opacity:1;z-index:calc(var(--n,4) - var(--i,0));scale:var(--s,1);translate:calc(var(--dx,0)*100%) calc(var(--y,(var(--i,0) - (var(--n,4) - 1)/2)*var(--rest))*100%);transition:translate .3s cubic-bezier(.215,.61,.355,1),opacity .3s cubic-bezier(.215,.61,.355,1),filter .3s cubic-bezier(.215,.61,.355,1)}
+  html[data-product-page] .pp-accordion[data-art="stack"] .pp-accordion__art[data-spread] img{translate:calc(var(--dx,0)*100%) calc(var(--y-open,(var(--i,0) - (var(--n,4) - 1)/2)*var(--spread))*100%)}
+  html[data-product-page] .pp-accordion[data-art="stack"] .pp-accordion__art[data-hot]{cursor:pointer}
+  html[data-product-page] .pp-accordion[data-art="stack"] .pp-accordion__art[data-hot] img{opacity:.5;filter:brightness(.55) saturate(.65);transition-duration:.25s}
+  html[data-product-page] .pp-accordion[data-art="stack"] .pp-accordion__art[data-hot] img[data-lit]{z-index:10;opacity:1;filter:brightness(1.08)}
+  @media (prefers-reduced-motion:reduce){html[data-product-page] .pp-accordion[data-art="stack"] .pp-accordion__art img{transition:none}}
+}
+/* FAQ eyebrow={false} (9910:6887): no FAQ line over «Questions? Answers.». */
+html[data-product-page] [data-name='section-faq'][data-eyebrow='off'] [data-name='faq__aside']>p:first-child:not(#_){display:none!important}
+/* Hero ecosystemGlow (page.ts option, only /Sportsbook/): the glow is blended normally. Inside main's stacking context its
+   `lighten` has nothing to blend with and paints exactly as normal (measured: identical pixels outside the strip), but it
+   makes Chromium draw that context in a surface of its own, and the proof strip's backdrop blur then sees only that
+   surface: where the render's edge meets it the blur thins out and the sharp render shows through the strip (the dishes,
+   the rim). Figma 9910:6726 has the render fully frosted under the strip. */
+html[data-product-page] .tp-hero[data-ecosystem-glow]>.ecosystem-glow{mix-blend-mode:normal}

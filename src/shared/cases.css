@@ -4,6 +4,8 @@
 /* from src/layout.css */
 /* Three case positions, pending replacement case assets/copy. */
 [data-node-id='4011:41475']{padding:160px var(--page-gutter);overflow:hidden}
+/* The side field must win over the template's generated .d69 (40px), which the production build can load later. */
+html[data-altenar-glow] [data-node-id='4011:41475']{padding-inline:var(--page-gutter)}
 [data-node-id='4001:111692']{font-size:var(--h2)}
 .cases-viewport{width:100%;overflow:hidden}
 .cases-track{display:flex;width:100%;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
@@ -27,7 +29,6 @@
 [data-name='case__logo']>img{object-fit:contain;object-position:left center}
 .case-wordmark-pending{font-size:32px;font-weight:500;color:#141a22;line-height:37px}
 [data-name='case__metric--media']{width:auto;max-width:29%;overflow:visible}
-.split-button[data-case-link-missing]{pointer-events:auto;cursor:pointer}
 [data-node-id='4011:41475'] :is(.nav-arrow,.split-button,.slant-button):is(:hover,:focus-visible){--arrow-glyph-color:#fff}
 
 /* from src/premium/glow/theme.css */
@@ -57,13 +58,6 @@ html[data-altenar-glow] [data-name='case__top']>p{max-width:100%;width:100%;font
 html[data-altenar-glow] [data-name='case__tag']{top:44px!important;right:44px!important;z-index:2}
 html[data-altenar-glow] .premium-page [data-name='case__tag'] p:not(.premium-gradient):not(.premium-gradient *){color:#000!important;-webkit-text-fill-color:#000!important}
 html[data-altenar-glow] [data-name='case__metric--media']{right:44px!important;bottom:48px!important;z-index:2;max-width:26%}
-/* Match the case CTA to the translucent fill and outline of news controls. */
-html[data-altenar-glow] [data-name='case__bottom'] [data-premium-split]{--arrow-glyph-color:#fff!important}
-html[data-altenar-glow] [data-name='case__bottom'] [data-name='button__plate']{background:transparent!important}
-html[data-altenar-glow] [data-name='case__bottom'] .premium-label-panel>path{fill:transparent!important;stroke:none!important}
-html[data-altenar-glow] [data-name='case__bottom'] .glow-continuous-rim{z-index:0}
-html[data-altenar-glow] [data-name='case__bottom'] .glow-continuous-rim>path,html[data-altenar-glow] [data-name='case__bottom'] .premium-arrow-panel>path{fill:rgba(255,255,255,.1)!important;stroke:none!important;stroke-width:0}
-html[data-altenar-glow] [data-name='case__bottom'] [data-premium-split]:is(:hover,:focus-visible) :is(.glow-continuous-rim,.premium-arrow-panel)>path{fill:rgba(255,255,255,.16)!important}
 @media(max-width:800px){html[data-altenar-glow] [data-name='cases__slide']{aspect-ratio:auto;min-height:660px}html[data-altenar-glow] [data-name='case__content']{left:24px!important;top:24px!important;width:calc(100% - 48px)!important;height:auto!important;bottom:290px}html[data-altenar-glow] [data-name='cases__slide'] .glow-case-photo{left:24px;right:24px;top:auto;bottom:24px;width:auto;height:240px}html[data-altenar-glow] [data-name='case__tag']{top:auto!important;bottom:214px;right:44px!important}html[data-altenar-glow] [data-name='case__metric--media']{bottom:40px!important;max-width:60%}}
 html[data-altenar-glow] .cases-viewport{width:calc(100% + var(--page-gutter));overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
 html[data-altenar-glow] .cases-viewport::-webkit-scrollbar{display:none}
@@ -87,45 +81,57 @@ html[data-altenar-glow] [data-name='cases__controls'] .slant-button p{font:400 1
  html[data-premium][data-altenar-glow] [data-name='case__metric--media']>p:first-child{font-size:56px!important;line-height:1!important;white-space:nowrap}
 }
 
-/* Card (Figma ALTENAR.COM · Redesign, marketing/case-card 9059:10843). setupCases builds it: tags, title and highlight
-   on the left, the glow media with the client logo on the right. Horizontal on desktop (1200 × 500; Read case shows on
-   hover); vertical on tablet and mobile (358 wide, media on top, Read case always shown: touch has no hover). */
-html[data-altenar-glow] [data-name='cases__slide'].case-card{display:flex!important;flex-direction:row;align-items:stretch;gap:40px;padding:40px;box-sizing:border-box;border-radius:32px;border:1px solid rgba(255,255,255,.12)!important;background:rgba(0,0,0,.2)!important;overflow:hidden;transition:background-color .3s ease,border-color .3s ease}
+/* Card (Figma ALTENAR.COM · Redesign, marketing/case-card 9059:10843, as placed in Sportsbook 9910:6882). setupCases builds
+   it: tags, title and highlight on the left; on the right the media: a still of the Altenar Glow picture with a notch cut
+   out of its bottom-right corner, the client logo over it, and the slanted Read case arrow in the notch, always shown.
+   Horizontal on desktop (1012 × 500, the next card peeks in); vertical on tablet and mobile (358 wide, media on top). */
+html[data-altenar-glow] [data-name='cases__slide'].case-card{display:flex!important;flex-direction:row;align-items:stretch;gap:40px;padding:24px;box-sizing:border-box;border-radius:40px;border:1px solid rgba(255,255,255,.12)!important;background:rgba(0,0,0,.2)!important;overflow:hidden;transition:background-color .3s ease,border-color .3s ease}
 html[data-altenar-glow] [data-name='cases__slide'].case-card::before{display:none}
 html[data-altenar-glow] [data-name='cases__slide'].case-card:is(:hover,:focus-within){background:rgba(255,255,255,.06)!important;border-color:rgba(8,180,255,.32)!important}
-html[data-altenar-glow] .case-card__content{position:relative!important;inset:auto!important;flex:1 1 0;min-width:0;width:auto!important;height:auto!important;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:0;box-sizing:border-box}
+html[data-altenar-glow] .case-card__content{position:relative!important;inset:auto!important;flex:1 1 0;min-width:0;width:auto!important;height:auto!important;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:16px 0 16px 16px;box-sizing:border-box}
 html[data-altenar-glow] .case-card__tags{position:static!important;display:flex;flex-wrap:wrap;gap:8px;width:100%;height:auto;padding:0;background:none}
-html[data-altenar-glow] .premium-page .case-card__tag:not(#_){display:flex;align-items:center;padding:12px 16px;border-radius:8px;background:rgba(255,255,255,.06);font:300 14px/20px var(--ui-mono)!important;letter-spacing:.02em!important;text-transform:uppercase!important;white-space:nowrap;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6)!important}
+html[data-altenar-glow] .premium-page .case-card__tag:not(#_){display:block;padding:12px 16px;border-radius:8px;background:rgba(255,255,255,.06);font:300 14px/20px var(--ui-mono)!important;letter-spacing:.02em!important;text-transform:uppercase!important;text-box:trim-both cap alphabetic;white-space:nowrap;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6)!important}
 html[data-altenar-glow] .case-card__heading{position:static!important;width:100%!important;height:auto!important}
 html[data-altenar-glow] .premium-page .case-card__title:not(#_){margin:0;max-width:100%;font:400 32px/1.286 var(--ui-sans-heading)!important;letter-spacing:-.02em!important;text-wrap:pretty;color:#fff!important;-webkit-text-fill-color:#fff!important}
 html[data-altenar-glow] .case-card__highlight{position:static!important;inset:auto!important;width:100%!important;max-width:none!important;height:auto!important;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 html[data-altenar-glow] .premium-page :is(.case-card__label,.case-card__caption):not(#_){margin:0;white-space:nowrap;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6)!important;text-align:left!important}
-html[data-altenar-glow] .premium-page .case-card__label:not(#_){font:300 14px/20px var(--ui-mono)!important;letter-spacing:.02em!important;text-transform:uppercase!important}
+html[data-altenar-glow] .premium-page .case-card__label:not(#_){font:300 14px/20px var(--ui-mono)!important;letter-spacing:.02em!important;text-transform:uppercase!important;text-box:trim-both cap alphabetic}
 html[data-altenar-glow] .premium-page .case-card__caption:not(#_){font:400 14px/20px var(--ui-sans)!important;letter-spacing:-.02em!important}
 html[data-altenar-glow] .case-card__highlight-row{display:flex;align-items:center;gap:12px}
-html[data-altenar-glow] .premium-page .case-card__metric:not(#_){margin:0;white-space:nowrap;font:400 64px/1.125 var(--ui-sans-heading)!important;letter-spacing:-.03em!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html[data-altenar-glow] .premium-page .case-card__metric:not(#_){margin:0;white-space:nowrap;font:400 44px/1.125 var(--ui-sans-heading)!important;letter-spacing:-.03em!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 html[data-altenar-glow] .case-card__badge{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:rgba(48,219,91,.16)}
 html[data-altenar-glow] .case-card__badge>img{display:block;width:20px;height:20px}
-/* Media: the shader fills it (see case-glow.tsx); without WebGPU the dark fill stays. */
-html[data-altenar-glow] [data-name='cases__slide'] .case-card__media{position:relative!important;inset:auto!important;flex:none;width:450px!important;height:auto;display:grid;place-items:center;padding:24px;box-sizing:border-box;border-radius:24px;overflow:hidden;background:#03080e}
+/* Media (case-card__media): 450 wide, the card's full inner height; the logo stands in its middle. */
+html[data-altenar-glow] [data-name='cases__slide'] .case-card__media{--case-notch:linear-gradient(#000 0 0) 0 0/100% calc(100% - 79px) no-repeat,linear-gradient(#000 0 0) 0 100%/calc(100% - 99px) 80px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Cpath d='M0 0H100V16C100 22.6274 94.6274 28 88 28H61.2619C56.6482 28 52.6334 31.1564 51.5444 35.6398L42.6256 72.3602C41.5366 76.8436 37.5218 80 32.9081 80H0Z'/%3E%3C/svg%3E") 100% 100%/100px 80px no-repeat;position:relative!important;inset:auto!important;flex:none;width:450px!important;height:auto;display:grid;place-items:center;padding:24px;box-sizing:border-box;border-radius:0;overflow:visible;background:none}
 html[data-altenar-glow] [data-name='cases__slide'] .case-card__media::after{display:none}
-html[data-altenar-glow] .case-card__shader{position:absolute;inset:0;transition:inset .5s cubic-bezier(.22,1,.36,1)}
-html[data-altenar-glow] [data-name='cases__slide'].case-card:is(:hover,:focus-within) .case-card__shader{inset:-4%}
-html[data-altenar-glow] .case-card__shader-canvas{display:block;width:100%;height:100%}
+/* Picture (case-card__image 9742:8427, radius 16): the union of a full-width rect 79px short of the bottom, a bottom strip
+   99px short of the right edge and the 100 × 80 corner piece 9742:8430, so the notch around the arrow stays empty. */
+html[data-altenar-glow] [data-name='cases__slide'] .case-card__image{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#03080e;-webkit-mask:var(--case-notch);mask:var(--case-notch)}
+html[data-altenar-glow] [data-name='cases__slide'] .case-card__image>picture{display:block;width:100%;height:100%}
+html[data-altenar-glow] [data-name='cases__slide'].case-card .case-card__media img{transform:none;transition:none}
+html[data-altenar-glow] [data-name='cases__slide'] .case-card__media .case-card__picture{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
 html[data-altenar-glow] [data-name='cases__slide'] .case-card__media .case-card__logo{position:relative!important;inset:auto!important;z-index:1;width:min(295px,100%);height:49px;display:grid;place-items:center;translate:none}
 html[data-altenar-glow] [data-name='cases__slide'] .case-card__media .case-card__logo>img{display:block;width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1)}
 html[data-altenar-glow] .premium-page [data-name='cases__slide'] .case-card__media .case-wordmark-pending:not(#_){width:auto;height:auto;font:500 36px/1 var(--ui-sans-heading)!important;letter-spacing:-.02em;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html[data-altenar-glow] [data-name='cases__slide'] .case-card__media [data-name='case__bottom']{position:absolute!important;right:24px;bottom:24px;left:auto!important;top:auto!important;z-index:1;width:auto!important;height:auto!important;opacity:0;translate:0 8px;transition:opacity .3s ease,translate .3s cubic-bezier(.22,1,.36,1)}
-html[data-altenar-glow] [data-name='cases__slide'].case-card:is(:hover,:focus-within) .case-card__media [data-name='case__bottom']{opacity:1;translate:none}
-html[data-altenar-glow] [data-name='cases__slide'] .case-card__media [data-name='case__bottom'] :is(.glow-continuous-rim,.premium-arrow-panel)>path{fill:rgba(255,255,255,.12)!important}
-html[data-altenar-glow] [data-name='cases__slide'] .case-card__media [data-name='case__bottom'] [data-premium-split]:is(:hover,:focus-visible) :is(.glow-continuous-rim,.premium-arrow-panel)>path{fill:rgba(255,255,255,.24)!important}
-@media(min-width:1025px){html[data-altenar-glow] [data-name='cases__slide'].case-card{flex-basis:min(1200px,calc(100vw - var(--page-gutter) * 2));width:min(1200px,calc(100vw - var(--page-gutter) * 2));height:500px!important;aspect-ratio:auto!important;min-height:0}}
+/* Read case (case-card__arrow 9742:9397 = core/arrow-slant): 51 × 44 in the media's corner, the glyph 16px. Default: a 12%
+   white plate, white glyph; card hover: #F1F6FB plate, #1A2C42 glyph. The slant never flips; the glyph rolls over.
+   It is an aria-disabled link until the case URLs arrive; pointer-events beats base.css (.interactive[aria-disabled]),
+   so it still takes the pointer, as the Read case button did. */
+html[data-altenar-glow] [data-name='cases__slide'] .case-card__arrow{--arrow-glyph-color:#fff;position:absolute;right:0;bottom:0;z-index:1;display:block;width:51px;height:44px;padding-left:5.345px;box-sizing:border-box;cursor:pointer;pointer-events:auto;outline:none}
+html[data-altenar-glow] [data-name='cases__slide'] .case-card__arrow::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.12);-webkit-mask:var(--case-arrow-shape) 0 0/100% 100% no-repeat;mask:var(--case-arrow-shape) 0 0/100% 100% no-repeat;transition:background-color .3s ease}
+html[data-altenar-glow] [data-name='cases__slide'] .case-card__arrow>.arrow-rollover-window{-webkit-mask:var(--case-arrow-shape) 0 0/100% 100% no-repeat;mask:var(--case-arrow-shape) 0 0/100% 100% no-repeat}
+html[data-altenar-glow] [data-name='cases__slide'].case-card:is(:hover,:focus-within) .case-card__arrow{--arrow-glyph-color:#1a2c42}
+html[data-altenar-glow] [data-name='cases__slide'].case-card:is(:hover,:focus-within) .case-card__arrow::before{background:#f1f6fb}
+html[data-altenar-glow] [data-name='cases__slide'] .case-card__arrow:focus-visible{outline:2px solid #08b4ff;outline-offset:2px;border-radius:10px}
+/* The logo sits at 60% over the picture, as every placed card on Figma Home 1440 (8301:3336, 8301:3422) and the product
+   pages sets it; the master's 100% is not used anywhere at this width. */
+@media(min-width:1025px){html[data-altenar-glow] [data-name='cases__slide'].case-card{flex-basis:min(1012px,calc(100vw - var(--page-gutter) * 2));width:min(1012px,calc(100vw - var(--page-gutter) * 2));height:500px!important;aspect-ratio:auto!important;min-height:0}
+ html[data-altenar-glow] [data-name='cases__slide'] .case-card__media .case-card__logo{opacity:.6}}
 @media(max-width:1024px){
   html[data-altenar-glow] [data-name='cases__slide'].case-card{flex-direction:column;flex-basis:min(358px,calc(100vw - var(--page-gutter) * 2));width:min(358px,calc(100vw - var(--page-gutter) * 2));height:auto!important;aspect-ratio:auto!important;min-height:0;gap:16px;padding:16px;border-radius:24px}
   html[data-altenar-glow] [data-name='cases__slide'] .case-card__media{order:-1;width:100%!important;height:240px;padding:16px;border-radius:16px}
   html[data-altenar-glow] [data-name='cases__slide'] .case-card__media .case-card__logo{width:min(222px,100%);height:37px}
-  html[data-altenar-glow] [data-name='cases__slide'] .case-card__media [data-name='case__bottom']{right:16px;bottom:16px;opacity:1;translate:none}
-  html[data-altenar-glow] .case-card__content{justify-content:flex-start;gap:24px}
+  html[data-altenar-glow] .case-card__content{justify-content:flex-start;gap:24px;padding:0}
   html[data-altenar-glow] .case-card__heading{display:contents}
   html[data-altenar-glow] .premium-page .case-card__title:not(#_){margin-top:-8px;font-size:22px!important;letter-spacing:-.02em!important}
   html[data-altenar-glow] .case-card__highlight{padding-top:16px}

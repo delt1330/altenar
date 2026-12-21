@@ -359,7 +359,7 @@ export function SectionCases({ className, property1 = "Default" }: SectionCasesP
             </p>
           </div>
           <div className="d0 d1 d144 d145 d68 d6 d13 d73" data-node-id="4001:111706" data-name="case__bottom">
-            <ButtonSplit className="d0 d1 d3 d6 d13" label="View all cases"/>
+            <ArrowSlant className="d0 d1 d36 d3 d4 d51 d6 d13 d52" direction="Next" state="Default"/>
           </div>
         </div>
         <div className="d20 d44 d0 d1 d67 d165 d68 d166 d167 d57 d168" data-node-id="4001:111708" data-name="case__tag">
@@ -375,9 +375,6 @@ export function SectionCases({ className, property1 = "Default" }: SectionCasesP
             Higher profit margin
           </p>
         </div>
-      </div>
-      <div className="d175 d176 d68 d6 d177 d13 d178" data-node-id="4001:111938" data-name="pagination__dot">
-        <div className="d20 d43 d179 d177" data-node-id="4001:111939" data-name="pagination__progress"/>
       </div>
     </div>);
 }

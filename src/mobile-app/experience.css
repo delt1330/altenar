@@ -1,0 +1,8 @@
+/* Mobile App · Player experience (Boris 18.12): the phone fades up once and then stays on the pinned stage; only the
+   interface inside it changes with the scroll (screens.tsx, screens.css). data-in is set once in main.tsx. */
+html[data-product-page] #player-experience .rd-art[data-screens]:not(#_){opacity:0;transform:translate3d(0,40px,0);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+html[data-product-page] #player-experience .rd-art[data-screens][data-in]:not(#_){opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html[data-product-page] #player-experience .rd-art[data-screens]:not(#_){opacity:1;transform:none;transition:none}
+}
