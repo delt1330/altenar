@@ -158,7 +158,7 @@ function Page(){
       <SectionCases className="d44 d0 d1 d66 d143 d67 d68 d69 d70 d6 d13 d71"/>
 
       {/* 7. FAQ: Home's section */}
-      <Faq title={t('Questions?','Вопросы?')} accent={t('Answers.','Ответы.')} eyebrow={false} open={0} items={[
+      <Faq title={t('Questions?','Вопросы?')} accent={t('Answers.','Ответы.')} open={0} items={[
         {q:t('How long does a turnkey deployment typically take?','Сколько занимает запуск под ключ?'),a:t('Depending on your branding customisation and licence status, deployments typically launch in 8 to 12 weeks.','В зависимости от объёма брендинга и статуса лицензии запуск обычно занимает 8–12 недель.')},
         {q:t('Are we required to source separate data and odds feeds?','Нужно ли отдельно покупать данные и коэффициенты?'),a:t('No. Sports content, odds and trading are part of the platform, so there are no separate feeds to contract.','Нет. Спортивный контент, коэффициенты и трейдинг входят в платформу — отдельные фиды подключать не нужно.')},
         {q:t('Does the system support localised sports priority filters?','Можно ли настроить приоритеты спорта под рынок?'),a:t('Yes. You decide which sports, leagues and markets come first in each market and can change them in real time.','Да. Вы решаете, какие виды спорта, лиги и рынки идут первыми на каждом рынке, и меняете это в реальном времени.')},

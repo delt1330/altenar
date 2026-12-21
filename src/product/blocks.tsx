@@ -406,10 +406,10 @@ export function Closing({ctas,...head}:Head&{body?:string;ctas:Cta[]}){
 
 /** Home's FAQ section. Lives outside .tp-main, as on Home. Typography finds the heading by position, so the (hidden) eyebrow and lead stay.
  *  accent: the heading's second phrase, in the gradient (Figma: «Questions? Answers.»).
- *  eyebrow={false}: no FAQ line over the heading (Figma, Turnkey 9910:6887); the line stays in the markup, hidden (kit.css).
+ *  No FAQ line over the heading on any page (Boris, 21.12; Figma, Turnkey 9910:6887): it stays in the markup, hidden (faq.css).
  *  open: the index of the question open at the start (Figma, Turnkey: the first). */
 export type Question={q:string;a:string};
-export const Faq=({title,accent,items,eyebrow=true,open}:{title:string;accent?:string;items:Question[];eyebrow?:boolean;open?:number})=><div className="d0 d1 d658 d67 d68 d549 d611 d6 d13 d73" data-name="section-faq" data-eyebrow={eyebrow?undefined:'off'}>
+export const Faq=({title,accent,items,open}:{title:string;accent?:string;items:Question[];open?:number})=><div className="d0 d1 d658 d67 d68 d549 d611 d6 d13 d73" data-name="section-faq">
   <div className="d9 d0 d1 d116 d66 d112 d67 d659 d117 d68 d6" data-name="faq__aside">
     <p className="d7 d8 d87 d61 d88 d6 d13 d89 d110 d91 d17 d18">FAQ</p>
     <p className="d92 d93 d11 d97 d161 d6 d13 d198 d95 d99 d96 d164 premium-heading">{title}{accent&&<> <Gradient>{accent}</Gradient></>}</p>
