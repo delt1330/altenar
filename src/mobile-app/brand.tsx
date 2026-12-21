@@ -2,7 +2,8 @@
 // stepper. Four capabilities, four tiles on three columns (wide + normal, normal + wide); each tile carries the item's title,
 // its whole text and a visual of its own kind: a piece of the app screen re-theming through four brands, blocks that swap
 // places, a word in focus with tags (the wide tile: word left, tags right), three greetings lit in turn. The glass card
-// keeps the hero's phones passing under it. Styles: brand.css.
+// keeps the hero's phones passing under it. The bento itself is the shared Bento (blocks.tsx, bento.css); brand.css styles
+// the visuals.
 // The visuals follow the UI illustration theme of Figma 9914:13592, which is this block (Boris 20.12; tokens --ui-* in
 // kit.css): a near-black panel, rows and odds in white at .05–.10, no outlines or glow, team markers as white circles,
 // neutral bars. The one accent is the brand's: the design visual cycles four brands, so at any moment its screen shows one
@@ -11,7 +12,7 @@
 // its first brand. Everything inside it is demo data. Coloured text uses b, i, em, small and div: the glow theme paints p, span and
 // li white with !important.
 import React,{useEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
-import {SectionHead,type Head} from '../product/blocks';
+import {Bento,type Head} from '../product/blocks';
 import {t} from '../product/lang';
 import './brand.css';
 
@@ -138,13 +139,5 @@ const Languages=()=><div className="pb-focus pb-focus--langs">
 const VISUALS={design:Design,layout:Layout,markets:Markets,languages:Languages};
 
 export function BrandBento({id,tiles,...head}:Head&{id?:string;body?:string;tiles:BrandTile[]}){
-  return <section id={id} className="tp-section pp-brand" data-glow-weights="0.10,0.22">
-    <div className="pp-brand__card">
-      <SectionHead {...head}/>
-      <div className="pp-brand__grid" data-entrance="">{tiles.map(tile=>{const Visual=VISUALS[tile.visual];return <article key={tile.title} className="pp-brand__tile" data-wide={tile.wide?'':undefined} data-visual={tile.visual}>
-        <h3>{tile.title}</h3><p>{tile.body}</p>
-        <div className="pp-brand__visual" aria-hidden="true"><Visual/></div>
-      </article>;})}</div>
-    </div>
-  </section>;
+  return <Bento id={id} {...head} tiles={tiles.map(({visual,...tile})=>{const Visual=VISUALS[visual];return {...tile,kind:visual,visual:<Visual/>};})}/>;
 }

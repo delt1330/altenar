@@ -7,7 +7,7 @@
 //                 now («для наглядности»), from Home's Retail tile; Central control has no SSBT link in this block.
 //                 variant B (?variant=b): a compact bento of the same five with their objects. Boris 17.12: «нужно самим варианты накидать»
 //   local       → TabSteps: one card, mono tabs, the tab's lead on the left and three points with icons on the right (Figma 10265:76645, 21.12)
-//   behind      → Cards: four cards with objects, in one row (17.12: not the same composition as the block before)
+//   behind      → Bento: four tiles with objects, wide + normal, normal + wide, as Mobile App «Your brand» (Boris 21.12)
 //   features    → Features in light glass, four tabs; payment items waiting for product data stay off the page
 // Client cases (Belgium, Colombia), FAQ, Contact with Retail / Land-based chosen; menu and footer are shared.
 // English and Russian (?lang=ru): Contact, menu and footer stay English.
@@ -18,7 +18,7 @@ import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
 import {ssbtMonitoringUrl} from '../shared/routes';
-import {Hero,Accordion,Cards,TabSteps,Features,Faq} from '../product/blocks';
+import {Hero,Accordion,Cards,Bento,TabSteps,Features,Faq} from '../product/blocks';
 import '../shared/controls.css';
 import '../shared/navigation.css';
 import '../shared/typography.css';
@@ -132,15 +132,15 @@ function Page(){
           ]}
         />
 
-        <Cards
+        <Bento
           id="behind" eyebrow={t('Behind the terminal','За терминалом')} lead={t('More than a terminal.','Больше, чем терминал.')} accent={t('A full sportsbook.','Полноценный спортсбук.')}
           body={t('Terminals and counters run on the full depth of a digital sportsbook, so your brand brings more to the shop floor than the hardware players see.','Терминалы и кассы работают на полной глубине онлайн-спортсбука — ваш бренд приносит в зал больше, чем железо, которое видит игрок.')}
-          rows={[[
-            {title:t('Official data','Официальные данные'),body:t('Every terminal and counter offers markets powered by official data, with the depth of content players expect from a digital sportsbook.','Каждый терминал и касса предлагают рынки на официальных данных — с той глубиной линии, которую игрок ждёт от онлайн-спортсбука.'),art:'/retail/object-data.webp'},
+          tiles={[
+            {wide:true,title:t('Official data','Официальные данные'),body:t('Every terminal and counter offers markets powered by official data, with the depth of content players expect from a digital sportsbook.','Каждый терминал и касса предлагают рынки на официальных данных — с той глубиной линии, которую игрок ждёт от онлайн-спортсбука.'),art:'/retail/object-data.webp'},
             {title:t('Expert trading and risk','Трейдинг и риск-менеджмент'),body:t('Trading teams price markets and manage risk across every outlet, while you set trading limits centrally for the whole network.','Трейдеры формируют коэффициенты и управляют рисками по всем точкам, а лимиты трейдинга вы задаёте централизованно для всей сети.'),art:'/retail/object-trading.webp'},
             {title:t('24/7 operational support','Поддержка 24/7'),body:t('Terminals are monitored 24/7, and operational support teams are available around the clock for every location in your network.','Терминалы под мониторингом 24/7, а операционная поддержка работает круглосуточно для каждой точки сети.'),art:'/retail/object-support.webp'},
-            {title:t('Local expertise','Знание рынков'),body:t('Experience in regulated retail markets helps you set up each location for its venue type, local betting habits and regulation.','Опыт на регулируемых розничных рынках помогает настроить каждую точку под тип площадки, местные привычки и регуляторику.'),art:'/retail/object-expertise.webp'},
-          ]]}
+            {wide:true,title:t('Local expertise','Знание рынков'),body:t('Experience in regulated retail markets helps you set up each location for its venue type, local betting habits and regulation.','Опыт на регулируемых розничных рынках помогает настроить каждую точку под тип площадки, местные привычки и регуляторику.'),art:'/retail/object-expertise.webp'},
+          ]}
         />
 
         <Features

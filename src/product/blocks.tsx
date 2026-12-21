@@ -24,6 +24,7 @@ import '../shared/sportsbook-feature-icons.css';
 import '../shared/hero-proof.css';
 import '../shared/sportsbook-platform-icons.css';
 import './kit.css';
+import './bento.css';
 
 export type Cta={label:string;target:string;primary?:boolean};
 
@@ -398,6 +399,20 @@ export function Cards({id,rows,note,...head}:Head&{id?:string;body?:string;note?
       {row.map(card=><article key={card.title} className="pp-card" data-smooth="on" style={card.span?{gridColumn:`span ${card.span}`}:undefined}><div><h3>{card.title}</h3><p>{card.body}</p>{card.link&&<a className="pp-steps__link" href={card.link.href}>{card.link.label}</a>}</div>{card.art&&<img className="pp-card__art" src={artSrc(card.art,426,404)} alt="" aria-hidden="true"/>}</article>)}
     </div>)}</div>
     <Note text={note}/>
+  </section>;
+}
+
+/** Bento (Mobile App «Your brand», Boris 18.12; Retail «More than a terminal», 21.12): tiles on three columns, wide + normal,
+ *  normal + wide; each carries its title, its whole text and a visual under them: a live illustration of the page (visual,
+ *  kind names it for the page's styles) or an object render (art). No frame around the block. Styles: bento.css. */
+export type BentoTile={title:string;body:string;wide?:boolean;kind?:string;visual?:ReactNode;art?:string};
+export function Bento({id,tiles,...head}:Head&{id?:string;body?:string;tiles:BentoTile[]}){
+  return <section id={id} className="tp-section pp-bento" data-glow-weights="0.10,0.22">
+    <SectionHead {...head}/>
+    <div className="pp-bento__grid" data-entrance="">{tiles.map(tile=><article key={tile.title} className="pp-bento__tile" data-wide={tile.wide?'':undefined} data-visual={tile.kind}>
+      <h3>{tile.title}</h3><p>{tile.body}</p>
+      <div className="pp-bento__visual" aria-hidden="true">{tile.art?<img className="pp-bento__art" src={artSrc(tile.art,720,720)} alt="" loading="lazy" decoding="async"/>:tile.visual}</div>
+    </article>)}</div>
   </section>;
 }
 

@@ -1,22 +1,6 @@
-/* Mobile App · «Your brand» bento (brand.tsx). No frame around the block (Boris 21.12): the heading and the tiles stand
-   on the page, the tiles span the side field. The glow theme paints p/span white with !important: muted and coloured text
+/* Mobile App · «Your brand» bento (brand.tsx): the visuals of its tiles. The tiles themselves are the shared bento
+   (src/product/bento.css). The glow theme paints p/span white with !important: muted and coloured text
    uses :not(#_) and !important, or b/em/small. */
-html[data-product-page] .pp-brand{position:relative;z-index:1}
-html[data-product-page] .pp-brand__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-html[data-product-page] .pp-brand__tile{display:flex;flex-direction:column;min-height:440px;padding:32px;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:rgba(255,255,255,.035)}
-html[data-product-page] .pp-brand__tile[data-wide]{grid-column:span 2}
-html[data-product-page] .tp-main .pp-brand__tile h3:not(#_){margin:0 0 10px;font:400 22px/1.27 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:#fff}
-html[data-product-page] .tp-main .pp-brand__tile p:not(#_){max-width:480px;margin:0;font:400 16px/22px Inter,system-ui,sans-serif;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6)}
-html[data-product-page] .pp-brand__visual{display:flex;flex:1;align-items:center;justify-content:center;margin-top:28px;font-family:Inter,system-ui,sans-serif;color:#fff}
-@media (max-width:1023px){
-  /* Two columns: the wide tiles take a row each, the two narrow ones share a row (dense). */
-  html[data-product-page] .pp-brand__grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense}
-}
-@media (max-width:767px){
-  html[data-product-page] .pp-brand__grid{grid-template-columns:minmax(0,1fr)}
-  html[data-product-page] .pp-brand__tile,html[data-product-page] .pp-brand__tile[data-wide]{grid-column:auto;min-height:0;padding:24px}
-  html[data-product-page] .pp-brand__visual{min-height:240px}
-}
 
 /* 1 · Brand design: a piece of the app screen rises from the tile's lower edge and re-themes through four brands (accent,
    logo, typeface); the palette chip on its corner shows which. In the theme of Figma 9914:13592 (--ui-* tokens, kit.css):
@@ -30,7 +14,7 @@ html[data-product-page] .pp-brand__visual{display:flex;flex:1;align-items:center
 @property --pb-t{syntax:'<number>';inherits:true;initial-value:1}
 @keyframes pb-blend-a{from{--pb-t:0}to{--pb-t:1}}
 @keyframes pb-blend-b{from{--pb-t:0}to{--pb-t:1}}
-html[data-product-page] .pp-brand__tile[data-visual="design"] .pp-brand__visual{container-type:size;align-items:flex-end;min-height:0;margin-bottom:-33px}
+html[data-product-page] .pp-bento__tile[data-visual="design"] .pp-bento__visual{container-type:size;align-items:flex-end;min-height:0;margin-bottom:-33px}
 /* The accent blends from the last brand to the next in OKLCH along the shorter hue arc, so blue→orange runs through
    violet and red, not grey; brand.tsx restarts the blend on each step. */
 html[data-product-page] .pb-design{--pb-acc:color-mix(in oklch shorter hue,var(--pb-from,#08b4ff),var(--pb-to,#08b4ff) calc(var(--pb-t)*100%));position:relative;width:min(100%,520px);line-height:1.3;letter-spacing:0;user-select:none;animation-duration:.55s;animation-timing-function:cubic-bezier(.4,0,.2,1);animation-fill-mode:both}
@@ -181,10 +165,10 @@ html[data-product-page] .pb-swatches b{position:absolute;top:5px;left:7px;width:
 }
 /* Tablet and phone: the tile has a row of its own and the height the full screen needs. */
 @media (max-width:1023px){
-  html[data-product-page] .pp-brand__tile[data-visual="design"] .pp-brand__visual{min-height:452px}
+  html[data-product-page] .pp-bento__tile[data-visual="design"] .pp-bento__visual{min-height:452px}
 }
 @media (max-width:767px){
-  html[data-product-page] .pp-brand__tile[data-visual="design"] .pp-brand__visual{min-height:436px;margin-bottom:-25px}
+  html[data-product-page] .pp-bento__tile[data-visual="design"] .pp-bento__visual{min-height:436px;margin-bottom:-25px}
 }
 
 /* 2 · Layouts: home-screen blocks (theme rows, white .05); «Welcome offer» (its mark in the accent) and «Casino» (white)
@@ -207,8 +191,8 @@ html[data-product-page] .pb-focus__word em{font-style:normal;color:var(--ui-acce
 html[data-product-page] .pb-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:320px}
 html[data-product-page] .pb-tags b{padding:7px 13px;border:1px solid transparent;border-radius:var(--ui-radius-chip);background:var(--ui-row);font:500 12px/1 var(--ui-font)}
 /* Market, a wide tile: the word on the left, the tags beside it on the right, both at the tile's foot. */
-html[data-product-page] .pp-brand__tile[data-visual="markets"],html[data-product-page] .pp-brand__tile[data-visual="languages"]{container-type:inline-size}
-html[data-product-page] .pp-brand__tile[data-visual="markets"] .pp-brand__visual,html[data-product-page] .pp-brand__tile[data-visual="languages"] .pp-brand__visual{align-items:flex-end;justify-content:flex-start}
+html[data-product-page] .pp-bento__tile[data-visual="markets"],html[data-product-page] .pp-bento__tile[data-visual="languages"]{container-type:inline-size}
+html[data-product-page] .pp-bento__tile[data-visual="markets"] .pp-bento__visual,html[data-product-page] .pp-bento__tile[data-visual="languages"] .pp-bento__visual{align-items:flex-end;justify-content:flex-start}
 html[data-product-page] .pb-focus--markets{flex-direction:row;align-items:flex-end;justify-content:space-between;width:100%;gap:32px;text-align:left}
 html[data-product-page] .pb-focus--markets .pb-focus__word{display:flex;flex-direction:column;font-size:clamp(44px,11cqw,80px);line-height:1}
 html[data-product-page] .pb-focus--markets .pb-tags{flex:0 1 300px;justify-content:flex-end;max-width:300px}

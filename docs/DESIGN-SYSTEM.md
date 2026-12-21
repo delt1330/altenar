@@ -39,7 +39,8 @@
 | Бенто интеграций | `IntegrationBento` (`src/gaming-platform/integration.tsx`, `integration.css`). Прототип AGP (Борис, 21.12): три колонки на поле 1200, ряды 276 и 324 (растут под текст), зазор 12; стеклянные плитки `--pp-glass-*`, радиус 24, поля 40. Плитки: высокая слева — слои платформы собираются до бренда и Live; широкая — модули вокруг ядра AGP с бегущими точками; кошелёк игрока с новой строкой раз в 1,6 с, пока виден; лид с чипсами услуг. Иллюстрации в теме `--ui-*`, без свечения | AGP |
 | Преимущества | `Benefits` (`blocks.tsx`) | API, AGP, Mobile, SSBT, Widgets |
 | Features overview | `Features` (`blocks.tsx`) | Все продуктовые |
-| Карточки | `Cards` (`blocks.tsx`) | Retail, SSBT |
+| Бенто | `Bento` (`blocks.tsx`, `src/product/bento.css`). Как Your brand (Борис, 21.12): три колонки, широкая + обычная, обычная + широкая (`wide`), зазор 20; плитки без общей рамки, на поле; в плитке заголовок, текст и под ними визуал — живая иллюстрация страницы (`visual`, стили у страницы: `src/mobile-app/brand.css`) или объект-рендер (`art`, 264 px по центру) | Mobile (Your brand), Retail (More than a terminal) |
+| Карточки | `Cards` (`blocks.tsx`) | SSBT; Retail — только `?variant=b` |
 | Local market с глобусом | `Local` (`blocks.tsx`); глобус `public/shared/globe.js`, `globe.css` | Sportsbook; глобус также на Home |
 | Client cases | `SectionCases` (`src/Design.tsx`), `setupCases` (`src/sections.ts`), `src/shared/cases.css` | Home — карусель всех кейсов; продуктовые — один кейс по центру. На всех страницах за логотипом собственное фото кейса из `cases.json` (абстрактный живой спортивный кадр, Борис 21.12; на Home с того же дня), не рендер продукта: `setupCases({picture:'photo'})`; продуктовые выбирают кейс через `cases: {slug}` |
 | FAQ (без надписи над заголовком) | `Faq` (`blocks.tsx`), `src/shared/faq.ts`, `faq.css` | Все |
