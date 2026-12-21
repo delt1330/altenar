@@ -5,6 +5,13 @@ import {keepBelowHeading} from './solution-tooltip';
 // Timeline progress follows section entry; no timer or automatic playback.
 const STACKED = '(max-width: 1023px)';
 export const assemblyTiming = {reveal: .8, pairStart: 1.5, pairStagger: .8, settle: .4};
+// Variant B of the solutions motion prototype (altenar-solutions-motion, #b; Boris 21.12): on desktop the stack
+// assembles in the middle of the pinned screen, as large as in its slot, while the heading and the products wait;
+// once assembled it travels as one object to its slot on the right over DOCK more viewport heights of scroll, and
+// the heading, then the products, appear (the prototype's curves). The assembly itself is unchanged.
+const DOCK = .8;
+const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+const smooth = (x: number) => {x = clamp01(x); return x * x * (3 - 2 * x);};
 
 export function createAssemblyTimeline(buttons: HTMLElement[], complete: () => void, canvas?: HTMLElement) {
   const timeline = gsap.timeline({paused: true, onComplete: complete});
@@ -86,7 +93,7 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
   const stageStyle = stage.getAttribute('style');
   const layout = () => {
     // Keep the illustration in view for the full 2.25 viewport scrub distance.
-    container.style.height = query.matches ? '100svh' : '280svh';
+    container.style.height = query.matches ? '100svh' : matchMedia(STACKED).matches ? '280svh' : `${280 + DOCK * 100}svh`;
     stage.style.position = query.matches ? 'relative' : 'sticky';
     stage.style.top = '0px';
   };
@@ -96,6 +103,60 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
   let assembly: gsap.core.Timeline | undefined, frame = 0, loaded = false;
   let restoreAnimation: gsap.core.Tween | undefined;
   let initialPositionApplied = false;
+  const heading = container.querySelector<HTMLElement>('.section-heading');
+  const copy = container.querySelector<HTMLElement>('.solution-copy');
+  // Where the assembled stack stands while it assembles: its visible trays centred in the screen.
+  let shift = {x: 0, y: 0};
+  const opaque = (mask: ImageData | undefined, axis: 'row' | 'column', last: boolean) => {
+    if (!mask) return last ? 255 : 0;
+    for (let k = 0; k < 256; k++) {
+      const line = last ? 255 - k : k;
+      for (let j = 0; j < 256; j++) {
+        const offset = (axis === 'row' ? line * 256 + j : j * 256 + line) * 4 + 3;
+        if (mask.data[offset] > 80) return line;
+      }
+    }
+    return last ? 255 : 0;
+  };
+  const measureShift = () => {
+    if (query.matches || matchMedia(STACKED).matches) {shift = {x: 0, y: 0}; return;}
+    const moved = canvas.style.translate; canvas.style.translate = 'none';
+    const rect = canvas.getBoundingClientRect(), screen = stage.getBoundingClientRect();
+    canvas.style.translate = moved;
+    // Leave out passing offsets of the containers (the block's first entrance rises 30px, block-reveal.ts).
+    let lift = 0, slide = 0;
+    for (let node = canvas.parentElement; node && node !== stage; node = node.parentElement) {
+      const [x = '0', y = '0'] = (getComputedStyle(node).translate || 'none').replace('none', '0 0').split(' ');
+      slide += parseFloat(x) || 0; lift += parseFloat(y) || 0;
+    }
+    const box = {left: rect.left - slide, top: rect.top - lift};
+    const first = buttons[0], last = buttons[buttons.length - 1], middle = buttons[Math.floor(buttons.length / 2)];
+    const top = box.top + first.offsetTop + first.offsetHeight * opaque(masks[0], 'row', false) / 256;
+    const bottom = box.top + last.offsetTop + last.offsetHeight * (opaque(masks[buttons.length - 1], 'row', true) + 1) / 256;
+    const left = box.left + middle.offsetLeft + middle.offsetWidth * opaque(masks[Math.floor(buttons.length / 2)], 'column', false) / 256;
+    const right = box.left + middle.offsetLeft + middle.offsetWidth * (opaque(masks[Math.floor(buttons.length / 2)], 'column', true) + 1) / 256;
+    // The menu hides while the page scrolls down, so the whole screen is the frame.
+    shift = {x: screen.left + screen.width / 2 - (left + right) / 2, y: screen.top + screen.height / 2 - (top + bottom) / 2};
+  };
+  // dock 0: the stack in the middle, heading and products hidden; 1: the stack in its slot, everything shown.
+  const place = (dock: number) => {
+    if (query.matches || matchMedia(STACKED).matches) {release(); return;}
+    const travel = smooth(dock);
+    canvas.style.translate = travel >= 1 ? '' : `${(shift.x * (1 - travel)).toFixed(1)}px ${(shift.y * (1 - travel)).toFixed(1)}px`;
+    const head = clamp01(smooth((travel - .35) / .59) * 2.8), products = clamp01(smooth((travel - .46) / .51) * 3);
+    container.dataset.dockText = '';
+    container.style.setProperty('--dock-head', head.toFixed(3));
+    container.style.setProperty('--dock-copy', products.toFixed(3));
+    if (heading) heading.inert = head < .4;
+    if (copy) copy.inert = products < .36;
+  };
+  const release = () => {
+    canvas.style.translate = '';
+    delete container.dataset.dockText;
+    container.style.removeProperty('--dock-head'); container.style.removeProperty('--dock-copy');
+    if (heading) heading.inert = false;
+    if (copy) copy.inert = false;
+  };
   const setExpanded = (expanded: boolean) => root.classList.toggle('is-expanded', expanded);
   // The hovered layer's clip loops while it stays highlighted; any other
   // clip fades out, stops and rewinds.
@@ -149,6 +210,7 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
     state = 'ready'; root.dataset.assembly = state;
     gsap.set(buttons, {clearProps: 'transform,opacity'});
     gsap.set(canvas, {clearProps: 'transform,transformOrigin'});
+    release();
     buttons.forEach(button => {if (button.tagName === 'BUTTON') button.tabIndex = 0;});
     // Fetch the clips once the stack is ready, so the first hover is instant.
     if (!query.matches) clips.forEach(video => {if (video && video.preload !== 'auto') {video.preload = 'auto'; video.load();}});
@@ -173,10 +235,13 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
     if (disposed || !loaded || state === 'ready') return;
     if (query.matches) {finish(); return;}
     const top = container.getBoundingClientRect().top;
+    const stacked = matchMedia(STACKED).matches;
     // An unpinned stack scrolls past, so it assembles within one viewport of scrolling.
-    const progress = matchMedia(STACKED).matches
+    const progress = stacked
       ? Math.max(0, Math.min(1, (innerHeight * .9 - top) / innerHeight))
       : Math.max(0, Math.min(1, (innerHeight * .65 - top) / (innerHeight * 2.25)));
+    // The travel to the slot follows the assembly (desktop only).
+    const dock = stacked ? 1 : clamp01((innerHeight * .65 - top - innerHeight * 2.25) / (innerHeight * DOCK));
     if (restoreAnimation) return;
     if (!initialPositionApplied) {
       initialPositionApplied = true;
@@ -184,6 +249,7 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
         // Replay assembly at a restored scroll position without moving the page.
         state = 'assembling';
         root.dataset.assembly = state;
+        place(dock);
         restoreAnimation = gsap.to(assembly!, {
           progress, duration: 2.4, ease: 'none',
           onComplete: () => {restoreAnimation = undefined; update();},
@@ -193,12 +259,15 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
     }
     state = 'assembling'; root.dataset.assembly = state;
     assembly?.progress(progress);
+    place(dock);
+    if (progress >= 1 && dock >= 1) finish();
   };
   const schedule = () => {if (!frame) frame = requestAnimationFrame(update);};
   const resize = () => {
     if (state !== 'ready' && loaded) {
       assembly?.kill();
-      assembly = createAssemblyTimeline(buttons, finish, canvas);
+      assembly = createAssemblyTimeline(buttons, schedule, canvas);
+      measureShift();
     }
     schedule();
   };
@@ -206,7 +275,8 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
     if (disposed || state === 'ready') return;
     loaded = true;
     root.classList.add('is-assembling');
-    assembly = createAssemblyTimeline(buttons, finish, canvas);
+    assembly = createAssemblyTimeline(buttons, schedule, canvas);
+    measureShift();
     update();
   });
   window.addEventListener('scroll', schedule, {passive: true});

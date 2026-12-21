@@ -20,3 +20,7 @@ html[data-premium] .premium-solutions .turnkey-stack.is-active{pointer-events:au
 .turnkey-tooltip span[hidden]{display:none}
 .turnkey-tooltip.is-visible{opacity:1;transform:translate(-50%,-100%)}
 @media(prefers-reduced-motion:reduce){.turnkey-layer,.turnkey-tooltip{transition:none!important}.turnkey-stack .turnkey-layer{opacity:1;transform:none!important}}
+/* Variant B (turnkey-stack.ts, place): while the stack assembles in the middle the heading and the products wait,
+   then rise into place as it travels to its slot. Off once it is ready, on narrow screens and for reduced motion. */
+html[data-premium] .premium-solutions[data-dock-text] .section-heading:not(#_){opacity:var(--dock-head,1)!important;translate:0 calc((1 - var(--dock-head,1)) * 22px)!important}
+html[data-premium] .premium-solutions[data-dock-text] .solution-copy:not(#_){opacity:var(--dock-copy,1)!important;translate:0 calc((1 - var(--dock-copy,1)) * 16px)!important}
