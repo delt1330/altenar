@@ -1,7 +1,7 @@
 // Native Mobile App, rebuilt for Boris's comments of 18 December on Figma ALTENAR.COM · Redesign › Boris › Product
 // Mobile (10112:64168): the approved EN and RU copy (16 December) with the expanded texts, blocks in the Figma order.
 //   hero               → Hero: phones (28% smaller) with themed objects behind them, mono lines on the sides, the sub line
-//   brand              → BrandBento (brand.tsx): four tiles on a glass card the phones pass under (Boris 18.12, Apple-style bento)
+//   brand              → BrandBento (brand.tsx): four tiles, Apple-style bento (Boris 18.12); no frame, tiles span the side field (21.12)
 //   integration        → IntegrationStack: sticky summary with the CTA, three cards with objects (2052955935)
 //   player-experience  → Tools with the phone: an HTML app screen per step (17.12; phone-player.webp has generated text)
 //   launch             → Benefits: five rows that slide in with the scroll, as AGP (2052961456)

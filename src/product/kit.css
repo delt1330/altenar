@@ -96,7 +96,8 @@ html[data-product-page] .tp-main .rd-tools:not(#_){height:auto}
 
 /* Space between sections (Figma, Mobile App: 190–240px from one block's content to the next eyebrow; here 180–200). */
 html[data-product-page] .tp-main .pp-cards:not(#_){padding-top:180px}
-@media (min-width:1024px){html[data-product-page] .tp-main .rd-tools[data-art-fit="phone"]:not(#_){margin-top:50px}}
+/* Mobile App: Player experience after the integration cards, 180px down to its eyebrow (Boris 21.12: «увеличь отступ», was 50). */
+@media (min-width:1024px){html[data-product-page] .tp-main .rd-tools[data-art-fit="phone"]:not(#_){margin-top:180px}}
 
 /* Tools with a lead under the title (Gaming Platform, Player value): centred as other section leads. Without a phone
    the art gives up the lead's height on desktop, so the pinned stage still fits the screen under the menu. */
