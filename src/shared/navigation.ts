@@ -24,11 +24,11 @@ export function mountNavigation(){
   const item=(label:string,attrs='')=>`<button type="button"${attrs}><span class="glow-mega-item">${label}</span></button>`;
   const sports=`<div class="glow-mega-sports"><div class="glow-mega-label">Sportsbook</div><a href="${turnkeyProductUrl}"><strong>Turnkey Sportsbook</strong><span>Find the right way to launch or scale</span></a><a href="${retailUrl}"><strong>Retail</strong><span>Find the right way to launch</span></a><button type="button"><strong>Full Gaming</strong><span>Sportsbook and casino on one platform</span></button></div>`;
   const services=`<div class="glow-mega-services"><div class="glow-mega-label">Managed services</div>${['Integration','Migration','Implementation','Business support','Risk &amp; trading','Client success'].map(label=>item(label)).join('')}</div>`;
-  // Desktop panel (Figma 8095:24466): three solution cards (Boris 20.12: White Label and Omni Channel out, Full Gaming in, its
-  // picture still to come), then the Managed services list. The burger keeps the plain lists above.
+  // Desktop panel (Figma 8095:24466): three solution cards (Boris 20.12: White Label and Omni Channel out, Full Gaming in, with
+  // the prototype's picture, 21.12), then the Managed services list. The burger keeps the plain lists above.
   const arrow='<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 6H9.5M6 9.5L9.5 6L6 2.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const card=(tag:string,attrs:string,title:string,sub:string,art:string,cta='See solution')=>`<${tag} class="glow-mega-card" ${attrs}><span class="glow-mega-card__text"><span class="glow-mega-card__title">${title}</span><span class="glow-mega-card__sub">${sub}</span></span><span class="glow-mega-card__art">${art?`<img src="/shared/mega-menu/${art}.png" alt="" width="400" height="400" loading="lazy">`:''}</span><span class="glow-mega-card__cta"><span>${cta}</span><span class="glow-mega-arrow">${arrow}${arrow}</span></span></${tag}>`;
-  const cards=`<div class="glow-mega-solutions"><div class="glow-mega-label">Solution</div><div class="glow-mega-cards">${card('a',`href="${turnkeyProductUrl}"`,'Turnkey','Find the right way to launch or scale','turnkey')}${card('a',`href="${retailUrl}"`,'Retail','Find the right way to launch','retail')}${card('button','type="button"','Full Gaming','Sportsbook and casino on one platform','')}</div></div>`;
+  const cards=`<div class="glow-mega-solutions"><div class="glow-mega-label">Solution</div><div class="glow-mega-cards">${card('a',`href="${turnkeyProductUrl}"`,'Turnkey','Find the right way to launch or scale','turnkey')}${card('a',`href="${retailUrl}"`,'Retail','Find the right way to launch','retail')}${card('button','type="button"','Full Gaming','Sportsbook and casino on one platform','omni')}</div></div>`;
   // Non-link items lead to the Solutions section.
   const toSolutions=()=>document.querySelector<HTMLElement>('[data-name="section-solutions"]')?.scrollIntoView({behavior:reduced(),block:'start'});
   menus.push(mountDropdown(nav,solutions,burger,stage,{order:order(solutions),id:'glow-solutions',menu:`${cards}${services}`,sub:`${sports}${services}`,onButton:toSolutions,closeOthers}));
@@ -51,15 +51,17 @@ export function mountNavigation(){
   // Right arrows in the panels share the cards' roll: two copies, the visible one leaves right as the other comes in from the left.
   const longArrow=`<span class="glow-mega-arrow">${longSvg}${longSvg}</span>`;
   const group=(label:string,items:string)=>`<div class="glow-mega-group"><div class="glow-mega-label">${label}</div><div class="glow-mega-links">${items}</div></div>`;
-  // Events panel (prototype, variant A): the next event card on the left, Expos and Altenar events lists and All events on the right.
-  // There are no event pages yet: Book a meeting opens the contact form (as Contact us), the rest only close the menu.
+  // Events panel: the prototype's lists (21.12) — Expos with All expos and meetings and the upcoming expos with their dates,
+  // then Altenar Events — and the next event card on the right, with no label over it (Boris, 21.12).
+  // There are no event pages yet: All expos and meetings opens the contact form (as Contact us), the rest only close the menu.
   if(events){
-    const expos=group('Expos',`${item('Expo calendar')}${item('Book a meeting',' data-nav-action="contact"')}`);
-    const own=group('Altenar events',`${item('Malta Tech Talks')}${item('Malta Business Talks')}`);
-    const all=`<button type="button" class="glow-mega-all"><span class="glow-mega-item">All events</span>${longArrow}</button>`;
-    const next=`<div class="glow-mega-next"><div class="glow-mega-label">Next event</div><button type="button" class="glow-mega-promo"><img src="/shared/mega-menu/next-event.webp" alt="" width="560" height="528" loading="lazy"><span class="glow-mega-promo__tag">January 2027</span><span class="glow-mega-promo__text"><span class="glow-mega-promo__title">ICE Barcelona</span><span class="glow-mega-promo__sub">Expo · Barcelona</span></span></button></div>`;
+    const dated=(title:string,date:string)=>`<button type="button" class="glow-mega-dated"><span class="glow-mega-item">${title}</span><span class="glow-mega-date">${date}</span></button>`;
+    const upcoming=([['SIGMA Africa','15–17 Feb · Cape Town'],['Africa Gaming Expo','16–19 Mar · Lagos'],['GAT Expo Cartagena','30 Mar – 1 Apr · Cartagena']] as const).map(([title,date])=>dated(title,date)).join('');
+    const expos=`<div class="glow-mega-group"><div class="glow-mega-label">Expos</div><div class="glow-mega-links">${item('All expos and meetings',' data-nav-action="contact"')}</div><div class="glow-mega-label glow-mega-label--next">Upcoming</div><div class="glow-mega-links">${upcoming}</div></div>`;
+    const own=group('Altenar Events',`${item('Malta Tech Talks')}${item('Malta Business Talks')}`);
+    const next=`<div class="glow-mega-next"><button type="button" class="glow-mega-promo"><img src="/shared/mega-menu/next-event.webp" alt="" width="560" height="528" loading="lazy"><span class="glow-mega-promo__tag">January 2027</span><span class="glow-mega-promo__text"><span class="glow-mega-promo__title">ICE Barcelona</span><span class="glow-mega-promo__sub">Expo · Barcelona</span></span></button></div>`;
     const contact=()=>nav.querySelector<HTMLElement>("[data-name='navbar__cta']")?.click();
-    menus.push(mountDropdown(nav,events,burger,stage,{order:order(events),id:'glow-events',variant:'events',menu:`<div class="glow-mega-nav"><div class="glow-mega-groups">${expos}${own}</div>${all}</div>${next}`,sub:`${expos}${own}<div class="glow-mega-group">${all}</div>`,onButton:button=>{if(button.dataset.navAction==='contact')contact();},closeOthers}));
+    menus.push(mountDropdown(nav,events,burger,stage,{order:order(events),id:'glow-events',variant:'events',menu:`<div class="glow-mega-nav"><div class="glow-mega-groups">${expos}${own}</div></div>${next}`,sub:`${expos}${own}`,onButton:button=>{if(button.dataset.navAction==='contact')contact();},closeOthers}));
   }
 
   // Company panel (prototype, variant B): the company pages, then the awards card. No pages yet: items only close the menu.

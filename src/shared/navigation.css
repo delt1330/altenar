@@ -188,8 +188,16 @@ html[data-premium][data-altenar-glow] .glow-mega-menu:is([data-menu='events'],[d
 html[data-premium][data-altenar-glow] .glow-mega-menu:is([data-menu='events'],[data-menu='company']) .glow-mega-all{align-self:flex-start}
 html[data-premium][data-altenar-glow] .glow-mega-menu:is([data-menu='events'],[data-menu='company']) .glow-mega-all svg{flex:none;color:rgba(255,255,255,.6);transition:transform .3s cubic-bezier(.16,1,.3,1),color .3s ease}
 html[data-premium][data-altenar-glow] .glow-mega-menu:is([data-menu='events'],[data-menu='company']) .glow-mega-all:is(:hover,:focus-visible) svg{color:#fff}
-/* Next event: label, 16, then the card: photo under a dark fade, date tag at the top, title and place at the bottom. */
+/* Events lists (prototype, 21.12): Upcoming is a second title in the Expos column, 24px under its link; its expos carry a date
+   line under the name (Inter 12/16, white 50%). The column grows to the longest date instead of the shared 182px. */
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-label--next{margin-top:12px}
+html[data-premium][data-altenar-glow] .glow-mega-menu.glow-mega-menu[data-menu='events'] .glow-mega-group:has(.glow-mega-dated){flex:0 0 auto;min-width:182px}
+html[data-premium][data-altenar-glow] .glow-mega-menu.glow-mega-menu[data-menu='events'] .glow-mega-links>.glow-mega-dated{flex-direction:column;align-items:flex-start;gap:2px}
+html[data-altenar-glow] .glow-mega-date{font:400 12px/16px Inter,Arial,sans-serif;letter-spacing:-.02em;color:rgba(255,255,255,.5)}
+/* Next event: the card, as tall as the lists beside it (no label over it, Boris 21.12): photo under a dark fade, date tag at
+   the top, title and place at the bottom. */
 html[data-premium][data-altenar-glow] .glow-mega-menu:is([data-menu='events'],[data-menu='company']) .glow-mega-next{flex:0 0 280px;display:flex;flex-direction:column;gap:16px}
+html[data-premium][data-altenar-glow] .glow-mega-menu[data-menu='events'] .glow-mega-next .glow-mega-promo{flex:1 1 auto;height:auto;min-height:264px}
 html[data-premium][data-altenar-glow] .glow-mega-menu:is([data-menu='events'],[data-menu='company']) .glow-mega-promo{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;width:280px;height:264px;margin:0;padding:24px;overflow:hidden;border-radius:12px;background:rgba(255,255,255,.06);text-align:left}
 html[data-premium][data-altenar-glow] .glow-mega-menu:is([data-menu='events'],[data-menu='company']) .glow-mega-promo img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.16,1,.3,1)}
 html[data-premium][data-altenar-glow] .glow-mega-menu:is([data-menu='events'],[data-menu='company']) .glow-mega-promo::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.2) 44%,rgba(0,0,0,.68) 77.5%,rgba(0,0,0,.76))}
