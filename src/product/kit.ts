@@ -293,16 +293,6 @@ export function mountPlatformSteps(section:HTMLElement){
   show(0);fit();update();
 }
 
-/** Integration stack (.pp-stack): the summary card stays in the middle of the screen (at least 96px from the top) while the
- *  cards beside it go by. CSS makes it sticky from 1024px; this sets where it sticks. Below that the card is a relative last
- *  card under the others, where the same top would push it 200–300px down over the next section, so it gets none. */
-export function mountStack(section:HTMLElement){
-  const summary=section.querySelector<HTMLElement>('.pp-stack__card--summary');if(!summary)return;
-  const fit=()=>{summary.style.top=getComputedStyle(summary).position==='sticky'?`${Math.round(Math.max(96,(innerHeight-summary.offsetHeight)/2))}px`:'';};
-  addEventListener('resize',fit);document.fonts?.ready.then(fit);new ResizeObserver(fit).observe(summary);
-  fit();
-}
-
 /**
  * Accordion stack (Accordion `stack`, /Sportsbook/ More ways to grow), Home's Turnkey stack in motion
  * (src/premium/turnkey-stack.ts; Boris 21.12). At rest the renders lie collapsed into one block. Pointing at a render, or at

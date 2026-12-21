@@ -1,0 +1,57 @@
+/* Widgets Library · integration visuals (integration.tsx) in the shared bento (src/product/integration-bento.css). Figma
+   9914:13592 theme (--ui-* in kit.css): near-black panels and widgets with a thin light outline, white rows at .05–.10, no
+   glow; the accent on the chosen audience, the live minute, the boosted price and the chosen odds; up and down as small
+   toned-down marks. */
+html[data-product-page] .wl-w,html[data-product-page] .wl-casino__games>div,html[data-product-page] .wl-casino__sport,html[data-product-page] .wl-aff__widget{box-sizing:border-box;border:1px solid var(--ui-panel-border);border-radius:14px;background:#0b1118}
+
+/* Your sportsbook: the audiences and the page of widgets. */
+html[data-product-page] .wl-layout{display:flex;flex-direction:column;gap:16px;width:100%;max-width:312px}
+html[data-product-page] .wl-layout__for{display:flex;gap:4px;padding:3px;border-radius:12px;background:var(--ui-row)}
+html[data-product-page] .tp-main .wl-layout__for b:not(#_){flex:1;padding:7px 0;border-radius:9px;text-align:center;white-space:nowrap;font:500 11px/14px var(--ui-font);color:#ffffff80;transition:background .4s,color .4s}
+html[data-product-page] .tp-main .wl-layout__for b[data-on]:not(#_){background:var(--ui-row-on);color:var(--ui-accent)}
+html[data-product-page] .wl-layout__stack{position:relative;height:calc(4 * 66px + 3 * 8px)}
+html[data-product-page] .wl-w{position:absolute;top:calc(var(--y) * 74px);right:0;left:0;display:flex;flex-direction:column;justify-content:center;gap:8px;height:66px;padding:0 14px;transition:top .7s cubic-bezier(.65,0,.35,1)}
+html[data-product-page] .wl-w__row{display:flex;align-items:center;gap:8px;min-width:0}
+html[data-product-page] .tp-main .wl-w__row b:not(#_){overflow:hidden;margin-right:auto;font:500 12px/16px var(--ui-font);white-space:nowrap;text-overflow:ellipsis;color:#fff}
+html[data-product-page] .tp-main .wl-w__row em:not(#_){display:flex;align-items:center;gap:4px;font:600 11px/14px var(--ui-font);font-variant-numeric:tabular-nums;color:var(--ui-accent)}
+html[data-product-page] .tp-main .wl-w__row s:not(#_){font:500 11px/14px var(--ui-font);color:#ffffff59}
+html[data-product-page] .wl-w__chips{display:flex;gap:6px}
+html[data-product-page] .tp-main .wl-w__chips i:not(#_){padding:3px 8px;border-radius:7px;background:var(--ui-row);font:500 11px/14px var(--ui-font);white-space:nowrap;color:#ffffffcc}
+
+/* Casino cross-sell: the lobby and the live match. */
+html[data-product-page] .wl-casino{display:flex;flex-direction:column;gap:8px;width:100%}
+html[data-product-page] .wl-casino__games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+html[data-product-page] .wl-casino__games>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:56px;border-radius:12px;color:#ffffff8c}
+html[data-product-page] .wl-casino__games .ib-glyph{width:16px;height:16px}
+html[data-product-page] .tp-main .wl-casino__games small:not(#_){font:500 10px/12px var(--ui-font);white-space:nowrap;color:#ffffff8c}
+html[data-product-page] .wl-casino__sport{display:flex;align-items:center;gap:10px;height:40px;padding:0 6px 0 12px;border-radius:12px;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1)}
+html[data-product-page] .wl-casino__sport[data-on]{opacity:1;transform:none}
+html[data-product-page] .tp-main .wl-casino__sport em:not(#_){display:flex;align-items:center;gap:4px;font:500 10px/12px var(--ui-font);color:var(--ui-accent)}
+html[data-product-page] .tp-main .wl-casino__sport>b:not(#_){overflow:hidden;margin-right:auto;font:500 12px/16px var(--ui-font);white-space:nowrap;text-overflow:ellipsis;color:#fff}
+html[data-product-page] .wl-casino__sport .ib-odds,html[data-product-page] .wl-aff__widget .ib-odds{display:flex}
+html[data-product-page] .tp-main :is(.wl-casino__sport,.wl-aff__widget) .ib-odds>i:not(#_){padding:6px 10px}
+
+/* Campaign landing pages: the final, its countdown and prices. */
+html[data-product-page] .wl-camp{display:flex;flex-direction:column;gap:8px;width:100%;padding:12px 14px}
+html[data-product-page] .wl-camp__head{display:flex;justify-content:space-between;align-items:center}
+html[data-product-page] .tp-main .wl-camp__head b:not(#_){font:600 13px/16px var(--ui-mono);font-variant-numeric:tabular-nums;color:#fff}
+html[data-product-page] .tp-main .wl-camp__match:not(#_){font:500 13px/16px var(--ui-font);color:#fff}
+html[data-product-page] .wl-camp .ib-odds b[data-move]::after{margin-left:3px;font-size:8px;vertical-align:1px}
+html[data-product-page] .wl-camp .ib-odds b[data-move="up"]::after{content:"▲";color:var(--ui-up)}
+html[data-product-page] .wl-camp .ib-odds b[data-move="down"]::after{content:"▼";color:var(--ui-down)}
+
+/* Affiliate sites: the partner's article and your brand's widget in it. */
+html[data-product-page] .wl-aff{display:flex;flex-direction:column;gap:10px;width:100%;padding:12px 14px}
+html[data-product-page] .wl-aff__bar{display:flex;align-items:center;gap:5px}
+html[data-product-page] .wl-aff__bar>i{width:6px;height:6px;border-radius:50%;background:#ffffff26}
+html[data-product-page] .wl-aff__bar small{margin-left:8px}
+html[data-product-page] .wl-aff__text{display:flex;flex-direction:column;gap:6px}
+html[data-product-page] .wl-aff__text i{height:6px;border-radius:3px;background:#ffffff14}
+html[data-product-page] .wl-aff__text i:last-child{width:62%}
+html[data-product-page] .wl-aff__widget{display:flex;align-items:center;gap:10px;height:40px;padding:0 6px 0 12px;border-radius:12px}
+html[data-product-page] .tp-main .wl-aff__widget em:not(#_){padding:2px 7px;border-radius:6px;background:var(--ui-row-on);font:600 10px/14px var(--ui-font);white-space:nowrap;color:#fff}
+html[data-product-page] .tp-main .wl-aff__widget>b:not(#_){overflow:hidden;margin-right:auto;font:500 12px/16px var(--ui-font);white-space:nowrap;text-overflow:ellipsis;color:#fff}
+
+@media (prefers-reduced-motion:reduce){
+  html[data-product-page] :is(.wl-w,.wl-casino__sport,.wl-layout__for b){transition:none}
+}

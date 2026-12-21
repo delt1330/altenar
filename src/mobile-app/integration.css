@@ -1,0 +1,51 @@
+/* Mobile App · integration visuals (integration.tsx) in the shared bento (src/product/integration-bento.css, which also holds
+   the hub of «Flexible API connections»). Figma 9914:13592 theme (--ui-* in kit.css): near-black panels with a thin light
+   outline, white rows at .05–.10, no glow; the accent on the core, the chosen mode, the live minute and the current channel. */
+html[data-product-page] .ib-tile[data-kind="connect"] .ib-hub{scale:1.14}
+
+/* Standalone or with the full platform: the switch, the app and the layers under it. */
+html[data-product-page] .ma-mode{display:flex;flex-direction:column;align-items:center;width:100%;max-width:312px}
+html[data-product-page] .ma-mode__switch{position:relative;display:grid;grid-template-columns:1fr 1fr;width:100%;margin-bottom:20px;padding:3px;box-sizing:border-box;border-radius:12px;background:var(--ui-row)}
+html[data-product-page] .ma-mode__switch>i{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:9px;background:var(--ui-row-on);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+html[data-product-page] .ma-mode__switch[data-full]>i{transform:translateX(100%)}
+html[data-product-page] .tp-main .ma-mode__switch b:not(#_){position:relative;padding:7px 0;text-align:center;font:500 12px/16px var(--ui-font);color:#ffffff80;transition:color .4s}
+html[data-product-page] .tp-main .ma-mode__switch b[data-on]:not(#_){color:var(--ui-accent)}
+html[data-product-page] .ma-phone{display:flex;flex-direction:column;gap:10px;width:168px;padding:14px 12px 10px;border-radius:28px}
+html[data-product-page] .ma-phone__bar{display:flex;justify-content:space-between;align-items:center}
+html[data-product-page] .tp-main .ma-phone__bar b:not(#_){font:600 13px/16px var(--ui-font);color:#fff}
+html[data-product-page] .tp-main .ma-phone__bar em:not(#_){display:flex;align-items:center;gap:4px;font:500 10px/12px var(--ui-font);color:var(--ui-accent)}
+html[data-product-page] .ma-phone__match{display:flex;justify-content:space-between;padding:8px 10px;border-radius:10px;background:var(--ui-row)}
+html[data-product-page] .ma-phone__match>div{display:flex;flex-direction:column;gap:3px}
+html[data-product-page] .tp-main .ma-phone__match b:not(#_){font:500 11px/14px var(--ui-font);color:#fff}
+html[data-product-page] .ma-phone .ib-odds{gap:4px}
+html[data-product-page] .tp-main .ma-phone .ib-odds>i:not(#_){justify-content:center;padding:5px 0;font-size:10px}
+html[data-product-page] .ma-phone__tabs{display:flex;justify-content:space-around;padding-top:8px;border-top:1px solid #ffffff14}
+html[data-product-page] .ma-phone__tabs i{width:14px;height:4px;border-radius:2px;background:#ffffff33}
+html[data-product-page] .ma-phone__tabs i[data-on]{background:var(--ui-accent)}
+html[data-product-page] .ma-mode__link{width:1px;height:22px;background:repeating-linear-gradient(#ffffff1f 0 3px,transparent 3px 7px);transition:background .4s}
+html[data-product-page] .ma-mode__link[data-on]{background:repeating-linear-gradient(#ffffff59 0 3px,transparent 3px 7px)}
+html[data-product-page] .ma-mode__layers{display:flex;flex-direction:column;gap:6px;width:100%}
+html[data-product-page] .tp-main .ma-mode__layers b:not(#_){display:block;padding:8px 12px;border:1px dashed #ffffff1f;border-radius:10px;font:500 12px/16px var(--ui-font);color:#ffffff40;transition:background .45s,border-color .45s,color .45s,transform .45s cubic-bezier(.2,.8,.2,1);transform:translateY(4px)}
+html[data-product-page] .tp-main .ma-mode__layers b[data-on]:not(#_){border:1px solid var(--ui-panel-border);background:var(--ui-row);color:#ffffffd9;transform:none}
+
+/* One player journey: the channels and the ticket. */
+html[data-product-page] .ma-journey{display:flex;flex-direction:column;gap:12px;width:100%}
+html[data-product-page] .ma-journey__track{position:relative;display:flex;justify-content:space-between;padding:0 6px}
+html[data-product-page] .ma-journey__line{position:absolute;top:16px;right:38px;left:38px;height:1px;background:repeating-linear-gradient(90deg,#ffffff3d 0 3px,transparent 3px 7px)}
+html[data-product-page] .ma-journey__dot{position:absolute;top:13px;left:calc(38px + (100% - 76px) * var(--at) / 2);width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#fff;transition:left .9s cubic-bezier(.45,0,.55,1)}
+html[data-product-page] .ma-journey__node{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:64px}
+html[data-product-page] .ma-journey__node>i{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--ui-panel-border);border-radius:10px;background:#0b1118;color:#ffffff73;transition:color .4s,background .4s}
+html[data-product-page] .ma-journey__node[data-done]>i{color:#ffffffb3}
+html[data-product-page] .ma-journey__node[data-on]>i{background:#18202a;color:var(--ui-accent)}
+html[data-product-page] .tp-main .ma-journey__node small:not(#_){font:500 11px/14px var(--ui-font);color:#ffffff80}
+html[data-product-page] .tp-main .ma-journey__node[data-on] small:not(#_){color:#fff}
+html[data-product-page] .ma-journey__ticket{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:10px;background:var(--ui-row)}
+html[data-product-page] .tp-main .ma-journey__status:not(#_){overflow:hidden;font:500 12px/16px var(--ui-font);white-space:nowrap;text-overflow:ellipsis;color:#fff;animation:ma-status .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes ma-status{0%{opacity:0;transform:translateY(6px)}}
+html[data-product-page] .tp-main .ma-journey__ticket em:not(#_){font:600 12px/16px var(--ui-font);font-variant-numeric:tabular-nums;color:var(--ui-up)}
+
+@media (prefers-reduced-motion:reduce){
+  html[data-product-page] :is(.ma-mode__switch>i,.ma-mode__layers b,.ma-journey__dot,.ma-journey__node>i){transition:none}
+  html[data-product-page] .tp-main .ma-journey__status:not(#_){animation:none}
+}
+@media (max-width:1023px){html[data-product-page] .ib-tile[data-kind="connect"] .ib-hub{scale:1}}

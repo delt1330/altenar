@@ -2,7 +2,7 @@
 // Mobile (10112:64168): the approved EN and RU copy (16 December) with the expanded texts, blocks in the Figma order.
 //   hero               → Hero: phones (28% smaller) with themed objects behind them, mono lines on the sides, the sub line
 //   brand              → BrandBento (brand.tsx): four tiles, Apple-style bento (Boris 18.12); no frame, tiles span the side field (21.12)
-//   integration        → IntegrationStack: sticky summary with the CTA, three cards with objects (2052955935)
+//   integration        → IntegrationBento as on AGP (Boris 21.12): three tiles with live visuals (integration.tsx), the summary as the lead
 //   player-experience  → Tools with the phone: an HTML app screen per step (17.12; phone-player.webp has generated text)
 //   launch             → Benefits: five rows that slide in with the scroll, as AGP (2052961456)
 //   features           → Features in light glass, four tabs (2052977568, 2052961705)
@@ -17,7 +17,8 @@ import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
 import {mountMobileScene} from './hero-scene';
-import {Hero,IntegrationStack,Tools,Benefits,Features,Faq} from '../product/blocks';
+import {Hero,IntegrationBento,Tools,Benefits,Features,Faq,symbol,WEB_ICON} from '../product/blocks';
+import {Connect,Standalone,Journey} from './integration';
 import {BrandBento} from './brand';
 import {ScreenBrowse,ScreenLive,ScreenPush} from './screens';
 import './experience.css';
@@ -89,14 +90,18 @@ function Page(){
           ]}
         />
 
-        <IntegrationStack
+        <IntegrationBento
           id="integration" eyebrow={t('Integration','Интеграция')} lead={t('Fits your stack.','Работает в вашем стеке.')} accent={t('Or runs on ours.','Или в нашем.')}
           body={t('Get more value from the technology you already run. The app connects to your existing systems or launches as part of a full Altenar sportsbook deployment.','Получите больше от технологий, которые у вас уже есть. Приложение подключается к вашим системам или запускается в составе полного спортсбука Altenar.')}
-          summary={{title:t('Add Altenar’s web sportsbook and retail when you need them.','Подключите веб-спортсбук и ритейл Altenar, когда они понадобятся.'),cta:DEMO}}
-          cards={[
-            {title:t('Flexible API connections','Гибкие API-подключения'),body:t('Flexible API connections link the app to your existing PAM, sportsbook, casino and payment providers. Player accounts stay consistent across the app and your other digital channels.','Гибкие API-подключения связывают приложение с вашими PAM, спортсбуком, казино и платёжными провайдерами. Аккаунты игроков едины в приложении и в других цифровых каналах.'),art:'/mobile-app/iso-api.webp'},
-            {title:t('Standalone or with the full platform','Отдельно или с платформой'),body:t('The app can operate as a focused mobile product or as part of a broader Altenar sportsbook deployment.','Приложение работает как самостоятельный мобильный продукт или как часть спортсбука Altenar.'),art:'/mobile-app/iso-standalone.webp'},
-            {title:t('One player journey across retail, mobile and web','Один путь игрока в рознице, вебе и приложении'),body:t('Shared player accounts and back office connect the app with your web sportsbook and retail outlets. Continuity between channels is maintained, and centralised control keeps sportsbook management coordinated.','Общие аккаунты игроков и бэк-офис связывают приложение с веб-спортсбуком и розничными точками. Путь игрока не рвётся между каналами, а централизованное управление делает работу спортсбука согласованной.'),art:'/mobile-app/iso-journey.webp'},
+          tiles={[
+            {size:'wide',kind:'connect',visual:<Connect/>,title:t('Flexible API connections','Гибкие API-подключения'),body:t('Flexible API connections link the app to your existing PAM, sportsbook, casino and payment providers. Player accounts stay consistent across the app and your other digital channels.','Гибкие API-подключения связывают приложение с вашими PAM, спортсбуком, казино и платёжными провайдерами. Аккаунты игроков едины в приложении и в других цифровых каналах.')},
+            {size:'tall',kind:'standalone',visual:<Standalone/>,title:t('Standalone or with the full platform','Отдельно или с платформой'),body:t('The app can operate as a focused mobile product or as part of a broader Altenar sportsbook deployment.','Приложение работает как самостоятельный мобильный продукт или как часть спортсбука Altenar.')},
+            {size:'small',kind:'journey',visual:<Journey/>,title:t('One player journey across retail, mobile and web','Один путь игрока в рознице, вебе и приложении'),body:t('Shared player accounts and back office connect the app with your web sportsbook and retail outlets. Continuity between channels is maintained, and centralised control keeps sportsbook management coordinated.','Общие аккаунты игроков и бэк-офис связывают приложение с веб-спортсбуком и розничными точками. Путь игрока не рвётся между каналами, а централизованное управление делает работу спортсбука согласованной.')},
+          ]}
+          lead={t('Add Altenar’s web sportsbook and retail when you need them.','Подключите веб-спортсбук и ритейл Altenar, когда они понадобятся.')}
+          chips={[
+            {label:t('Web sportsbook','Веб-спортсбук'),icon:WEB_ICON},
+            {label:t('Retail','Розница'),icon:symbol('building.2.fill')},
           ]}
         />
 

@@ -324,33 +324,6 @@ html[data-product-page] .pp-ui__match[data-compact] .pp-ui__odds small{display:n
   html[data-product-page] .pp-steps__bar,html[data-product-page] .pp-steps__body,html[data-product-page] .pp-ui--front,html[data-product-page] .pp-ui__modules li{transition:none}
 }
 
-/* ── Integration stack (.pp-stack; the AGP prototype's agp-integration, kit.ts mountStack): the summary with the CTA sticks
-   in the middle of the screen beside the cards; each card can carry an object at its bottom right. */
-html[data-product-page] .tp-main .pp-stack{position:relative;margin-top:120px;padding:0 var(--pp-field)}
-html[data-product-page] .tp-main .pp-stack .tp-section-head:not(#_){margin-bottom:80px}
-html[data-product-page] .pp-stack__body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1200px;margin:0 auto}
-html[data-product-page] .pp-stack__aside{position:relative}
-html[data-product-page] .pp-stack__cards{display:flex;flex-direction:column;gap:12px}
-html[data-product-page] .pp-stack__card{position:relative;box-sizing:border-box;min-height:260px;padding:40px;border-radius:16px;background:var(--pp-glass-bg);border:1px solid var(--pp-glass-line);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:var(--pp-glass-shadow)}
-html[data-product-page] .pp-stack__card[data-art]{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:24px}
-html[data-product-page] .pp-stack__text{align-self:start}
-html[data-product-page] .pp-stack__art{display:block;align-self:end;width:200px;height:auto;aspect-ratio:1;margin:0 -12px -12px 0}
-html[data-product-page] .tp-main .pp-stack__card h3:not(#_){margin:0 0 16px;font:400 24px/1.29 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:#fff}
-html[data-product-page] .tp-main .pp-stack__card p:not(#_){margin:0;font:400 14px/20px Inter,system-ui,sans-serif;color:#fff9;-webkit-text-fill-color:#fff9}
-html[data-product-page] .tp-main .pp-stack__card--summary h3:not(#_){max-width:420px;margin-bottom:32px}
-html[data-product-page] .pp-stack__card--summary .pp-cta-row{justify-content:flex-start}
-@media (min-width:1024px){html[data-product-page] .pp-stack__card--summary{position:sticky;top:calc(50vh - 130px)}}
-@media (max-width:1023px){
-  html[data-product-page] .tp-main .pp-stack{margin-top:80px}
-  html[data-product-page] .pp-stack__body{grid-template-columns:minmax(0,1fr)}
-  html[data-product-page] .pp-stack__aside{order:2}
-}
-@media (max-width:599px){
-  html[data-product-page] .pp-stack__card{padding:28px}
-  html[data-product-page] .pp-stack__card[data-art]{grid-template-columns:minmax(0,1fr)}
-  html[data-product-page] .pp-stack__art{justify-self:end;width:160px;margin:0}
-}
-
 /* ── Benefits as rows (Figma AGP, section-benefits 10101:63598): a 638px column; a row is glass (black 40%, blur 40)
    over a white 20% divider; inside, a 32px icon 20px before the title (24px) and its text (18/24, white 60%), 40px around.
    The content slides in with the scroll (panel-rise.ts, scrubRows). */
