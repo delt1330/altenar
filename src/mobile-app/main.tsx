@@ -84,8 +84,8 @@ function Page(){
           tiles={[
             {title:t('Brand-specific design and visual styling','Фирменный дизайн и стиль'),body:t('Colours, fonts and visual style follow your brand guidelines on every screen.','Цвета, шрифты и визуальный стиль следуют вашему брендбуку на каждом экране.'),visual:'design',wide:true},
             {title:t('Customisable layouts and content priorities','Свои макеты и приоритеты контента'),body:t('Adapt layouts, content placement and promotional elements around your target audience and regional priorities, for a recognisable experience that reflects your positioning.','Раскладка, расположение контента и промо-элементов — под вашу аудиторию и приоритеты региона, чтобы приложение узнавалось и отражало позиционирование бренда.'),visual:'layout'},
-            {title:t('Market-relevant sportsbook configuration','Спортсбук под рынок'),body:t('Prioritise the sports, markets and features that matter in each region, in line with local preferences and your commercial objectives.','Вперёд выходят виды спорта, рынки и функции, важные в каждом регионе, — с учётом местных предпочтений и ваших коммерческих целей.'),visual:'markets',wide:true},
             {title:t('Multilingual content','Многоязычный контент'),body:t('Offer the app in the languages your markets need.','Приложение на языках ваших рынков.'),visual:'languages'},
+            {title:t('Market-relevant sportsbook configuration','Спортсбук под рынок'),body:t('Prioritise the sports, markets and features that matter in each region, in line with local preferences and your commercial objectives.','Вперёд выходят виды спорта, рынки и функции, важные в каждом регионе, — с учётом местных предпочтений и ваших коммерческих целей.'),visual:'markets',wide:true},
           ]}
         />
 
