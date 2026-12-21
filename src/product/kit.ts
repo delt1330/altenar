@@ -61,8 +61,10 @@ export function mountHeroBackdrop(hero:HTMLElement,background:HTMLElement){
 }
 
 /**
- * Stepped section (.rd-tools): the page scrolls through it like any block, no pin and no steps by scroll (Boris, 21.12);
- * a click on a nav item switches nav, art and copy together.
+ * Stepped section (.rd-tools): a click on a nav item switches nav, art and copy together. Without data-pin the page
+ * scrolls through it like any block (Boris, 21.12). With data-pin (Tools with a phone, Mobile App; Boris 21.12: «сделай
+ * принудительный скролл пунктов слева»), on desktop the stage is pinned (fitPhoneStage places it) while the page scrolls
+ * 60% of a screen per item; the items switch with the scroll and a click scrolls to its item.
  */
 export function mountScrollSteps(section:HTMLElement){
   const buttons=[...section.querySelectorAll<HTMLElement>('.rd-grid nav button')];
@@ -80,32 +82,68 @@ export function mountScrollSteps(section:HTMLElement){
     section.style.setProperty('--progress',String((index+1)/count));section.style.setProperty('--step',String(index));
     mark();
   };
-  buttons.forEach((button,i)=>button.addEventListener('click',()=>show(i)));
-  addEventListener('resize',mark);
-  show(0);document.fonts?.ready.then(mark);
+  const stage=section.querySelector<HTMLElement>('.rd-sticky'),wide=matchMedia('(min-width: 1024px)');
+  const pinned=()=>section.hasAttribute('data-pin')&&wide.matches&&!!stage;
+  const per=()=>innerHeight*.6;
+  // The stage sticks at --pp-pin (fitPhoneStage) from the section's top reaching it, for count × per px.
+  const pinTop=()=>parseFloat(section.style.getPropertyValue('--pp-pin'))||0;
+  const size=()=>{if(pinned())section.style.height=`${stage!.offsetHeight+count*per()}px`;else section.style.removeProperty('height');};
+  const update=()=>{
+    if(!pinned())return;
+    const progress=(pinTop()-section.getBoundingClientRect().top)/(count*per());
+    show(Math.floor(Math.max(0,Math.min(.999,progress))*count));
+  };
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+    if(!pinned()){show(i);return;}
+    scrollPage(section.getBoundingClientRect().top+scrollY-pinTop()+(i+.5)*per());
+  }));
+  const relayout=()=>{size();update();mark();};
+  addEventListener('scroll',update,{passive:true});addEventListener('resize',relayout);wide.addEventListener('change',relayout);
+  if(stage)new ResizeObserver(relayout).observe(stage);
+  show(0);relayout();document.fonts?.ready.then(relayout);
+}
+
+/** Scrolls the page to `top` through the smooth scroll when it runs (the page glow follows it), else natively. */
+function scrollPage(top:number){
+  const lenis=(window as unknown as {lenis?:{scrollTo?:(target:number)=>void}}).lenis;
+  if(lenis?.scrollTo)lenis.scrollTo(top);else scrollTo({top,behavior:reducedMotion()?'instant':'smooth'});
 }
 
 /**
- * Tools with a phone (data-art-fit="phone"), desktop: the phone keeps the height it had pinned, the screen less the site
- * menu and the contact dock, 16px clear of each (kit.css sizes it from --pp-clear), so the whole row can be seen at once.
- * Narrow screens keep fitToolsStage.
+ * Tools with a phone (data-art-fit="phone"), desktop: kit.css sizes the phone from --pp-clear, the screen less the site
+ * menu and the contact dock, 16px clear of each, up to its Figma size. Pinned (data-pin): the menu and the dock never show
+ * together (contact-dock.ts shows the dock only while the menu is hidden), so the phone takes the screen less the larger
+ * of the two and 16px. The stage sticks with the phone 16px under the menu (--pp-pin, the title above scrolls away) and
+ * moves up by --pp-lift, to 16px from the top, while the menu is hidden (kit.css); the title fades out as it nears the
+ * menu, so its last line does not show above the menu once the row is pinned. Narrow screens keep fitToolsStage.
  */
 export function fitPhoneStage(section:HTMLElement){
   const grid=section.querySelector<HTMLElement>('.rd-grid');
   if(!grid)return;
   const wide=matchMedia('(min-width: 1024px)');
   const fit=()=>{
-    if(!wide.matches){section.style.removeProperty('--pp-clear');return;}
-    // The dock hides by translate, its offsetTop stays.
+    if(!wide.matches){['--pp-clear','--pp-pin','--pp-lift'].forEach(name=>section.style.removeProperty(name));return;}
+    // The dock hides by translate, its offsetTop stays; so does the menu's.
     const menu=document.querySelector<HTMLElement>('[data-name^="navbar"]'),dock=document.querySelector<HTMLElement>('.glow-contact-dock');
     const top=menu?menu.offsetTop+menu.offsetHeight+16:16,bottom=dock?innerHeight-dock.offsetTop+16:110;
-    section.style.setProperty('--pp-clear',`${top+bottom}px`);
+    if(!section.hasAttribute('data-pin')){section.style.setProperty('--pp-clear',`${top+bottom}px`);return;}
+    section.style.setProperty('--pp-clear',`${Math.max(top,bottom)+16}px`);
+    section.style.setProperty('--pp-lift',`${top-16}px`);
+    section.style.setProperty('--pp-pin',`${Math.round(top-grid.offsetTop)}px`);
   };
-  let frame=0;
-  const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(fit);};
+  const head=section.querySelector<HTMLElement>('.rd-sticky>header'),menu=document.querySelector<HTMLElement>('[data-name^="navbar"]');
+  const fade=()=>{
+    if(!head)return;
+    if(!wide.matches||!section.hasAttribute('data-pin')){head.style.removeProperty('opacity');return;}
+    const from=(menu?menu.offsetTop+menu.offsetHeight:0)+24;
+    head.style.opacity=String(Math.min(1,Math.max(0,(head.getBoundingClientRect().bottom-from)/140)));
+  };
+  let frame=0,fadeFrame=0;
+  const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{fit();fade();});};
   addEventListener('resize',schedule);wide.addEventListener('change',schedule);document.fonts?.ready.then(schedule);
+  addEventListener('scroll',()=>{cancelAnimationFrame(fadeFrame);fadeFrame=requestAnimationFrame(fade);},{passive:true});
   new ResizeObserver(schedule).observe(grid);
-  fit();
+  fit();fade();
 }
 
 /**

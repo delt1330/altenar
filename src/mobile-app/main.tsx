@@ -106,7 +106,7 @@ function Page(){
         />
 
         <Tools
-          id="player-experience" eyebrow={t('Player experience','Опыт игрока')} lead={t('Every market.','Любой рынок.')} accent={t('One tap away.','В одно касание.')} artFit="phone" screenSwitch="inner"
+          pin id="player-experience" eyebrow={t('Player experience','Опыт игрока')} lead={t('Every market.','Любой рынок.')} accent={t('One tap away.','В одно касание.')} artFit="phone" screenSwitch="inner"
           items={[
             {nav:t('Mobile optimised','Под мобильные'),title:t('Quick to find. Quick to bet.','Быстро найти. Быстро поставить.'),body:t('The app is fast and responsive, so players discover events, explore markets and place their selections with ease.','Приложение работает быстро и отзывчиво: игрок легко находит события, изучает рынки и делает ставку.'),screen:<ScreenBrowse/>},
             {nav:t('Pre-match and live','Прематч и лайв'),title:t('Pre-match to live. One app.','От прематча до лайва. В одном приложении.'),body:t('Pre-match markets, live betting, bet placement and account management sit in one app, so players never switch channels.','Прематч, лайв, оформление ставки и управление аккаунтом в одном приложении — без переходов между каналами.'),screen:<ScreenLive/>},

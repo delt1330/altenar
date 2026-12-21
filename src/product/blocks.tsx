@@ -7,7 +7,7 @@
 //   Hero      — .tp-hero: title, lead, CTAs, art, proof strip (.tp-proof)
 //   Platform  — .tp-platform "Technology": numbered rows beside an illustration that follows the open row
 //   Local     — .tp-local "Local market": two glass cards over a large backdrop (the globe's place)
-//   Tools     — .rd-tools "The tools to engage players": pinned stage, nav · art · copy per step
+//   Tools     — .rd-tools "The tools to engage players": nav · art · copy per step, on click; pin: steps by scroll (Mobile)
 //   Accordion — section head over an accordion beside a large picture that follows the open item (Figma, Turnkey: More ways to grow)
 //   PlatformSteps    — stepper (no pin, steps on click): items on a growing track, a UI panel per step beside a back panel (AGP prototype, rule 3)
 //   IntegrationBento — the AGP bento: a tall tile, a wide or normal ones and the lead with chips, each with a live illustration
@@ -174,8 +174,10 @@ export type ToolStep={nav:string;title:string;body:string;art?:string;screen?:Re
  *  data-screen-switch="inner": kit.css keeps the step screens opaque and without a frame of their own, and the screens
  *  animate their own content on .active (the page's styles draw the frame and the background under the active screen:
  *  src/mobile-app/screens.css). Without it the screens crossfade, as before. */
-export function Tools({id,eyebrow,lead,accent,body,draft,items,artFit,screenSwitch}:Head&{id?:string;body?:string;items:ToolStep[];artFit?:'phone';screenSwitch?:'inner'}){
-  return <section id={id} className="rd-tools" data-glow-weights="0.08,0.18" data-art-fit={artFit}>
+/** pin (Mobile App, Boris 21.12): on desktop the row is pinned while the page scrolls through the items one by one
+ *  (kit.ts, mountScrollSteps and fitPhoneStage); without it the block scrolls by and the items switch on click. */
+export function Tools({id,eyebrow,lead,accent,body,draft,items,artFit,screenSwitch,pin}:Head&{id?:string;body?:string;items:ToolStep[];artFit?:'phone';screenSwitch?:'inner';pin?:boolean}){
+  return <section id={id} className="rd-tools" data-glow-weights="0.08,0.18" data-art-fit={artFit} data-pin={pin?'':undefined}>
     <div className="rd-sticky">
       <header data-copy-draft={draftMark(draft)}><p className="tp-eyebrow">{eyebrow}</p><h2>{lead}{accent&&<><br/><span>{accent}</span></>}</h2>{body&&<p className="tp-body">{body}</p>}</header>
       <div className="rd-grid">
