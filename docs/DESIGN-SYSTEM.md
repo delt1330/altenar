@@ -34,7 +34,7 @@
 | Блок с шагами (список слева, панели справа, без рамки и без закрепления) | `PlatformSteps` (`blocks.tsx`), `mountPlatformSteps` (`src/product/kit.ts`) | Sportsbook, AGP, Widgets, SSBT, API |
 | Tools с телефоном (без закрепления) | `Tools` (`blocks.tsx`), `mountScrollSteps`, `fitPhoneStage` (`kit.ts`) | Mobile |
 | Аккордеон с картинкой | `Accordion` (`blocks.tsx`) | Sportsbook, Retail |
-| Вкладки с шагами | `TabSteps` (`blocks.tsx`) | Retail |
+| Вкладки с пунктами | `TabSteps` (`blocks.tsx`), стили в `kit.css`. Figma 10265:76645 (Борис, 21.12): одна карточка во всю ширину поля, моно-табы сверху, слева заголовок и лид таба, справа три пункта с иконкой Solar (`public/shared/solar/`, из UI-кита Figma). Высота карточки — по самому высокому табу; при переключении пункты поднимаются на место | Retail |
 | Стопка интеграций | `IntegrationStack` (`blocks.tsx`) | API, AGP, Mobile, Widgets |
 | Преимущества | `Benefits` (`blocks.tsx`) | API, AGP, Mobile, SSBT, Widgets |
 | Features overview | `Features` (`blocks.tsx`) | Все продуктовые |
