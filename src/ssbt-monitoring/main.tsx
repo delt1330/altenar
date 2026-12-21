@@ -2,7 +2,7 @@
 // 18 December: the approved EN and RU copy (16 December) with the expanded texts, on the shared product blocks.
 //   hero        → Hero: chrome terminal and a tablet with the network map (stand-in until the render), mono status lines
 //   platform    → PlatformSteps at the Figma geometry: the network summary behind, a monitoring screen per step in front (demo data)
-//   control     → Cards: Network / Region / Shop / Terminal, each with its object, so the block differs from Platform (17.12)
+//   control     → Bento as Mobile «Your brand» (Boris 21.12): Network and Terminal wide, Region and Shop normal, each with its object
 //   benefits    → Benefits as on AGP: the heading above, the rows below sliding in with the scroll (Boris 21.12); the Retail Sportsbook link stays
 //   features    → Features in light glass, three tabs of six
 // Client cases (Home's two, temporary), FAQ, Contact with Retail / Land-based chosen (copy.js); menu and footer are shared.
@@ -15,7 +15,7 @@ import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
 import {mountSsbtScene} from './hero-scene';
 import {retailUrl} from '../shared/routes';
-import {Hero,PlatformSteps,Cards,Benefits,Features,Faq} from '../product/blocks';
+import {Hero,PlatformSteps,Bento,Benefits,Features,Faq} from '../product/blocks';
 import '../shared/controls.css';
 import '../shared/navigation.css';
 import '../shared/typography.css';
@@ -153,14 +153,14 @@ function Page(){
           ]}
         />
 
-        <Cards
+        <Bento
           id="control" eyebrow={t('Network control','Управление сетью')} lead={t('Network-wide standards.','Единые стандарты.')} accent={t('Local exceptions.','Локальные исключения.')}
           body={t('Configure terminals at network, region, shop or device level. Keep consistent standards across the estate and still allow for local operating requirements, from a handful of terminals to multi-region networks.','Настраивайте терминалы на уровне сети, региона, точки или устройства. Единые стандарты по всей сети и место для местных требований — от нескольких терминалов до сети в нескольких регионах.')}
-          rows={[
-            [{title:t('Network','Сеть'),body:t('Set a standard once and apply it to every terminal in the estate. Settings and content stay consistent across the network, without configuring devices one by one.','Стандарт задаётся один раз и применяется ко всем терминалам. Настройки и контент едины по всей сети — без настройки устройств по одному.'),art:'/ssbt-monitoring/object-network.webp'},
-             {title:t('Region','Регион'),body:t('Adapt settings and content to regional rules and demand. Regional controls let you accommodate different requirements as the network grows into new areas.','Настройки и контент под региональные правила и спрос. Региональные уровни помогают учитывать разные требования, когда сеть выходит в новые регионы.'),art:'/ssbt-monitoring/object-region.webp'}],
-            [{title:t('Shop','Точка'),body:t('Adjust operating hours, limits and promotions for one location.','Часы работы, лимиты и промо для одной точки.'),art:'/ssbt-monitoring/object-shop.webp'},
-             {title:t('Terminal','Терминал'),body:t('Configure device functions, second screens and hardware monitoring parameters for an individual terminal, and track the components involved in the betting process.','Функции устройства, второй экран и параметры мониторинга железа для отдельного терминала, включая комплектующие, которые участвуют в приёме ставок.'),art:'/ssbt-monitoring/object-terminal.webp'}],
+          tiles={[
+            {wide:true,title:t('Network','Сеть'),body:t('Set a standard once and apply it to every terminal in the estate. Settings and content stay consistent across the network, without configuring devices one by one.','Стандарт задаётся один раз и применяется ко всем терминалам. Настройки и контент едины по всей сети — без настройки устройств по одному.'),art:'/ssbt-monitoring/object-network.webp'},
+            {title:t('Region','Регион'),body:t('Adapt settings and content to regional rules and demand. Regional controls let you accommodate different requirements as the network grows into new areas.','Настройки и контент под региональные правила и спрос. Региональные уровни помогают учитывать разные требования, когда сеть выходит в новые регионы.'),art:'/ssbt-monitoring/object-region.webp'},
+            {title:t('Shop','Точка'),body:t('Adjust operating hours, limits and promotions for one location.','Часы работы, лимиты и промо для одной точки.'),art:'/ssbt-monitoring/object-shop.webp'},
+            {wide:true,title:t('Terminal','Терминал'),body:t('Configure device functions, second screens and hardware monitoring parameters for an individual terminal, and track the components involved in the betting process.','Функции устройства, второй экран и параметры мониторинга железа для отдельного терминала, включая комплектующие, которые участвуют в приёме ставок.'),art:'/ssbt-monitoring/object-terminal.webp'},
           ]}
         />
 
