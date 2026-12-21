@@ -28,19 +28,20 @@ function choose(lang:Lang){
 }
 
 /**
- * EN / RU in the footer's bottom row. The switches share one slot (before the socials) with the font switch, which
- * font-trial.ts mounts on its own; the footer can be rebuilt, so the slot is found again and the font switch taken into it.
+ * EN / RU in the footer's bottom row: a switch like the font switch beside it (Boris, 21.12), EN on the left, RU on the right,
+ * the current language in white. The switches share one slot under the copyright with the font switch, which font-trial.ts
+ * mounts on its own; the footer can be rebuilt, so the slot is found again and the font switch taken into it.
  */
 export function mountLangSwitch(){
-  const group=document.createElement('div');
-  group.className='footer-lang';group.setAttribute('role','group');group.setAttribute('aria-label',t('Language','Язык'));
-  LANGS.forEach((lang,i)=>{
-    if(i){const slash=document.createElement('span');slash.setAttribute('aria-hidden','true');slash.textContent='/';group.append(slash);}
-    const button=document.createElement('button');
-    button.type='button';button.lang=lang;button.textContent=lang.toUpperCase();
-    button.setAttribute('aria-label',lang==='en'?'English':'Русский');button.setAttribute('aria-pressed',String(lang===LANG));
-    button.addEventListener('click',()=>choose(lang));
-    group.append(button);
+  const group=document.createElement('button');
+  group.type='button';group.className='footer-lang';group.setAttribute('role','switch');
+  group.setAttribute('aria-label','Русский');group.setAttribute('aria-checked',String(LANG==='ru'));
+  group.innerHTML=LANGS.map(lang=>`<span class="footer-lang__label" lang="${lang}">${lang.toUpperCase()}</span>`).join('<span class="footer-lang__track" aria-hidden="true"><span></span></span>');
+  // The knob slides over before the page reloads in the other language.
+  group.addEventListener('click',()=>{
+    const next:Lang=LANG==='ru'?'en':'ru';
+    group.setAttribute('aria-checked',String(next==='ru'));
+    setTimeout(()=>choose(next),180);
   });
   const slot=document.createElement('div');slot.className='footer-switches';slot.append(group);
   const mount=()=>{

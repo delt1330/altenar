@@ -28,7 +28,7 @@ const button=document.createElement('button');
 button.type='button';
 button.dataset.fontTrialToggle='';
 button.setAttribute('role','switch');
-button.style.cssText='display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:rgba(255,255,255,.6);font:400 11px/1 "JetBrains Mono",monospace;letter-spacing:.02em;text-transform:uppercase;cursor:pointer;white-space:nowrap';
+button.style.cssText='display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:rgba(255,255,255,.6);font:400 12px/1 "JetBrains Mono",monospace;letter-spacing:.02em;text-transform:uppercase;cursor:pointer;white-space:nowrap';
 
 const FAMILIES=/^["']?(Inter|Inter Heading|JetBrains Mono|Roboto Mono)["']?$/;
 
@@ -76,7 +76,7 @@ const on=localStorage.getItem(KEY)!=='old';
 document.documentElement.dataset.fonts=on?'aeonik':'old';
 button.setAttribute('aria-checked',String(on));
 button.setAttribute('aria-label','Aeonik fonts');
-button.innerHTML=`<span style="position:relative;width:26px;height:14px;border-radius:7px;background:${on?'#08b4ff':'rgba(255,255,255,.25)'}"><span style="position:absolute;top:2px;left:${on?14:2}px;width:10px;height:10px;border-radius:50%;background:#fff"></span></span>Aeonik`;
+button.innerHTML=`<span style="position:relative;flex:none;width:32px;height:18px;border-radius:9px;background:${on?'#08b4ff':'rgba(255,255,255,.25)'}"><span style="position:absolute;top:2px;left:${on?16:2}px;width:14px;height:14px;border-radius:50%;background:#fff"></span></span>Aeonik`;
 if(on){
   document.head.append(style);
   dropOld();
@@ -94,11 +94,11 @@ if(on){
 }
 // Откат и возврат — с перезагрузкой: снятые правила проще вернуть заново загруженной страницей.
 button.addEventListener('click',()=>{localStorage.setItem(KEY,on?'old':'aeonik');location.reload();});
-// На десктопе кнопка стоит в четвёртой колонке той же строки, соцсети остаются справа.
+// На десктопе кнопка стоит под копирайтом, во второй строке нижнего ряда (Борис, 21.12); соцсети остаются справа в первой.
 const layout=document.createElement('style');
-layout.textContent="@media(min-width:1081px){[data-font-trial-toggle]{grid-column:4;grid-row:1;justify-self:start}[data-shared-footer] [data-name='footer__bottom'] .premium-footer-socials{grid-row:1}}";
+layout.textContent="@media(min-width:1180px){[data-font-trial-toggle]{grid-column:1/3;grid-row:2;justify-self:start}[data-shared-footer] [data-name='footer__bottom'] .premium-footer-socials{grid-row:1}}";
 document.head.append(layout);
-// Кнопка живёт в нижней строке подвала, между ссылками на политики и соцсетями.
+// Кнопка живёт в нижнем ряду подвала, в разметке — перед соцсетями.
 // Подвал собирается позже и может пересобраться, поэтому место ищется повторно.
 const mount=()=>{
   if(button.isConnected)return;
