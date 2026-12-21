@@ -15,10 +15,10 @@
   --icon-mid: #06B6FF;
   --icon-end: #0BDAFF;
   --ui-mono: "JetBrains Mono", monospace;
-  /* Two heading sizes on every page (Boris, 21.12): only the hero's heading is large (71px); every section heading — steps,
-     tools, features, client cases, FAQ, Contact, Home's sections — is one size, that of «One sportsbook. Every point of
-     sale.» (Turnkey's .tp-main h2): 59px at 1440, Inter Regular, line 1.12, tracking −2%. */
-  --ui-type-hero: 400 clamp(45px,4.933vw,71px)/1.1 var(--ui-sans-heading);
+  /* Two heading sizes on every page (Boris, 21.12): only the hero's heading is large (71px, Inter Medium: "Inter Heading"
+     has no 500); every section heading — steps, tools, features, client cases, FAQ, Contact, Home's sections — is one size,
+     that of «One sportsbook. Every point of sale.» (Turnkey's .tp-main h2): 59px at 1440, Inter Regular, line 1.12, tracking −2%. */
+  --ui-type-hero: 500 clamp(45px,4.933vw,71px)/1.1 var(--ui-sans);
   --ui-type-section: 400 clamp(48px,4.1vw,66px)/1.12 var(--ui-sans);
   --ui-track-section: -.02em;
   --ui-type-tools: var(--ui-type-section);

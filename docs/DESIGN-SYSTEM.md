@@ -13,7 +13,8 @@
 
 | Что | Правило | Где |
 | --- | --- | --- |
-| Заголовки | Две ступени. Крупный только заголовок hero: 71px на 1440. Все остальные заголовки секций (шаги, Tools, Features, Client cases, FAQ, Contact, секции Home) — один размер, как «One sportsbook. Every point of sale.»: 59px на 1440 (`clamp(48px, 4.1vw, 66px)`), Inter Regular, межстрочный 1.12, трекинг −2%. Своих размеров заголовков у блоков нет | `src/shared/typography.css`: `--ui-type-hero`, `--ui-type-section`, одно правило на все заголовки секций |
+| Заголовки | Две ступени. Крупный только заголовок hero: 71px на 1440, Inter Medium (Борис, 21.12). Все остальные заголовки секций (шаги, Tools, Features, Client cases, FAQ, Contact, секции Home) — один размер, как «One sportsbook. Every point of sale.»: 59px на 1440 (`clamp(48px, 4.1vw, 66px)`), Inter Regular, межстрочный 1.12, трекинг −2%. Своих размеров заголовков у блоков нет | `src/shared/typography.css`: `--ui-type-hero`, `--ui-type-section`, одно правило на все заголовки секций |
+| Главная кнопка | На внутренних страницах все кнопки, ведущие к форме, — Book a demo (RU: «Записаться на демо»). Меню и плашка внизу — Contact us | Данные страниц: `DEMO` в `src/<страница>/main.tsx` |
 | Остальные роли текста | Надпись над заголовком, лид, текст, подписи, кнопки — токены `--ui-type-*` и роли `data-ui-type` | `src/shared/typography.css` |
 | Боковые поля | Одно поле на всех страницах: `max(5.55vw, (100vw − 1200px) / 2)` | Home — `--page-gutter` (`src/premium/theme.css`); продуктовые — `--pp-field` / `--pp-gutter` (`src/product/kit.css`) |
 | UI-иллюстрации кодом | Тема Figma 9914:13592: почти чёрные панели, обводка 1px, радиус 24, синий только у активного | Токены `--ui-*` в `src/product/kit.css` |
@@ -39,7 +40,7 @@
 | Local market с глобусом | `Local` (`blocks.tsx`); глобус `public/shared/globe.js`, `globe.css` | Sportsbook; глобус также на Home |
 | Client cases | `SectionCases` (`src/Design.tsx`), `setupCases` (`src/sections.ts`), `src/shared/cases.css` | Home — карусель всех кейсов; продуктовые — один кейс по центру с тематической картинкой (`cases: {slug, picture}`) |
 | FAQ (без надписи над заголовком) | `Faq` (`blocks.tsx`), `src/shared/faq.ts`, `faq.css` | Все |
-| Contact и Next step, плашка Contact us внизу | `src/shared/contact.ts`, `contact.css`; `mountContactDock` | Все |
+| Contact: форма в три шага и благодарность, плашка Contact us внизу | `src/shared/contact.ts`, `contact.css`; `mountContactDock`. Шаг 1 — продукт, регион, лицензия; шаг 2 — имя, компания, должность, канал связи и контакт; шаг 3 — есть ли спортсбук, откуда узнали, сообщение (поля формы altenar.com, выбор — чипами). Шаги лежат в одной ячейке, высота формы и место кнопки не меняются. Отправки на сервер пока нет | Все |
 | UI-панели в иллюстрациях | `Ui*` (`blocks.tsx`) | Продуктовые |
 
 Блоки Home, которых нет на других страницах (Solutions, Partnership, Awards, News, Statement), живут в `src/premium` и `src/Design.tsx`. Если такой блок появится на второй странице, его выносят в общий компонент.

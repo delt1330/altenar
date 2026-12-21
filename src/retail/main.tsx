@@ -35,7 +35,7 @@ const DRAFT=(name:string)=>`/shared/feature-icons/draft/retail/${name}.svg`;
 const OBJECT=(name:string)=>`/retail/platform-${name}.webp`;
 const query=new URLSearchParams(location.search);
 const VARIANT_B=query.get('variant')==='b';
-const CONTACT_SALES={label:t('Contact sales','Связаться с нами'),target:CONTACT,primary:true};
+const DEMO={label:t('Book a demo','Записаться на демо'),target:CONTACT,primary:true};
 
 // The five components of the retail platform (copy.js «Retail platform»), each with its own standalone object.
 const SSBT_LINK={label:t('SSBT Monitoring Software →','Мониторинг SSBT →'),href:ssbtMonitoringUrl};
@@ -84,7 +84,7 @@ function Page(){
           eyebrow={t('Solution','Решение')}
           lead={t('Retail sportsbook.','Розничный спортсбук.')} accent={t('For connected operations.','Офлайн и онлайн вместе.')}
           body={t('Bring self-service terminals, cashier betting and your digital sportsbook together on one platform, with a consistent experience at every touchpoint. Designed for retail-only and omnichannel operations.','Терминалы самообслуживания, кассы и онлайн-спортсбук на одной платформе — с единым опытом игрока в каждой точке контакта. Подходит и для чистой розницы, и для омниканала.')}
-          ctas={[CONTACT_SALES]}
+          ctas={[DEMO]}
           art="/retail/hero-terminals.webp" artFit="square"
           code={CODE}
           proof={[

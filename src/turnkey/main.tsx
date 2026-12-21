@@ -65,7 +65,7 @@ function Page(){
           eyebrow={t('Solution','Решение')}
           lead={t('Turnkey sportsbook.','Спортсбук под ключ.')} accent={t('Built for market leaders.','Для лидеров рынка.')}
           body={t('Power your business with a platform that combines a fully customisable front end, premium content, expert trading and advanced risk management.','Платформа объединяет полностью настраиваемый фронтенд, спортивный контент, профессиональный трейдинг и риск-менеджмент.')}
-          ctas={[{label:t('Contact sales','Связаться с нами'),target:CONTACT,primary:true}]}
+          ctas={[{label:t('Book a demo','Записаться на демо'),target:CONTACT,primary:true}]}
           art="/turnkey/hero-sports-content.webp" artFit="square" code={CODE}
           proof={[
             {icon:DRAFT('regulatory-environments'),text:t('Built for complex regulatory environments','Для сложной регуляторной среды')},
