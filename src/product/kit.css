@@ -105,6 +105,8 @@ html[data-product-page] .tp-main .rd-tools:not(#_){height:auto}
 html[data-product-page] .tp-main .pp-cards:not(#_){padding-top:180px}
 /* Mobile App: Player experience after the integration cards, 180px down to its eyebrow (Boris 21.12: «увеличь отступ», was 50). */
 @media (min-width:1024px){html[data-product-page] .tp-main .rd-tools[data-art-fit="phone"]:not(#_){margin-top:180px}}
+/* Right after a hero whose phones hang below the strip: clear of them even with the row lifted (--pp-lift, the menu hidden). */
+@media (min-width:1024px){html[data-product-page] .tp-main .tp-hero+.rd-tools[data-art-fit="phone"]:not(#_){margin-top:300px}}
 
 /* Tools with a lead under the title (Gaming Platform, Player value): centred as other section leads. Without a phone
    the art gives up the lead's height on desktop, so the pinned stage still fits the screen under the menu. */
@@ -169,7 +171,7 @@ html[data-product-page] [data-name='section-faq'] .premium-heading .premium-grad
 /* --pp-field: the side field of every block, the same on every page (Boris, 20.12): 5.55% on each side (Turnkey's .tp-section,
    80px at 1440) and never wider than the centred 1200px column (Figma: everything sits 120px in at 1440). A padding, so the %
    is of the full-width section; the sections that use it drop Turnkey's 1600px/1440px box caps, which would shift that %. */
-html[data-product-page]{--pp-field:max(5.55%,calc((100% - 1200px) / 2));--pp-accent:#0bb4ff;--pp-muted:#ffffff8f;--pp-glass-bg:#03080e6b;--pp-glass-line:#ffffff29;--pp-glass-shadow:0 30px 80px #00000040}
+html[data-product-page]{--pp-field:max(5.55%,calc((100% - 1200px) / 2));--pp-accent:#0bb4ff;--pp-muted:#ffffff8f;--pp-glass-bg:#ffffff09;--pp-glass-line:#ffffff1f;--pp-glass-shadow:0 30px 80px #00000040}
 html[data-product-page] .tp-main .pp-steps{position:relative;z-index:3;margin-top:40px}
 /* Turnkey's own sections (hero, local, grow, features, ...) take the same field instead of their 5.55% with a 1600px box. */
 html[data-product-page] .tp-main :is(.tp-section,.tp-features):not(#_){max-width:none;padding-left:var(--pp-field);padding-right:var(--pp-field)}

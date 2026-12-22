@@ -8,7 +8,7 @@
 //                 variant B (?variant=b): a compact bento of the same five with their objects. Boris 17.12: «нужно самим варианты накидать»
 //   local       → LeadCards: three cards one under another, the topic's lead on the left and three tiles on the right (the logic of Figma
 //                 10333:61435, Boris 22.12; no tabs, so their labels are gone), over the interactive globe as on Sportsbook
-//   behind      → Bento: four tiles with objects, wide + normal, normal + wide, as Mobile App «Your brand» (Boris 21.12)
+//   behind      → Bento: four tiles, a live panel each (card-visuals.tsx; Boris 22.12, one to one with his «Bento blocks», Dark)
 //   features    → Features in light glass, four tabs; payment items waiting for product data stay off the page
 // Client cases (Belgium, Colombia), FAQ, Contact with Retail / Land-based chosen; menu and footer are shared.
 // English and Russian (?lang=ru): Contact, menu and footer stay English.
@@ -20,6 +20,7 @@ import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
 import {ssbtMonitoringUrl} from '../shared/routes';
 import {Hero,Accordion,Cards,Bento,LeadCards,Features,Faq} from '../product/blocks';
+import {Feed,Limit,Support,Venues} from '../product/card-visuals';
 import '../shared/controls.css';
 import '../shared/navigation.css';
 import '../shared/typography.css';
@@ -136,10 +137,10 @@ function Page(){
           id="behind" eyebrow={t('Behind the terminal','Что внутри')} lead={t('More than a terminal.','Больше, чем терминал.')} accent={t('A full sportsbook.','Полноценный спортсбук.')}
           body={t('Terminals and counters run on the full depth of a digital sportsbook, so your brand brings more to the shop floor than the hardware players see.','В зале доступны те же матчи и те же ставки, что и на сайте. Терминалы и кассы работают на том же онлайн-спортсбуке.')}
           tiles={[
-            {wide:true,title:t('Official data','Официальные данные'),body:t('Every terminal and counter offers markets powered by official data, with the depth of content players expect from a digital sportsbook.','Матчи и коэффициенты на терминалах и кассах приходят из официальных источников. Выбор ставок такой же, как онлайн.'),art:'/retail/object-data.webp'},
-            {title:t('Expert trading and risk','Трейдинг и риск-менеджмент'),body:t('Trading teams price markets and manage risk across every outlet, while you set trading limits centrally for the whole network.','Трейдеры выставляют коэффициенты и следят за рисками на всех точках. Лимиты для всей сети вы задаёте сами.'),art:'/retail/object-trading.webp'},
-            {title:t('24/7 operational support','Поддержка 24/7'),body:t('Terminals are monitored 24/7, and operational support teams are available around the clock for every location in your network.','Мы круглосуточно следим за терминалами и всегда на связи с каждой точкой сети.'),art:'/retail/object-support.webp'},
-            {wide:true,title:t('Local expertise','Опыт в разных странах'),body:t('Experience in regulated retail markets helps you set up each location for its venue type, local betting habits and regulation.','Мы знаем, как работают точки там, где ставки регулируются. Поможем настроить каждую под её формат, игроков и местные правила.'),art:'/retail/object-expertise.webp'},
+            {wide:true,title:t('Official data','Официальные данные'),body:t('Every terminal and counter offers markets powered by official data, with the depth of content players expect from a digital sportsbook.','Матчи и коэффициенты на терминалах и кассах приходят из официальных источников. Выбор ставок такой же, как онлайн.'),visual:<Feed turn={0}/>},
+            {title:t('Expert trading and risk','Трейдинг и риск-менеджмент'),body:t('Trading teams price markets and manage risk across every outlet, while you set trading limits centrally for the whole network.','Трейдеры выставляют коэффициенты и следят за рисками на всех точках. Лимиты для всей сети вы задаёте сами.'),visual:<Limit turn={1}/>},
+            {title:t('24/7 operational support','Поддержка 24/7'),body:t('Terminals are monitored 24/7, and operational support teams are available around the clock for every location in your network.','Мы круглосуточно следим за терминалами и всегда на связи с каждой точкой сети.'),visual:<Support turn={2}/>},
+            {wide:true,title:t('Local expertise','Опыт в разных странах'),body:t('Experience in regulated retail markets helps you set up each location for its venue type, local betting habits and regulation.','Мы знаем, как работают точки там, где ставки регулируются. Поможем настроить каждую под её формат, игроков и местные правила.'),visual:<Venues turn={3}/>},
           ]}
         />
 

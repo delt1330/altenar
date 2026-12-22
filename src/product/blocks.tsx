@@ -10,7 +10,6 @@
 //   Tools     — .rd-tools "The tools to engage players": nav · art · copy per step, on click; pin: steps by scroll (Mobile)
 //   Accordion — section head over an accordion beside a large picture that follows the open item (Figma, Turnkey: More ways to grow)
 //   PlatformSteps    — stepper (no pin, steps on click): items on a growing track, a UI panel per step beside a back panel (AGP prototype, rule 3)
-//   IntegrationBento — the AGP bento: a tall tile, a wide or normal ones and the lead with chips, each with a live illustration
 //   Benefits  — a list of rows that slide in with the scroll (Figma AGP section-benefits; ethiack «Core Highlights»)
 //   Features  — .tp-features "Features Overview": icon tiles, optional tabs; shell="light" for the light glass card
 //   Cards     — section head over a grid of glass cards (Figma, Product / Mobile App: Integration, Launch)
@@ -26,7 +25,6 @@ import '../shared/hero-proof.css';
 import '../shared/sportsbook-platform-icons.css';
 import './kit.css';
 import './bento.css';
-import './integration-bento.css';
 
 export type Cta={label:string;target:string;primary?:boolean};
 
@@ -318,74 +316,12 @@ export const UiMatch=({meta,clock,home,away,score,odds,on,compact}:{meta:string;
 </div>;
 export const UiCheck=({label,status,wait}:{label:string;status:string;wait?:boolean})=><div className="pp-ui__check" data-tone={wait?'wait':'ok'}><span className="pp-ui__dot" aria-hidden="true"/><span className="pp-ui__label">{label}</span><span className="pp-ui__status">{status}</span></div>;
 
-/* ── Integration bento (Boris 21.12: every integration block as AGP's «New brand or established? AGP fits both.», the bento of
-   the AGP prototype). Three columns on the 1200 field, two rows: a tall tile on the left; with three illustrated tiles a wide
-   one on the top right and a normal one under it, with four three normal ones; the last cell is the lead (the summary) with
-   its chips. Each tile carries its title, its text and a live illustration of the page (visual; kind names it for the
-   page's styles). The visuals follow the UI illustration theme of Figma 9914:13592 (--ui-* in kit.css): near-black
-   panels with a thin light outline, white rows at .05–.10, no glow; the accent only on the core, the active item and one
-   value. Their loops run only while they are on screen (useTicker) and stand still with reduced motion. Everything in them
-   is demo data. Styles: integration-bento.css; each page styles its own visuals. */
-export type IntegrationTile={title:string;body:string;size:'tall'|'wide'|'small';kind:string;visual:ReactNode};
-export type IntegrationChip={label:string;icon:string};
-/** An icon for a chip or a glyph: an SF Symbol from /shared/sf-symbols, painted as a mask. */
+/** An icon for a panel (Glyph in panel.tsx): an SF Symbol from /shared/sf-symbols, painted as a mask. */
 export const symbol=(name:string)=>`url("/shared/sf-symbols/${name}.png")`;
 /** A phone glyph (the AGP prototype's «Native app»; no SF Symbol of its own in the set). */
 export const PHONE_ICON='url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M9.2%201.5h5.6c2%200%203.2%201.2%203.2%203.2v14.6c0%202-1.2%203.2-3.2%203.2H9.2C7.2%2022.5%206%2021.3%206%2019.3V4.7C6%202.7%207.2%201.5%209.2%201.5zm1.3%202.2a.8.8%200%200%200%200%201.6h3a.8.8%200%200%200%200-1.6z%22%2F%3E%3C%2Fsvg%3E")';
 /** A browser-window glyph («Web»). */
 export const WEB_ICON='url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M5%203h14a3%203%200%200%201%203%203v12a3%203%200%200%201-3%203H5a3%203%200%200%201-3-3V6a3%203%200%200%201%203-3zm-1%206v9a1%201%200%200%200%201%201h14a1%201%200%200%200%201-1V9zm2.5-3.6a1.1%201.1%200%201%200%200%202.2%201.1%201.1%200%200%200%200-2.2zm3.4%200a1.1%201.1%200%201%200%200%202.2%201.1%201.1%200%200%200%200-2.2z%22%2F%3E%3C%2Fsvg%3E")';
-export const Glyph=({icon,className}:{icon:string;className?:string})=><i className={className?`ib-glyph ${className}`:'ib-glyph'} style={{'--icon':icon} as CSSProperties}/>;
-const reducedMotion=()=>typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-/** A loop of `count` steps, one every `ms`, that runs while its element is at least a third on screen and carries on
- *  where it stopped; with reduced motion it stays on `still`. */
-export function useTicker(count:number,ms:number,still=count-1){
-  const ref=useRef<HTMLDivElement>(null);
-  const [step,setStep]=useState(()=>reducedMotion()?still:0);
-  useEffect(()=>{
-    const el=ref.current;
-    if(!el||reducedMotion())return;
-    let timer=0;
-    const tick=()=>{setStep(k=>(k+1)%count);timer=window.setTimeout(tick,ms);};
-    const io=new IntersectionObserver(([entry])=>{clearTimeout(timer);if(entry.isIntersecting)timer=window.setTimeout(tick,ms);},{threshold:.35});
-    io.observe(el);
-    return()=>{io.disconnect();clearTimeout(timer);};
-  },[count,ms]);
-  return [ref,step] as const;
-}
-/** A hub (AGP «Established operators», Mobile «Flexible API connections»): a core joined by dashed links to the modules on
- *  each side; a dot runs along each link in turn. Two or three modules a side, every bubble as wide as the longest
- *  (Boris 21.12; integration-bento.css). */
-export function Hub({core,left,right}:{core:ReactNode;left:string[];right:string[]}){
-  const rows=left.length===2?[58,142]:[34,100,166];
-  const link=(side:'l'|'r',y:number)=>side==='l'?`M70 ${y}C108 ${y} 104 100 112 100`:`M210 ${y}C172 ${y} 176 100 168 100`;
-  return <div className="ib-hub">
-    <svg className="ib-hub__links" viewBox="0 0 280 200" width="280" height="200">{rows.map(y=><g key={y}><path d={link('l',y)}/><path d={link('r',y)}/></g>)}</svg>
-    {rows.map((y,i)=><React.Fragment key={y}>
-      <i className="ib-spark" style={{offsetPath:`path('${link('l',y)}')`,animationDelay:`${i*.8}s`}}/>
-      <i className="ib-spark" style={{offsetPath:`path('${link('r',y)}')`,animationDelay:`${.4+i*.8}s`}}/>
-    </React.Fragment>)}
-    <div className="ib-hub__core">{core}</div>
-    {([['l',left],['r',right]] as const).map(([side,labels])=>labels.map((label,i)=><b key={label} className={`ib-pill ib-pill--${side}`} style={{top:rows[i]}}>
-      {[...left,...right].map(text=><i key={text} data-on={text===label?'':undefined}>{text}</i>)}
-    </b>))}
-  </div>;
-}
-/** closing: the text of the last tile, over the chips (the heading's first line is `lead`, as in every Head). */
-export function IntegrationBento({id,tiles,closing,chips,...head}:Head&{id?:string;body?:string;tiles:IntegrationTile[];closing:string;chips:IntegrationChip[]}){
-  return <section id={id} className="pp-ibento" data-glow-weights="0.06,0.16" data-entrance-own="">
-    <SectionHead {...head}/>
-    <div className="ib-grid" data-entrance="">
-      {tiles.map(tile=><article key={tile.title} className="ib-tile" data-size={tile.size} data-kind={tile.kind}>
-        <div className="ib-text"><h3>{tile.title}</h3><p>{tile.body}</p></div>
-        <div className="ib-art" aria-hidden="true">{tile.visual}</div>
-      </article>)}
-      <article className="ib-tile ib-tile--lead">
-        <h3 className="ib-lead">{closing}</h3>
-        <ul className="ib-chips">{chips.map(chip=><li key={chip.label}><Glyph icon={chip.icon}/>{chip.label}</li>)}</ul>
-      </article>
-    </div>
-  </section>;
-}
 
 /* ── Benefits (rule 5): rows under the heading; each row's content slides in from 25px right with the scroll and back
    (shared/panel-rise.ts, scrubRows). The row's glass stays put, only [data-row-content] moves. */
@@ -440,15 +376,17 @@ export function Cards({id,rows,note,...head}:Head&{id?:string;body?:string;note?
   </section>;
 }
 
-/** Bento (Mobile App «Your brand», Boris 18.12; Retail «More than a terminal», 21.12): tiles on three columns, wide + normal,
- *  normal + wide; each carries its title, its whole text and a visual under them: a live illustration of the page (visual,
- *  kind names it for the page's styles) or an object render (art). No frame around the block. Styles: bento.css. */
-export type BentoTile={title:string;body:string;wide?:boolean;kind?:string;visual?:ReactNode;art?:string};
+/** Bento (Mobile App «Your brand», Sportsbook «More ways to grow», Retail «More than a terminal», SSBT «Network control», AGP
+ *  benefits, Integration on the products; Boris 22.12: as his «Bento blocks», Dark): tiles on three columns, wide + normal,
+ *  normal + wide; five tiles: wide + normal, three normal; each carries its title, its whole text (the summary of an integration
+ *  block has only a title) and a visual under them: a live panel (visual; kind names it for the page's styles) or an object
+ *  render (art). No frame around the block. Styles: bento.css. */
+export type BentoTile={title:string;body?:string;wide?:boolean;kind?:string;visual?:ReactNode;art?:string};
 export function Bento({id,tiles,...head}:Head&{id?:string;body?:string;tiles:BentoTile[]}){
   return <section id={id} className="tp-section pp-bento" data-glow-weights="0.10,0.22">
     <SectionHead {...head}/>
     <div className="pp-bento__grid" data-entrance="">{tiles.map(tile=><article key={tile.title} className="pp-bento__tile" data-wide={tile.wide?'':undefined} data-visual={tile.kind}>
-      <h3>{tile.title}</h3><p>{tile.body}</p>
+      <h3>{tile.title}</h3>{tile.body&&<p>{tile.body}</p>}
       <div className="pp-bento__visual" aria-hidden="true">{tile.art?<img className="pp-bento__art" src={artSrc(tile.art,720,720)} alt="" loading="lazy" decoding="async"/>:tile.visual}</div>
     </article>)}</div>
   </section>;

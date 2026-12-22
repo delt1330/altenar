@@ -1,74 +1,103 @@
-/* Front-End API · integration visuals (integration.tsx) in the shared bento (src/product/integration-bento.css). Figma
-   9914:13592 theme (--ui-* in kit.css): near-black panels with a thin light outline, white rows at .05–.10, no glow; the
-   accent on the method, the live minute, the chosen price and the new version. */
+/* Front-End API · Integration visuals (integration.tsx), from Boris's «Bento blocks», Dark (22.12). The panel, its captions, names,
+   values, switches, prices and the slot of a widget: src/product/panel.css. */
 
-/* Sportsbook Front-End API: the call and the operator's card. */
-html[data-product-page] .fa-api{display:flex;flex-direction:column;width:100%;max-width:312px}
-html[data-product-page] .fa-api__code{padding:14px 16px}
-html[data-product-page] .tp-main .fa-api__req:not(#_){display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #ffffff14;font:500 11px/14px var(--ui-mono);color:#ffffffb3}
-html[data-product-page] .tp-main .fa-api__req b:not(#_){font-weight:600;color:var(--ui-accent)}
-html[data-product-page] .tp-main .fa-api__req em:not(#_){margin-left:auto;font:500 10px/12px var(--ui-mono);color:var(--ui-up);opacity:0;transition:opacity .3s}
-html[data-product-page] .fa-api__req em[data-on]{opacity:1}
-html[data-product-page] .fa-api__json{display:block;font:400 11px/17px var(--ui-mono);white-space:nowrap}
-html[data-product-page] .tp-main .fa-api__json>i:not(#_){display:block;color:#ffffff8c;transition:opacity .35s,transform .35s}
-html[data-product-page] .fa-api__json>i:not(:first-child):not([data-on]){opacity:0;transform:translateX(-6px)}
-html[data-product-page] .tp-main .fa-api__json b:not(#_){font-weight:400;color:#fff}
-html[data-product-page] .fa-api__flow{position:relative;align-self:center;width:1px;height:28px;background:repeating-linear-gradient(#ffffff3d 0 3px,transparent 3px 7px)}
-html[data-product-page] .fa-api__flow i{position:absolute;left:-2.5px;top:0;width:6px;height:6px;border-radius:50%;background:#fff;opacity:0}
-html[data-product-page] .fa-api__flow[data-on] i{animation:fa-drop .6s ease-in}
-@keyframes fa-drop{0%{top:0;opacity:1}to{top:22px;opacity:0}}
-html[data-product-page] .fa-api__ui{display:flex;flex-direction:column;gap:10px;padding:14px 16px;opacity:.28;transition:opacity .5s}
-html[data-product-page] .fa-api__ui[data-on]{opacity:1}
-html[data-product-page] .fa-api__match{display:flex;justify-content:space-between;align-items:flex-end}
-html[data-product-page] .fa-api__match>div{display:flex;flex-direction:column;gap:4px}
-html[data-product-page] .tp-main .fa-api__match b:not(#_){font:500 13px/16px var(--ui-font);color:#fff}
-html[data-product-page] .fa-api__score{align-items:flex-end}
-html[data-product-page] .tp-main .fa-api__score em:not(#_){display:flex;align-items:center;gap:5px;margin-bottom:2px;font:500 10px/12px var(--ui-font);color:var(--ui-accent)}
+/* The API: the request and its response, a dot running along the link, the operator's own card. */
+html[data-product-page] .fa-api{display:flex;align-items:stretch;width:100%}
+html[data-product-page] .fa-api>.cv{padding:16px}
+html[data-product-page] .fa-api__code{flex:1.15}
+html[data-product-page] .tp-main .cv.fa-api__code>div:not(#_){display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #ffffff14;font:500 11px/14px var(--ui-mono);white-space:nowrap;color:#ffffffb3}
+html[data-product-page] .tp-main .cv.fa-api__code>div>b:not(#_){font:inherit;font-weight:600;color:var(--ui-accent)}
+html[data-product-page] .tp-main .cv.fa-api__code>div>em:not(#_){margin-left:auto;font:inherit;font-size:10px;color:var(--ui-up);opacity:0;transition:opacity .3s ease}
+html[data-product-page] .tp-main .cv.fa-api__code>div>em[data-on]:not(#_){opacity:1}
+html[data-product-page] .fa-api__code>code{display:block;font:400 11px/17px var(--ui-mono);white-space:pre}
+html[data-product-page] .tp-main .cv.fa-api__code>code>i:not(#_){display:block;color:#ffffff8c;opacity:0;transform:translateX(-6px);transition:opacity .35s ease,transform .35s ease}
+html[data-product-page] .tp-main .cv.fa-api__code>code>i[data-on]:not(#_){opacity:1;transform:none}
+html[data-product-page] .tp-main .cv.fa-api__code>code b:not(#_){font:inherit;white-space:pre;color:#fff}
+html[data-product-page] .fa-api__flow{position:relative;flex:none;align-self:center;width:36px;height:1px;background:repeating-linear-gradient(90deg,#ffffff3d 0 3px,transparent 3px 7px)}
+html[data-product-page] .fa-api__flow>i{position:absolute;top:-2.5px;left:0;width:6px;height:6px;border-radius:50%;background:#fff;opacity:0}
+html[data-product-page] .fa-api__flow[data-on]>i{animation:fa-run .6s ease-in}
+@keyframes fa-run{0%{opacity:1;transform:none}to{opacity:0;transform:translateX(30px)}}
+html[data-product-page] .fa-api__ui{display:flex;flex:1;flex-direction:column;justify-content:center;gap:10px;opacity:.6;transition:opacity .5s ease,border-color .5s ease}
+html[data-product-page] .fa-api__ui[data-on]{border-color:#08b4ff59;opacity:1}
+html[data-product-page] .fa-api__match{display:grid;gap:4px}
+html[data-product-page] .tp-main .cv .fa-api__match>b:not(#_){display:flex;justify-content:space-between;font-size:13px;line-height:16px}
+html[data-product-page] .fa-api__odds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}
+html[data-product-page] .fa-api__odds>div{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:7px;background:var(--ui-row)}
+html[data-product-page] .fa-api__odds>[data-on]{background:var(--ui-row-on)}
+html[data-product-page] .tp-main .cv .fa-api__odds b:not(#_){font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;animation:cv-fade .5s ease}
+html[data-product-page] .tp-main .cv .fa-api__odds>[data-on] b:not(#_){color:var(--ui-accent)}
 
-/* Front-End Widgets Library: the operator's page and its slots. */
-html[data-product-page] .fa-page{width:100%;max-width:412px;padding:12px 14px 14px}
-html[data-product-page] .fa-page__bar{display:flex;align-items:center;gap:5px;margin-bottom:10px}
-html[data-product-page] .fa-page__bar>i{width:6px;height:6px;border-radius:50%;background:#ffffff26}
-html[data-product-page] .fa-page__bar small{margin-left:8px}
-html[data-product-page] .fa-page__body{display:grid;grid-template-columns:36px minmax(0,1fr) 104px;gap:8px}
-html[data-product-page] .fa-page__nav{display:flex;flex-direction:column;gap:6px}
-html[data-product-page] .fa-page__nav i{height:8px;border-radius:4px;background:#ffffff14}
-html[data-product-page] .fa-page__nav i:first-child{width:70%}
-html[data-product-page] .fa-page__main{display:flex;flex-direction:column;gap:8px;min-width:0}
-html[data-product-page] .fa-page__hero{height:40px;border-radius:8px;background:#ffffff0d}
-html[data-product-page] .fa-page__slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-html[data-product-page] .fa-slot{position:relative;min-height:66px;border:1px dashed #ffffff29;border-radius:9px}
-html[data-product-page] .fa-slot--side{min-height:114px}
-html[data-product-page] .fa-slot__w{position:absolute;inset:-1px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:8px;border-radius:9px;background:#0b1118;box-shadow:inset 0 0 0 1px #ffffff24;opacity:0;transform:translateY(8px) scale(.97);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1)}
-html[data-product-page] .fa-slot[data-on] .fa-slot__w{opacity:1;transform:none}
-html[data-product-page] .fa-slot__row{display:flex;align-items:center;gap:6px}
-html[data-product-page] .tp-main .fa-slot__row b:not(#_){font:500 11px/14px var(--ui-font);color:#fff}
-html[data-product-page] .tp-main .fa-slot__row em:not(#_){display:flex;align-items:center;gap:4px;margin-left:auto;font:500 10px/12px var(--ui-font);color:var(--ui-accent)}
-html[data-product-page] .tp-main .fa-slot__row b:not(#_){white-space:nowrap}
-html[data-product-page] .fa-slot .ib-odds{gap:4px}
-html[data-product-page] .tp-main .fa-slot .ib-odds>i:not(#_){justify-content:center;padding:5px 0;font-size:10px}
-html[data-product-page] .fa-slot__pick{display:flex;justify-content:space-between;padding:7px 8px;border-radius:7px;background:var(--ui-row)}
-html[data-product-page] .tp-main .fa-slot__pick b:not(#_){font:500 11px/14px var(--ui-font);color:#fff}
-html[data-product-page] .tp-main .fa-slot__pick em:not(#_){font:600 11px/14px var(--ui-font);color:#fff}
-html[data-product-page] .fa-slot__cta{padding:6px 0;border-radius:7px;background:var(--ui-row-on);text-align:center}
-html[data-product-page] .tp-main .fa-slot__cta b:not(#_){font:600 10px/12px var(--ui-font);color:var(--ui-accent)}
+/* The widgets library: the operator's page. */
+html[data-product-page] .fw{padding:14px 16px 16px}
+html[data-product-page] .fw__head{display:flex;align-items:center;gap:10px;margin:9px 0 8px;padding-bottom:8px;border-bottom:1px solid #ffffff12}
+html[data-product-page] .tp-main .cv .fw__head>b:not(#_){margin-right:auto;font-size:11px;font-weight:600;color:var(--ui-text-2)}
+html[data-product-page] .tp-main .cv .fw__head>small:not(#_){font-size:10px}
+html[data-product-page] .fw__head>i{flex:none;width:14px;height:14px;border-radius:50%;background:#ffffff1f}
+html[data-product-page] .fw__body{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:8px}
+html[data-product-page] .fw__body>div:first-child{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+html[data-product-page] .fw__promo{display:flex;align-items:center;justify-content:space-between;height:34px;padding:0 10px;border-radius:9px;background:#ffffff0f}
+html[data-product-page] .tp-main .cv .fw__promo>b:not(#_){font-size:10px;font-weight:600;color:var(--ui-text-2)}
+html[data-product-page] .fw__promo>i{flex:none;width:34px;height:14px;border-radius:7px;background:#ffffff1f}
+html[data-product-page] .fw__live{height:88px}
+html[data-product-page] .tp-main .cv .fw__row:not(#_){display:flex;align-items:center;justify-content:space-between;font-size:10px;line-height:12px}
+html[data-product-page] .tp-main .cv .cv-slot>div small:not(#_){font-size:10px;line-height:12px}
+html[data-product-page] .fw__live .cv-odds{margin-top:auto}
+html[data-product-page] .tp-main .cv .fw__live .cv-odds>b:not(#_){padding:4px 0}
+html[data-product-page] .fw__slip>div>div{display:flex;align-items:center;justify-content:space-between;padding:6px 7px;border-radius:6px;background:#ffffff14}
+html[data-product-page] .tp-main .cv .fw__slip :is(b,em):not(#_){font-size:10px;line-height:12px}
+html[data-product-page] .tp-main .cv .fw__slip em:not(#_){font-weight:600;color:var(--ui-accent)}
+html[data-product-page] .tp-main .cv .fw__slip>div>b:not(#_){margin-top:auto;padding:6px 0;border-radius:6px;background:var(--ui-accent);font-weight:600;text-align:center;color:#00142a}
 
-/* Altenar Sportsbook Front End: the options and the version. */
-html[data-product-page] .fa-rel{width:100%;padding:12px 14px}
-html[data-product-page] .fa-rel__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-html[data-product-page] .tp-main .fa-rel__head b:not(#_){font:500 12px/16px var(--ui-font);color:#fff}
-html[data-product-page] .tp-main .fa-rel__head em:not(#_){padding:2px 7px;border-radius:6px;background:var(--ui-row);font:500 10px/14px var(--ui-mono);color:#ffffffb3}
-html[data-product-page] .fa-rel__row{display:flex;justify-content:space-between;align-items:center;height:28px;padding:0 4px 0 10px;border-radius:8px;transition:background .4s}
-html[data-product-page] .fa-rel__row+.fa-rel__row{margin-top:4px}
-html[data-product-page] .fa-rel__row[data-on]{background:var(--ui-row)}
-html[data-product-page] .tp-main .fa-rel__row b:not(#_){font:500 11px/14px var(--ui-font);color:#ffffff80;transition:color .4s}
-html[data-product-page] .tp-main .fa-rel__row[data-on] b:not(#_){color:#fff}
-html[data-product-page] .fa-rel__row>i{position:relative;width:26px;height:16px;margin-right:6px;border-radius:8px;background:#ffffff1f;transition:background .4s}
-html[data-product-page] .fa-rel__row>i::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#ffffff80;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .4s}
-html[data-product-page] .fa-rel__row[data-on]>i{background:#ffffff40}
-html[data-product-page] .fa-rel__row[data-on]>i::after{transform:translateX(10px);background:#fff}
+/* Altenar's front end: the version on our side, the settings on the operator's. */
+html[data-product-page] .fb-rel{display:flex;flex-direction:column;gap:6px;padding:20px}
+html[data-product-page] .fb-rel>.cv-value{margin-bottom:8px;font-variant-numeric:tabular-nums;animation:fb-version .7s ease}
+@keyframes fb-version{0%{color:var(--ui-accent);opacity:.4;transform:translateY(6px)}}
 
-@media (prefers-reduced-motion:reduce){
-  html[data-product-page] :is(.fa-api__json>i,.fa-api__ui,.fa-slot__w,.fa-rel__row,.fa-rel__row>i,.fa-rel__row>i::after){transition:none}
-  html[data-product-page] .fa-api__flow[data-on] i{animation:none}
+/* Mix: an option and its services, or a whole sportsbook. */
+html[data-product-page] .fc{display:grid;grid-template-columns:minmax(0,1fr) 56px 236px;align-items:stretch}
+html[data-product-page] .fc__build{display:flex;flex-direction:column;gap:10px;min-width:0;transition:opacity .45s ease}
+html[data-product-page] .fc__build[data-dim]{opacity:.35}
+html[data-product-page] .fc__build>.cv-segments{margin-bottom:6px}
+html[data-product-page] .fc__chips{display:flex;flex-wrap:wrap;gap:6px}
+html[data-product-page] .tp-main .cv .fc__chips>b:not(#_){display:flex;align-items:center;gap:7px;box-sizing:border-box;height:32px;padding:0 12px 0 9px;border:1px solid #ffffff1f;border-radius:8px;color:var(--ui-text-2);transition:border-color .35s ease,background-color .35s ease,color .35s ease}
+html[data-product-page] .tp-main .cv .fc__chips>b[data-on]:not(#_){border-color:#08b4ff73;background:#08b4ff1f;color:#fff}
+html[data-product-page] .fc__chips i{position:relative;box-sizing:border-box;width:14px;height:14px;border:1px solid #ffffff4d;border-radius:50%;transition:background-color .35s ease,border-color .35s ease}
+html[data-product-page] .fc__chips [data-on] i{border-color:var(--ui-accent);background:var(--ui-accent)}
+html[data-product-page] .fc__chips i::after{content:'';position:absolute;top:1.5px;left:4px;width:3px;height:6px;border:1.5px solid #00142a;border-width:0 1.5px 1.5px 0;opacity:0;transform:rotate(45deg);transition:opacity .3s ease}
+html[data-product-page] .fc__chips [data-on] i::after{opacity:1}
+html[data-product-page] .fc__or{position:relative;display:grid;place-items:center}
+html[data-product-page] .fc__or::before{content:'';position:absolute;inset:0 auto 0 50%;width:1px;background:linear-gradient(#ffffff1a calc(50% - 16px),transparent 0 calc(50% + 16px),#ffffff1a 0)}
+html[data-product-page] .fc__whole{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}
+html[data-product-page] .fc__whole>div{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:#ffffff0f;box-shadow:inset 0 0 0 1px #ffffff14;transition:background-color .4s ease,box-shadow .4s ease}
+html[data-product-page] .fc__whole>[data-on]{background:#08b4ff1a;box-shadow:inset 0 0 0 1px #08b4ff73}
+html[data-product-page] .fc__whole .cv-glyph{background:var(--ui-text-3);transition:background-color .4s ease}
+html[data-product-page] .fc__whole>[data-on] .cv-glyph{background:var(--ui-accent)}
+html[data-product-page] .fc__whole>div>div{display:grid;gap:4px;min-width:0}
+html[data-product-page] .tp-main .cv .fc__whole b:not(#_){font-size:13px;line-height:16px;color:var(--ui-text-2);transition:color .4s ease}
+html[data-product-page] .tp-main .cv .fc__whole>[data-on] b:not(#_){color:#fff}
+
+@media (max-width:1279px){
+  html[data-product-page] .fc{grid-template-columns:minmax(0,1fr) 40px 200px}
+  html[data-product-page] .fc__whole>div{gap:9px;padding:12px 10px}
+}
+@media (max-width:1199px){
+  html[data-product-page] .fa-api>.cv{padding:14px}
+  html[data-product-page] .fa-api__flow{width:20px}
+  html[data-product-page] .fw{padding:12px}
+  html[data-product-page] .fw__head{gap:7px}
+  html[data-product-page] .fw__promo>i{display:none}
+  html[data-product-page] .fw__head>small:last-of-type{display:none}
+  html[data-product-page] .fw__body{grid-template-columns:minmax(0,1fr) 92px;gap:6px}
+  html[data-product-page] .fw__slip>div{padding:6px}
+  html[data-product-page] .fw__slip>div>div{padding:6px 5px}
+  html[data-product-page] .fb-rel{padding:14px}
+  html[data-product-page] .fc{grid-template-columns:minmax(0,1fr) 32px 150px}
+  html[data-product-page] .fc__whole .cv-glyph{display:none}
+  html[data-product-page] .tp-main .cv .fc__whole b:not(#_){white-space:normal}
+  html[data-product-page] .tp-main .cv .fc .cv-segments>b:not(#_){font-size:11px;white-space:normal}
+}
+@media (max-width:767px){
+  html[data-product-page] .fa-api{flex-direction:column;gap:12px}
+  html[data-product-page] .fa-api__flow{display:none}
+  html[data-product-page] .fc{grid-template-columns:minmax(0,1fr);gap:14px}
 }

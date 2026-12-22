@@ -1,9 +1,10 @@
 // Native Mobile App, rebuilt for Boris's comments of 18 December on Figma ALTENAR.COM · Redesign › Boris › Product
-// Mobile (10112:64168): the approved EN and RU copy (16 December) with the expanded texts, blocks in the Figma order.
+// Mobile (10112:64168): the approved EN and RU copy (16 December) with the expanded texts, blocks in the Figma order but for the phone.
 //   hero               → Hero: phones (28% smaller) with themed objects behind them, mono lines on the sides, the sub line
-//   brand              → BrandBento (brand.tsx): four tiles, Apple-style bento (Boris 18.12); no frame, tiles span the side field (21.12)
-//   integration        → IntegrationBento as on AGP (Boris 21.12): three tiles with live visuals (integration.tsx), the summary as the lead
-//   player-experience  → Tools with the phone: an HTML app screen per step (17.12; phone-player.webp has generated text)
+//   player-experience  → Tools with the phone: an HTML app screen per step (17.12; phone-player.webp has generated text);
+//                        right after the hero, as the platform block of every product (Boris 22.12)
+//   brand              → BrandBento (brand.tsx): four tiles on the shared Bento, each the app in thin phone outlines (Boris 22.12)
+//   integration        → Bento (Boris 22.12: his «Bento blocks», Dark): three tiles and the summary, each with a live panel (integration.tsx)
 //   launch             → Benefits: five rows that slide in with the scroll, as AGP (2052961456)
 //   features           → Features in light glass, four tabs (2052977568, 2052961705)
 // Experience: the phone fades up and stays; only the interface inside it changes with the scroll (screens.tsx and screens.css,
@@ -17,8 +18,8 @@ import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
 import {mountMobileScene} from './hero-scene';
-import {Hero,IntegrationBento,Tools,Benefits,Features,Faq,symbol,WEB_ICON} from '../product/blocks';
-import {Connect,Standalone,Journey} from './integration';
+import {Hero,Bento,Tools,Benefits,Features,Faq} from '../product/blocks';
+import {Connect,Standalone,Journey,Later} from './integration';
 import {BrandBento} from './brand';
 import {ScreenBrowse,ScreenLive,ScreenPush} from './screens';
 import './experience.css';
@@ -78,6 +79,15 @@ function Page(){
           ]}
         />
 
+        <Tools
+          pin id="player-experience" eyebrow={t('Player experience','Для игрока')} lead={t('Every market.','Все ставки.')} accent={t('One tap away.','В одно касание.')} artFit="phone" screenSwitch="inner"
+          items={[
+            {nav:t('Mobile optimised','Сделано для смартфона'),title:t('Quick to find, quick to bet','Быстро нашёл, быстро поставил'),body:t('The app is fast and responsive, so players discover events, explore markets and place their selections with ease.','Приложение работает быстро: игрок легко находит матч, смотрит, на что можно поставить, и делает ставку.'),screen:<ScreenBrowse/>},
+            {nav:t('Pre-match and live','До матча и в лайве'),title:t('Pre-match to live, one app','До матча и в лайве, всё в одном приложении'),body:t('Pre-match markets, live betting, bet placement and account management sit in one app, so players never switch channels.','Ставки до матча и по ходу игры, баланс и настройки собраны в одном приложении. Переключаться никуда не нужно.'),screen:<ScreenLive/>},
+            {nav:t('Push notifications','Пуш-уведомления'),title:t('Bring players back','Возвращайте игроков'),body:t('Targeted push notifications highlight events, live betting opportunities, personalised content and promotions. You stay in touch with players and rely less on them returning to your website on their own.','Уведомления напоминают о матчах, ставках в лайве, личных подборках и акциях. Вы сами возвращаете игроков и не ждёте, пока они вспомнят о сайте.'),screen:<ScreenPush/>},
+          ]}
+        />
+
         <BrandBento
           id="brand" eyebrow={t('Flexible platform','Гибкая платформа')} lead={t('Your brand.','Ваш бренд.')} accent={t('Your mobile sportsbook.','Ваш мобильный спортсбук.')}
           body={t('Your mobile application should give players another reason to recognise and choose your sportsbook. Customisation capabilities allow the app to be shaped around your brand identity, target audience and regional priorities.','Приложение должно выделяться и давать игроку повод выбрать именно вас. Настройте его под свой стиль, аудиторию и страну.')}
@@ -89,27 +99,14 @@ function Page(){
           ]}
         />
 
-        <IntegrationBento
+        <Bento
           id="integration" eyebrow={t('Integration','Интеграция')} lead={t('Fits your stack.','Работает с вашими системами.')} accent={t('Or runs on ours.','Или с нашими.')}
           body={t('Get more value from the technology you already run. The app connects to your existing systems or launches as part of a full Altenar sportsbook deployment.','Оставьте то, что уже работает: приложение подключится к вашим системам. Или запустите его вместе с полным спортсбуком Altenar.')}
           tiles={[
-            {size:'wide',kind:'connect',visual:<Connect/>,title:t('Flexible API connections','Подключение по API'),body:t('Flexible API connections link the app to your existing PAM, sportsbook, casino and payment providers. Player accounts stay consistent across the app and your other digital channels.','Приложение подключается к вашему спортсбуку, казино, платежам и системе аккаунтов (PAM). Аккаунт у игрока один и в приложении, и на сайте.')},
-            {size:'tall',kind:'standalone',visual:<Standalone/>,title:t('Standalone or with the full platform','Отдельно или вместе с платформой'),body:t('The app can operate as a focused mobile product or as part of a broader Altenar sportsbook deployment.','Приложение можно запустить как самостоятельный мобильный продукт или как часть спортсбука Altenar.')},
-            {size:'small',kind:'journey',visual:<Journey/>,title:t('One player journey across retail, mobile and web','Один аккаунт на точке, сайте и в приложении'),body:t('Shared player accounts and back office connect the app with your web sportsbook and retail outlets. Continuity between channels is maintained, and centralised control keeps sportsbook management coordinated.','Аккаунты и бэк-офис общие для приложения, сайта и точек. Игрок ставит там, где удобно, а вы управляете всем из одного места.')},
-          ]}
-          closing={t('Add Altenar’s web sportsbook and retail when you need them','Веб-спортсбук и точки Altenar можно подключить позже, когда они понадобятся')}
-          chips={[
-            {label:t('Web sportsbook','Веб-спортсбук'),icon:WEB_ICON},
-            {label:t('Retail','Розница'),icon:symbol('building.2.fill')},
-          ]}
-        />
-
-        <Tools
-          pin id="player-experience" eyebrow={t('Player experience','Для игрока')} lead={t('Every market.','Все ставки.')} accent={t('One tap away.','В одно касание.')} artFit="phone" screenSwitch="inner"
-          items={[
-            {nav:t('Mobile optimised','Сделано для смартфона'),title:t('Quick to find, quick to bet','Быстро нашёл, быстро поставил'),body:t('The app is fast and responsive, so players discover events, explore markets and place their selections with ease.','Приложение работает быстро: игрок легко находит матч, смотрит, на что можно поставить, и делает ставку.'),screen:<ScreenBrowse/>},
-            {nav:t('Pre-match and live','До матча и в лайве'),title:t('Pre-match to live, one app','До матча и в лайве, всё в одном приложении'),body:t('Pre-match markets, live betting, bet placement and account management sit in one app, so players never switch channels.','Ставки до матча и по ходу игры, баланс и настройки собраны в одном приложении. Переключаться никуда не нужно.'),screen:<ScreenLive/>},
-            {nav:t('Push notifications','Пуш-уведомления'),title:t('Bring players back','Возвращайте игроков'),body:t('Targeted push notifications highlight events, live betting opportunities, personalised content and promotions. You stay in touch with players and rely less on them returning to your website on their own.','Уведомления напоминают о матчах, ставках в лайве, личных подборках и акциях. Вы сами возвращаете игроков и не ждёте, пока они вспомнят о сайте.'),screen:<ScreenPush/>},
+            {wide:true,visual:<Connect turn={0}/>,title:t('Flexible API connections','Подключение по API'),body:t('Flexible API connections link the app to your existing PAM, sportsbook, casino and payment providers. Player accounts stay consistent across the app and your other digital channels.','Приложение подключается к вашему спортсбуку, казино, платежам и системе аккаунтов (PAM). Аккаунт у игрока один и в приложении, и на сайте.')},
+            {visual:<Standalone turn={1}/>,title:t('Standalone or with the full platform','Отдельно или вместе с платформой'),body:t('The app can operate as a focused mobile product or as part of a broader Altenar sportsbook deployment.','Приложение можно запустить как самостоятельный мобильный продукт или как часть спортсбука Altenar.')},
+            {wide:true,visual:<Journey turn={2}/>,title:t('One player journey across retail, mobile and web','Один аккаунт на точке, сайте и в приложении'),body:t('Shared player accounts and back office connect the app with your web sportsbook and retail outlets. Continuity between channels is maintained, and centralised control keeps sportsbook management coordinated.','Аккаунты и бэк-офис общие для приложения, сайта и точек. Игрок ставит там, где удобно, а вы управляете всем из одного места.')},
+            {visual:<Later turn={3}/>,title:t('Add Altenar’s web sportsbook and retail when you need them','Веб-спортсбук и точки Altenar можно подключить позже, когда они понадобятся')},
           ]}
         />
 

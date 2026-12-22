@@ -1,45 +1,86 @@
-/* AGP · integration visuals (integration.tsx) in the shared bento (src/product/integration-bento.css, which also holds the
-   hub of «Established operators»). Figma 9914:13592 theme (--ui-* in kit.css), no glow. */
-html[data-product-page] .ib-tile[data-kind="launch"] .ib-launch{scale:1.2}
-html[data-product-page] .ib-tile[data-kind="modules"] .ib-hub{scale:1.14}
-html[data-product-page] .ib-tile[data-kind="session"] .ib-art{margin-bottom:-22px}
+/* iGaming Platform · Integration visuals (integration.tsx), from Boris's «Bento blocks», Dark (22.12). The panel, its captions, names,
+   switches and prices: src/product/panel.css. */
 
-/* New brands: the build. */
-html[data-product-page] .ib-launch{position:relative;width:220px;padding-top:30px}
-html[data-product-page] .ib-launch__stack{display:flex;flex-direction:column;gap:6px}
-html[data-product-page] .tp-main .ib-layer:not(#_){display:block;padding:7px 12px;border:1px solid var(--ui-panel-border);border-radius:10px;background:var(--ui-row);font:500 12px/16px Inter,system-ui,sans-serif;color:#fffc;opacity:0;animation:ib-build 7s cubic-bezier(.2,.8,.2,1) infinite;animation-delay:calc(var(--i) * .28s)}
-html[data-product-page] .tp-main .ib-layer:first-child:not(#_){border-color:transparent;background:var(--ui-accent-gradient);font-weight:600;color:var(--ui-on-accent)}
-@keyframes ib-build{0%{opacity:0;transform:translateY(12px) scale(.98)}8%{opacity:1;transform:none}86%{opacity:1;transform:none}94%,to{opacity:0;transform:translateY(-6px)}}
-html[data-product-page] .tp-main .ib-launch__live:not(#_){position:absolute;top:0;right:0;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;background:#4ade801f;font:600 11px/14px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ui-up);opacity:0;animation:ib-live 7s 1.6s infinite}
-html[data-product-page] .ib-launch__live i{width:6px;height:6px;border-radius:50%;background:var(--ui-up)}
-@keyframes ib-live{0%{opacity:0;transform:scale(.8)}6%{opacity:1;transform:none}70%{opacity:1}78%,to{opacity:0}}
+/* Modules: six switches in two columns. */
+html[data-product-page] .ab-picker>.cv-head{margin:0 2px 12px}
+html[data-product-page] .ab-picker>div:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html[data-product-page] .ab-picker>div:last-child>div{display:flex;align-items:center;gap:10px;height:46px;padding:0 12px;border-radius:var(--ui-radius-row);background:var(--ui-row);transition:background-color .35s ease}
+html[data-product-page] .ab-picker>div:last-child>[data-moved][data-on]{background:var(--ui-row-on)}
+html[data-product-page] .ab-picker>div:last-child small{flex:none;width:34px}
+html[data-product-page] .tp-main .cv.ab-picker>div:last-child b:not(#_){flex:1;min-width:0;font-size:13px;color:var(--ui-text-2);transition:color .35s ease}
+html[data-product-page] .tp-main .cv.ab-picker>div:last-child>[data-on] b:not(#_){color:#fff}
 
-/* Sportsbook and casino: the wallet. */
-html[data-product-page] .ib-session{width:100%;max-width:320px;margin:0 auto;font-family:Inter,system-ui,sans-serif;color:#fff}
-html[data-product-page] .ib-session__head{display:flex;align-items:center;gap:10px;margin-bottom:6px;padding-bottom:10px;border-bottom:1px solid #ffffff1a}
-html[data-product-page] .tp-main .ib-session__avatar:not(#_){display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--ui-row-on);font:700 11px/1 Inter,system-ui,sans-serif;color:#fff}
-html[data-product-page] .ib-session__who{display:flex;flex-direction:column;gap:2px;min-width:0}
-html[data-product-page] .tp-main .ib-session__who b:not(#_){font:600 13px/16px Inter,system-ui,sans-serif;color:#fff}
-html[data-product-page] .tp-main .ib-session :is(.ib-session__who,.ib-session__balance) small:not(#_){font:500 10px/12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.02em;color:#ffffff73}
-html[data-product-page] .ib-session__balance{display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin-left:auto}
-html[data-product-page] .tp-main .ib-session__balance b:not(#_){font:600 14px/16px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff;animation:ib-balance .6s}
-@keyframes ib-balance{0%{color:var(--ui-accent)}to{color:#fff}}
-html[data-product-page] .ib-session__list{height:84px;margin:0;padding:0;list-style:none;overflow:hidden}
-html[data-product-page] .ib-session__list li{display:grid;grid-template-columns:34px 22px minmax(0,1fr) auto;align-items:center;gap:8px;height:28px;border-bottom:1px solid #ffffff0f;animation:ib-row .5s cubic-bezier(.2,.8,.2,1)}
-@keyframes ib-row{0%{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-html[data-product-page] .tp-main .ib-session__list small:not(#_){font:500 10px/1 'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#ffffff73}
-html[data-product-page] .ib-session__list i{position:relative;width:22px;height:22px;border-radius:7px;background:var(--ui-row)}
-html[data-product-page] .ib-session__list i::after{content:"";position:absolute;inset:5px;background:#ffffffb3;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
-html[data-product-page] .tp-main .ib-session__what:not(#_){overflow:hidden;font:400 12px/16px Inter,system-ui,sans-serif;white-space:nowrap;text-overflow:ellipsis;color:#ffffff8c}
-html[data-product-page] .tp-main .ib-session__what b:not(#_){font-weight:600;color:#fff}
-html[data-product-page] .tp-main .ib-session__value:not(#_){font:600 12px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#ffffffb3}
-html[data-product-page] .tp-main .ib-session__value[data-plus]:not(#_){color:var(--ui-up)}
+/* Launch: the site of a new brand, the part in question outlined in blue and named over the frame. */
+html[data-product-page] .ab-store{position:relative;width:100%;padding-top:34px}
+html[data-product-page] .tp-main .ab-store>em:not(#_){position:absolute;top:0;right:0;padding:6px 10px;border-radius:8px;background:var(--ui-accent);font:600 11px/14px var(--ui-font);color:#00142a;animation:cv-in .35s cubic-bezier(.2,.8,.2,1)}
+html[data-product-page] .ab-store>.cv{padding:14px;transition:border-color .35s ease}
+html[data-product-page] .ab-store>.cv[data-on]{border-color:var(--ui-accent)}
+html[data-product-page] .ab-store__bar{display:flex;align-items:center;gap:4px;margin-bottom:10px}
+html[data-product-page] .tp-main .cv .ab-store__bar>b:not(#_){display:flex;align-items:center;gap:6px;margin-right:4px;font-weight:600}
+html[data-product-page] .ab-store__bar>b>i{width:12px;height:12px;border-radius:50%;background:var(--ui-accent)}
+html[data-product-page] .tp-main .cv .ab-store__bar>small:not(#_){padding:5px 7px;border-radius:7px;font-size:10px;line-height:10px}
+html[data-product-page] .tp-main .cv .ab-store__bar>small[data-on]:not(#_){background:var(--ui-row-on);color:#fff}
+html[data-product-page] .tp-main .cv .ab-store__bar>em:not(#_){margin-left:auto;padding:7px 9px;border-radius:7px;background:var(--ui-row-on);font-size:10px;font-weight:600;line-height:10px;transition:box-shadow .35s ease}
+html[data-product-page] .tp-main .cv .ab-store__bar>em+em:not(#_){display:grid;flex:none;place-items:center;width:24px;height:24px;margin-left:4px;padding:0;border-radius:50%}
+html[data-product-page] .ab-store__body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}
+html[data-product-page] .ab-store__body>div{min-width:0;padding:10px;border-radius:12px;background:var(--ui-row);transition:box-shadow .35s ease}
+html[data-product-page] :is(.ab-store__bar>em,.ab-store__body>div)[data-on]{box-shadow:inset 0 0 0 1.5px var(--ui-accent)}
+html[data-product-page] .tp-main .cv .ab-store__body small:not(#_){display:block;margin-bottom:8px;font-size:10px;line-height:12px}
+html[data-product-page] .tp-main .cv .ab-store__body>div>b:not(#_){display:flex;justify-content:space-between;margin-bottom:4px;font-size:11px;line-height:13px}
+html[data-product-page] .ab-store__body .cv-odds{margin-top:8px}
+html[data-product-page] .ab-store__games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+html[data-product-page] .ab-store__games>i{height:32px;border-radius:7px;background:var(--ui-chart-1)}
+html[data-product-page] .ab-store__games>i:is(:nth-child(2),:nth-child(3)){background:var(--ui-chart-2)}
 
-@media (prefers-reduced-motion:reduce){
-  html[data-product-page] .tp-main :is(.ib-layer,.ib-launch__live):not(#_){opacity:1;animation:none}
-  html[data-product-page] .ib-session__list li,html[data-product-page] .tp-main .ib-session__balance b:not(#_){animation:none}
+/* Session: the player, the balance and the last three lines of the wallet. */
+html[data-product-page] .ab-session__head{display:flex;align-items:center;gap:10px;margin-bottom:6px;padding-bottom:10px;border-bottom:1px solid #ffffff1a}
+html[data-product-page] .tp-main .cv .ab-session__head>em:not(#_){display:grid;flex:none;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ui-row-on);font-size:11px;font-weight:600}
+html[data-product-page] .ab-session__head>div{display:grid;gap:2px;min-width:0}
+html[data-product-page] .ab-session__head>div:last-child{justify-items:end;margin-left:auto}
+html[data-product-page] .tp-main .cv .ab-session__head b:not(#_){font-size:13px;line-height:16px;font-variant-numeric:tabular-nums}
+html[data-product-page] .ab-session__head>div:last-child>b{animation:ab-balance .6s ease}
+@keyframes ab-balance{0%{color:var(--ui-accent)}}
+html[data-product-page] .ab-session__list{height:84px;overflow:hidden}
+html[data-product-page] .ab-session__list>div{display:grid;grid-template-columns:32px 22px minmax(0,1fr) auto;align-items:center;gap:8px;box-sizing:border-box;height:28px;border-bottom:1px solid #ffffff0f;animation:ab-row .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes ab-row{0%{opacity:0;transform:translateY(-8px)}}
+html[data-product-page] .ab-session__list i:not(.cv-glyph){display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--ui-row)}
+html[data-product-page] .ab-session__list .cv-glyph{width:12px;height:12px;background:#ffffffb3}
+html[data-product-page] .ab-session__list>div>div{overflow:hidden;font-size:12px;line-height:16px;white-space:nowrap;text-overflow:ellipsis}
+html[data-product-page] .tp-main .cv .ab-session__list>div>div>:is(b,small):not(#_){line-height:16px}
+html[data-product-page] .tp-main .cv .ab-session__list>div>div>small:not(#_){font-size:12px;color:var(--ui-text-2)}
+html[data-product-page] .tp-main .cv .ab-session__list em:not(#_){color:#ffffffb3}
+html[data-product-page] .tp-main .cv .ab-session__list em[data-plus]:not(#_){color:var(--ui-up)}
+
+/* Catalogue: six products and how far the operation has grown. */
+html[data-product-page] .ab-cat{padding:20px}
+html[data-product-page] .ab-cat__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html[data-product-page] .ab-cat__grid>div{display:flex;align-items:center;gap:10px;min-width:0;height:52px;padding:0 10px 0 12px;border-radius:var(--ui-radius-row);background:var(--ui-row);transition:background-color .35s ease}
+html[data-product-page] .ab-cat__grid>[data-on]{background:var(--ui-row-on)}
+html[data-product-page] .ab-cat .cv-glyph{background:var(--ui-text-3);transition:background-color .35s ease}
+html[data-product-page] .ab-cat [data-on] .cv-glyph{background:var(--ui-accent)}
+html[data-product-page] .tp-main .cv.ab-cat b:not(#_){flex:1;min-width:0;font-size:13px;line-height:15px;white-space:normal;color:var(--ui-text-2);transition:color .35s ease}
+html[data-product-page] .tp-main .cv.ab-cat [data-on] b:not(#_){color:#fff}
+html[data-product-page] .tp-main .cv.ab-cat em:not(#_){flex:none;padding:6px 9px;border-radius:7px;background:var(--ui-row-on);font-size:10px;font-weight:600;line-height:10px}
+html[data-product-page] .tp-main .cv.ab-cat [data-on] em:not(#_){padding-inline:0;background:none;color:var(--ui-accent)}
+html[data-product-page] .ab-cat__track{height:4px;margin-top:20px;border-radius:2px;overflow:hidden;background:var(--ui-row-on)}
+html[data-product-page] .ab-cat__track>i{display:block;height:100%;border-radius:2px;background:var(--ui-accent);transform:scaleX(var(--fill));transform-origin:0 50%;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+html[data-product-page] .ab-cat__ends{display:flex;justify-content:space-between;margin-top:10px}
+html[data-product-page] .ab-cat__ends small{transition:color .35s ease}
+html[data-product-page] .tp-main .cv .ab-cat__ends>[data-on]:not(#_){color:#fff}
+
+@media (max-width:1279px){
+  html[data-product-page] .ab-store__bar>small{display:none}
+  html[data-product-page] .ab-cat__grid>div{gap:7px;padding:0 8px 0 10px}
+  html[data-product-page] .tp-main .cv.ab-cat em:not(#_){padding-inline:7px}
 }
-@media (max-width:1023px){
-  html[data-product-page] .ib-tile[data-kind] :is(.ib-launch,.ib-hub){scale:1}
-  html[data-product-page] .ib-tile[data-kind="session"] .ib-art{margin-bottom:0}
+@media (max-width:1199px){
+  html[data-product-page] .ab-cat{padding:14px}
+  html[data-product-page] .ab-cat__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html[data-product-page] .ab-cat__grid>div{height:42px}
+  html[data-product-page] .ab-store>.cv{padding:12px}
+  html[data-product-page] .ab-store__body{gap:6px}
+  html[data-product-page] .ab-store__body>div{padding:8px}
+  html[data-product-page] .ab-session__list>div{grid-template-columns:22px minmax(0,1fr) auto}
+  html[data-product-page] .ab-session__list small{display:none}
 }
+@media (max-width:767px){html[data-product-page] :is(.ab-picker>div:last-child,.ab-cat__grid){grid-template-columns:minmax(0,1fr)}}

@@ -1,64 +1,57 @@
-/* Mobile App · «Your brand» bento (brand.tsx). The tiles are the shared bento (src/product/bento.css). White and grey on the
-   tile's own glass, the site's blue gradient on the one active thing, text in bold large or 15px medium, 8 / 12px gaps, one
-   easing. A visual stands on the tile's lower left corner, at least 40px under the text. The glow theme paints p/span/li
-   white with !important: the visuals use b, i, em, small, div. */
-html[data-product-page] .pp-bento__tile[data-visual]{min-height:480px}
-@media (min-width:1024px){html[data-product-page] .pp-bento__grid:has(>[data-visual]){grid-auto-rows:1fr}}
-html[data-product-page] .pp-bento__tile[data-visual] .pp-bento__visual{--bset-blue:linear-gradient(100deg,#018dff,#0bdaff);--bset-ease:cubic-bezier(.22,1,.36,1);--bset-fill:rgba(255,255,255,.07);--bset-grey:rgba(255,255,255,.24);container-type:inline-size;align-items:flex-end;justify-content:flex-start;margin-top:40px;user-select:none}
-html[data-product-page] .pp-bento__visual>*{box-sizing:border-box;width:100%}
-html[data-product-page] .pp-bento__visual :is(b,i,em,small){margin:0;font-style:normal}
-html[data-product-page] .pp-bento__visual svg{display:block;overflow:visible}
+/* Mobile App · «Your brand» (brand.tsx): the app in thin phone outlines cut by the edge of the tile («Screens», Boris 22.12). Prices, sports
+   and the keyframes come from src/product/panel.css. The outlines are inset shadows, not borders. One easing for everything that travels. */
+html[data-product-page] #brand{--bv-ease:cubic-bezier(.22,1,.36,1)}
+html[data-product-page] .bv{position:relative;box-sizing:border-box;width:100%;font-family:var(--ui-font);color:#fff}
+html[data-product-page] .bv :is(b,i,em,small){font-style:normal}
+html[data-product-page] .tp-main .bv small:not(#_){font:400 13px/18px var(--ui-font);color:var(--ui-text-2)}
+html[data-product-page] .tp-main .bv b:not(#_){font:500 12px/14px var(--ui-font);white-space:nowrap;color:#fff}
+html[data-product-page] .tp-main .bv em:not(#_){font:500 12px/14px var(--ui-font);white-space:nowrap;color:#fff}
+html[data-product-page] #brand .pp-bento__visual:has(>.bv){align-items:flex-end}
 
-/* A large word: grey, and the gradient swept over it from the left when lit. The overlay is taller than the line, so the
-   tails of p, y, р and у are painted too. */
-html[data-product-page] .bset-word{position:relative;display:block;width:max-content;color:var(--bset-grey);-webkit-text-fill-color:currentColor;font-weight:700}
-html[data-product-page] .bset-word::after{content:attr(data-text);position:absolute;inset:-.2em -.05em;padding:.2em .05em;background:var(--bset-blue);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;opacity:0;-webkit-mask:linear-gradient(90deg,#000 40%,transparent 60%) 100% 0/250% 100% no-repeat;mask:linear-gradient(90deg,#000 40%,transparent 60%) 100% 0/250% 100% no-repeat;transition:opacity .5s ease,-webkit-mask-position 0s .5s,mask-position 0s .5s}
-html[data-product-page] .bset-word[data-on]::after{opacity:1;-webkit-mask-position:0 0;mask-position:0 0;transition:opacity 0s,-webkit-mask-position 1s var(--bset-ease),mask-position 1s var(--bset-ease)}
-html[data-product-page] .bset-words{display:flex;flex-direction:column;font-size:clamp(48px,20cqw,64px);line-height:1.08}
+/* The blocks of the home screen: the last one takes the light at once and is carried over the others to the top. */
+html[data-product-page] .bv-list{--row:38px;--gap:6px;position:relative;height:calc(var(--row)*4 + var(--gap)*3)}
+html[data-product-page] .bv-list>div{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;height:var(--row);padding:0 12px;border-radius:var(--ui-radius-row);background:var(--ui-row);translate:0 calc(var(--at)*(var(--row) + var(--gap)));transition:translate .9s var(--bv-ease),background-color .18s ease,box-shadow .18s ease}
+html[data-product-page] .bv-list>[data-on]{z-index:1;background:#07283b;box-shadow:inset 0 0 0 1px #08b4ff66;transition:translate .9s var(--bv-ease)}
+html[data-product-page] .tp-main .bv-list b:not(#_){color:var(--ui-text-2)}
+html[data-product-page] .tp-main .bv-list>[data-on] b:not(#_){color:#fff}
+html[data-product-page] .bv-list>div>i{width:12px;height:6px;background:linear-gradient(#fff 1px,transparent 1px calc(100% - 1px),#fff calc(100% - 1px));opacity:.3}
 
-/* States stacked in one cell. */
-html[data-product-page] .bset-swap{display:grid}
-html[data-product-page] .bset-swap>div{grid-area:1/1;opacity:0;transition:opacity .25s ease}
-html[data-product-page] .bset-swap>div[data-on]{opacity:1;transition:opacity .5s .2s ease}
+/* A piece of the app in one of three brands: colour, font and corners. */
+html[data-product-page] .bv-sample{--brand:var(--ui-accent);--ink:#00142a;--round:12px;--face:var(--ui-font);--weight:500;display:flex;flex-direction:column;gap:8px;min-width:0}
+html[data-product-page] .bv-sample[data-brand="1"]{--brand:#fff;--ink:#02050a;--round:3px;--face:ui-serif,"PT Serif",Cambria,Georgia,serif}
+html[data-product-page] .bv-sample[data-brand="2"]{--brand:#8fdcff;--round:18px;--weight:700}
+html[data-product-page] .bv-sample>div:first-child{display:flex;align-items:center;gap:8px;height:24px}
+html[data-product-page] .bv-sample>div:first-child>i{width:14px;height:14px;border-radius:min(var(--round),7px);background:var(--brand)}
+html[data-product-page] .tp-main .bv-sample b:not(#_){font-family:var(--face);font-weight:var(--weight)}
+html[data-product-page] .tp-main .bv-sample>div:first-child>em:not(#_){margin-left:auto;font-family:var(--face);font-weight:var(--weight);color:var(--ui-text-2)}
+html[data-product-page] .bv-sample>div:nth-child(2){display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:var(--round);background:var(--ui-row)}
+html[data-product-page] .bv-sample .cv-odds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+html[data-product-page] .tp-main .bv-sample .cv-odds>b:not(#_){padding:7px 0;border-radius:min(var(--round),9px);background:#ffffff14;font-size:11px;text-align:center}
+html[data-product-page] .tp-main .bv-sample .cv-odds em:not(#_){display:block;font:inherit;color:inherit}
+html[data-product-page] .tp-main .bv-sample .cv-odds>b[data-on]:not(#_){background:var(--brand);color:var(--ink)}
+html[data-product-page] .bv-sample>div:last-child{display:flex;align-items:center;gap:8px;padding:5px 5px 5px 12px;border-radius:var(--round);background:var(--ui-row)}
+html[data-product-page] .tp-main .bv-sample>div:last-child>small:not(#_){font-size:12px;line-height:14px}
+html[data-product-page] .tp-main .bv-sample>div:last-child>em:not(#_){font-family:var(--face);font-weight:var(--weight)}
+html[data-product-page] .tp-main .bv-sample>div:last-child>b:not(#_){margin-left:auto;padding:8px 16px;border-radius:max(2px,calc(var(--round) - 5px));background:var(--brand);color:var(--ink)}
 
-/* A value and its switch, the result under them. */
-html[data-product-page] .bset-panel{display:flex;flex-direction:column;gap:28px}
-html[data-product-page] .bset-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;min-height:80px}
-html[data-product-page] .bset-segments{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));flex:none;padding:4px;border-radius:14px;background:var(--bset-fill)}
-html[data-product-page] .bset-segments>i{position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/var(--n));border-radius:10px;background:#fff;translate:calc(var(--i)*100%) 0;transition:translate .7s var(--bset-ease)}
-html[data-product-page] .bset-segments>b{position:relative;padding:0 16px;font-size:15px;font-weight:500;line-height:40px;text-align:center;white-space:nowrap;color:rgba(255,255,255,.6);transition:color .3s ease}
-html[data-product-page] .bset-segments>b[data-on]{color:#02050a}
-/* Brand: the sample letter changes weight with the typeface, the scale fills with the colour, its corners follow the style. */
-html[data-product-page] .bset-aa{display:grid;font-size:112px;line-height:.72}
-html[data-product-page] .bset-aa>i{grid-area:1/1;font-weight:400;opacity:0;transition:opacity .35s ease}
-html[data-product-page] .bset-aa>i+i{font-weight:700}
-html[data-product-page] .bset-aa>i[data-on]{opacity:1}
-html[data-product-page] .bset-scale{display:flex;justify-content:space-between;height:104px}
-html[data-product-page] .bset-scale>i{position:relative;overflow:hidden;width:3.150%;background:var(--bset-fill);transition:border-radius .6s var(--bset-ease) calc(var(--i)*12ms)}
-html[data-product-page] .bset-scale>i::before{content:'';position:absolute;inset:0;background:color-mix(in srgb,#018dff,#0bdaff var(--at));animation:bset-fill .5s ease calc(.15s + var(--i)*30ms) both}
-@keyframes bset-fill{from{opacity:0}}
-/* Layouts: rows on their places; the last one travels to the top over the others. It is opaque from the first moment, so
-   the text under it does not show through; the same goes for the sport below. */
-html[data-product-page] .bset-list{--row:48px;--gap:8px;position:relative;height:calc(var(--row)*4 + var(--gap)*3)}
-html[data-product-page] .bset-list>div{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;height:var(--row);padding:0 16px;border-radius:14px;background:var(--bset-fill);color:#fff;font-size:15px;translate:0 calc(var(--at)*(var(--row) + var(--gap)));transition:translate .9s var(--bset-ease),background-color .18s ease,color .18s ease}
-html[data-product-page] .bset-list>div>b{font-weight:500}
-html[data-product-page] .bset-list>div>i{width:16px;height:7px;background:linear-gradient(currentColor 1.5px,transparent 1.5px calc(100% - 1.5px),currentColor calc(100% - 1.5px));opacity:.35}
-html[data-product-page] .bset-list>div[data-on]{z-index:1;background:#fff;color:#02050a;transition:translate .9s var(--bset-ease)}
-/* Markets: the country's sport moves to the first place and takes the blue. */
-html[data-product-page] .bset-value{font-size:clamp(40px,7.600cqw,56px);line-height:.86}
-html[data-product-page] .bset-value b{display:block;font-weight:700;white-space:nowrap}
-html[data-product-page] .bset-sports{--gap:12px;position:relative;height:104px}
-html[data-product-page] .bset-sports>div{position:absolute;inset:0 auto 0 0;display:flex;flex-direction:column;justify-content:space-between;width:calc((100% - var(--gap)*3)/4);padding:14px 16px;box-sizing:border-box;overflow:hidden;isolation:isolate;border-radius:14px;background:var(--bset-fill);color:#fff;translate:calc(var(--at)*(100% + var(--gap))) 0;transition:translate .9s var(--bset-ease),color .18s ease}
-html[data-product-page] .bset-sports>div::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--bset-blue);opacity:0;transition:opacity .18s ease}
-html[data-product-page] .bset-sports>div[data-on]{z-index:1;color:#02050a;transition:translate .9s var(--bset-ease)}
-html[data-product-page] .bset-sports>div[data-on]::before{opacity:1;transition:none}
-html[data-product-page] .bset-sports svg{width:36px;height:36px;margin:-2px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-html[data-product-page] .bset-sports b{font-size:15px;font-weight:500;line-height:1.2}
+/* The outline of a phone, cut by the lower edge of the tile. */
+html[data-product-page] .bv-phones{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px;height:216px;margin-bottom:-32px;overflow:hidden}
+html[data-product-page] .bv-phone{display:flex;flex-direction:column;box-sizing:border-box;height:320px;padding:10px 14px;border-radius:30px;background:#ffffff08;box-shadow:inset 0 0 0 1px #ffffff26;opacity:.45;transition:opacity .5s ease,box-shadow .5s ease}
+html[data-product-page] .bv-phone[data-on]{opacity:1;box-shadow:inset 0 0 0 1px #ffffff52}
+html[data-product-page] .bv-phone>i{flex:none;align-self:center;width:44px;height:5px;margin-bottom:12px;border-radius:3px;background:#ffffff29}
+html[data-product-page] .bv-phone>small{margin-bottom:10px}
+html[data-product-page] .bv-greeting{display:flex;flex-direction:column;animation:cv-in .5s ease}
+html[data-product-page] .tp-main .bv-greeting>em:not(#_){margin:6px 0 24px;font:400 34px/38px var(--ui-font);letter-spacing:-.03em}
+html[data-product-page] .tp-main .bv-greeting>b:not(#_){align-self:flex-start;padding:10px 18px;border-radius:var(--ui-radius-row);background:var(--ui-accent);color:#00142a}
+html[data-product-page] .bv-order{display:flex;flex-direction:column;gap:6px}
+html[data-product-page] .bv-order>div{display:flex;align-items:center;gap:10px;height:36px;padding:0 12px;border-radius:var(--ui-radius-row);background:var(--ui-row);color:var(--ui-text-2)}
+html[data-product-page] .tp-main .bv-order b:not(#_){color:var(--ui-text-2)}
+html[data-product-page] .bv-order>[data-on]{background:#08b4ff1a;box-shadow:inset 0 0 0 1px #08b4ff66;color:var(--ui-accent)}
+html[data-product-page] .tp-main .bv-order>[data-on] b:not(#_){color:#fff}
 
-@media (max-width:767px){
-  html[data-product-page] .pp-bento__tile[data-visual]{min-height:0}
-  html[data-product-page] .bset-top{flex-direction:column;align-items:flex-start}
+@media (max-width:1199px){
+  html[data-product-page] .bv-phones{gap:12px}
+  html[data-product-page] .bv-phone{padding-inline:12px;border-radius:26px}
+  html[data-product-page] .bv-phone .bv-sample>div:last-child>small{display:none}
 }
-@media (prefers-reduced-motion:reduce){
-  html[data-product-page] .pp-bento__visual *,html[data-product-page] .pp-bento__visual ::before,html[data-product-page] .pp-bento__visual ::after{animation:none!important;transition:none!important}
-}
+@media (prefers-reduced-motion:reduce){html[data-product-page] :is(.bv *,.bv ::before,.bv ::after){transition:none!important;animation:none!important}}

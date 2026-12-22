@@ -2,7 +2,8 @@
 // 18 December: the approved EN and RU copy (16 December) with the expanded texts, on the shared product blocks.
 //   hero        → Hero: chrome terminal and a tablet with the network map (stand-in until the render), mono status lines
 //   platform    → PlatformSteps at the Figma geometry: the network summary behind, a monitoring screen per step in front (demo data)
-//   control     → Bento as Mobile «Your brand» (Boris 21.12): Network and Terminal wide, Region and Shop normal, each with its object
+//   control     → Bento: Network and Terminal wide, Region and Shop normal, a live panel each (card-visuals.tsx; Boris 22.12,
+//                 one to one with his «Bento blocks», Dark)
 //   benefits    → Benefits as on AGP: the heading above, the rows below sliding in with the scroll (Boris 21.12); the Retail Sportsbook link stays
 //   features    → Features in light glass, three tabs of six
 // Client cases (Home's two, temporary), FAQ, Contact with Retail / Land-based chosen (copy.js); menu and footer are shared.
@@ -16,6 +17,7 @@ import {mountProductPage,CONTACT} from '../product/page';
 import {mountSsbtScene} from './hero-scene';
 import {retailUrl} from '../shared/routes';
 import {Hero,PlatformSteps,Bento,Benefits,Features,Faq} from '../product/blocks';
+import {NetworkPanel,RegionPanel,ShopPanel,TerminalPanel} from '../product/card-visuals';
 import '../shared/controls.css';
 import '../shared/navigation.css';
 import '../shared/typography.css';
@@ -156,10 +158,10 @@ function Page(){
           id="control" eyebrow={t('Network control','Управление сетью')} lead={t('Network-wide standards.','Общие стандарты.')} accent={t('Local exceptions.','Местные настройки.')}
           body={t('Configure terminals at network, region, shop or device level. Keep consistent standards across the estate and still allow for local operating requirements, from a handful of terminals to multi-region networks.','Настраивайте всю сеть сразу, отдельный регион, точку или один терминал. Общие правила действуют везде, а местные требования можно учесть отдельно. Подходит и для нескольких терминалов, и для большой сети.')}
           tiles={[
-            {wide:true,title:t('Network','Сеть'),body:t('Set a standard once and apply it to every terminal in the estate. Settings and content stay consistent across the network, without configuring devices one by one.','Задайте настройки один раз, и они применятся ко всем терминалам. Повторять их на каждом устройстве не нужно.'),art:'/ssbt-monitoring/object-network.webp'},
-            {title:t('Region','Регион'),body:t('Adapt settings and content to regional rules and demand. Regional controls let you accommodate different requirements as the network grows into new areas.','Меняйте настройки и контент под правила и интересы игроков в регионе. Когда сеть выходит в новые регионы, их требования легко учесть.'),art:'/ssbt-monitoring/object-region.webp'},
-            {title:t('Shop','Точка'),body:t('Adjust operating hours, limits and promotions for one location.','Меняйте часы работы, лимиты и акции для отдельной точки.'),art:'/ssbt-monitoring/object-shop.webp'},
-            {wide:true,title:t('Terminal','Терминал'),body:t('Configure device functions, second screens and hardware monitoring parameters for an individual terminal, and track the components involved in the betting process.','Включайте функции и второй экран на отдельном терминале и выбирайте, за какими его устройствами следить.'),art:'/ssbt-monitoring/object-terminal.webp'},
+            {wide:true,visual:<NetworkPanel turn={0}/>,title:t('Network','Сеть'),body:t('Set a standard once and apply it to every terminal in the estate. Settings and content stay consistent across the network, without configuring devices one by one.','Задайте настройки один раз, и они применятся ко всем терминалам. Повторять их на каждом устройстве не нужно.')},
+            {visual:<RegionPanel turn={1}/>,title:t('Region','Регион'),body:t('Adapt settings and content to regional rules and demand. Regional controls let you accommodate different requirements as the network grows into new areas.','Меняйте настройки и контент под правила и интересы игроков в регионе. Когда сеть выходит в новые регионы, их требования легко учесть.')},
+            {visual:<ShopPanel turn={2}/>,title:t('Shop','Точка'),body:t('Adjust operating hours, limits and promotions for one location.','Меняйте часы работы, лимиты и акции для отдельной точки.')},
+            {wide:true,visual:<TerminalPanel turn={3}/>,title:t('Terminal','Терминал'),body:t('Configure device functions, second screens and hardware monitoring parameters for an individual terminal, and track the components involved in the betting process.','Включайте функции и второй экран на отдельном терминале и выбирайте, за какими его устройствами следить.')},
           ]}
         />
 

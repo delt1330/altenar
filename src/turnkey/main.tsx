@@ -3,13 +3,11 @@
 // of 16 December. Desktop follows the Figma geometry through the blocks' Turnkey options (kit.css «Turnkey Sportsbook variants»):
 //   hero              → Hero artFit="square": the copy higher, the 900 × 900 «Sports Content» render under the CTA, the strip
 //                       over its lower part, the tile's front corner under it (Figma 9910:6726; Boris 21.12)
-//   flexible platform → PlatformSteps as on the other product pages, without a frame (Boris 20.12): the heading scrolls by,
-//                       the stage pinned step by step as on AGP: the sportsbook at the back, a back-office panel per step (9910:6738; platform.tsx)
+//   flexible platform → Accordion stack, as on Retail (Boris 22.12): five of Home's Turnkey tiles, one per item, docked by
+//                       their trays; pointing at a tile or an item spreads the stack and opens the item
 //   local market      → LeadCards over the interactive globe, as on Retail (Boris 22.12): two cards one under another, the lead
 //                       on the left and three tiles on the right; the Native Mobile App tile links to its page
-//   more ways to grow → Accordion stack: the four Turnkey renders docked into one block by their trays (tray: measured on the
-//                       2048px renders); pointing at a render or an item spreads them, lights that render and opens the
-//                       item, as Home's Turnkey stack (9910:6959; Boris 21.12)
+//   more ways to grow → Bento: four tiles, a live panel each (card-visuals.tsx; Boris 22.12, the look of his «Bento blocks», Dark)
 //   feature library   → Features in light glass, four tabs of six: the accepted icons and, until Boris picks, the lab's
 //                       candidates (2052977713); tabs 2–4 and Backend Control keep the longer /Sportsbook/ descriptions
 // Client cases (Home's carousel, two cases), FAQ (Home's; no eyebrow, the first question open), Contact (Turnkey Sportsbook
@@ -21,8 +19,8 @@ import {createRoot} from 'react-dom/client';
 import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
-import {Hero,PlatformSteps,LeadCards,Accordion,Features,Faq} from '../product/blocks';
-import {PLATFORM_BACK,PLATFORM_STAGE,platformPanels} from './platform';
+import {Hero,LeadCards,Accordion,Bento,Features,Faq} from '../product/blocks';
+import {Offer,Priority,LiveEdit,Grow} from '../product/card-visuals';
 import {mobileAppUrl} from '../shared/routes';
 import '../shared/controls.css';
 import '../shared/navigation.css';
@@ -33,7 +31,8 @@ import '../shared/sportsbook-mobile.css';
 import '../shared/cases.css';
 import '../shared/card-pattern.css';
 
-const MEDIA=(name:string)=>`/_turnkey/premium-media/${name}`;
+// Home's Turnkey tiles (src/premium/turnkey-stack.ts), 1280px; tray: measured on them.
+const TILE=(name:string)=>`/premium-media/turnkey/${name}.webp`;
 // Icons: the accepted ones (lab/features) and, until Boris picks, the lab's candidate for the tile.
 const ICON=(name:string)=>`/shared/feature-icons/accepted/${name}.svg`;
 const DRAFT=(name:string)=>`/shared/feature-icons/draft/turnkey/${name}.svg`;
@@ -74,17 +73,16 @@ function Page(){
           ]}
         />
 
-        {/* 2. Flexible platform: pinned steps, the player's sportsbook at the back, the tool that shapes it in front. */}
-        <PlatformSteps
-          id="platform" eyebrow={t('Flexible platform','Гибкая платформа')} lead={t('Your strategy evolves.','Меняется стратегия.')} accent={t('Our technology adapts.','Меняется и платформа.')}
+        {/* 2. Flexible platform: the list beside a stack of Home's Turnkey tiles, as on Retail (Boris 22.12: a solution's platform is shown by 3D tiles) */}
+        <Accordion
+          id="platform" stack eyebrow={t('Flexible platform','Гибкая платформа')} lead={t('Your strategy evolves.','Меняется стратегия.')} accent={t('Our technology adapts.','Меняется и платформа.')}
           body={t('Launch faster and use a solution that reflects your strategy, not your provider’s limitations. Our turnkey platform combines flexible technology, expert trading and operational support.','Запускайтесь быстрее и развивайте спортсбук так, как решите вы, а не провайдер. В решение под ключ входят гибкая платформа, опытные трейдеры и операционная поддержка.')}
-          back={PLATFORM_BACK} stage={PLATFORM_STAGE}
-          steps={[
-            {title:t('Built around your brand, designed for your players','Под ваш бренд, для ваших игроков'),body:t('A flexible, widget-based front end and intuitive drag-and-drop editor give your team the freedom to shape every aspect of your site’s look, feel and functionality.','Сайт собирается из готовых блоков, их просто перетаскивают мышкой. Внешний вид, логику и функции ваша команда меняет сама.'),panel:platformPanels[0]},
-            {title:t('Flexibility across every layer','Настраивается всё'),body:t('Configure markets, content, navigation and promotions in a CMS designed around your operational needs.','Виды спорта, ставки, меню и акции меняются в CMS, сделанной под задачи оператора.'),panel:platformPanels[1]},
-            {title:t('From first click to lasting loyalty','От первого клика до постоянного игрока'),body:t('Promotional tools for every stage, from acquisition to retention, help you respond to market opportunities and build lasting player value.','Акции есть для каждого этапа: привлечь игрока, увлечь и удержать. С ними проще быстро реагировать на рынок и больше зарабатывать с каждого игрока.'),panel:platformPanels[2]},
-            {title:t('Proactive protection for your sportsbook','Спортсбук под защитой'),body:t('Fraud prevention and risk management tools are built to catch automated and sophisticated betting activity and protect your profits.','Система находит ботов и подозрительные ставки и защищает вашу прибыль.'),panel:platformPanels[3]},
-            {title:t('Continuous support for your operation','Поддержка без выходных'),body:t('Your operation never stops, and neither do we. Technical, trading and operational teams work 24/7 as an extension of your business.','Ваш бизнес работает без остановки, и мы тоже. Технические специалисты, трейдеры и операционная команда на связи 24/7 и работают как часть вашей команды.'),panel:platformPanels[4]},
+          items={[
+            {title:t('Built around your brand, designed for your players','Под ваш бренд, для ваших игроков'),body:t('A flexible, widget-based front end and intuitive drag-and-drop editor give your team the freedom to shape every aspect of your site’s look, feel and functionality.','Сайт собирается из готовых блоков, их просто перетаскивают мышкой. Внешний вид, логику и функции ваша команда меняет сама.'),art:TILE('frontend-v2'),tray:[55,1249,1034,1101]},
+            {title:t('Flexibility across every layer','Настраивается всё'),body:t('Configure markets, content, navigation and promotions in a CMS designed around your operational needs.','Виды спорта, ставки, меню и акции меняются в CMS, сделанной под задачи оператора.'),art:TILE('back-office-v2'),tray:[57,1243,961,1047]},
+            {title:t('From first click to lasting loyalty','От первого клика до постоянного игрока'),body:t('Promotional tools for every stage, from acquisition to retention, help you respond to market opportunities and build lasting player value.','Акции есть для каждого этапа: привлечь игрока, увлечь и удержать. С ними проще быстро реагировать на рынок и больше зарабатывать с каждого игрока.'),art:TILE('promotions-bonuses-v2'),tray:[54,1251,1026,1124]},
+            {title:t('Proactive protection for your sportsbook','Спортсбук под защитой'),body:t('Fraud prevention and risk management tools are built to catch automated and sophisticated betting activity and protect your profits.','Система находит ботов и подозрительные ставки и защищает вашу прибыль.'),art:TILE('risk-management-v2'),tray:[54,1252,1026,1124]},
+            {title:t('Continuous support for your operation','Поддержка без выходных'),body:t('Your operation never stops, and neither do we. Technical, trading and operational teams work 24/7 as an extension of your business.','Ваш бизнес работает без остановки, и мы тоже. Технические специалисты, трейдеры и операционная команда на связи 24/7 и работают как часть вашей команды.'),art:TILE('operations-v2'),tray:[54,1243,938,1096]},
           ]}
         />
 
@@ -112,14 +110,14 @@ function Page(){
           ]}
         />
 
-        {/* 4. More ways to grow: the accordion beside Turnkey's pictures */}
-        <Accordion
-          id="grow" stack eyebrow={t('More ways to grow','Точки роста')} lead={t('Engage players.','Вовлекайте игроков.')} accent={t('Grow on your terms.','Развивайте бизнес по-своему.')}
-          items={[
-            {title:t('Promotions to power a competitive edge','Акции, которые выделяют вас'),body:t('Our flexible bonus engine helps you create personalised offers that increase engagement, improve retention and grow player lifetime value.','Гибкая система бонусов помогает собирать персональные предложения. Игроки чаще ставят, дольше остаются с вами и приносят больше.'),art:MEDIA('turnkey/competitive-promotions-76152bd7e96f.webp'),tray:[87,2001,1630,1799]},
-            {title:t('Relevance starts with the right content','Показывайте то, что любят игроки'),body:t('From global competitions to local favourites, prioritise the sports, leagues and markets that matter most to your players.','Мировые турниры или местные лиги: поднимайте наверх тот спорт и те ставки, которые важны вашим игрокам.'),art:MEDIA('turnkey/relevant-sports-content-1c6eee94d470.webp'),tray:[89,1995,1648,1902]},
-            {title:t('From insight to action, faster','Меняйте всё на ходу'),body:t('Make product and content changes in real time and act on local demand without waiting for a development queue.','Правьте сайт и контент в реальном времени и сразу отвечайте на интерес игроков. Ждать разработчиков не нужно.'),art:MEDIA('turnkey/insight-to-action-cfe7ab505b95.webp'),tray:[81,1994,1594,1768]},
-            {title:t('Built for what’s next','Основа для роста'),body:t('Enter new markets, expand an existing operation or add a sportsbook to your casino. The technology adapts to each route.','Выходите в новую страну, расширяйте бизнес или добавляйте ставки к казино. Платформа подходит для любого из этих путей.'),art:MEDIA('turnkey/built-for-next-1dd6e3e3b142.webp'),tray:[91,1977,1661,1752]},
+        {/* 4. More ways to grow: four tiles with a live panel each (Boris 22.12: one stack of tiles per page) */}
+        <Bento
+          id="grow" eyebrow={t('More ways to grow','Точки роста')} lead={t('Engage players.','Вовлекайте игроков.')} accent={t('Grow on your terms.','Развивайте бизнес по-своему.')}
+          tiles={[
+            {wide:true,title:t('Promotions to power a competitive edge','Акции, которые выделяют вас'),body:t('Our flexible bonus engine helps you create personalised offers that increase engagement, improve retention and grow player lifetime value.','Гибкая система бонусов помогает собирать персональные предложения. Игроки чаще ставят, дольше остаются с вами и приносят больше.'),visual:<Offer turn={0}/>},
+            {title:t('Relevance starts with the right content','Показывайте то, что любят игроки'),body:t('From global competitions to local favourites, prioritise the sports, leagues and markets that matter most to your players.','Мировые турниры или местные лиги: поднимайте наверх тот спорт и те ставки, которые важны вашим игрокам.'),visual:<Priority turn={1}/>},
+            {title:t('From insight to action, faster','Меняйте всё на ходу'),body:t('Make product and content changes in real time and act on local demand without waiting for a development queue.','Правьте сайт и контент в реальном времени и сразу отвечайте на интерес игроков. Ждать разработчиков не нужно.'),visual:<LiveEdit turn={2}/>},
+            {wide:true,title:t('Built for what’s next','Основа для роста'),body:t('Enter new markets, expand an existing operation or add a sportsbook to your casino. The technology adapts to each route.','Выходите в новую страну, расширяйте бизнес или добавляйте ставки к казино. Платформа подходит для любого из этих путей.'),visual:<Grow turn={3}/>},
           ]}
         />
 

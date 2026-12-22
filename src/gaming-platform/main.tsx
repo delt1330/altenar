@@ -2,7 +2,7 @@
 // Product AGP (10101:62090): the approved EN and RU copy (16 December) with the expanded texts, in the AGP prototype's layout.
 //   hero        → Hero: the back-office tablet render under the strip (Figma 10110:59694, 20.12), mono lines on the sides (2052917359, 2052983060)
 //   platform    → PlatformSteps: five modules on a growing track, a back-office panel per module (2052911892)
-//   integration → IntegrationBento (blocks.tsx): the prototype's bento; its live visuals in integration.tsx (Boris 21.12)
+//   integration → Bento (Boris 22.12: his «Bento blocks», Dark): three tiles and the summary, each with a live panel (integration.tsx)
 //   benefits    → Benefits: five rows that slide in with the scroll (2052948450)
 //   features    → Features in light glass, four tabs of six (2052949928, 2052977456)
 // Client cases (two, Home's carousel without the progress bar: 2052951228), FAQ (Home's, «Questions? Answers.»), Contact
@@ -15,8 +15,8 @@ import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
 import {mountAgpScene} from './hero-scene';
-import {Launch,Modules,Session} from './integration';
-import {Hero,PlatformSteps,IntegrationBento,Benefits,Features,Faq,UiTabs,UiRow,UiCheck,symbol,PHONE_ICON} from '../product/blocks';
+import {Modules,Launch,Session,Catalogue} from './integration';
+import {Hero,PlatformSteps,Bento,Benefits,Features,Faq,UiTabs,UiRow,UiCheck} from '../product/blocks';
 import '../shared/controls.css';
 import '../shared/navigation.css';
 import '../shared/typography.css';
@@ -127,21 +127,14 @@ function Page(){
           ]}
         />
 
-        <IntegrationBento
+        <Bento
           id="integration" eyebrow={t('Integration','Интеграция')} lead={t('New brand or established?','Новый бренд или действующий?')} accent={t('AGP fits both.','AGP подойдёт обоим.')}
           body={t('AGP’s modular architecture is configured around your business, not a single operating model. Enter a new market, add a gaming vertical or simplify an established operation.','AGP состоит из модулей, и вы берёте те, что нужны. С ней можно выйти в новую страну, добавить новый продукт или упростить уже работающий проект.')}
           tiles={[
-            {size:'tall',kind:'launch',visual:<Launch/>,title:t('New brands','Новые бренды'),body:t('Launch a complete iGaming operation on AGP, with sportsbook, casino, player accounts, payments and front end on one platform built around your brand.','Запустите полноценный проект: ставки, казино, аккаунты игроков, платежи и сайт на одной платформе под вашим брендом.')},
-            {size:'wide',kind:'modules',visual:<Modules/>,title:t('Established operators','Действующие операторы'),body:t('Integrate selected modules, consolidate existing systems or connect sportsbook and casino through a more unified architecture. Take only the capabilities you need.','Подключите отдельные модули, объедините уже работающие системы или свяжите ставки и казино. Берите только то, что нужно.')},
-            {size:'small',kind:'session',visual:<Session/>,title:t('Sportsbook and casino','Спортсбук и казино'),body:t('Players move between sports betting, slots, table games and live casino, and you see all activity in one place.','Игрок переходит от ставок к слотам, настольным играм и лайв-казино, а вы видите всю его активность в одном месте.')},
-          ]}
-          closing={t('Add Altenar’s sportsbook, native app, retail, trading and risk services and operational support when you need them, from single components to a full turnkey operation','Спортсбук, приложение, решение для точек, трейдинг, контроль рисков и поддержку Altenar можно подключить потом, по отдельности или сразу под ключ')}
-          chips={[
-            {label:t('Sportsbook','Спортсбук'),icon:symbol('sportscourt.fill')},
-            {label:t('Native app','Приложение'),icon:PHONE_ICON},
-            {label:t('Retail','Розница'),icon:symbol('building.2.fill')},
-            {label:t('Trading','Трейдинг'),icon:symbol('chart.bar.xaxis')},
-            {label:t('Risk','Риски'),icon:symbol('checkmark.shield.fill')},
+            {wide:true,visual:<Modules turn={0}/>,title:t('Established operators','Действующие операторы'),body:t('Integrate selected modules, consolidate existing systems or connect sportsbook and casino through a more unified architecture. Take only the capabilities you need.','Подключите отдельные модули, объедините уже работающие системы или свяжите ставки и казино. Берите только то, что нужно.')},
+            {visual:<Launch turn={1}/>,title:t('New brands','Новые бренды'),body:t('Launch a complete iGaming operation on AGP, with sportsbook, casino, player accounts, payments and front end on one platform built around your brand.','Запустите полноценный проект: ставки, казино, аккаунты игроков, платежи и сайт на одной платформе под вашим брендом.')},
+            {visual:<Session turn={2}/>,title:t('Sportsbook and casino','Спортсбук и казино'),body:t('Players move between sports betting, slots, table games and live casino, and you see all activity in one place.','Игрок переходит от ставок к слотам, настольным играм и лайв-казино, а вы видите всю его активность в одном месте.')},
+            {wide:true,visual:<Catalogue turn={3}/>,title:t('Add Altenar’s sportsbook, native app, retail, trading and risk services and operational support when you need them, from single components to a full turnkey operation','Спортсбук, приложение, решение для точек, трейдинг, контроль рисков и поддержку Altenar можно подключить потом, по отдельности или сразу под ключ')},
           ]}
         />
 

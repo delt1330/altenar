@@ -2,8 +2,8 @@
 // the rules of 18 December: the approved EN and RU copy (16 December) with the expanded texts, on the shared product blocks.
 //   hero        → Hero: laptop with a casino or partner page and glass widgets around it (stand-in until the render), mono lines
 //   platform    → PlatformSteps: four roles without numbers; the back panel is the widget configuration, the front a widget per role
-//   integration → IntegrationBento as on AGP (Boris 21.12): four channels as the tall tile and three normal ones with live visuals
-//                 (integration.tsx); the lead is the hero's «Use one widget or build a whole interface.», the chips the widget kinds
+//   integration → Bento (Boris 22.12): four channels and the hero's «Use one widget or build a whole interface», each with a live panel
+//                 (integration.tsx)
 //   benefits    → Benefits: five rows
 //   features    → Features in light glass, four tabs; the full catalogue waits for product data
 // Client cases (Home's two, temporary), FAQ, Contact with Widgets Library chosen; menu and footer are shared.
@@ -14,8 +14,8 @@ import {createRoot} from 'react-dom/client';
 import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
-import {Hero,PlatformSteps,IntegrationBento,Benefits,Features,Faq,UiZones,UiSports,UiMatch,symbol} from '../product/blocks';
-import {Layouts,CasinoSell,Campaign,Affiliate} from './integration';
+import {Hero,PlatformSteps,Bento,Benefits,Features,Faq,UiZones,UiSports,UiMatch} from '../product/blocks';
+import {Pages,CasinoSell,Campaign,Affiliate,Assemble} from './integration';
 import '../shared/controls.css';
 import '../shared/navigation.css';
 import '../shared/typography.css';
@@ -127,22 +127,15 @@ function Page(){
           ]}
         />
 
-        <IntegrationBento
+        <Bento
           id="integration" eyebrow={t('Integration','Интеграция')} lead={t('Your sportsbook.','В вашем спортсбуке.')} accent={t('And everywhere else.','И за его пределами.')}
           body={t('Ready-made widgets put betting content wherever it can attract attention: your sportsbook, casino pages, campaigns and partner sites, without adding development costs.','Виджеты выводят ставки туда, где их заметят: на сайт, в казино, в рекламу и к партнёрам. Дополнительных затрат на разработку нет.')}
           tiles={[
-            {size:'tall',kind:'sportsbook',visual:<Layouts/>,title:t('Your sportsbook','Ваш спортсбук'),body:t('Add widgets to Altenar’s front end or your own and shape betting pages around your players.','Добавляйте виджеты на сайт от Altenar или на свой собственный и собирайте страницы под своих игроков.')},
-            {size:'small',kind:'casino',visual:<CasinoSell/>,title:t('Casino cross-sell','Ставки для игроков казино'),body:t('Introduce sports betting to casino players on the pages they already visit.','Предлагайте ставки на спорт игрокам казино на тех страницах, куда они и так заходят.')},
-            {size:'small',kind:'campaign',visual:<Campaign/>,title:t('Campaign landing pages','Страницы для акций'),body:t('Build campaign landing pages with live markets for the big sporting events that bring the most traffic.','Собирайте страницы с матчами и коэффициентами к крупным турнирам, когда приходит больше всего людей.')},
-            {size:'small',kind:'affiliate',visual:<Affiliate/>,title:t('Affiliate sites','Сайты аффилиатов'),body:t('Give affiliates and partners live betting content for their own pages and extend your brand’s reach to their audiences.','Дайте аффилиатам и партнёрам матчи и коэффициенты для их сайтов, и ваш бренд увидит их аудитория.')},
-          ]}
-          closing={t('Use one widget or build a whole interface','Возьмите один виджет или соберите весь интерфейс')}
-          chips={[
-            {label:t('Event widgets','Виджеты событий'),icon:symbol('sportscourt.fill')},
-            {label:t('Highlights','Главное'),icon:symbol('sparkles')},
-            {label:t('Market displays','Таблицы коэффициентов'),icon:symbol('chart.bar.xaxis')},
-            {label:t('Carousels','Карусели'),icon:symbol('rectangle.3.group.fill')},
-            {label:t('Boosted odds','Бусты'),icon:symbol('percent')},
+            {wide:true,visual:<Pages turn={0}/>,title:t('Your sportsbook','Ваш спортсбук'),body:t('Add widgets to Altenar’s front end or your own and shape betting pages around your players.','Добавляйте виджеты на сайт от Altenar или на свой собственный и собирайте страницы под своих игроков.')},
+            {visual:<CasinoSell turn={1}/>,title:t('Casino cross-sell','Ставки для игроков казино'),body:t('Introduce sports betting to casino players on the pages they already visit.','Предлагайте ставки на спорт игрокам казино на тех страницах, куда они и так заходят.')},
+            {visual:<Campaign turn={2}/>,title:t('Campaign landing pages','Страницы для акций'),body:t('Build campaign landing pages with live markets for the big sporting events that bring the most traffic.','Собирайте страницы с матчами и коэффициентами к крупным турнирам, когда приходит больше всего людей.')},
+            {visual:<Affiliate turn={3}/>,title:t('Affiliate sites','Сайты аффилиатов'),body:t('Give affiliates and partners live betting content for their own pages and extend your brand’s reach to their audiences.','Дайте аффилиатам и партнёрам матчи и коэффициенты для их сайтов, и ваш бренд увидит их аудитория.')},
+            {visual:<Assemble turn={4}/>,title:t('Use one widget or build a whole interface','Возьмите один виджет или соберите весь интерфейс')},
           ]}
         />
 

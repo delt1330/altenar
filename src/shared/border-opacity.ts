@@ -8,7 +8,8 @@ export function softenBorders() {
       seen.add(el);
       // Tabs switch their underline by state; an inline colour would freeze the first active tab's underline.
       // Case cards turn their outline blue on hover; the contact form's fields and the selects colour theirs by hover, focus and error.
-      if (el.matches('[role="tab"], [aria-selected], .tp-feature-tabs > *, .case-card, .contact-field > :is(input, textarea), .pp-select__trigger')) continue;
+      // What can be picked in the card visuals ([data-pick], .cv *) changes its outline by state too.
+      if (el.matches('[role="tab"], [aria-selected], .tp-feature-tabs > *, .case-card, .contact-field > :is(input, textarea), .pp-select__trigger, [data-pick], .cv, .cv *')) continue;
       const style = getComputedStyle(el);
       for (const side of ['top','right','bottom','left'] as const) {
         if (style.getPropertyValue(`border-${side}-style`) === 'none' || parseFloat(style.getPropertyValue(`border-${side}-width`)) === 0) continue;

@@ -2,7 +2,7 @@
 // 18 December: the approved EN and RU copy (16 December) with the expanded texts, on the shared product blocks.
 //   hero        → Hero: laptop with a code editor and a phone in another brand's colours (stand-in until the render), mono lines
 //   platform    → PlatformSteps device="pair": five steps without numbers, a JSON card in front of the screen it builds
-//   integration → IntegrationBento as on AGP (Boris 21.12): the line «Combine any option…» as the lead with its chips, three tiles with live visuals (integration.tsx)
+//   integration → Bento (Boris 22.12: his «Bento blocks», Dark): three tiles and the line «Combine any option…», each with a live panel (integration.tsx)
 //   benefits    → Benefits: five rows; High availability without the 99.99% figure (no source yet)
 //   features    → Features in light glass, three tabs; items waiting for product data stay off the page
 // Client cases (Home's two, temporary), FAQ, Contact with Sportsbook API chosen; menu and footer are shared.
@@ -10,12 +10,12 @@
 import '../shared/font-trial';
 import {useLayoutEffect} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ApiCall,WidgetSlots,Release} from './integration';
+import {ApiCall,WidgetSlots,Release,Combine} from './integration';
 import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
 import {mountApiScene} from './hero-scene';
-import {Hero,PlatformSteps,IntegrationBento,Benefits,Features,Faq,UiTabs,UiRow,UiCheck,UiPair,UiOdds,UiMatch,symbol,PHONE_ICON} from '../product/blocks';
+import {Hero,PlatformSteps,Bento,Benefits,Features,Faq,UiTabs,UiRow,UiCheck,UiPair,UiOdds,UiMatch} from '../product/blocks';
 import '../shared/controls.css';
 import '../shared/navigation.css';
 import '../shared/typography.css';
@@ -171,22 +171,14 @@ function Page(){
           ]}
         />
 
-        <IntegrationBento
+        <Bento
           id="integration" eyebrow={t('Integration','Интеграция')} lead={t('Build it all.','Сделайте всё сами.')} accent={t('Or plug it in.','Или подключите готовое.')}
           body={t('Choose the level of front-end ownership that matches your development capabilities, product ambitions and roadmap. Our team helps you find the right model.','Решите, что делать своими силами, а что взять готовым. Это зависит от вашей команды и планов, а мы поможем выбрать.')}
           tiles={[
-            {size:'tall',kind:'api',visual:<ApiCall/>,title:'Sportsbook Front-End API',body:t('For operators with in-house developers who want maximum control over the sportsbook interface, UX and product roadmap. You build the front end; Altenar’s sportsbook runs behind it.','Для операторов со своей разработкой, которым важно полностью управлять интерфейсом и его развитием. Сайт делаете вы, а спортсбук для него даёт Altenar.')},
-            {size:'wide',kind:'widgets',visual:<WidgetSlots/>,title:'Front-End Widgets Library',body:t('Add ready-made sportsbook components to an existing front end. Implementation is faster, and you keep control over the wider experience.','Встройте готовые блоки в свой сайт. Запуск пройдёт быстрее, а всё остальное останется под вашим контролем.')},
-            {size:'small',kind:'front-end',visual:<Release/>,title:'Altenar Sportsbook Front End',body:t('A complete, customisable sportsbook front end, supplied and continuously developed by Altenar. You configure it; we keep developing it.','Готовый сайт со ставками, который Altenar поставляет и постоянно развивает. Вы настраиваете, мы разрабатываем.')},
-          ]}
-          closing={t('Combine any option with managed trading and risk services, retail technology or the native mobile app, or choose a turnkey or omnichannel sportsbook','К любому варианту можно добавить трейдинг Altenar, решение для точек или приложение, а можно сразу взять спортсбук под ключ, онлайн и на точках')}
-          chips={[
-            {label:t('Trading','Трейдинг'),icon:symbol('chart.bar.xaxis')},
-            {label:t('Risk','Риски'),icon:symbol('checkmark.shield.fill')},
-            {label:t('Retail','Розница'),icon:symbol('building.2.fill')},
-            {label:t('Native app','Приложение'),icon:PHONE_ICON},
-            {label:t('Turnkey','Под ключ'),icon:symbol('square.stack.3d.up.fill')},
-            {label:t('Omnichannel','Точки и онлайн'),icon:symbol('rectangle.3.group.fill')},
+            {wide:true,visual:<ApiCall turn={0}/>,title:'Sportsbook Front-End API',body:t('For operators with in-house developers who want maximum control over the sportsbook interface, UX and product roadmap. You build the front end; Altenar’s sportsbook runs behind it.','Для операторов со своей разработкой, которым важно полностью управлять интерфейсом и его развитием. Сайт делаете вы, а спортсбук для него даёт Altenar.')},
+            {visual:<WidgetSlots turn={1}/>,title:'Front-End Widgets Library',body:t('Add ready-made sportsbook components to an existing front end. Implementation is faster, and you keep control over the wider experience.','Встройте готовые блоки в свой сайт. Запуск пройдёт быстрее, а всё остальное останется под вашим контролем.')},
+            {visual:<Release turn={2}/>,title:'Altenar Sportsbook Front End',body:t('A complete, customisable sportsbook front end, supplied and continuously developed by Altenar. You configure it; we keep developing it.','Готовый сайт со ставками, который Altenar поставляет и постоянно развивает. Вы настраиваете, мы разрабатываем.')},
+            {wide:true,visual:<Combine turn={3}/>,title:t('Combine any option with managed trading and risk services, retail technology or the native mobile app, or choose a turnkey or omnichannel sportsbook','К любому варианту можно добавить трейдинг Altenar, решение для точек или приложение, а можно сразу взять спортсбук под ключ, онлайн и на точках')},
           ]}
         />
 

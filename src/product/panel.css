@@ -1,0 +1,69 @@
+/* Parts of a live panel (panel.tsx; Boris 22.12): his «Bento blocks», Dark, value for value. Used by the card visuals
+   (card-visuals.css) and the integration visuals (integration.css of each product page). A panel at the foot of a Bento tile: the
+   --ui-panel-* glass of kit.css, radius 24, padding 16, as tall as its content (about 200–260). In it: rows of 5% white, radius
+   11; captions 11px at 40% white; names 12px medium; large values 44px regular; the active detail tinted blue (#08b4ff1a) with a
+   blue outline; switches blue with a white knob; the segmented switch grey with white text. No glow. */
+html[data-product-page] .cv{position:relative;box-sizing:border-box;width:100%;min-width:0;padding:16px;overflow:hidden;border:1px solid var(--ui-panel-border);border-radius:var(--ui-radius-panel);background:var(--ui-panel-bg);-webkit-backdrop-filter:var(--ui-panel-blur);backdrop-filter:var(--ui-panel-blur);box-shadow:var(--ui-panel-shadow);font-family:var(--ui-font);color:#fff}
+html[data-product-page] .cv :is(b,i,em,s,small){font-style:normal}
+html[data-product-page] .tp-main .cv small:not(#_){font:500 11px/14px var(--ui-font);letter-spacing:0;text-transform:none;color:var(--ui-text-3)}
+html[data-product-page] .tp-main .cv b:not(#_){font:500 12px/14px var(--ui-font);letter-spacing:0;white-space:nowrap;color:#fff}
+html[data-product-page] .tp-main .cv em:not(#_){font:500 12px/14px var(--ui-font);font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}
+html[data-product-page] .tp-main .cv .cv-value:not(#_){font:400 44px/1 var(--ui-font);letter-spacing:-.03em}
+/* Three panels side by side; the active one stands out. */
+html[data-product-page] .cv-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+html[data-product-page] .cv-trio>.cv{opacity:.55;transition:opacity .5s ease,border-color .5s ease}
+html[data-product-page] .cv-trio>.cv[data-on]{border-color:#08b4ff66;opacity:1}
+/* The line over a panel: its name and, on the right, its state. */
+html[data-product-page] .cv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:14px}
+html[data-product-page] .tp-main .cv-head>em:not(#_){display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ui-text-2)}
+html[data-product-page] .cv-head>em>i{flex:none;width:7px;height:7px;border-radius:50%;background:#fff;transition:background-color .3s ease}
+html[data-product-page] .cv-head>em[data-tone="alert"]>i{background:var(--ui-down)}
+html[data-product-page] .cv-head>em[data-tone="busy"]>i{background:var(--ui-accent)}
+html[data-product-page] .cv-row{display:flex;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;min-height:34px;padding:0 10px;border-radius:var(--ui-radius-row);background:var(--ui-row);transition:background-color .4s ease,box-shadow .4s ease}
+html[data-product-page] .tp-main .cv-row>b:not(#_){color:var(--ui-text-2)}
+html[data-product-page] .cv-row>em{animation:cv-in .5s ease}
+html[data-product-page] .cv-row[data-hot]{background:#08b4ff1a;box-shadow:inset 0 0 0 1px #08b4ff66}
+html[data-product-page] .tp-main .cv-row[data-hot]>em:not(#_){color:var(--ui-accent)}
+html[data-product-page] .cv-switch{position:relative;flex:none;width:30px;height:18px;border-radius:9px;background:var(--ui-chart-1);transition:background-color .3s ease}
+html[data-product-page] .cv-switch::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:translate .3s ease}
+html[data-product-page] .cv-switch[data-on]{background:var(--ui-accent)}
+html[data-product-page] .cv-switch[data-on]::after{translate:12px 0}
+html[data-product-page] .cv-segments{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--ui-row)}
+html[data-product-page] .tp-main .cv-segments>b:not(#_){flex:1;min-width:0;padding:8px 0;border-radius:9px;text-align:center;color:var(--ui-text-2);transition:background-color .35s ease,color .35s ease}
+html[data-product-page] .tp-main .cv-segments>b[data-on]:not(#_){background:#ffffff26;color:#fff}
+html[data-product-page] .cv-tags{display:flex;flex-wrap:wrap;gap:6px}
+html[data-product-page] .tp-main .cv-tags>b:not(#_){padding:6px 10px;border:1px solid #ffffff24;border-radius:7px;font-size:11px}
+html[data-product-page] .cv-ball{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+html[data-product-page] .cv-live{display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:var(--ui-accent);animation:cv-blink 1.6s ease-in-out infinite}
+@keyframes cv-blink{50%{opacity:.35}}
+@keyframes cv-in{from{opacity:0;translate:0 4px}}
+@keyframes cv-fade{from{opacity:0}}
+html[data-product-page] .cv-glyph{display:block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+/* The bar of a browser window. */
+html[data-product-page] .cv-url{display:flex;align-items:center;gap:5px}
+html[data-product-page] .cv-url>i{width:6px;height:6px;border-radius:50%;background:#ffffff33}
+html[data-product-page] .cv-url>small{margin-left:5px}
+/* A live match on a small screen: the minute in blue, three prices, the chosen or changed one on blue. */
+html[data-product-page] .tp-main .cv .cv-minute:not(#_){display:flex;align-items:center;font-size:10px;line-height:12px;color:var(--ui-accent)}
+html[data-product-page] .cv-minute>.cv-live:not(#_){width:6px;height:6px;margin-right:5px;background:var(--ui-accent)}
+html[data-product-page] .cv-odds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+html[data-product-page] .tp-main .cv .cv-odds>b:not(#_){padding:5px 0;border-radius:6px;background:#ffffff14;font-size:10px;font-weight:600;line-height:12px;text-align:center;transition:background-color .3s ease,color .3s ease}
+html[data-product-page] .tp-main .cv .cv-odds em:not(#_){display:block;font:inherit;font-variant-numeric:tabular-nums;color:inherit;animation:cv-fade .5s ease}
+html[data-product-page] .tp-main .cv .cv-odds>b[data-on]:not(#_){background:var(--ui-accent);color:#00142a}
+
+/* An empty place on a page and the widget that lands in it. */
+html[data-product-page] .cv-slot{position:relative;display:grid;place-items:center;border:1px dashed #ffffff2e;border-radius:10px;transition:border-color .3s ease}
+html[data-product-page] .cv-slot[data-on]{border-color:transparent}
+html[data-product-page] .tp-main .cv .cv-slot>small:not(#_){font-size:10px;line-height:12px;color:#ffffff59;transition:opacity .3s ease}
+html[data-product-page] .cv-slot[data-on]>small{opacity:0}
+html[data-product-page] .cv-slot>div{position:absolute;inset:-1px;display:flex;flex-direction:column;gap:5px;box-sizing:border-box;padding:8px;border-radius:10px;background:#ffffff0f;box-shadow:inset 0 0 0 1px #ffffff29;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+html[data-product-page] .cv-slot[data-on]>div{opacity:1;transform:none;animation:cv-land 1.2s forwards}
+@keyframes cv-land{0%,40%{box-shadow:inset 0 0 0 1px #08b4ff8c}to{box-shadow:inset 0 0 0 1px #ffffff2e}}
+
+@media (max-width:1199px){
+  html[data-product-page] .cv{padding:14px}
+  html[data-product-page] .tp-main .cv .cv-value:not(#_){font-size:36px}
+  html[data-product-page] .cv-trio{gap:8px}
+  html[data-product-page] .cv-trio>.cv{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){html[data-product-page] :is(.cv,.cv *,.cv ::before,.cv ::after){transition:none!important;animation:none!important}}
