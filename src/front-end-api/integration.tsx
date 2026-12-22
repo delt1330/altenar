@@ -24,7 +24,7 @@ export function ApiCall(){
     </div>
     <div className="fa-api__flow" data-on={built?'':undefined}><i/></div>
     <div className="ib-panel fa-api__ui" data-on={built?'':undefined}>
-      <small className="ib-mono">{t('Your front end','Ваш фронтенд')}</small>
+      <small className="ib-mono">{t('Your front end','Ваш сайт')}</small>
       <div className="fa-api__match">
         <div><b>Flamengo</b><b>Palmeiras</b></div>
         <div className="fa-api__score"><em><i className="ib-live"/>63′</em><b>1</b><b>0</b></div>
@@ -71,7 +71,7 @@ export function Release(){
   const options=[t('Cash out','Кэшаут'),t('Bet builder','Конструктор ставок'),t('Live streaming','Трансляции')];
   const updated=step>=4;
   return <div className="ib-panel fa-rel" ref={ref}>
-    <div className="fa-rel__head"><b>{t('Sportsbook front end','Фронтенд спортсбука')}</b><em key={updated?'n':'o'} className={updated?'ib-fresh':undefined}>{updated?'v5.19':'v5.18'}</em></div>
+    <div className="fa-rel__head"><b>{t('Sportsbook front end','Сайт со ставками')}</b><em key={updated?'n':'o'} className={updated?'ib-fresh':undefined}>{updated?'v5.19':'v5.18'}</em></div>
     {options.map((label,n)=><div key={label} className="fa-rel__row" data-on={step>n?'':undefined}><b>{label}</b><i/></div>)}
   </div>;
 }

@@ -52,7 +52,7 @@ function Page(){
     mountMobileScene(); // the hero scene from Boris's prototype (21.12), before the page wiring
     mountProductPage({
       cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases','клиентов')+'</span>',count:1,slug:'golden-palace',
-        tags:{'golden-palace':[t('Case','Кейс'),t('Localised UX','Локализованный UX')]}},
+        tags:{'golden-palace':[t('Case','Кейс'),t('Localised UX','Местный интерфейс')]}},
       languages:true,
     });
     // Experience: the phone fades up once as the section comes in and then stays (the stage is pinned); only its screens change.
@@ -66,7 +66,7 @@ function Page(){
         <Hero
           eyebrow={t('Product','Продукт')}
           lead={t('Native mobile app.','Нативное приложение.')} accent={t('The app players never close.','Которое не закрывают.')}
-          body={t('The performance of a native app and the capabilities of a full sportsbook platform keep your brand at hand whenever players decide to bet.','Нативное приложение работает быстро и даёт все возможности спортсбука. Ваш бренд всегда под рукой, когда игрок решает поставить.')}
+          body={t('The performance of a native app and the capabilities of a full sportsbook platform keep your brand at hand whenever players decide to bet.','Приложение работает быстро и умеет всё, что умеет спортсбук. Ваш бренд всегда под рукой, когда игрок решает поставить.')}
           tags={[{label:'iOS',glyph:'apple'},{label:'Android',glyph:'android'}]}
           ctas={[DEMO]}
           scene="mobile"
@@ -74,30 +74,30 @@ function Page(){
           proof={[
             {icon:DRAFT('fully-branded-interface'),text:t('Fully branded interface','Интерфейс под ваш бренд')},
             {icon:DRAFT('configurable-sportsbook-content'),text:t('Configurable sportsbook content','Гибкая настройка контента')},
-            {icon:DRAFT('targeted-push-notifications'),text:t('Targeted push notifications','Таргетированные пуш-уведомления')},
+            {icon:DRAFT('targeted-push-notifications'),text:t('Targeted push notifications','Персональные пуш-уведомления')},
           ]}
         />
 
         <BrandBento
           id="brand" eyebrow={t('Flexible platform','Гибкая платформа')} lead={t('Your brand.','Ваш бренд.')} accent={t('Your mobile sportsbook.','Ваш мобильный спортсбук.')}
-          body={t('Your mobile application should give players another reason to recognise and choose your sportsbook. Customisation capabilities allow the app to be shaped around your brand identity, target audience and regional priorities.','Приложение должно выделять ваш спортсбук и давать игроку ещё один повод выбрать именно его. Настройте его под фирменный стиль, аудиторию и приоритеты региона.')}
+          body={t('Your mobile application should give players another reason to recognise and choose your sportsbook. Customisation capabilities allow the app to be shaped around your brand identity, target audience and regional priorities.','Приложение должно выделяться и давать игроку повод выбрать именно вас. Настройте его под свой стиль, аудиторию и страну.')}
           tiles={[
             {title:t('Brand-specific design and visual styling','Фирменный дизайн и стиль'),body:t('Colours, fonts and visual style follow your brand guidelines on every screen.','Цвета, шрифты и визуальный стиль на каждом экране соответствуют вашему брендбуку.'),visual:'design',wide:true},
-            {title:t('Customisable layouts and content priorities','Компоновка и приоритеты контента'),body:t('Adapt layouts, content placement and promotional elements around your target audience and regional priorities, for a recognisable experience that reflects your positioning.','Расставьте блоки, контент и промо под свою аудиторию и регион. Приложение останется узнаваемым и покажет, чем ваш бренд отличается от других.'),visual:'layout'},
+            {title:t('Customisable layouts and content priorities','Расположение блоков и контента'),body:t('Adapt layouts, content placement and promotional elements around your target audience and regional priorities, for a recognisable experience that reflects your positioning.','Расставьте блоки, контент и акции под свою аудиторию и страну. Приложение останется узнаваемым и будет отличаться от других.'),visual:'layout'},
             {title:t('Multilingual content','Многоязычный контент'),body:t('Offer the app in the languages your markets need.','Приложение на тех языках, которые нужны вашим рынкам.'),visual:'languages'},
-            {title:t('Market-relevant sportsbook configuration','Настройка под рынок'),body:t('Prioritise the sports, markets and features that matter in each region, in line with local preferences and your commercial objectives.','В каждом регионе на первый план выходят свои виды спорта, ставки и функции. Настройте их под местные предпочтения и свои коммерческие цели.'),visual:'markets',wide:true},
+            {title:t('Market-relevant sportsbook configuration','Настройка под рынок'),body:t('Prioritise the sports, markets and features that matter in each region, in line with local preferences and your commercial objectives.','В каждой стране любят свой спорт и свои ставки. Покажите их первыми и учтите свои бизнес-цели.'),visual:'markets',wide:true},
           ]}
         />
 
         <IntegrationBento
-          id="integration" eyebrow={t('Integration','Интеграция')} lead={t('Fits your stack.','Встроится в ваш стек.')} accent={t('Or runs on ours.','Или запустится на нашем.')}
-          body={t('Get more value from the technology you already run. The app connects to your existing systems or launches as part of a full Altenar sportsbook deployment.','Сохраните то, что уже работает: приложение подключается к вашим системам. Или запустите его вместе с полным спортсбуком Altenar.')}
+          id="integration" eyebrow={t('Integration','Интеграция')} lead={t('Fits your stack.','Работает с вашими системами.')} accent={t('Or runs on ours.','Или с нашими.')}
+          body={t('Get more value from the technology you already run. The app connects to your existing systems or launches as part of a full Altenar sportsbook deployment.','Оставьте то, что уже работает: приложение подключится к вашим системам. Или запустите его вместе с полным спортсбуком Altenar.')}
           tiles={[
-            {size:'wide',kind:'connect',visual:<Connect/>,title:t('Flexible API connections','Подключение по API'),body:t('Flexible API connections link the app to your existing PAM, sportsbook, casino and payment providers. Player accounts stay consistent across the app and your other digital channels.','Приложение подключается по API к вашим PAM, спортсбуку, казино и платёжным провайдерам. Аккаунт игрока остаётся единым в приложении и других цифровых каналах.')},
+            {size:'wide',kind:'connect',visual:<Connect/>,title:t('Flexible API connections','Подключение по API'),body:t('Flexible API connections link the app to your existing PAM, sportsbook, casino and payment providers. Player accounts stay consistent across the app and your other digital channels.','Приложение подключается к вашему спортсбуку, казино, платежам и системе аккаунтов (PAM). Аккаунт у игрока один и в приложении, и на сайте.')},
             {size:'tall',kind:'standalone',visual:<Standalone/>,title:t('Standalone or with the full platform','Отдельно или вместе с платформой'),body:t('The app can operate as a focused mobile product or as part of a broader Altenar sportsbook deployment.','Приложение можно запустить как самостоятельный мобильный продукт или как часть спортсбука Altenar.')},
-            {size:'small',kind:'journey',visual:<Journey/>,title:t('One player journey across retail, mobile and web','Один аккаунт в рознице, вебе и приложении'),body:t('Shared player accounts and back office connect the app with your web sportsbook and retail outlets. Continuity between channels is maintained, and centralised control keeps sportsbook management coordinated.','Общие аккаунты и бэк-офис связывают приложение с веб-спортсбуком и розничными точками. Игрок свободно переходит между каналами, а вы управляете всем спортсбуком централизованно.')},
+            {size:'small',kind:'journey',visual:<Journey/>,title:t('One player journey across retail, mobile and web','Один аккаунт на точке, сайте и в приложении'),body:t('Shared player accounts and back office connect the app with your web sportsbook and retail outlets. Continuity between channels is maintained, and centralised control keeps sportsbook management coordinated.','Аккаунты и бэк-офис общие для приложения, сайта и точек. Игрок ставит там, где удобно, а вы управляете всем из одного места.')},
           ]}
-          closing={t('Add Altenar’s web sportsbook and retail when you need them','Веб-спортсбук и розницу Altenar можно подключить позже, когда они понадобятся')}
+          closing={t('Add Altenar’s web sportsbook and retail when you need them','Веб-спортсбук и точки Altenar можно подключить позже, когда они понадобятся')}
           chips={[
             {label:t('Web sportsbook','Веб-спортсбук'),icon:WEB_ICON},
             {label:t('Retail','Розница'),icon:symbol('building.2.fill')},
@@ -105,23 +105,23 @@ function Page(){
         />
 
         <Tools
-          pin id="player-experience" eyebrow={t('Player experience','Для игрока')} lead={t('Every market.','Вся линия.')} accent={t('One tap away.','В одно касание.')} artFit="phone" screenSwitch="inner"
+          pin id="player-experience" eyebrow={t('Player experience','Для игрока')} lead={t('Every market.','Все ставки.')} accent={t('One tap away.','В одно касание.')} artFit="phone" screenSwitch="inner"
           items={[
-            {nav:t('Mobile optimised','Сделано для смартфона'),title:t('Quick to find, quick to bet','Быстро нашёл, быстро поставил'),body:t('The app is fast and responsive, so players discover events, explore markets and place their selections with ease.','Приложение быстро откликается, поэтому игрок легко находит матчи, смотрит роспись и собирает ставку.'),screen:<ScreenBrowse/>},
-            {nav:t('Pre-match and live','Прематч и лайв'),title:t('Pre-match to live, one app','Прематч и лайв в одном приложении'),body:t('Pre-match markets, live betting, bet placement and account management sit in one app, so players never switch channels.','Прематч, лайв, оформление ставок и управление аккаунтом собраны в одном приложении. Переключаться между каналами не приходится.'),screen:<ScreenLive/>},
-            {nav:t('Push notifications','Пуш-уведомления'),title:t('Bring players back','Возвращайте игроков'),body:t('Targeted push notifications highlight events, live betting opportunities, personalised content and promotions. You stay in touch with players and rely less on them returning to your website on their own.','Таргетированные пуши напоминают о матчах, лайв-ставках, персональных подборках и акциях. Вы сами возвращаете игроков и меньше зависите от того, вспомнят ли они о сайте.'),screen:<ScreenPush/>},
+            {nav:t('Mobile optimised','Сделано для смартфона'),title:t('Quick to find, quick to bet','Быстро нашёл, быстро поставил'),body:t('The app is fast and responsive, so players discover events, explore markets and place their selections with ease.','Приложение работает быстро: игрок легко находит матч, смотрит, на что можно поставить, и делает ставку.'),screen:<ScreenBrowse/>},
+            {nav:t('Pre-match and live','До матча и в лайве'),title:t('Pre-match to live, one app','До матча и в лайве, всё в одном приложении'),body:t('Pre-match markets, live betting, bet placement and account management sit in one app, so players never switch channels.','Ставки до матча и по ходу игры, баланс и настройки собраны в одном приложении. Переключаться никуда не нужно.'),screen:<ScreenLive/>},
+            {nav:t('Push notifications','Пуш-уведомления'),title:t('Bring players back','Возвращайте игроков'),body:t('Targeted push notifications highlight events, live betting opportunities, personalised content and promotions. You stay in touch with players and rely less on them returning to your website on their own.','Уведомления напоминают о матчах, ставках в лайве, личных подборках и акциях. Вы сами возвращаете игроков и не ждёте, пока они вспомнят о сайте.'),screen:<ScreenPush/>},
           ]}
         />
 
         <Benefits
-          id="launch" eyebrow={t('Launch and compliance','Запуск и комплаенс')} lead={t('Ready for the stores.','Готово для сторов.')} accent={t('Ready for regulators.','И для регуляторов.')}
-          body={t('Launching a native application involves more than developing the product. Operators also need to navigate distribution requirements, application updates and ongoing maintenance.','Разработать нативное приложение мало. Нужно выполнить требования сторов, выпускать обновления и постоянно поддерживать продукт.')}
+          id="launch" eyebrow={t('Launch and compliance','Запуск и правила')} lead={t('Ready for the stores.','Готово к публикации.')} accent={t('Ready for regulators.','И к проверкам.')}
+          body={t('Launching a native application involves more than developing the product. Operators also need to navigate distribution requirements, application updates and ongoing maintenance.','Сделать приложение мало. Нужно выполнить требования App Store и Google Play, выпускать обновления и постоянно поддерживать продукт.')}
           items={[
-            {icon:DRAFT('secure-by-design'),title:t('Secure by design','Безопасность по умолчанию'),body:t('Passcodes, fingerprint recognition and Face ID keep player accounts secure without slowing players down. A smooth, safe sign-in helps your brand build trust and keep players coming back.','Код-пароль, отпечаток пальца и Face ID защищают аккаунт и не отнимают времени. Быстрый и безопасный вход укрепляет доверие к бренду, и игроки возвращаются.')},
-            {icon:DRAFT('licensed-markets'),title:t('Licensed markets','Лицензированные рынки'),body:t('Set geo-restriction and responsible gaming information for each licensed market. The app supports the requirements of different licensed markets and is ready when your brand expands into new ones.','Для каждого лицензированного рынка настраиваются геоограничения и информация об ответственной игре. Приложение учитывает требования разных юрисдикций и готово к выходу на новые рынки.')},
+            {icon:DRAFT('secure-by-design'),title:t('Secure by design','Безопасность по умолчанию'),body:t('Passcodes, fingerprint recognition and Face ID keep player accounts secure without slowing players down. A smooth, safe sign-in helps your brand build trust and keep players coming back.','Код-пароль, отпечаток пальца и Face ID защищают аккаунт и не отнимают времени. Быстрый и безопасный вход вызывает доверие, и игроки возвращаются.')},
+            {icon:DRAFT('licensed-markets'),title:t('Licensed markets','Страны с лицензией'),body:t('Set geo-restriction and responsible gaming information for each licensed market. The app supports the requirements of different licensed markets and is ready when your brand expands into new ones.','Для каждой страны с лицензией настраиваются ограничения по геолокации и информация об ответственной игре. Приложение учитывает местные правила и готово к выходу в новые страны.')},
             {icon:DRAFT('app-store-and-google-play'),title:t('App Store and Google Play','App Store и Google Play'),body:t('Altenar supports the technical and product requirements for publishing a betting app on the App Store and Google Play.','Altenar помогает выполнить технические и продуктовые требования App Store и Google Play к приложениям для ставок.')},
             {icon:DRAFT('updates'),title:t('Updates','Обновления'),body:t('Version notifications tell players when a new version is available, so more of them use the latest features and improvements.','Когда выходит новая версия, игрок получает уведомление. Так больше людей пользуются свежими функциями и улучшениями.')},
-            {icon:DRAFT('integration-and-launch'),title:t('Integration and launch','Интеграция и запуск'),body:t('Altenar’s product and technical teams support integration, configuration and launch around your existing infrastructure.','Продуктовая и техническая команды Altenar помогают с интеграцией, настройкой и запуском с учётом вашей инфраструктуры.')},
+            {icon:DRAFT('integration-and-launch'),title:t('Integration and launch','Интеграция и запуск'),body:t('Altenar’s product and technical teams support integration, configuration and launch around your existing infrastructure.','Наши специалисты помогают подключить, настроить и запустить приложение с учётом ваших систем.')},
           ]}
         />
 
@@ -129,15 +129,15 @@ function Page(){
           id="features" eyebrow={t('Feature library','Библиотека функций')} lead={t('Features','Обзор')} accent={t('overview','функций')} shell="light"
           groups={[
             {label:t('Betting','Ставки'),items:[
-              {icon:DRAFT('pre-match-markets'),title:t('Pre-match markets','Прематч'),text:t('Markets across sports and competitions before kick-off, prioritised for each region.','Роспись по видам спорта и турнирам до начала матча, с приоритетами для каждого региона.')},
-              {icon:DRAFT('live-betting'),title:t('Live betting','Лайв'),text:t('Bet in play as the action unfolds, in the same app as pre-match.','Ставки по ходу матча в том же приложении, что и прематч.')},
+              {icon:DRAFT('pre-match-markets'),title:t('Pre-match markets','Ставки до матча'),text:t('Markets across sports and competitions before kick-off, prioritised for each region.','Ставки на разные виды спорта и турниры до начала игры. Для каждой страны свой порядок.')},
+              {icon:DRAFT('live-betting'),title:t('Live betting','Ставки в лайве'),text:t('Bet in play as the action unfolds, in the same app as pre-match.','Ставки по ходу матча в том же приложении.')},
               {icon:DRAFT('quick-bet-placement'),title:t('Quick bet placement','Быстрая ставка'),text:t('Place selections in a few taps, with flows optimised for a mobile screen.','Ставка оформляется в несколько касаний, всё продумано для мобильного экрана.')},
-              {icon:DRAFT('fast-navigation'),title:t('Fast navigation','Удобная навигация'),text:t('Fast, responsive navigation helps players find events and markets quickly on a small screen.','Навигация быстро откликается и помогает найти нужный матч или рынок даже на небольшом экране.')},
-              {icon:DRAFT('local-priorities'),title:t('Local priorities','Местные приоритеты'),text:t('Put the sports, markets and features each region follows first, in line with your commercial goals.','Поднимайте наверх виды спорта, рынки и функции, которые популярны в регионе и важны для ваших коммерческих целей.')},
+              {icon:DRAFT('fast-navigation'),title:t('Fast navigation','Удобная навигация'),text:t('Fast, responsive navigation helps players find events and markets quickly on a small screen.','Нужный матч или ставка находятся быстро даже на небольшом экране.')},
+              {icon:DRAFT('local-priorities'),title:t('Local priorities','Местные приоритеты'),text:t('Put the sports, markets and features each region follows first, in line with your commercial goals.','Показывайте первыми тот спорт, ставки и функции, которые популярны в стране и важны для вашего бизнеса.')},
             ]},
             {label:t('Push notifications','Пуш-уведомления'),items:[
               {icon:DRAFT('upcoming-and-live-events'),title:t('Upcoming and live events','Предстоящие и лайв-матчи'),text:t('Remind players about upcoming and live matches they follow, and bring them back in time to bet.','Напоминайте о предстоящих и идущих матчах, за которыми следит игрок, чтобы он успел поставить.')},
-              {icon:DRAFT('betting-opportunities'),title:t('Betting opportunities','Идеи для ставок'),text:t('Point players to relevant markets and live betting opportunities on the events they care about.','Подсказывайте рынки и лайв-ставки на события, которые интересны игроку.')},
+              {icon:DRAFT('betting-opportunities'),title:t('Betting opportunities','Идеи для ставок'),text:t('Point players to relevant markets and live betting opportunities on the events they care about.','Подсказывайте ставки на матчи, которые интересны игроку, до начала и в лайве.')},
               {icon:DRAFT('personalised-content'),title:t('Personalised content','Персональный контент'),text:t('Send sportsbook content based on each player’s interests instead of one message for everyone.','Отправляйте подборки по интересам игрока вместо одной рассылки на всех.')},
               {icon:ICON('rewards'),title:t('Promotions and offers','Акции и предложения'),text:t('Deliver promotional campaigns and offers straight to the lock screen.','Акции и предложения приходят прямо на экран блокировки.')},
               {icon:DRAFT('account-information'),title:t('Account information','Уведомления об аккаунте'),text:t('Keep players informed about important account information without waiting for their next visit.','Сообщайте важное об аккаунте сразу, не дожидаясь, пока игрок зайдёт сам.')},
@@ -147,15 +147,15 @@ function Page(){
               {icon:DRAFT('player-account-access'),title:t('Player account access','Доступ к аккаунту'),text:t('Balance, bets and account settings are available inside the app, without switching to the website.','Баланс, ставки и настройки аккаунта доступны прямо в приложении, без перехода на сайт.')},
               {icon:DRAFT('passcode-login'),title:t('Passcode login','Вход по код-паролю'),text:t('Players sign in quickly and securely with a passcode instead of typing a password each time.','Игрок входит быстро и безопасно и не вводит пароль каждый раз.')},
               {icon:DRAFT('fingerprint-and-face-id'),title:t('Fingerprint and Face ID','Отпечаток и Face ID'),text:t('Biometric login with fingerprint recognition or Face ID on supported devices.','Вход по отпечатку пальца или Face ID на устройствах с поддержкой биометрии.')},
-              {icon:DRAFT('geo-restriction'),title:t('Geo-restriction','Геоограничения'),text:t('Limit access by location to support the requirements of each licensed market.','Ограничивайте доступ по геолокации в соответствии с требованиями каждого лицензированного рынка.')},
-              {icon:DRAFT('responsible-gaming'),title:t('Responsible gaming','Ответственная игра'),text:t('Show responsible gaming information set up for each market you operate in.','Показывайте информацию об ответственной игре, настроенную под каждый ваш рынок.')},
-              {icon:DRAFT('pam-integration'),title:t('PAM integration','Интеграция с PAM'),text:t('Connect the app to your existing PAM, payment and account systems.','Подключите приложение к своему PAM, платёжной системе и системе аккаунтов.')},
+              {icon:DRAFT('geo-restriction'),title:t('Geo-restriction','Геоограничения'),text:t('Limit access by location to support the requirements of each licensed market.','Ограничивайте доступ по геолокации, как требует лицензия в каждой стране.')},
+              {icon:DRAFT('responsible-gaming'),title:t('Responsible gaming','Ответственная игра'),text:t('Show responsible gaming information set up for each market you operate in.','Показывайте информацию об ответственной игре, настроенную под каждую страну.')},
+              {icon:DRAFT('pam-integration'),title:t('PAM integration','Подключение к PAM'),text:t('Connect the app to your existing PAM, payment and account systems.','Подключите приложение к своей системе аккаунтов (PAM) и платежам.')},
             ]},
             {label:t('Branding','Брендинг'),items:[
               {icon:DRAFT('visual-styling'),title:t('Visual styling','Визуальный стиль'),text:t('Your colours, fonts and visual style on every screen of the app.','Ваши цвета, шрифты и визуальный стиль на каждом экране.')},
-              {icon:ICON('management'),title:t('Custom layouts','Компоновка экранов'),text:t('Arrange layouts and screens around your target audience and regional priorities.','Располагайте блоки и экраны под свою аудиторию и приоритеты региона.')},
+              {icon:ICON('management'),title:t('Custom layouts','Расположение экранов'),text:t('Arrange layouts and screens around your target audience and regional priorities.','Располагайте блоки и экраны под свою аудиторию и страну.')},
               {icon:DRAFT('content-placement'),title:t('Content placement','Размещение контента'),text:t('Decide which sports, events and promotions players see first.','Решайте, какие виды спорта, события и акции игрок видит первыми.')},
-              {icon:DRAFT('promotional-elements'),title:t('Promotional elements','Промоблоки'),text:t('Place promotional elements and offers in the app where players will notice them.','Размещайте акции и предложения там, где игрок их заметит.')},
+              {icon:DRAFT('promotional-elements'),title:t('Promotional elements','Акции'),text:t('Place promotional elements and offers in the app where players will notice them.','Размещайте акции и предложения там, где игрок их заметит.')},
               {icon:DRAFT('multilingual-content'),title:t('Multilingual content','Многоязычный контент'),text:t('Offer the interface and content in the languages your markets need.','Интерфейс и контент на тех языках, которые нужны вашим рынкам.')},
               {icon:DRAFT('casino-and-payments'),title:t('Casino and payments','Казино и платежи'),text:t('Integrate your existing casino and payment products into the app.','Подключите к приложению своё казино и платёжные сервисы.')},
             ]},
@@ -167,7 +167,7 @@ function Page(){
 
       <Faq title={t('Questions?','Вопросы')} accent={t('Answers.','и ответы')} items={[
         {q:t('How do players get updates?','Как игроки получают обновления?'),a:t('Through the App Store and Google Play. Version notifications tell players when a new version is available.','Через App Store и Google Play. Когда выходит новая версия, игрок получает уведомление.')},
-        {q:t('What can push notifications be used for?','О чём можно сообщать в пушах?'),a:t('Upcoming and live events, relevant markets, personalised content, promotions, account information and app updates.','О предстоящих и лайв-матчах, подходящих рынках, персональных подборках, акциях, изменениях в аккаунте и обновлениях приложения.')},
+        {q:t('What can push notifications be used for?','О чём можно писать в уведомлениях?'),a:t('Upcoming and live events, relevant markets, personalised content, promotions, account information and app updates.','О предстоящих и лайв-матчах, подходящих ставках, личных подборках, акциях, изменениях в аккаунте и обновлениях приложения.')},
         {q:t('Which login methods are supported?','Какие способы входа поддерживаются?'),a:t('Passcodes, fingerprint recognition and Face ID.','Код-пароль, отпечаток пальца и Face ID.')},
       ]}/>
 

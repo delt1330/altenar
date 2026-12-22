@@ -64,7 +64,7 @@ const Bonuses=()=><>
 // 4. Risk: the bet list with an automated alert on an unusual pattern.
 const Risk=()=><>
   <div className="tk-head"><p className="pp-ui__title pp-ui__title--lg">{t('Bet list','Список ставок')}</p><span className="tk-meta"><Toggle on/>{t('Auto update','Автообновление')}</span></div>
-  <p className="tk-alert"><i aria-hidden="true"/><b>{t('Alert','Алерт')}</b>{t('Unusual pattern on BT-30412','Нетипичная ставка: BT-30412')}</p>
+  <p className="tk-alert"><i aria-hidden="true"/><b>{t('Alert','Сигнал')}</b>{t('Unusual pattern on BT-30412','Нетипичная ставка: BT-30412')}</p>
   <div className="tk-table tk-table--bets">
     <p className="tk-table__head"><span>{t('Bet ID','Ставка')}</span><span>{t('Stake','Сумма')}</span><span>{t('Status','Статус')}</span></p>
     <p data-on=""><span className="tk-id">BT-30412</span><span>€100.00</span><span className="tk-status" data-tone="wait">{t('Review','Проверка')}</span></p>

@@ -187,7 +187,7 @@ const Dash=({still}:{still?:boolean})=><>
       <div className="pv-bars pv-bars--sport">{LIVE.map(([key,v],k)=><div key={key} style={{'--h':v/7,'--b':k} as Style} data-on={k?undefined:''}><em><b>{v}</b><i/></em><i className="pv-bars__ico"><Ico d={SPORTS[key]}/></i></div>)}</div>
     </div>
     <div className={`pv-card pv-moves${inn(still)}`} style={S(5.8)} data-c="">
-      <div className="pv-cardhead"><b>{t('Odds moves','Движение линии')}</b></div>
+      <div className="pv-cardhead"><b>{t('Odds moves','Коэффициенты')}</b></div>
       <div className="pv-moves__list">{MOVES.map(([name,odd,delta,dir],k)=><div key={name} className={`pv-move${inn(still)}`} style={S(6.3+k*.5)} data-move={dir}><small>{name}</small><b>{odd}</b><em><i className="pv-arrow"/>{delta}</em></div>)}</div>
     </div>
   </div>
@@ -217,7 +217,7 @@ export const ScreenLive=()=><Root kind="live">
     <div className="pv-title"><b>{t('Premier League','Премьер-лига')}</b><small>{t('Matchday 17','17-й тур')}</small></div>
     <i className="pv-btn"><Ico d={I.star}/></i>
   </div>
-  <div className="pv-seg pv-in" style={S(1)}><b>{t('Pre-match','Прематч')}</b><b><i className="pv-dot"/>{t('Live','Лайв')}</b></div>
+  <div className="pv-seg pv-in" style={S(1)}><b>{t('Pre-match','До матча')}</b><b><i className="pv-dot"/>{t('Live','Лайв')}</b></div>
   <div className="pv-card pv-score pv-in" style={S(2)} data-c="">
     <div className="pv-score__row">
       <div className="pv-team"><b className="pv-crest">ARS</b><b>{t('Arsenal','Арсенал')}</b></div>
@@ -244,7 +244,7 @@ export const ScreenLive=()=><Root kind="live">
     </div>
   </div>
   <div className="pv-card pv-markets pv-in" style={S(4.6)} data-c="">
-    <div className="pv-cardhead"><b>{t('Live markets','Лайв-рынки')}</b><small>{t('Updated now','Только что')}</small></div>
+    <div className="pv-cardhead"><b>{t('Live markets','Ставки в лайве')}</b><small>{t('Updated now','Только что')}</small></div>
     <div className="pv-market"><small>{t('Match result','Исход матча')}</small><div className="pv-row3">
       <Pick name={t('Arsenal','Арсенал')} from="1.50" odd="1.44" move="down"/><Pick name={t('Draw','Ничья')} from="4.20" odd="4.50" move="up"/><Pick name={t('Chelsea','Челси')} odd="7.00"/>
     </div></div>
@@ -263,8 +263,8 @@ export const ScreenLive=()=><Root kind="live">
 // camera). A bell heads them and rings as the newest arrives; they come one by one, the newest on top with a picture of the
 // live match, the oldest on a stack of earlier ones.
 const NOTES:[string,string,string,string,boolean?][]=[
-  [I.bolt,t('Next goal market is open','Открыт рынок на следующий гол'),t('Arsenal 2–1 Chelsea, 67′. Who scores next?','«Арсенал» — «Челси» 2:1, 67′. Кто забьёт следующим?'),t('now','сейчас'),true],
-  [I.clock,t('Kick-off in 15 minutes','Начало через 15 минут'),t('Real Madrid v Sevilla. Markets are open.','«Реал Мадрид» — «Севилья». Линия открыта.'),t('5m ago','5 мин назад')],
+  [I.bolt,t('Next goal market is open','Можно поставить на следующий гол'),t('Arsenal 2–1 Chelsea, 67′. Who scores next?','«Арсенал» — «Челси» 2:1, 67′. Кто забьёт следующим?'),t('now','сейчас'),true],
+  [I.clock,t('Kick-off in 15 minutes','Начало через 15 минут'),t('Real Madrid v Sevilla. Markets are open.','«Реал Мадрид» — «Севилья». Ставки открыты.'),t('5m ago','5 мин назад')],
   [I.gift,t('Your weekend offer','Предложение на выходные'),t('A boosted Premier League accumulator is waiting.','Вас ждёт экспресс на АПЛ с повышенным коэффициентом.'),t('1h ago','1 ч назад')],
 ];
 

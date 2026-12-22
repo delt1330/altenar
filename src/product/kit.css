@@ -526,11 +526,11 @@ html[data-product-page] .pp-steps__link:not(#_):hover{color:#fff!important;-webk
 @media (max-width:767px){html[data-product-page] .pp-ui__object{height:auto;margin:0;aspect-ratio:3/2}}
 
 /* Lead cards (LeadCards, Local market on Sportsbook and Retail; the logic of Figma 10333:61435, Boris 22.12): cards the width of the field, 20px
-   apart as the bento's, on the page's glass (radius 32, padding 40). A third for the title and lead, two thirds for three
+   apart as the bento's, on the hero strip's glass (--card-glass*, shared/hero-proof.css; radius 32, padding 40). A third for the title and lead, two thirds for three
    tiles 12px apart (radius 20, 5% white, no outline: the card has one). Title 32px as a case card's, a tile's
    title 18px as in Features, its text as the integration tiles'. Rows of the tiles are shared (subgrid): titles stand by their texts, texts start on one line. */
 html[data-product-page] .pp-leads__list{display:grid;gap:20px}
-html[data-product-page] .pp-lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:56px;padding:40px;border:1px solid var(--pp-glass-line);border-radius:32px;background:var(--pp-glass-bg);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+html[data-product-page] .pp-lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:56px;padding:40px;border:1px solid var(--card-glass-line);border-radius:32px;background:var(--card-glass);-webkit-backdrop-filter:var(--card-glass-blur);backdrop-filter:var(--card-glass-blur)}
 html[data-product-page] .tp-main .pp-lead h3:not(#_){margin:0 0 16px;color:#fff;font-size:32px;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
 html[data-product-page] .tp-main .pp-lead__intro p:not(#_){margin:0;color:#fff9!important;-webkit-text-fill-color:#fff9!important;font:400 16px/24px Inter,system-ui,sans-serif;text-wrap:pretty}
 html[data-product-page] .pp-lead__tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr;column-gap:12px;margin:0;padding:0;list-style:none}
@@ -539,17 +539,16 @@ html[data-product-page] .tp-main .pp-lead__tiles svg.tp-soft-icon:not(#_){displa
 html[data-product-page] .tp-main .pp-lead__tiles svg.tp-soft-icon>*{display:none}
 html[data-product-page] .tp-main .pp-lead__tiles h4:not(#_){align-self:end;margin:0 0 8px;color:#fff;font-size:18px;line-height:24px;text-wrap:balance}
 html[data-product-page] .tp-main .pp-lead__tiles p:not(#_){margin:0;color:#fff9!important;-webkit-text-fill-color:#fff9!important;font:400 14px/20px Inter,system-ui,sans-serif;text-wrap:pretty}
-/* Lead cards over the globe (globe; Sportsbook and Retail, Boris 22.12). The globe has a layer of its own across the page, from
-   80px above the first card to the section's end, where it fades out. The sphere is 1700px wide at 1440, wider than the cards:
-   it shows above, beside, between and under them; its top stands 80px above the first card, clear of the lead. The sphere takes
-   79% of its canvas, hence 2152px and the shift up by the canvas's empty margin. The cards are opaque: the text stays readable. */
-html[data-product-page] .tp-main .pp-leads[data-globe]:not(#_){position:relative;overflow:clip;padding-bottom:240px}
-html[data-product-page] .tp-main .pp-leads[data-globe] .tp-section-head:not(#_){margin-bottom:110px}
+/* Lead cards over the globe (globe; Sportsbook and Retail, Boris 22.12). The globe is the Home one: the same canvas (860px × 1.326,
+   a sphere of about 900px) and the same fade. Its top stands 160px clear above the first card and 40px under the lead; the rest
+   goes behind the cards. The layer starts at the sphere, so the canvas's empty margin over it never covers the lead.
+   The cards are the hero strip's glass: the globe is a soft haze behind them. */
+html[data-product-page] .tp-main .pp-leads[data-globe]:not(#_){position:relative;overflow:clip}
+html[data-product-page] .tp-main .pp-leads[data-globe] .tp-section-head:not(#_){margin-bottom:200px}
 html[data-product-page] .pp-leads[data-globe] .pp-leads__list{position:relative}
 html[data-product-page] .pp-leads[data-globe] .pp-leads__list>:not(.pp-leads__globe){position:relative;z-index:1}
-html[data-product-page] .pp-leads__globe{--globe:min(2152px,149.5vw);position:absolute;inset:-80px calc(50% - 50vw) -240px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 220px),transparent);mask-image:linear-gradient(#000 calc(100% - 220px),transparent)}
+html[data-product-page] .pp-leads__globe{--globe:calc(min(860px,100vw)*1.326);position:absolute;inset:-160px calc(50% - 50vw) auto;height:calc(var(--globe)*.501);overflow:hidden;-webkit-mask-image:linear-gradient(#000 60.8%,transparent);mask-image:linear-gradient(#000 60.8%,transparent)}
 html[data-product-page] .pp-leads__globe .rd-interactive-globe:not(#_){top:calc(var(--globe)*-.105);width:var(--globe);transform:translate(-50%,0)}
-html[data-product-page] .pp-leads[data-globe] .pp-lead{background:#03080e;-webkit-backdrop-filter:none;backdrop-filter:none}
 /* A tile that leads to a page: the whole tile is the link. */
 html[data-product-page] .pp-lead__tiles li:has(a){position:relative;transition:background-color .2s}
 html[data-product-page] .tp-main .pp-lead__tiles h4 a:not(#_){color:inherit;text-decoration:none}
