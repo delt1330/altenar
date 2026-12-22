@@ -1,7 +1,10 @@
-// Headings and card titles end with a full stop on every page (Figma, ALTENAR.COM · Redesign).
-// The copy comes from three places (Home's Figma export, the Turnkey bundle, the product-page data), so
-// the stop is added in the DOM: to the last text of each heading that doesn't already end in punctuation.
-// The Turnkey bundle redraws its sections after mounting, so new headings are picked up as they appear.
+// One rule for full stops in headings, for every page and both languages (Boris, 22.12):
+//   one phrase   → a name or a label, no full stop:       «Exhibitions», «Features overview»
+//   two and more → sentences, a full stop after each one: «One API. The whole betting journey.»
+// A question keeps its «?». The same goes for hero, section headings, cards, steps and tiles. Text is not a heading:
+// leads, descriptions and long statements keep their usual punctuation.
+// The copy follows the rule itself; this is the safety net for headings that come from Home's Figma export and the data.
+// Sections may redraw after mounting, so new headings are picked up as they appear.
 const HEADINGS=[
   'h1','h2','h3','h4','.premium-heading',
   '[data-name="benefit-card"] p:first-of-type', // Home: "Partnership that performs" cards
@@ -10,6 +13,8 @@ const HEADINGS=[
 const SKIP=[
   '[data-name="navbar--sketch-a"]','[data-name="footer--window"]','.glow-contact-dock','nav',
   '[data-name="faq-item__header"]',               // FAQ questions end with "?"
+  '[data-name="statement__plate"]',               // Home: the statement is a sentence, not a heading
+  '[data-sentence]',                              // the same on the product pages
   '[data-name="contact__panel"] form,[data-name="contact__group"]', // form steps
   '[data-name="section-news"]',                   // news headlines are article titles
   '.solution-panel',                              // Home Solutions: the product name is a name
@@ -17,6 +22,8 @@ const SKIP=[
   '[aria-hidden="true"]',
 ].join(',');
 const ENDS=/[.?!…:;,]$/;
+// The end of a phrase with another one after it. The two lines of a heading are often joined without a space («One API.The whole…»).
+const MORE_THAN_ONE=/[.?!…](?:\s+\S|(?=\p{Lu}))/u;
 
 function lastText(el:Element):Text|null{
   const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.textContent!.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
@@ -28,10 +35,10 @@ function punctuate(el:Element){
   if(el.closest(SKIP))return;
   // Only the outermost heading: a heading inside another one is part of it.
   if(el.parentElement?.closest(HEADINGS))return;
-  const text=lastText(el);if(!text)return;
+  const heading=el.textContent!.trim(),text=lastText(el);if(!heading||!text)return;
   const value=text.textContent!.replace(/\s+$/,'');
-  if(!value||ENDS.test(value)||/\d%?$/.test(value))return;
-  text.textContent=value+'.';
+  if(MORE_THAN_ONE.test(heading)){if(!ENDS.test(heading))text.textContent=value+'.';}
+  else if(/[^.]\.$/.test(heading))text.textContent=value.slice(0,-1);
 }
 
 export function mountHeadingPeriods(){

@@ -52,7 +52,7 @@ const TEAM:Member[]=[
   person('alejandro-cazorla','Alejandro Cazorla',DIRECTOR,'GMT+2',[EUROPE,LATIN],[308,269]),
   person('mitchell-harrison','Mitchell Harrison',DIRECTOR,'GMT+1',[EUROPE],[296,296]),
   person('diego-salas','Diego Salas Larrota',DIRECTOR,'GMT+2',[EUROPE,LATIN,ASIA,AUSTRALIA],[285,285]),
-  person('vagelis-bairlis','Vagelis Bairlis',t('Head of Sales Operations','Руководитель операций продаж'),'GMT+2',[EUROPE,AFRICA,ASIA,AUSTRALIA],[285,285]),
+  person('vagelis-bairlis','Vagelis Bairlis',t('Head of Sales Operations','Руководитель Sales Operations'),'GMT+2',[EUROPE,AFRICA,ASIA,AUSTRALIA],[285,285]),
   person('matthew-ferrara','Matthew Ferrara',MANAGER,'GMT−3',[NORTH],[293,293]),
   person('francesco-papallo','Francesco Papallo',t('Regional Director','Региональный директор'),'GMT+2',[EUROPE],[295,295]),
   person('jacob-portelli','Jacob Portelli',MANAGER,'GMT+2',[EUROPE,AFRICA,ASIA],[306,306]),
@@ -67,22 +67,22 @@ function Page(){
       <main className="tp-main" id="exhibitions">
         <Hero
           lead={t('Exhibitions','Выставки')}
-          body={t('Find an event near you and book a meeting with our team.','Найдите ближайшую выставку и запишитесь на встречу с нашей командой.')}
+          body={t('Find an event near you and book a meeting with our team.','Выберите выставку рядом с вами и запишитесь на встречу.')}
           card={<EventFeatured
             tag={t('Next event','Ближайшая выставка')} name="ICE Barcelona"
             facts={[
               [t('When','Когда'),t('18–20 January 2027','18–20 января 2027')],
               [t('Where','Где'),t('Fira Barcelona Gran Via, Spain','Fira Barcelona Gran Via, Испания')],
-              [t('Stand','Стенд'),t('5M20, Hall 5','5M20, зал 5')],
+              [t('Stand','Стенд'),t('5M20, Hall 5','5M20, павильон 5')],
             ]}
             cta={{label:t('Book a meeting','Назначить встречу'),target:CONTACT,primary:true}}
-            team={{photos:['nicolas-seccatore','alejandro-cazorla','mitchell-harrison','diego-salas'].map(PHOTO),text:t('7 of us will be there','Нас там будет 7')}}
+            team={{photos:['nicolas-seccatore','alejandro-cazorla','mitchell-harrison','diego-salas'].map(PHOTO),text:t('7 of us will be there','Нас будет семеро')}}
             photo={PHOTO('ice-barcelona')}
           />}
         />
 
         <EventList
-          id="calendar" eyebrow={t('Exhibitions','Выставки')} lead={t('Where to meet','Где встретиться')} accent={t('us in 2027','с нами в 2027')}
+          id="calendar" eyebrow={t('Exhibitions','Выставки')} lead={t('Where to meet','Где нас найти')} accent={t('us in 2027','в 2027')}
           filterLabel={t('Region','Регион')} regions={REGIONS} events={EVENTS} empty={EMPTY}
         />
 

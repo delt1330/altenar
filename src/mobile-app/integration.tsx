@@ -36,8 +36,8 @@ export function Standalone(){
 export function Journey(){
   const [ref,step]=useTicker(3,1800,2);
   const channels=[
-    {label:t('Retail','Розница'),icon:symbol('building.2.fill'),status:t('Placed at a counter','Ставка в пункте')},
-    {label:t('Mobile','Мобайл'),icon:PHONE_ICON,status:t('Followed live in the app','Следит в приложении')},
+    {label:t('Retail','Розница'),icon:symbol('building.2.fill'),status:t('Placed at a counter','Ставка на кассе')},
+    {label:t('Mobile','Приложение'),icon:PHONE_ICON,status:t('Followed live in the app','Следит в приложении')},
     {label:t('Web','Веб'),icon:WEB_ICON,status:t('Cashed out on the web','Кэшаут на сайте'),value:'+$34.00'},
   ];
   const now=channels[step];

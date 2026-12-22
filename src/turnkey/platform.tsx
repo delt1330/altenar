@@ -15,7 +15,7 @@ const Sportsbook=()=><>
   <div className="tk-sportsbook">
     <div data-mark="1" className="tk-mark"><UiBlock title={t('Top Leagues','Топ-лиги')}><div className="pp-ui__cells"><span>La Liga</span><span>Serie A</span><span>Premier League</span></div></UiBlock></div>
     <div className="tk-sportsbook__row">
-      <div data-mark="0" className="tk-mark tk-mark--live"><UiBlock title={t('Live Now','Лайв сейчас')} live="LIVE">
+      <div data-mark="0" className="tk-mark tk-mark--live"><UiBlock title={t('Live Now','В лайве')} live="LIVE">
         <div className="tk-sportsbook__events">
           <UiMatch compact meta="La Liga" clock="56′" home="Atlético Madrid" away="Barcelona" score={[1,0]} odds={[['1','2.10'],['X','4.50'],['2','2.75']]}/>
           <UiMatch compact meta="Serie A" clock="62′" home="Fiorentina" away="Juventus" score={[1,1]} odds={[['1','3.35'],['X','3.00'],['2','2.30']]}/>
@@ -31,7 +31,7 @@ const Toggle=({on}:{on?:boolean})=><i className="tk-toggle" data-on={on?'':undef
 // 1. The widget editor (Figma 10101:60067): the Live Now widget picked on the overview page.
 const Widgets=()=><UiZones title={t('Widgets configuration','Настройка виджетов')} pills={[t('Overview','Обзор'),t('Desktop','Десктоп')]} columns={[
   [{label:t('Navigation','Навигация')},{label:t('Top Leagues','Топ-лиги')}],
-  [{label:t('Top Sport Bar','Виды спорта')},{label:t('Top Events','Топ‑события')},{label:t('Live Now','Лайв сейчас'),on:true},{label:t('Upcoming','Скоро')}],
+  [{label:t('Top Sport Bar','Виды спорта')},{label:t('Top Events','Топ‑события')},{label:t('Live Now','В лайве'),on:true},{label:t('Upcoming','Скоро')}],
   [{label:t('Betslip','Купон')}],
 ]}/>;
 
@@ -56,7 +56,7 @@ const Bonuses=()=><>
     <p data-on=""><span>{t('Welcome free bet','Фрибет новичку')}</span><span>{t('Free bet','Фрибет')}</span><span className="tk-status" data-tone="live">{t('Live','Идёт')}</span></p>
     <p><span>{t('Weekend boost','Буст выходных')}</span><span>{t('Odds boost','Буст')}</span><span className="tk-status" data-tone="live">{t('Live','Идёт')}</span></p>
     <p><span>{t('Matchday cashback','Кэшбэк тура')}</span><span>{t('Cashback','Кэшбэк')}</span><span className="tk-status" data-tone="wait">{t('Scheduled','Ожидает')}</span></p>
-    <p><span>{t('Returning players','Возвращение')}</span><span>{t('Free bet','Фрибет')}</span><span className="tk-status">{t('Draft','Черновик')}</span></p>
+    <p><span>{t('Returning players','Реактивация')}</span><span>{t('Free bet','Фрибет')}</span><span className="tk-status">{t('Draft','Черновик')}</span></p>
   </div>
   <p className="tk-foot">{t('Max bonus','Макс. бонус')} €20.00 · {t('Rollover','Отыгрыш')} ×5</p>
 </>;
@@ -64,7 +64,7 @@ const Bonuses=()=><>
 // 4. Risk: the bet list with an automated alert on an unusual pattern.
 const Risk=()=><>
   <div className="tk-head"><p className="pp-ui__title pp-ui__title--lg">{t('Bet list','Список ставок')}</p><span className="tk-meta"><Toggle on/>{t('Auto update','Автообновление')}</span></div>
-  <p className="tk-alert"><i aria-hidden="true"/><b>{t('Alert','Сигнал')}</b>{t('Unusual pattern on BT-30412','Необычная схема: BT-30412')}</p>
+  <p className="tk-alert"><i aria-hidden="true"/><b>{t('Alert','Алерт')}</b>{t('Unusual pattern on BT-30412','Нетипичная ставка: BT-30412')}</p>
   <div className="tk-table tk-table--bets">
     <p className="tk-table__head"><span>{t('Bet ID','Ставка')}</span><span>{t('Stake','Сумма')}</span><span>{t('Status','Статус')}</span></p>
     <p data-on=""><span className="tk-id">BT-30412</span><span>€100.00</span><span className="tk-status" data-tone="wait">{t('Review','Проверка')}</span></p>
@@ -78,7 +78,7 @@ const Risk=()=><>
 const Support=()=><>
   <div className="tk-head"><p className="pp-ui__title pp-ui__title--lg">{t('Business support','Поддержка бизнеса')}</p><span className="tk-meta tk-meta--on"><i aria-hidden="true"/>24/7</span></div>
   <div className="tk-chat">
-    <p data-from="me"><small>{t('Operator','Оператор')}</small>{t('Could you check why bet BT-30415 was voided?','Почему ставку BT-30415 аннулировали?')}</p>
+    <p data-from="me"><small>{t('Operator','Оператор')}</small>{t('Could you check why bet BT-30415 was voided?','Почему аннулировали ставку BT-30415?')}</p>
     <p><small>{t('Support','Поддержка')}</small>{t('Please share the event ID and we’ll review the settlement.','Пришлите ID события, проверим расчёт.')}</p>
     <p data-from="me"><small>{t('Operator','Оператор')}</small>EV-2001 · 1X2</p>
   </div>

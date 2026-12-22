@@ -93,7 +93,7 @@ const Updates=()=><div className="ssbt-screen">
 </div>;
 const Promo=()=><div className="ssbt-screen">
   <Tabs items={[t('Promotions','Промо'),t('Schedule','Расписание')]}/>
-  <Bar label={t('Live','В эфире')} text={t('Weekend boost on terminal home screens','Буст на выходные на экранах терминалов')} tone="on"/>
+  <Bar label={t('Live','Активно')} text={t('Weekend boost on terminal home screens','Буст на выходные на экранах терминалов')} tone="on"/>
   <Head left={t('Show on','Где показывать')} right={t('Status','Статус')}/>
   <div className="ssbt-list">
     <Row name={t('Network','Сеть')} sub={t('All terminals','Все терминалы')} value={t('Off','Выкл')} tone="idle"/>
@@ -119,7 +119,7 @@ function Page(){
   useLayoutEffect(()=>{
     mountSsbtScene(); // the hero scene from Boris's prototype (21.12), before the page wiring
     mountProductPage({
-      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases.','клиентов.')+'</span>',count:1,slug:'golden-palace'},
+      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases','клиентов')+'</span>',count:1,slug:'golden-palace'},
       languages:true,
     });
   },[]);
@@ -130,78 +130,78 @@ function Page(){
         <Hero
           eyebrow={t('Product','Продукт')}
           lead={t('SSBT monitoring.','Мониторинг SSBT.')} accent={t('Your whole network in view.','Вся сеть на виду.')}
-          body={t('Monitor, configure and update every self-service betting terminal from one central platform, and respond to issues as soon as they occur.','Отслеживайте, настраивайте и обновляйте все терминалы самообслуживания из одной системы и реагируйте на сбои сразу, как они случаются.')}
+          body={t('Monitor, configure and update every self-service betting terminal from one central platform, and respond to issues as soon as they occur.','Следите за всеми терминалами самообслуживания, настраивайте и обновляйте их в одной системе и реагируйте на сбои сразу.')}
           ctas={[DEMO]}
           scene="ssbt"
           code={CODE}
           proof={[
             {icon:DRAFT('real-time-terminal-status'),text:t('Real-time terminal status','Статус терминалов в реальном времени')},
-            {icon:DRAFT('central-configuration'),text:t('Central configuration','Настройка из центра')},
-            {icon:DRAFT('over-the-air-updates-hero'),text:t('Over-the-air updates','Обновления по воздуху')},
+            {icon:DRAFT('central-configuration'),text:t('Central configuration','Централизованная настройка')},
+            {icon:DRAFT('over-the-air-updates-hero'),text:t('Over-the-air updates','Удалённые обновления')},
           ]}
         />
 
         <PlatformSteps
-          id="platform" eyebrow={t('Platform','Платформа')} lead={t('Spot the issue.','Видите сбой.')} accent={t('Respond faster.','Реагируете быстрее.')}
-          body={t('A terminal that can’t take bets interrupts the player experience and loses turnover. Real-time status and alerts show your team where to act first.','Терминал, который не принимает ставки, прерывает игру и теряет оборот. Статус в реальном времени и алерты показывают команде, где действовать в первую очередь.')}
+          id="platform" eyebrow={t('Platform','Платформа')} lead={t('Spot the issue.','Сбой виден сразу.')} accent={t('Respond faster.','Реакция быстрее.')}
+          body={t('A terminal that can’t take bets interrupts the player experience and loses turnover. Real-time status and alerts show your team where to act first.','Если терминал не принимает ставки, игрок остаётся без игры, а вы теряете оборот. Статусы в реальном времени и алерты подсказывают команде, за что браться первым.')}
           back={{screen:<Summary/>}} stage={{w:710,h:434,back:[300,0,40],front:[434,276,0]}}
           steps={[
-            {title:t('Network status','Статус сети'),body:t('See the status of every terminal and device in real time, from a single shop to the whole network, without relying on regular on-site supervision.','Состояние каждого терминала и устройства в реальном времени — от одной точки до всей сети, без регулярных проверок на месте.'),panel:<Network/>},
-            {title:t('Alerts','Алерты'),body:t('Configurable alerts flag problems with terminals and connected peripherals as they occur. Teams see where to act first, prioritise maintenance and coordinate a faster response.','Настраиваемые алерты сразу сообщают о сбоях терминалов и подключённой периферии. Команда видит, где действовать в первую очередь, расставляет приоритеты обслуживания и реагирует быстрее.'),panel:<Alerts/>},
-            {title:t('Over-the-air updates','Обновления по воздуху'),body:t('Send software improvements and new functionality from one management environment, without accessing each terminal individually, and coordinate changes across a distributed network.','Обновления софта и новые функции расходятся по сети из единой среды управления — без доступа к каждому терминалу и с согласованными изменениями на всех точках.'),panel:<Updates/>},
-            {title:t('Promotional content','Промо-контент'),body:t('Manage promotions and marketing content centrally and decide what appears in each region, shop or group of terminals, so every terminal supports your current campaigns.','Акции и маркетинговый контент управляются из центра: вы решаете, что показывать в каждом регионе, на точке или группе терминалов, и каждый терминал работает на текущие кампании.'),panel:<Promo/>},
+            {title:t('Network status','Статус сети'),body:t('See the status of every terminal and device in real time, from a single shop to the whole network, without relying on regular on-site supervision.','Состояние каждого терминала и устройства видно в реальном времени, от одной точки до всей сети. Регулярно объезжать точки с проверкой не нужно.'),panel:<Network/>},
+            {title:t('Alerts','Алерты'),body:t('Configurable alerts flag problems with terminals and connected peripherals as they occur. Teams see where to act first, prioritise maintenance and coordinate a faster response.','Алерты сразу сообщают о сбоях терминалов и подключённых устройств. Команда видит, что чинить в первую очередь, расставляет приоритеты и реагирует быстрее.'),panel:<Alerts/>},
+            {title:t('Over-the-air updates','Удалённые обновления'),body:t('Send software improvements and new functionality from one management environment, without accessing each terminal individually, and coordinate changes across a distributed network.','Новые версии софта и функции рассылаются на всю сеть из одной системы. Подключаться к каждому терминалу отдельно не нужно, а изменения на всех точках выходят согласованно.'),panel:<Updates/>},
+            {title:t('Promotional content','Промоконтент'),body:t('Manage promotions and marketing content centrally and decide what appears in each region, shop or group of terminals, so every terminal supports your current campaigns.','Вы централизованно управляете акциями и рекламой и решаете, что показывать в регионе, на точке или в группе терминалов. Каждый терминал работает на текущие кампании.'),panel:<Promo/>},
           ]}
         />
 
         <Bento
-          id="control" eyebrow={t('Network control','Управление сетью')} lead={t('Network-wide standards.','Единые стандарты.')} accent={t('Local exceptions.','Локальные исключения.')}
-          body={t('Configure terminals at network, region, shop or device level. Keep consistent standards across the estate and still allow for local operating requirements, from a handful of terminals to multi-region networks.','Настраивайте терминалы на уровне сети, региона, точки или устройства. Единые стандарты по всей сети и место для местных требований — от нескольких терминалов до сети в нескольких регионах.')}
+          id="control" eyebrow={t('Network control','Управление сетью')} lead={t('Network-wide standards.','Общие стандарты.')} accent={t('Local exceptions.','Местные настройки.')}
+          body={t('Configure terminals at network, region, shop or device level. Keep consistent standards across the estate and still allow for local operating requirements, from a handful of terminals to multi-region networks.','Настраивайте терминалы на уровне сети, региона, точки или отдельного устройства. Общие стандарты действуют везде, а местные требования можно учесть отдельно, будь у вас несколько терминалов или сеть в разных регионах.')}
           tiles={[
-            {wide:true,title:t('Network','Сеть'),body:t('Set a standard once and apply it to every terminal in the estate. Settings and content stay consistent across the network, without configuring devices one by one.','Стандарт задаётся один раз и применяется ко всем терминалам. Настройки и контент едины по всей сети — без настройки устройств по одному.'),art:'/ssbt-monitoring/object-network.webp'},
-            {title:t('Region','Регион'),body:t('Adapt settings and content to regional rules and demand. Regional controls let you accommodate different requirements as the network grows into new areas.','Настройки и контент под региональные правила и спрос. Региональные уровни помогают учитывать разные требования, когда сеть выходит в новые регионы.'),art:'/ssbt-monitoring/object-region.webp'},
-            {title:t('Shop','Точка'),body:t('Adjust operating hours, limits and promotions for one location.','Часы работы, лимиты и промо для одной точки.'),art:'/ssbt-monitoring/object-shop.webp'},
-            {wide:true,title:t('Terminal','Терминал'),body:t('Configure device functions, second screens and hardware monitoring parameters for an individual terminal, and track the components involved in the betting process.','Функции устройства, второй экран и параметры мониторинга железа для отдельного терминала, включая комплектующие, которые участвуют в приёме ставок.'),art:'/ssbt-monitoring/object-terminal.webp'},
+            {wide:true,title:t('Network','Сеть'),body:t('Set a standard once and apply it to every terminal in the estate. Settings and content stay consistent across the network, without configuring devices one by one.','Задайте стандарт один раз, и он применится ко всем терминалам. Настройки и контент одинаковы по всей сети, настраивать каждое устройство отдельно не нужно.'),art:'/ssbt-monitoring/object-network.webp'},
+            {title:t('Region','Регион'),body:t('Adapt settings and content to regional rules and demand. Regional controls let you accommodate different requirements as the network grows into new areas.','Подстраивайте настройки и контент под правила и спрос в регионе. Когда сеть выходит в новые регионы, их требования легко учесть.'),art:'/ssbt-monitoring/object-region.webp'},
+            {title:t('Shop','Точка'),body:t('Adjust operating hours, limits and promotions for one location.','Меняйте часы работы, лимиты и акции для отдельной точки.'),art:'/ssbt-monitoring/object-shop.webp'},
+            {wide:true,title:t('Terminal','Терминал'),body:t('Configure device functions, second screens and hardware monitoring parameters for an individual terminal, and track the components involved in the betting process.','Настраивайте функции, второй экран и параметры мониторинга для отдельного терминала и следите за оборудованием, которое участвует в приёме ставок.'),art:'/ssbt-monitoring/object-terminal.webp'},
           ]}
         />
 
         <Benefits
-          id="benefits" eyebrow={t('Benefits','Выгоды')} lead={t('Less downtime.','Меньше простоев.')} accent={t('Less legwork.','Меньше рутины.')}
-          body={t('Centralised monitoring, configuration and maintenance reduce manual workloads and unnecessary site visits, so a growing terminal estate doesn’t bring growing costs and complexity.','Централизованный мониторинг, настройка и обслуживание сокращают ручную работу и лишние выезды — растущая сеть терминалов не тянет за собой рост затрат и сложности.')}
+          id="benefits" eyebrow={t('Benefits','Преимущества')} lead={t('Less downtime.','Меньше простоев.')} accent={t('Less legwork.','Меньше разъездов.')}
+          body={t('Centralised monitoring, configuration and maintenance reduce manual workloads and unnecessary site visits, so a growing terminal estate doesn’t bring growing costs and complexity.','Централизованный мониторинг, настройка и обслуживание сокращают ручную работу и лишние выезды. Сеть растёт, а расходы и сложность вместе с ней не растут.')}
           items={[
-            {icon:DRAFT('higher-terminal-availability'),title:t('Higher terminal availability','Терминалы чаще в работе'),body:t('Faster responses to faults keep more terminals taking bets. Less downtime means fewer interruptions for players and more value from the retail infrastructure you already have.','Быстрая реакция на сбои — больше терминалов принимают ставки. Меньше простоев — меньше перерывов для игроков и больше отдачи от розничной инфраструктуры, которая у вас уже есть.')},
-            {icon:DRAFT('fewer-site-visits'),title:t('Fewer site visits','Реже выезды'),body:t('Remote configuration and over-the-air updates cut trips to each location. Technical and operational teams handle more of the network from one place.','Удалённая настройка и обновления по воздуху сокращают поездки на точки. Техническая и операционная команды ведут большую часть сети из одного места.')},
-            {icon:DRAFT('faster-fault-diagnosis'),title:t('Faster fault diagnosis','Быстрее диагностика'),body:t('Hardware alerts show the status of terminal components and where intervention is needed. Teams diagnose faults faster, coordinate maintenance and limit the impact of failures.','Алерты по железу показывают состояние комплектующих терминала и где нужно вмешаться. Команда быстрее находит причину, планирует обслуживание и снижает последствия поломок.')},
-            {icon:DRAFT('consistent-standards'),title:t('Consistent standards','Единые стандарты'),body:t('Central settings keep every shop on the same standard, while regional and shop-level controls cover local requirements without extra complexity.','Централизованные настройки держат все точки на одном уровне, а настройки по регионам и точкам учитывают местные требования без лишней сложности.')},
-            {icon:DRAFT('part-of-retail-sportsbook'),title:t('Part of Retail Sportsbook','Часть розничного спортсбука'),body:t('Works with Altenar’s terminals, cashier systems, central reporting and digital betting channels, so terminal management and the sportsbook don’t live in separate systems.','Работает с терминалами, кассами, центральной отчётностью и цифровыми каналами ставок Altenar — управление терминалами и спортсбук не живут в разных системах.'),link:{label:t('Retail Sportsbook →','Розничный спортсбук →'),href:retailUrl}},
+            {icon:DRAFT('higher-terminal-availability'),title:t('Higher terminal availability','Терминалы реже простаивают'),body:t('Faster responses to faults keep more terminals taking bets. Less downtime means fewer interruptions for players and more value from the retail infrastructure you already have.','Чем быстрее устранён сбой, тем больше терминалов принимают ставки. Игрокам реже приходится прерываться, а уже установленное оборудование приносит больше.')},
+            {icon:DRAFT('fewer-site-visits'),title:t('Fewer site visits','Меньше выездов на точки'),body:t('Remote configuration and over-the-air updates cut trips to each location. Technical and operational teams handle more of the network from one place.','Удалённая настройка и обновления сокращают поездки на точки. Большую часть сети техническая и операционная команды ведут из одного места.')},
+            {icon:DRAFT('faster-fault-diagnosis'),title:t('Faster fault diagnosis','Быстрая диагностика'),body:t('Hardware alerts show the status of terminal components and where intervention is needed. Teams diagnose faults faster, coordinate maintenance and limit the impact of failures.','Алерты по оборудованию показывают состояние узлов терминала и где нужно вмешаться. Команда быстрее находит причину, планирует ремонт и сокращает последствия поломок.')},
+            {icon:DRAFT('consistent-standards'),title:t('Consistent standards','Единые стандарты'),body:t('Central settings keep every shop on the same standard, while regional and shop-level controls cover local requirements without extra complexity.','Централизованные настройки держат все точки на одном стандарте, а местные требования легко учесть на уровне региона или точки.')},
+            {icon:DRAFT('part-of-retail-sportsbook'),title:t('Part of Retail Sportsbook','Часть спортсбука для розницы'),body:t('Works with Altenar’s terminals, cashier systems, central reporting and digital betting channels, so terminal management and the sportsbook don’t live in separate systems.','Мониторинг связан с терминалами, кассами, общей отчётностью и онлайн-каналами Altenar, поэтому терминалы и спортсбук не разбросаны по разным системам.'),link:{label:t('Retail Sportsbook →','Спортсбук для розницы →'),href:retailUrl}},
           ]}
         />
 
         <Features
-          id="features" eyebrow={t('Feature library','Библиотека функций')} lead={t('Features','Обзор')} accent={t('overview.','функций.')} shell="light"
+          id="features" eyebrow={t('Feature library','Библиотека функций')} lead={t('Features','Обзор')} accent={t('overview','функций')} shell="light"
           groups={[
             {label:t('Monitoring','Мониторинг'),items:[
-              {icon:ICON('management'),title:t('Central terminal management','Централизованное управление'),text:t('Manage every terminal in one central environment instead of device by device.','Все терминалы в одной централизованной среде — без настройки по одному.')},
-              {icon:DRAFT('real-time-status'),title:t('Real-time status','Статус в реальном времени'),text:t('See the status of each device and its hardware as it happens.','Статус каждого устройства и его железа — в реальном времени.')},
-              {icon:DRAFT('shop-region-and-network-views'),title:t('Shop, region and network views','Точка, регион, сеть'),text:t('Switch between a single shop, a region and the whole network.','Переключайтесь между одной точкой, регионом и всей сетью.')},
-              {icon:DRAFT('configurable-alerts'),title:t('Configurable alerts','Настраиваемые алерты'),text:t('Choose which operational issues trigger an alert, so teams react to what matters.','Выбирайте, какие сбои вызывают алерт, — команда реагирует на то, что важно.')},
-              {icon:DRAFT('peripheral-monitoring'),title:t('Peripheral monitoring','Мониторинг периферии'),text:t('Track the connected peripherals and components involved in the betting process.','Мониторинг подключённой периферии и комплектующих, участвующих в приёме ставок.')},
-              {icon:DRAFT('network-performance'),title:t('Network performance','Показатели сети'),text:t('Oversee performance across the network without regular on-site supervision.','Контроль работы всей сети без регулярных проверок на месте.')},
+              {icon:ICON('management'),title:t('Central terminal management','Централизованное управление'),text:t('Manage every terminal in one central environment instead of device by device.','Все терминалы управляются в одной системе, а не по одному.')},
+              {icon:DRAFT('real-time-status'),title:t('Real-time status','Статус в реальном времени'),text:t('See the status of each device and its hardware as it happens.','Видно, что прямо сейчас происходит с каждым устройством и его оборудованием.')},
+              {icon:DRAFT('shop-region-and-network-views'),title:t('Shop, region and network views','Точка, регион, сеть'),text:t('Switch between a single shop, a region and the whole network.','Переключайтесь между точкой, регионом и всей сетью.')},
+              {icon:DRAFT('configurable-alerts'),title:t('Configurable alerts','Настраиваемые алерты'),text:t('Choose which operational issues trigger an alert, so teams react to what matters.','Выберите, о каких сбоях сообщать, чтобы команда реагировала на важное.')},
+              {icon:DRAFT('peripheral-monitoring'),title:t('Peripheral monitoring','Мониторинг периферии'),text:t('Track the connected peripherals and components involved in the betting process.','Следите за подключёнными устройствами и узлами, которые участвуют в приёме ставок.')},
+              {icon:DRAFT('network-performance'),title:t('Network performance','Показатели сети'),text:t('Oversee performance across the network without regular on-site supervision.','Контролируйте работу всей сети без регулярных проверок на месте.')},
             ]},
             {label:t('Configuration','Настройки'),items:[
-              {icon:DRAFT('operating-hours'),title:t('Operating hours','Часы работы'),text:t('Set when each terminal takes bets, centrally or per shop.','Задавайте часы приёма ставок для каждого терминала — централизованно или по точкам.')},
-              {icon:DRAFT('printout-language'),title:t('Printout language','Язык купона'),text:t('Choose the language of printed betslips for each location.','Язык печатных купонов для каждой точки.')},
-              {icon:ICON('trading'),title:t('Trading and betting limits','Лимиты'),text:t('Set trading and betting limits by network, region or shop.','Лимиты трейдинга и ставок — на уровне сети, региона или точки.')},
-              {icon:DRAFT('home-page-and-sportsbook-views'),title:t('Home page and sportsbook views','Главная и виды спортсбука'),text:t('Decide what players see first on the home page and in sportsbook views.','Решайте, что игрок видит первым на главной и в разделах спортсбука.')},
-              {icon:DRAFT('second-screen-settings'),title:t('Second-screen settings','Второй экран'),text:t('Configure the additional display.','Настройка дополнительного дисплея.')},
-              {icon:DRAFT('device-specific-functions'),title:t('Device-specific functions','Функции устройства'),text:t('Turn features on or off for an individual terminal.','Включайте и отключайте функции для отдельного терминала.')},
+              {icon:DRAFT('operating-hours'),title:t('Operating hours','Часы работы'),text:t('Set when each terminal takes bets, centrally or per shop.','Задавайте часы приёма ставок для всей сети или отдельной точки.')},
+              {icon:DRAFT('printout-language'),title:t('Printout language','Язык купона'),text:t('Choose the language of printed betslips for each location.','Выберите язык печатных купонов для каждой точки.')},
+              {icon:ICON('trading'),title:t('Trading and betting limits','Лимиты'),text:t('Set trading and betting limits by network, region or shop.','Задавайте лимиты на уровне сети, региона или точки.')},
+              {icon:DRAFT('home-page-and-sportsbook-views'),title:t('Home page and sportsbook views','Главный экран и спортсбук'),text:t('Decide what players see first on the home page and in sportsbook views.','Решайте, что игрок увидит первым на главном экране и в разделах спортсбука.')},
+              {icon:DRAFT('second-screen-settings'),title:t('Second-screen settings','Второй экран'),text:t('Configure the additional display.','Настройте дополнительный дисплей.')},
+              {icon:DRAFT('device-specific-functions'),title:t('Device-specific functions','Функции устройства'),text:t('Turn features on or off for an individual terminal.','Включайте и отключайте функции на отдельном терминале.')},
             ]},
             {label:t('Updates and content','Обновления и контент'),items:[
-              {icon:DRAFT('over-the-air-updates'),title:t('Over-the-air updates','Обновления по воздуху'),text:t('Distribute software improvements remotely from the central management environment.','Обновления софта рассылаются удалённо из центральной среды управления.')},
-              {icon:DRAFT('new-functionality'),title:t('New functionality','Новые функции'),text:t('Roll out new features across the whole network without accessing each terminal.','Новые функции выходят на всю сеть без доступа к каждому терминалу.')},
-              {icon:DRAFT('central-promotions'),title:t('Central promotions','Промо из центра'),text:t('Manage promotional and marketing content for every terminal from one place.','Промо и маркетинговый контент для всех терминалов — из одного места.')},
-              {icon:DRAFT('regional-targeting'),title:t('Regional targeting','Регионы'),text:t('Show different campaigns and sportsbook content in each region.','Разные кампании и контент спортсбука для разных регионов.')},
-              {icon:DRAFT('terminal-groups'),title:t('Terminal groups','Группы терминалов'),text:t('Target content at a shop or any group of terminals.','Контент для одной точки или любой группы терминалов.')},
-              {icon:DRAFT('hardware-parameters'),title:t('Hardware parameters','Параметры железа'),text:t('Set which hardware parameters monitoring tracks on each device.','Какие параметры железа отслеживает мониторинг — настраивается для каждого устройства.')},
+              {icon:DRAFT('over-the-air-updates'),title:t('Over-the-air updates','Удалённые обновления'),text:t('Distribute software improvements remotely from the central management environment.','Новые версии софта рассылаются удалённо из единой системы управления.')},
+              {icon:DRAFT('new-functionality'),title:t('New functionality','Новые функции'),text:t('Roll out new features across the whole network without accessing each terminal.','Запускайте новые функции сразу на всей сети, без доступа к каждому терминалу.')},
+              {icon:DRAFT('central-promotions'),title:t('Central promotions','Промо для всей сети'),text:t('Manage promotional and marketing content for every terminal from one place.','Управляйте акциями и рекламой на всех терминалах из одного места.')},
+              {icon:DRAFT('regional-targeting'),title:t('Regional targeting','Таргетинг по регионам'),text:t('Show different campaigns and sportsbook content in each region.','Показывайте в каждом регионе свои кампании и контент спортсбука.')},
+              {icon:DRAFT('terminal-groups'),title:t('Terminal groups','Группы терминалов'),text:t('Target content at a shop or any group of terminals.','Показывайте контент на одной точке или в любой группе терминалов.')},
+              {icon:DRAFT('hardware-parameters'),title:t('Hardware parameters','Параметры оборудования'),text:t('Set which hardware parameters monitoring tracks on each device.','Выберите, какие параметры отслеживать на каждом устройстве.')},
             ]},
           ]}
         />
@@ -209,11 +209,11 @@ function Page(){
 
       <SectionCases className="d44 d0 d1 d66 d143 d67 d68 d69 d70 d6 d13 d71"/>
 
-      <Faq title={t('Questions?','Вопросы?')} accent={t('Answers.','Ответы.')} items={[
-        {q:t('Can we use it without Altenar’s Retail Sportsbook?','Можно ли использовать его без розничного спортсбука Altenar?'),a:t('SSBT monitoring software is deployed as part of Altenar’s Retail Sportsbook, together with terminals, cashier systems and reporting.','Мониторинг SSBT поставляется в составе розничного спортсбука Altenar вместе с терминалами, кассами и отчётностью.')},
-        {q:t('How many terminals can it manage?','Сколько терминалов можно подключить?'),a:t('From a focused group of terminals to large, multi-region networks. New devices and locations join the existing set-up.','От небольшой группы терминалов до крупной сети в нескольких регионах. Новые устройства и точки добавляются в текущую систему.')},
-        {q:t('Which settings can be changed remotely?','Какие настройки меняются удалённо?'),a:t('Operating hours, printout language, trading and betting limits, home page and sportsbook views, second-screen settings and device functions.','Часы работы, язык купона, лимиты ставок, главная и виды спортсбука, второй экран и функции устройства.')},
-        {q:t('How are software updates delivered?','Как доставляются обновления?'),a:t('Over the air, from the central management environment, without accessing each terminal.','По воздуху, из центральной системы управления, без доступа к каждому терминалу.')},
+      <Faq title={t('Questions?','Вопросы')} accent={t('Answers.','и ответы')} items={[
+        {q:t('Can we use it without Altenar’s Retail Sportsbook?','Можно ли использовать мониторинг без спортсбука Altenar для розницы?'),a:t('SSBT monitoring software is deployed as part of Altenar’s Retail Sportsbook, together with terminals, cashier systems and reporting.','Мониторинг SSBT входит в спортсбук Altenar для розницы и поставляется вместе с терминалами, кассами и отчётностью.')},
+        {q:t('How many terminals can it manage?','Сколько терминалов можно подключить?'),a:t('From a focused group of terminals to large, multi-region networks. New devices and locations join the existing set-up.','От небольшой группы терминалов до крупной сети в нескольких регионах. Новые устройства и точки добавляются к уже работающей системе.')},
+        {q:t('Which settings can be changed remotely?','Что можно настроить удалённо?'),a:t('Operating hours, printout language, trading and betting limits, home page and sportsbook views, second-screen settings and device functions.','Часы работы, язык купона, лимиты, главный экран и разделы спортсбука, второй экран и функции устройства.')},
+        {q:t('How are software updates delivered?','Как приходят обновления?'),a:t('Over the air, from the central management environment, without accessing each terminal.','Удалённо, из единой системы управления. Доступ к каждому терминалу не нужен.')},
       ]}/>
 
       <div className="pp-after-faq"/>

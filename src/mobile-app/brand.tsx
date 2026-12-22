@@ -126,7 +126,7 @@ const Design=()=>{
 };
 // Home-screen blocks; two of them change places, as if dragged.
 const Layout=()=><div className="pb-layout">
-  {[t('Live now','Сейчас в лайве'),t('Welcome offer','Приветственное предложение'),t('Top leagues','Топ-лиги'),t('Casino','Казино')].map((label,i)=><div key={label} className="pb-layout__block" data-i={i}><i/>{label}</div>)}
+  {[t('Live now','В лайве'),t('Welcome offer','Приветственный бонус'),t('Top leagues','Топ-лиги'),t('Casino','Казино')].map((label,i)=><div key={label} className="pb-layout__block" data-i={i}><i/>{label}</div>)}
 </div>;
 const Markets=()=><div className="pb-focus pb-focus--markets">
   <b className="pb-focus__word">{t('Your','Ваши')} <em>{t('markets.','рынки.')}</em></b>

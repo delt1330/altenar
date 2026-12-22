@@ -89,7 +89,7 @@ const CODE=[
 function Page(){
   useLayoutEffect(()=>{
     mountProductPage({
-      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases.','клиентов.')+'</span>',count:1,slug:'lottoland'},
+      cases:{eyebrow:t('Growing together','Растём вместе'),title:t('Client','Кейсы')+' <span class="premium-gradient" data-gradient-filled="true">'+t('cases','клиентов')+'</span>',count:1,slug:'lottoland'},
       languages:true,
     });
   },[]);
@@ -100,7 +100,7 @@ function Page(){
         <Hero
           eyebrow={t('Product','Продукт')}
           lead={t('Sportsbook widgets.','Виджеты спортсбука.')} accent={t('Ready in a few clicks.','Готовы за пару кликов.')}
-          body={t('A library of ready-to-use front-end components for sportsbook content, navigation, promotions and bet discovery. Use one widget or build a whole interface.','Библиотека готовых фронтенд-компонентов: спортивный контент, навигация, промо и подсказки для ставок. Используйте один виджет или соберите весь интерфейс.')}
+          body={t('A library of ready-to-use front-end components for sportsbook content, navigation, promotions and bet discovery. Use one widget or build a whole interface.','Библиотека готовых компонентов для фронтенда: спортивный контент, навигация, промо и подсказки для ставок. Возьмите один виджет или соберите весь интерфейс.')}
           ctas={[DEMO]}
           art="/widgets-library/hero.webp" artFit="wide"
           code={CODE}
@@ -112,77 +112,77 @@ function Page(){
         />
 
         <PlatformSteps
-          id="platform" eyebrow={t('Platform','Платформа')} lead={t('Pick the role.','Выберите роль.')} accent={t('Find the widget.','Найдите виджет.')}
-          body={t('Browse the full collection or filter it by the role each widget plays in the player journey.','Смотрите всю коллекцию или фильтруйте её по роли виджета в пути игрока.')}
+          id="platform" eyebrow={t('Platform','Платформа')} lead={t('Pick the role.','Выберите задачу.')} accent={t('Find the widget.','Найдите виджет.')}
+          body={t('Browse the full collection or filter it by the role each widget plays in the player journey.','Смотрите всю коллекцию или отфильтруйте её по задаче, которую решает виджет.')}
           stage={{w:683,h:370,back:[386,0,0],front:[321,362,120]}}
           back={{screen:<UiZones title={t('Widgets configuration','Настройка виджетов')} pills={[t('Homepage','Главная'),t('Desktop','Десктоп')]} columns={[
             [{label:t('Navigation','Навигация'),mark:'1'},{label:t('Boosted odds','Бусты'),mark:'2'}],
-            [{label:t('Sport bar','Виды спорта'),mark:'1'},{label:t('Highlights','Хайлайты'),mark:'2'},{label:t('Event widget','Событие'),mark:'0'},{label:t('Upcoming','Матчи')}],
+            [{label:t('Sport bar','Виды спорта'),mark:'1'},{label:t('Highlights','Главное'),mark:'2'},{label:t('Event widget','Событие'),mark:'0'},{label:t('Upcoming','Матчи')}],
             [{label:t('Betslip','Купон'),mark:'3'}],
           ]}/>}}
           steps={[
-            {title:t('Sportsbook content','Спортивный контент'),body:t('Present sports, competitions, events, markets and live betting in formats suited to different pages and audiences, from a single event to a whole tournament.','Виды спорта, турниры, события, рынки и лайв в форматах для разных страниц и аудиторий — от одного события до целого турнира.'),panel:<EventWidget/>},
-            {title:t('Discovery and navigation','Поиск и навигация'),body:t('Carousels, curated selections, competition hubs and navigation components help players quickly find relevant events and markets in high-volume sportsbook content.','Карусели, подборки, хабы турниров и навигационные компоненты помогают игроку быстро найти нужное событие и рынок в большом потоке контента.'),panel:<Navigation/>},
-            {title:t('Promotions','Промо'),body:t('Put boosted odds, curated Bet Cards, enhanced offers and other selected bets where players will see them, and prioritise the campaigns that matter most to your strategy.','Бусты, подборки Bet Cards, улучшенные предложения и другие выбранные ставки — там, где игрок их увидит. Вперёд выходят кампании, важные для вашей стратегии.'),panel:<Promotions/>},
-            {title:t('Insights','Подсказки'),body:t('Betting Insights and Bet Mentor add event data, bet suggestions and new ways to build a bet, for new and experienced bettors alike.','Betting Insights и Bet Mentor добавляют данные о событии, идеи для ставок и новые способы собрать ставку — и для новичков, и для опытных игроков.'),panel:<Insights/>},
+            {title:t('Sportsbook content','Спортивный контент'),body:t('Present sports, competitions, events, markets and live betting in formats suited to different pages and audiences, from a single event to a whole tournament.','Виды спорта, турниры, матчи, рынки и лайв в форматах для разных страниц и аудиторий: от одного матча до целого турнира.'),panel:<EventWidget/>},
+            {title:t('Discovery and navigation','Поиск и навигация'),body:t('Carousels, curated selections, competition hubs and navigation components help players quickly find relevant events and markets in high-volume sportsbook content.','Карусели, подборки, страницы турниров и навигация помогают быстро найти нужный матч или рынок даже в очень большой линии.'),panel:<Navigation/>},
+            {title:t('Promotions','Промо'),body:t('Put boosted odds, curated Bet Cards, enhanced offers and other selected bets where players will see them, and prioritise the campaigns that matter most to your strategy.','Показывайте бусты, подборки Bet Cards, спецпредложения и другие выбранные ставки там, где игрок их заметит. На первый план выводите кампании, которые важнее для вашей стратегии.'),panel:<Promotions/>},
+            {title:t('Insights','Подсказки'),body:t('Betting Insights and Bet Mentor add event data, bet suggestions and new ways to build a bet, for new and experienced bettors alike.','Betting Insights и Bet Mentor показывают данные о событии, подсказывают идеи и предлагают новые способы собрать ставку. Полезны и новичкам, и опытным игрокам.'),panel:<Insights/>},
           ]}
         />
 
         <IntegrationBento
-          id="integration" eyebrow={t('Integration','Интеграция')} lead={t('Your sportsbook.','В спортсбуке.')} accent={t('And everywhere else.','И далеко за ним.')}
-          body={t('Ready-made widgets put betting content wherever it can attract attention: your sportsbook, casino pages, campaigns and partner sites, without adding development costs.','Готовые виджеты выводят беттинг-контент туда, где он привлечёт внимание: в спортсбук, на страницы казино, в кампании и на сайты партнёров — без новых затрат на разработку.')}
+          id="integration" eyebrow={t('Integration','Интеграция')} lead={t('Your sportsbook.','В вашем спортсбуке.')} accent={t('And everywhere else.','И за его пределами.')}
+          body={t('Ready-made widgets put betting content wherever it can attract attention: your sportsbook, casino pages, campaigns and partner sites, without adding development costs.','Готовые виджеты выводят ставки туда, где их заметят: в спортсбук, на страницы казино, в рекламные кампании и на сайты партнёров. Дополнительных затрат на разработку нет.')}
           tiles={[
-            {size:'tall',kind:'sportsbook',visual:<Layouts/>,title:t('Your sportsbook','Ваш спортсбук'),body:t('Add widgets to Altenar’s front end or your own and shape betting pages around your players.','Добавляйте виджеты во фронтенд Altenar или в свой и стройте страницы ставок под своих игроков.')},
-            {size:'small',kind:'casino',visual:<CasinoSell/>,title:t('Casino cross-sell','Кросс-селл в казино'),body:t('Introduce sports betting to casino players on the pages they already visit.','Знакомьте игроков казино со ставками на спорт на страницах, которые они уже посещают.')},
-            {size:'small',kind:'campaign',visual:<Campaign/>,title:t('Campaign landing pages','Лендинги кампаний'),body:t('Build campaign landing pages with live markets for the big sporting events that bring the most traffic.','Лендинги кампаний с лайв-рынками под крупные спортивные события, которые приносят больше всего трафика.')},
-            {size:'small',kind:'affiliate',visual:<Affiliate/>,title:t('Affiliate sites','Сайты аффилиатов'),body:t('Give affiliates and partners live betting content for their own pages and extend your brand’s reach to their audiences.','Лайв-контент для страниц аффилиатов и партнёров — ваш бренд выходит к их аудитории.')},
+            {size:'tall',kind:'sportsbook',visual:<Layouts/>,title:t('Your sportsbook','Ваш спортсбук'),body:t('Add widgets to Altenar’s front end or your own and shape betting pages around your players.','Добавляйте виджеты во фронтенд Altenar или в собственный и собирайте страницы под своих игроков.')},
+            {size:'small',kind:'casino',visual:<CasinoSell/>,title:t('Casino cross-sell','Кросс-селл в казино'),body:t('Introduce sports betting to casino players on the pages they already visit.','Предлагайте ставки на спорт игрокам казино на тех страницах, куда они и так заходят.')},
+            {size:'small',kind:'campaign',visual:<Campaign/>,title:t('Campaign landing pages','Лендинги под кампании'),body:t('Build campaign landing pages with live markets for the big sporting events that bring the most traffic.','Собирайте лендинги с живой линией под крупные спортивные события, которые приносят больше всего трафика.')},
+            {size:'small',kind:'affiliate',visual:<Affiliate/>,title:t('Affiliate sites','Сайты аффилиатов'),body:t('Give affiliates and partners live betting content for their own pages and extend your brand’s reach to their audiences.','Дайте аффилиатам и партнёрам живую линию для их страниц, и ваш бренд увидит их аудитория.')},
           ]}
-          closing={t('Use one widget or build a whole interface.','Используйте один виджет или соберите весь интерфейс.')}
+          closing={t('Use one widget or build a whole interface.','Возьмите один виджет или соберите весь интерфейс.')}
           chips={[
             {label:t('Event widgets','Виджеты событий'),icon:symbol('sportscourt.fill')},
-            {label:t('Highlights','Хайлайты'),icon:symbol('sparkles')},
-            {label:t('Market displays','Витрины рынков'),icon:symbol('chart.bar.xaxis')},
+            {label:t('Highlights','Главное'),icon:symbol('sparkles')},
+            {label:t('Market displays','Витрина линии'),icon:symbol('chart.bar.xaxis')},
             {label:t('Carousels','Карусели'),icon:symbol('rectangle.3.group.fill')},
             {label:t('Boosted odds','Бусты'),icon:symbol('percent')},
           ]}
         />
 
         <Benefits
-          id="benefits" eyebrow={t('Benefits','Выгоды')} lead={t('Styled to fit.','В вашем стиле.')} accent={t('Updated when you choose.','Обновления, когда удобно.')}
-          body={t('Every widget runs on Altenar’s sportsbook technology and does one specific job in the player journey. Choose the components that fit your product strategy.','Каждый виджет работает на технологиях спортсбука Altenar и выполняет одну задачу в пути игрока. Выбирайте компоненты под свою продуктовую стратегию.')}
+          id="benefits" eyebrow={t('Benefits','Преимущества')} lead={t('Styled to fit.','В вашем стиле.')} accent={t('Updated when you choose.','Обновления по графику.')}
+          body={t('Every widget runs on Altenar’s sportsbook technology and does one specific job in the player journey. Choose the components that fit your product strategy.','Все виджеты работают на технологии спортсбука Altenar, и у каждого своя задача. Выберите те, что нужны вашему продукту.')}
           items={[
-            {icon:DRAFT('multi-skin-management'),title:t('Multi-skin management','Управление скинами'),body:t('Manage widgets for several brands or skins from a single back office, with brand- and market-specific configuration for each one.','Виджеты нескольких брендов или скинов управляются из одного бэк-офиса — с настройками под бренд и рынок для каждого.')},
-            {icon:DRAFT('layouts-and-styling'),title:t('Layouts and styling','Макеты и стили'),body:t('Customise layouts and styling so every widget matches your brand, whether it sits on your sportsbook, a casino page or a partner site.','Раскладка и стиль настраиваются так, чтобы виджет выглядел частью вашего бренда — в спортсбуке, на странице казино или на сайте партнёра.')},
-            {icon:DRAFT('market-configuration'),title:t('Market configuration','Настройка под рынок'),body:t('Configure each widget by brand and market and keep full control over which content appears where.','Каждый виджет настраивается по бренду и рынку, и вы полностью решаете, какой контент где показывать.')},
-            {icon:DRAFT('real-time-or-scheduled-updates'),title:t('Real-time or scheduled updates','Сразу или по расписанию'),body:t('Update the front end in real time when something changes, or schedule changes in advance and let them go live on time.','Меняйте фронтенд в реальном времени, когда что-то изменилось, или планируйте изменения заранее — они выйдут точно в срок.')},
-            {icon:DRAFT('improvements-included'),title:t('Improvements included','Улучшения включены'),body:t('Improvements roll out across all deployed widgets, so every placement gets new functionality.','Улучшения приходят во все установленные виджеты — каждое размещение получает новые функции.')},
+            {icon:DRAFT('multi-skin-management'),title:t('Multi-skin management','Управление скинами'),body:t('Manage widgets for several brands or skins from a single back office, with brand- and market-specific configuration for each one.','Виджеты нескольких брендов и скинов управляются из одного бэк-офиса. У каждого свои настройки под бренд и рынок.')},
+            {icon:DRAFT('layouts-and-styling'),title:t('Layouts and styling','Компоновка и стили'),body:t('Customise layouts and styling so every widget matches your brand, whether it sits on your sportsbook, a casino page or a partner site.','Настройте компоновку и стиль так, чтобы виджет смотрелся как родной в спортсбуке, на странице казино или на сайте партнёра.')},
+            {icon:DRAFT('market-configuration'),title:t('Market configuration','Настройка под рынок'),body:t('Configure each widget by brand and market and keep full control over which content appears where.','Настраивайте каждый виджет под бренд и рынок и сами решайте, какой контент где показывать.')},
+            {icon:DRAFT('real-time-or-scheduled-updates'),title:t('Real-time or scheduled updates','Сразу или по расписанию'),body:t('Update the front end in real time when something changes, or schedule changes in advance and let them go live on time.','Меняйте фронтенд в реальном времени или планируйте изменения заранее, и они выйдут точно в срок.')},
+            {icon:DRAFT('improvements-included'),title:t('Improvements included','Обновления включены'),body:t('Improvements roll out across all deployed widgets, so every placement gets new functionality.','Улучшения появляются во всех установленных виджетах, где бы они ни стояли.')},
           ]}
         />
 
         <Features
-          id="features" eyebrow={t('Feature library','Библиотека функций')} lead={t('Features','Обзор')} accent={t('overview.','функций.')} shell="light"
+          id="features" eyebrow={t('Feature library','Библиотека функций')} lead={t('Features','Обзор')} accent={t('overview','функций')} shell="light"
           groups={[
             {label:t('Content','Контент'),items:[
-              {icon:DRAFT('event-widgets'),title:t('Event widgets','Виджет события'),text:t('Show a single event with its key markets.','Одно событие с главными рынками.')},
-              {icon:DRAFT('upcoming-matches'),title:t('Upcoming matches','Ближайшие матчи'),text:t('List the next fixtures with odds, so players see what to bet on next.','Ближайшие матчи с коэффициентами — игрок сразу видит, на что поставить дальше.')},
-              {icon:DRAFT('highlights'),title:t('Highlights','Хайлайты'),text:t('Feature the biggest events and most popular markets of the day.','Главные события и самые популярные рынки дня.')},
-              {icon:DRAFT('market-displays'),title:t('Market displays','Витрины рынков'),text:t('Present markets in formats for different pages.','Рынки в форматах для разных страниц.')},
-              {icon:ICON('tournament'),title:t('Tournament content','Турниры'),text:t('Bring a competition’s events together.','Все события турнира вместе.')},
+              {icon:DRAFT('event-widgets'),title:t('Event widgets','Виджеты событий'),text:t('Show a single event with its key markets.','Один матч и его главные рынки.')},
+              {icon:DRAFT('upcoming-matches'),title:t('Upcoming matches','Ближайшие матчи'),text:t('List the next fixtures with odds, so players see what to bet on next.','Ближайшие матчи с коэффициентами: сразу видно, на что поставить дальше.')},
+              {icon:DRAFT('highlights'),title:t('Highlights','Главное'),text:t('Feature the biggest events and most popular markets of the day.','Главные события и самые популярные рынки дня.')},
+              {icon:DRAFT('market-displays'),title:t('Market displays','Витрина линии'),text:t('Present markets in formats for different pages.','Линия в разных форматах для разных страниц.')},
+              {icon:ICON('tournament'),title:t('Tournament content','Турниры'),text:t('Bring a competition’s events together.','Все матчи турнира в одном месте.')},
             ]},
             {label:t('Discovery','Навигация'),items:[
               {icon:DRAFT('carousels'),title:t('Carousels','Карусели'),text:t('Scroll through events and offers.','Лента событий и предложений.')},
-              {icon:DRAFT('curated-selections'),title:t('Curated selections','Подборки'),text:t('Hand-picked events and bets.','События и ставки, отобранные вручную.')},
-              {icon:DRAFT('competition-hubs'),title:t('Competition hubs','Хабы турниров'),text:t('One page for each competition, with its events and markets together.','Отдельная страница для каждого турнира — с его событиями и рынками.')},
-              {icon:DRAFT('navigation-components'),title:t('Navigation components','Навигация'),text:t('Guide players through sports and events.','Проводит игрока по видам спорта и событиям.')},
+              {icon:DRAFT('curated-selections'),title:t('Curated selections','Подборки'),text:t('Hand-picked events and bets.','Матчи и ставки, отобранные вручную.')},
+              {icon:DRAFT('competition-hubs'),title:t('Competition hubs','Страницы турниров'),text:t('One page for each competition, with its events and markets together.','Отдельная страница для каждого турнира с его матчами и рынками.')},
+              {icon:DRAFT('navigation-components'),title:t('Navigation components','Навигация'),text:t('Guide players through sports and events.','Помогает игроку ориентироваться в видах спорта и матчах.')},
             ]},
             {label:t('Promotions','Промо'),items:[
-              {icon:ICON('odds'),title:t('Boosted odds','Бусты'),text:t('Put odds boosts in front of players.','Повышенные коэффициенты на виду.')},
-              {icon:DRAFT('bet-cards'),title:'Bet Cards',text:t('Curated ready-made bets, chosen by your team and shown where players will see them.','Готовые ставки, которые подбирает ваша команда и показывает там, где их увидят.')},
-              {icon:DRAFT('enhanced-offers'),title:t('Enhanced offers','Улучшенные предложения'),text:t('Special terms on selected bets.','Спецусловия на выбранные ставки.')},
+              {icon:ICON('odds'),title:t('Boosted odds','Бусты'),text:t('Put odds boosts in front of players.','Повышенные коэффициенты на видном месте.')},
+              {icon:DRAFT('bet-cards'),title:'Bet Cards',text:t('Curated ready-made bets, chosen by your team and shown where players will see them.','Готовые ставки, которые ваша команда подбирает и размещает там, где их заметят.')},
+              {icon:DRAFT('enhanced-offers'),title:t('Enhanced offers','Спецпредложения'),text:t('Special terms on selected bets.','Особые условия на выбранные ставки.')},
             ]},
             {label:t('Insights','Подсказки'),items:[
-              {icon:DRAFT('betting-insights'),title:'Betting Insights',text:t('Event data and stats next to the markets.','Данные и статистика рядом с рынками.')},
-              {icon:DRAFT('bet-mentor'),title:'Bet Mentor',text:t('Bet suggestions and alternative ways to build a bet, for new and experienced bettors.','Идеи для ставок и другие способы собрать ставку — и для новичков, и для опытных игроков.')},
+              {icon:DRAFT('betting-insights'),title:'Betting Insights',text:t('Event data and stats next to the markets.','Данные и статистика матча рядом с рынками.')},
+              {icon:DRAFT('bet-mentor'),title:'Bet Mentor',text:t('Bet suggestions and alternative ways to build a bet, for new and experienced bettors.','Идеи для ставок и новые способы их собрать, для новичков и опытных игроков.')},
             ]},
           ]}
         />
@@ -190,11 +190,11 @@ function Page(){
 
       <SectionCases className="d44 d0 d1 d66 d143 d67 d68 d69 d70 d6 d13 d71"/>
 
-      <Faq title={t('Questions?','Вопросы?')} accent={t('Answers.','Ответы.')} items={[
-        {q:t('Can we match widgets to our brand?','Можно ли оформить виджеты в нашем стиле?'),a:t('Yes. Layouts and styling are customisable, and each brand or skin is configured in one back office.','Да. Раскладка и стиль настраиваются, а каждый бренд или скин настраивается в одном бэк-офисе.')},
-        {q:t('Can widgets run on casino and affiliate sites?','Работают ли виджеты на сайтах казино и аффилиатов?'),a:t('Yes. Embed them on casino pages, landing pages, affiliate websites and external campaigns.','Да. Встраивайте их на страницы казино, лендинги, сайты аффилиатов и во внешние кампании.')},
-        {q:t('Can we use widgets with our own front end?','Можно ли использовать виджеты в нашем фронтенде?'),a:t('Yes. Add ready-made components to an existing front end. For full control of the interface, see the Sportsbook Front-End API.','Да. Готовые компоненты добавляются в существующий фронтенд. Если нужен полный контроль над интерфейсом, посмотрите Sportsbook Front-End API.')},
-        {q:t('How are widgets updated?','Как обновляются виджеты?'),a:t('Change them in real time or on a schedule. Improvements roll out across all deployed widgets.','В реальном времени или по расписанию. Улучшения приходят во все установленные виджеты.')},
+      <Faq title={t('Questions?','Вопросы')} accent={t('Answers.','и ответы')} items={[
+        {q:t('Can we match widgets to our brand?','Можно ли оформить виджеты в нашем стиле?'),a:t('Yes. Layouts and styling are customisable, and each brand or skin is configured in one back office.','Да. Компоновка и стили меняются, а каждый бренд или скин настраивается в одном бэк-офисе.')},
+        {q:t('Can widgets run on casino and affiliate sites?','Можно ли ставить виджеты на сайты казино и аффилиатов?'),a:t('Yes. Embed them on casino pages, landing pages, affiliate websites and external campaigns.','Да. Виджеты встраиваются на страницы казино, лендинги, сайты аффилиатов и во внешние кампании.')},
+        {q:t('Can we use widgets with our own front end?','Можно ли добавить виджеты в наш собственный фронтенд?'),a:t('Yes. Add ready-made components to an existing front end. For full control of the interface, see the Sportsbook Front-End API.','Да. Готовые компоненты встраиваются в уже работающий фронтенд. Если нужен полный контроль над интерфейсом, посмотрите Sportsbook Front-End API.')},
+        {q:t('How are widgets updated?','Как обновляются виджеты?'),a:t('Change them in real time or on a schedule. Improvements roll out across all deployed widgets.','В реальном времени или по расписанию. Улучшения появляются во всех установленных виджетах.')},
       ]}/>
 
       <div className="pp-after-faq"/>

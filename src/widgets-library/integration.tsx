@@ -11,7 +11,7 @@ import './integration.css';
 
 type WidgetId='live'|'leagues'|'boost'|'upcoming';
 const AUDIENCES:{label:string;order:WidgetId[]}[]=[
-  {label:t('Football fans','Футбольные фанаты'),order:['leagues','live','upcoming','boost']},
+  {label:t('Football fans','Фанаты футбола'),order:['leagues','live','upcoming','boost']},
   {label:t('Live bettors','Лайв-игроки'),order:['live','boost','leagues','upcoming']},
   {label:t('Casual players','Новички'),order:['boost','upcoming','live','leagues']},
 ];
@@ -21,9 +21,9 @@ export function Layouts(){
   const [ref,step]=useTicker(AUDIENCES.length,2400,0);
   const order=AUDIENCES[step].order;
   const widgets:{id:WidgetId;label:string;body:ReactNode}[]=[
-    {id:'live',label:t('Live now','Сейчас в лайве'),body:<div className="wl-w__row"><b>Flamengo 1–0 Palmeiras</b><em><i className="ib-live"/>63′</em></div>},
+    {id:'live',label:t('Live now','В лайве'),body:<div className="wl-w__row"><b>Flamengo 1–0 Palmeiras</b><em><i className="ib-live"/>63′</em></div>},
     {id:'leagues',label:t('Competitions','Турниры'),body:<div className="wl-w__chips"><i>Brasileirão</i><i>Premier League</i><i>LaLiga</i></div>},
-    {id:'boost',label:t('Boosted odds','Повышенные коэффициенты'),body:<div className="wl-w__row"><b>{t('Flamengo to win','Победа Фламенго')}</b><s>2.10</s><em>2.40</em></div>},
+    {id:'boost',label:t('Boosted odds','Бусты'),body:<div className="wl-w__row"><b>{t('Flamengo to win','Победа Фламенго')}</b><s>2.10</s><em>2.40</em></div>},
     {id:'upcoming',label:t('Upcoming','Скоро'),body:<div className="wl-w__row"><b>Santos – Corinthians</b><small className="ib-mono">20:00</small></div>},
   ];
   return <div className="wl-layout" ref={ref}>
