@@ -104,7 +104,7 @@ export function EventList({id,events,regions,filterLabel,empty,...head}:Head&{id
   </section>;
 }
 
-/** A language a person speaks: a country flag (public/shared/flags, 46 × 32), the language's name for the tooltip and screen readers. */
+/** A language a person speaks: a country flag (public/shared/flags, drawn 46 × 32, shown 34 × 24), the language's name for the tooltip and screen readers. */
 export type Language={flag:string;name:string};
 /** size: the portrait's drawn size in the 384 × 288 box; it stands on the box's bottom edge, centred. */
 export type Member={name:string;role:string;zone:string;languages:Language[];regions:string[];call:string;href:string;photo:string;size:[number,number]};
@@ -123,7 +123,7 @@ export function TeamGrid({id,members,regions,zones,regionLabel,zoneLabel,languag
           <img src={member.photo} width={member.size[0]} height={member.size[1]} loading="lazy" alt=""/>
           <span className="pp-team__zone">{member.zone}</span>
           <div className="pp-team__languages" role="img" aria-label={`${languagesLabel}: ${member.languages.map(language=>language.name).join(', ')}`}>
-            {member.languages.map(language=><img key={language.flag} src={language.flag} width="46" height="32" title={language.name} alt=""/>)}
+            {member.languages.map(language=><img key={language.flag} src={language.flag} width="34" height="24" title={language.name} alt=""/>)}
           </div>
         </div>
         <div className="pp-team__info"><h3 data-proper-name="">{member.name}</h3><p>{member.role}</p></div>
