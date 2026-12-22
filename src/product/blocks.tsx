@@ -6,7 +6,7 @@
 // one page's difference goes in as an explicit option.
 //   Hero      — .tp-hero: title, lead, CTAs, art, proof strip (.tp-proof)
 //   Platform  — .tp-platform "Technology": numbered rows beside an illustration that follows the open row
-//   Local     — .tp-local "Local market": two glass cards over a large backdrop (the globe's place)
+//   LeadCards — "Local market": cards one under another, lead on the left, three tiles on the right; globe: the globe behind them
 //   Tools     — .rd-tools "The tools to engage players": nav · art · copy per step, on click; pin: steps by scroll (Mobile)
 //   Accordion — section head over an accordion beside a large picture that follows the open item (Figma, Turnkey: More ways to grow)
 //   PlatformSteps    — stepper (no pin, steps on click): items on a growing track, a UI panel per step beside a back panel (AGP prototype, rule 3)
@@ -54,7 +54,7 @@ export const Icon=({src}:{src:string})=><svg className="tp-icon tp-soft-icon" vi
 export const CtaButton=({label,target,primary}:Cta)=><span className="pp-cta" data-target={target} data-primary={primary?'true':undefined}><ButtonSplit style="White Accent" label={label}/></span>;
 export const CtaRow=({items,className}:{items:Cta[];className:string})=><div className={`${className} pp-cta-row`}>{items.map(item=><CtaButton key={item.label} {...item}/>)}</div>;
 
-/** Section heading as in Platform and Local: eyebrow, two-line title (second line in the gradient), lead.
+/** Section heading as in Platform and LeadCards: eyebrow, two-line title (second line in the gradient), lead.
  *  inline: a short title on one line (Exhibitions). */
 export const SectionHead=({eyebrow,lead,accent,body,draft,inline}:Head&{body?:string;inline?:boolean})=><div className="tp-section-head" data-entrance="" data-copy-draft={draftMark(draft)}>
   <p className="tp-eyebrow">{eyebrow}</p>
@@ -151,25 +151,6 @@ export function PlatformSlots({slots,...head}:Head&{body?:string;slots:[string,s
     <div className="tp-component-rows"><div className="tp-intro-components" data-smooth="on" data-entrance="">
       {slots.map(slot=><div key={slot} className="rd-placeholder tp-platform-illustrations" aria-hidden="true" data-smooth="on"><img src={artSlot(slot,584,303)} alt=""/></div>)}
     </div></div>
-  </section>;
-}
-
-/** A list item is plain text or a link (href: a page of the site, from the root). */
-export type ListItem=string|{label:string;href:string};
-export type Card={title:string;body:string[];list?:ListItem[]};
-/** globe: Turnkey's interactive globe (public/shared/globe.js, loaded by the page) instead of the art.
- *  still: the cards side by side at one height, as Figma draws them (Turnkey 9910:6813): no stagger, no rise on scroll
- *  (page.ts leaves them out of mountRisingCards); the cards keep their own opaque surface (Boris 20.12). */
-export function Local({art,globe,still,cards,...head}:Head&{body?:string;art?:string;globe?:boolean;still?:boolean;cards:Card[]}){
-  return <section className="tp-section tp-local" data-glow-weights="0.1,0.22" data-cards={still?'still':undefined}>
-    <SectionHead {...head}/>
-    <div className={`tp-local-reference-card${globe?'':' shared-globe-host has-interactive-globe'}`} data-ui-globe={globe?'':undefined} data-smooth="on" data-entrance="media">
-      {!globe&&<div className="rd-interactive-globe" aria-hidden="true"><img src={artSlot(art??'Backdrop',880,880)} alt=""/></div>}
-      <div className="tp-disclosure-list" aria-label={head.eyebrow}>{cards.map(card=><article key={card.title} className="tp-disclosure" data-open="true" data-smooth="on">
-        <h3><button type="button" aria-expanded="true"><span>{card.title}</span></button></h3>
-        <div className="tp-disclosure-body"><div>{card.body.map(p=><p key={p}>{p}</p>)}</div>{card.list&&<ul className="rd-local-list">{card.list.map(li=>typeof li==='string'?<li key={li}>{li}</li>:<li key={li.label}><a href={li.href}>{li.label}</a></li>)}</ul>}</div>
-      </article>)}</div>
-    </div>
   </section>;
 }
 
@@ -274,18 +255,21 @@ export function PlatformSteps({id,steps,back,device,stage,...head}:Head&{id?:str
 /** A 3D object as a step's panel (device 'object'). */
 export const UiObject=({src}:{src:string})=><img className="pp-ui__object" src={artSrc(src,880,600)} alt=""/>;
 
-/* ── Lead cards (Retail, Local market; the logic of Figma 10333:61435, Boris 22.12, instead of the tabs): a card per topic, one
+/* ── Lead cards (Sportsbook and Retail, Local market; the logic of Figma 10333:61435, Boris 22.12, instead of the tabs): a card per topic, one
    under another, all in sight. In each: the topic's title and lead on the left, centred by height, and a row of tiles on the
    right — icon, title, text. The tiles' titles share a row, so the texts start on one line. Each card enters on its own. */
 /** Narrow columns: a hyphenated word stays whole (word joiner after the hyphen), a dash never opens a line. */
 const unbroken=(text:string)=>text.replace(/(\p{L})-(?=\p{L})/gu,'$1-\u2060').replace(/ —/g,'\u00a0—');
-export type LeadCard={title:string;body:string;items:{icon:string;title:string;body:string}[]};
-export function LeadCards({id,cards,...head}:Head&{id?:string;body?:string;cards:LeadCard[]}){
-  return <section id={id} className="tp-section pp-leads" data-glow-weights="0.06,0.16">
+/** href: the whole tile leads to a page of the site (from the root).
+ *  globe: the interactive globe stands behind the cards (public/shared/globe.js, loaded by the page's HTML); the cards are
+ *  opaque then, so that it never shows through the text (Boris 20.12). */
+export type LeadCard={title:string;body:string;items:{icon:string;title:string;body:string;href?:string}[]};
+export function LeadCards({id,cards,globe,...head}:Head&{id?:string;body?:string;globe?:boolean;cards:LeadCard[]}){
+  return <section id={id} className="tp-section pp-leads" data-globe={globe?'':undefined} data-glow-weights={globe?'0.1,0.22':'0.06,0.16'}>
     <SectionHead {...head}/>
-    <div className="pp-leads__list">{cards.map(card=><div key={card.title} data-entrance=""><article className="pp-lead">
+    <div className="pp-leads__list">{globe&&<div className="pp-leads__globe" data-ui-globe="" data-globe-cols="250"/>}{cards.map(card=><div key={card.title} data-entrance=""><article className="pp-lead">
       <div className="pp-lead__intro"><h3>{card.title}</h3><p>{unbroken(card.body)}</p></div>
-      <ul className="pp-lead__tiles">{card.items.map(item=><li key={item.title}><Icon src={item.icon}/><h4>{unbroken(item.title)}</h4><p>{unbroken(item.body)}</p></li>)}</ul>
+      <ul className="pp-lead__tiles">{card.items.map(item=><li key={item.title}><Icon src={item.icon}/><h4>{item.href?<a href={item.href}>{unbroken(item.title)}</a>:unbroken(item.title)}</h4><p>{unbroken(item.body)}</p></li>)}</ul>
     </article></div>)}</div>
   </section>;
 }

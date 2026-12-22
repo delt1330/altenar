@@ -5,8 +5,8 @@
 //                       over its lower part, the tile's front corner under it (Figma 9910:6726; Boris 21.12)
 //   flexible platform → PlatformSteps as on the other product pages, without a frame (Boris 20.12): the heading scrolls by,
 //                       the stage pinned step by step as on AGP: the sportsbook at the back, a back-office panel per step (9910:6738; platform.tsx)
-//   local market      → Local still over the interactive globe (public/shared/globe.js): two cards side by side, no stagger
-//                       or rise (9910:6802); list items link to the products
+//   local market      → LeadCards over the interactive globe, as on Retail (Boris 22.12): two cards one under another, the lead
+//                       on the left and three tiles on the right; the Native Mobile App tile links to its page
 //   more ways to grow → Accordion stack: the four Turnkey renders docked into one block by their trays (tray: measured on the
 //                       2048px renders); pointing at a render or an item spreads them, lights that render and opens the
 //                       item, as Home's Turnkey stack (9910:6959; Boris 21.12)
@@ -21,14 +21,13 @@ import {createRoot} from 'react-dom/client';
 import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
-import {Hero,PlatformSteps,Local,Accordion,Features,Faq} from '../product/blocks';
+import {Hero,PlatformSteps,LeadCards,Accordion,Features,Faq} from '../product/blocks';
 import {PLATFORM_BACK,PLATFORM_STAGE,platformPanels} from './platform';
 import {mobileAppUrl} from '../shared/routes';
 import '../shared/controls.css';
 import '../shared/navigation.css';
 import '../shared/typography.css';
 import '../shared/responsive.css';
-import '../shared/sportsbook-local-cards.css';
 import '../shared/sportsbook-platform.css';
 import '../shared/sportsbook-mobile.css';
 import '../shared/cases.css';
@@ -38,6 +37,7 @@ const MEDIA=(name:string)=>`/_turnkey/premium-media/${name}`;
 // Icons: the accepted ones (lab/features) and, until Boris picks, the lab's candidate for the tile.
 const ICON=(name:string)=>`/shared/feature-icons/accepted/${name}.svg`;
 const DRAFT=(name:string)=>`/shared/feature-icons/draft/turnkey/${name}.svg`;
+const SOLAR=(name:string)=>`/shared/solar/${name}.svg`;
 // Mono lines behind the hero (an option for Boris, ?code): neutral demo lines, no endpoints, intervals or figures.
 const CODE=new URLSearchParams(location.search).has('code')?[
   ['widgets.layout = "home"','widgets.add("live_now")'],
@@ -88,18 +88,27 @@ function Page(){
           ]}
         />
 
-        {/* 3. Local market: two cards over the globe. The Retail and SSBT items stay text until linking them to their pages is approved. */}
-        <Local
-          eyebrow={t('Local market','Местный рынок')} lead={t('Local advantage.','Местная специфика.')} accent={t('Global scale.','Глобальный масштаб.')}
+        {/* 3. Local market: Retail's lead cards over the globe (Boris 22.12). The tiles' titles are the approved list items; their
+            texts are approved lines too: Retail's hero, the Products menu, Home (testimonial, stats) and this card's own lead.
+            The Retail and SSBT tiles stay text until linking them to their pages is approved. */}
+        <LeadCards
+          globe eyebrow={t('Local market','Местный рынок')} lead={t('Local advantage.','Местная специфика.')} accent={t('Global scale.','Глобальный масштаб.')}
           body={t('No two markets are the same. Adapt to local player expectations, market dynamics and regulatory requirements without compromising on scale.','Каждый рынок устроен по-своему. Учитывайте привычки игроков, динамику рынка и требования регулятора и не теряйте в масштабе.')}
-          globe still
           cards={[
             {title:t('One player journey, connected from end to end','Розница и онлайн в одном сценарии'),
-              body:[t('Retail and digital channels converge into one player journey. Manage content, betting activity and engagement through a single platform while delivering a consistent brand experience wherever your players choose to bet.','Розница и онлайн работают вместе: контентом, ставками и коммуникацией с игроками вы управляете на одной платформе. Где бы игрок ни ставил, он видит один и тот же бренд.')],
-              list:[t('Retail Sportsbook','Спортсбук для розницы'),{label:t('Native Mobile App','Нативное приложение'),href:mobileAppUrl},t('SSBT Monitoring Software','Мониторинг SSBT')]},
+              body:t('Retail and digital channels converge into one player journey. Manage content, betting activity and engagement through a single platform while delivering a consistent brand experience wherever your players choose to bet.','Розница и онлайн работают вместе: контентом, ставками и коммуникацией с игроками вы управляете на одной платформе. Где бы игрок ни ставил, он видит один и тот же бренд.'),
+              items:[
+                {icon:SOLAR('shop'),title:t('Retail Sportsbook','Спортсбук для розницы'),body:t('Self-service terminals, cashier betting and your digital sportsbook together on one platform.','Терминалы самообслуживания, кассы и онлайн-спортсбук на одной платформе.')},
+                {icon:SOLAR('smartphone'),title:t('Native Mobile App','Нативное приложение'),body:t('Branded sportsbook apps for iOS and Android.','Спортсбук под вашим брендом для iOS и Android.'),href:mobileAppUrl},
+                {icon:SOLAR('monitor'),title:t('SSBT Monitoring Software','Мониторинг SSBT'),body:t('Monitor self-service betting terminals remotely.','Следите за терминалами самообслуживания удалённо.')},
+              ]},
             {title:t('Supporting confident expansion','Уверенный выход на новые рынки'),
-              body:[t('From market entry to ongoing operations, technology designed for complex regulatory frameworks helps navigate local requirements while maintaining a consistent, scalable sportsbook infrastructure.','Технология рассчитана на сложное регулирование. Она помогает выполнять местные требования и при запуске, и в ежедневной работе, а инфраструктура остаётся единой и масштабируемой.')],
-              list:[t('50+ countries','50+ стран'),t('Licensed by MGA, UKGC and ONJN','Лицензии MGA, UKGC и ONJN'),t('Consistent, scalable sportsbook infrastructure','Единая масштабируемая инфраструктура спортсбука')]},
+              body:t('From market entry to ongoing operations, technology designed for complex regulatory frameworks helps navigate local requirements while maintaining a consistent, scalable sportsbook infrastructure.','Технология рассчитана на сложное регулирование. Она помогает выполнять местные требования и при запуске, и в ежедневной работе, а инфраструктура остаётся единой и масштабируемой.'),
+              items:[
+                {icon:SOLAR('global'),title:t('50+ countries','50+ стран'),body:t('Local market expertise, proven across the globe.','Знание местных рынков, проверенное по всему миру.')},
+                {icon:SOLAR('shield-check'),title:t('Licensed by MGA, UKGC and ONJN','Лицензии MGA, UKGC и ONJN'),body:t('Fast-track market entry in strict jurisdictions.','Быстрый выход на рынки со строгим регулированием.')},
+                {icon:SOLAR('server-square'),title:t('Scalable infrastructure','Масштабируемая инфраструктура'),body:t('Consistent sportsbook infrastructure, from market entry to ongoing operations.','Спортсбук работает на единой инфраструктуре: от запуска до ежедневной работы.')},
+              ]},
           ]}
         />
 

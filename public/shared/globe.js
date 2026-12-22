@@ -27,7 +27,8 @@ export function mountGlobe(card, options = {}) {
   surface.setAttribute('title', 'Drag to rotate the globe');
   card.prepend(surface);
   const globe = new Mappo(surface, {
-    mode: 'globe', cols: 190, latMin: -90, latMax: 90,
+    // data-globe-cols: more dots for a sphere drawn larger than Home's.
+    mode: 'globe', cols: Number(card.dataset.globeCols) || 190, latMin: -90, latMax: 90,
     figure: 'dots', figureColor: '#018dff', dotShape: 'circle', dotSize: .45,
     groundColor: 'none', background: 'none', globeRing: false,
     tilt: 12, rotateSpeed: 3, focus: {lat: 15, lon: 15},

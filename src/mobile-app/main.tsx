@@ -26,7 +26,6 @@ import '../shared/controls.css';
 import '../shared/navigation.css';
 import '../shared/typography.css';
 import '../shared/responsive.css';
-import '../shared/sportsbook-local-cards.css';
 import '../shared/sportsbook-platform.css';
 import '../shared/sportsbook-mobile.css';
 import '../shared/cases.css';

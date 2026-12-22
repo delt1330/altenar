@@ -2,7 +2,7 @@
 // switch, smooth scroll and the page glow, buttons, Client cases, the stepped and rising sections, entrances.
 // The page renders its blocks; this wires them once they are in the DOM (call it from useLayoutEffect).
 import {setupCases,node} from '../sections';
-import {prepareNavbar,mountPageGlow,mountHeroBackdrop,mountHeroLayers,mountScrollSteps,mountRisingCards,mountEntrances,mountBlockReveal,fitPhoneStage,mountPlatformSteps,mountAccordionStack,mountCodeBackdrop} from './kit';
+import {prepareNavbar,mountPageGlow,mountHeroBackdrop,mountHeroLayers,mountScrollSteps,mountEntrances,mountBlockReveal,fitPhoneStage,mountPlatformSteps,mountAccordionStack,mountCodeBackdrop} from './kit';
 import {scrubRows} from '../shared/panel-rise';
 import {mountLangSwitch,restoreScroll} from './lang';
 import {softenBorders} from '../shared/border-opacity';
@@ -93,8 +93,6 @@ export function mountProductPage({cases:caseOptions,ecosystemGlow,languages}:Pro
   main.querySelectorAll<HTMLElement>('.rd-tools').forEach(mountScrollSteps);
   main.querySelectorAll<HTMLElement>('.rd-tools .rd-sticky').forEach(fitToolsStage);
   main.querySelectorAll<HTMLElement>('.rd-tools[data-art-fit="phone"]').forEach(fitPhoneStage);
-  // Local cards rise into place, except the still ones (Local `still`), which stand as Figma draws them.
-  main.querySelectorAll<HTMLElement>('.tp-local:not([data-cards="still"]) .tp-disclosure-list').forEach(mountRisingCards);
   main.querySelectorAll<HTMLElement>('.pp-steps').forEach(mountPlatformSteps);
   main.querySelectorAll<HTMLElement>('.pp-accordion[data-art="stack"]').forEach(mountAccordionStack);
   main.querySelectorAll<HTMLElement>('[data-scroll-rows]').forEach(scrubRows);

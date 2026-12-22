@@ -7,7 +7,7 @@
 //                 now («для наглядности»), from Home's Retail tile; Central control has no SSBT link in this block.
 //                 variant B (?variant=b): a compact bento of the same five with their objects. Boris 17.12: «нужно самим варианты накидать»
 //   local       → LeadCards: three cards one under another, the topic's lead on the left and three tiles on the right (the logic of Figma
-//                 10333:61435, Boris 22.12; no tabs, so their labels are gone)
+//                 10333:61435, Boris 22.12; no tabs, so their labels are gone), over the interactive globe as on Sportsbook
 //   behind      → Bento: four tiles with objects, wide + normal, normal + wide, as Mobile App «Your brand» (Boris 21.12)
 //   features    → Features in light glass, four tabs; payment items waiting for product data stay off the page
 // Client cases (Belgium, Colombia), FAQ, Contact with Retail / Land-based chosen; menu and footer are shared.
@@ -24,7 +24,6 @@ import '../shared/controls.css';
 import '../shared/navigation.css';
 import '../shared/typography.css';
 import '../shared/responsive.css';
-import '../shared/sportsbook-local-cards.css';
 import '../shared/sportsbook-platform.css';
 import '../shared/sportsbook-mobile.css';
 import '../shared/cases.css';
@@ -106,7 +105,7 @@ function Page(){
               items={COMPONENTS.map(({title,body},i)=>({title,body,...STACK[i]}))}/>}
 
         <LeadCards
-          id="local" eyebrow={t('Local market','Местный рынок')} lead={t('Connected retail betting.','Ставки в рознице.')} accent={t('Built for every market.','На любом рынке.')}
+          id="local" globe eyebrow={t('Local market','Местный рынок')} lead={t('Connected retail betting.','Ставки в рознице.')} accent={t('Built for every market.','На любом рынке.')}
           body={t('No two retail markets are the same. Venue types, betting habits and regulation all shape how your business runs.','Каждый рынок устроен по-своему. На работу сети влияют формат точек, привычки игроков и требования регулятора.')}
           cards={[
             {title:t('One player journey across channels','Единый сценарий во всех каналах'),

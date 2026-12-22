@@ -1,7 +1,6 @@
 // Product-page kit: page-level behaviours shared by product pages built on the
 // Turnkey section classes (tp-*, rd-*). Layout and type come from the Turnkey
 // stylesheet and src/shared; this file only wires behaviour.
-import {risePanels} from '../shared/panel-rise';
 import {GLOW_COLORS} from '../shared/glow-colors';
 import {softHeading,softDelays,markTitles,TITLE} from '../shared/soft-heading';
 
@@ -183,14 +182,6 @@ export function mountHeroLayers(hero:HTMLElement){
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(tick);};
   addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);
   tick();
-}
-
-/** Glass cards over a backdrop rise into place on scroll, as Local market does on Turnkey. */
-export function mountRisingCards(list:HTMLElement){
-  const cards=[...list.querySelectorAll<HTMLElement>('.tp-disclosure')];if(!cards.length)return;
-  list.style.setProperty('backdrop-filter','none','important');list.style.setProperty('-webkit-backdrop-filter','none','important');
-  cards.forEach(card=>{card.style.setProperty('backdrop-filter','blur(20px)','important');card.style.setProperty('-webkit-backdrop-filter','blur(20px)','important');});
-  risePanels(list,cards);
 }
 
 /**

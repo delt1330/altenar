@@ -145,9 +145,6 @@ html[data-product-page] .pp-accordion__art img[data-active='true']{opacity:1}
 }
 @media (prefers-reduced-motion:reduce){html[data-product-page] :is(.pp-accordion__body,.pp-accordion__art img,.pp-accordion__item button svg){transition:none}}
 
-/* Local cards: a list item can be a link to another page (Figma, Turnkey: Retail Sportsbook →). */
-html[data-product-page] .tp-main .rd-local-list a{color:inherit;text-decoration:none;transition:color .2s ease}
-html[data-product-page] .tp-main .rd-local-list a:hover{color:#0bdaff}
 
 /* The blocks shared with Home take their side padding from --page-gutter (client cases, FAQ, Contact) and --footer-gutter
    (footer). On product pages both get the page field, capped to the 1200px column as Home does it (premium/theme.css):
@@ -528,7 +525,7 @@ html[data-product-page] .pp-steps__link:not(#_){display:inline-block;margin-top:
 html[data-product-page] .pp-steps__link:not(#_):hover{color:#fff!important;-webkit-text-fill-color:#fff}
 @media (max-width:767px){html[data-product-page] .pp-ui__object{height:auto;margin:0;aspect-ratio:3/2}}
 
-/* Lead cards (LeadCards, Retail Local market; the logic of Figma 10333:61435, Boris 22.12): cards the width of the field, 20px
+/* Lead cards (LeadCards, Local market on Sportsbook and Retail; the logic of Figma 10333:61435, Boris 22.12): cards the width of the field, 20px
    apart as the bento's, on the page's glass (radius 32, padding 40). A third for the title and lead, two thirds for three
    tiles 12px apart (radius 20, 5% white, no outline: the card has one). Title 32px as a case card's, a tile's
    title 18px as in Features, its text as the integration tiles'. Rows of the tiles are shared (subgrid): titles stand by their texts, texts start on one line. */
@@ -542,6 +539,24 @@ html[data-product-page] .tp-main .pp-lead__tiles svg.tp-soft-icon:not(#_){displa
 html[data-product-page] .tp-main .pp-lead__tiles svg.tp-soft-icon>*{display:none}
 html[data-product-page] .tp-main .pp-lead__tiles h4:not(#_){align-self:end;margin:0 0 8px;color:#fff;font-size:18px;line-height:24px;text-wrap:balance}
 html[data-product-page] .tp-main .pp-lead__tiles p:not(#_){margin:0;color:#fff9!important;-webkit-text-fill-color:#fff9!important;font:400 14px/20px Inter,system-ui,sans-serif;text-wrap:pretty}
+/* Lead cards over the globe (globe; Sportsbook and Retail, Boris 22.12). The globe has a layer of its own across the page, from
+   80px above the first card to the section's end, where it fades out. The sphere is 1700px wide at 1440, wider than the cards:
+   it shows above, beside, between and under them; its top stands 80px above the first card, clear of the lead. The sphere takes
+   79% of its canvas, hence 2152px and the shift up by the canvas's empty margin. The cards are opaque: the text stays readable. */
+html[data-product-page] .tp-main .pp-leads[data-globe]:not(#_){position:relative;overflow:clip;padding-bottom:240px}
+html[data-product-page] .tp-main .pp-leads[data-globe] .tp-section-head:not(#_){margin-bottom:110px}
+html[data-product-page] .pp-leads[data-globe] .pp-leads__list{position:relative}
+html[data-product-page] .pp-leads[data-globe] .pp-leads__list>:not(.pp-leads__globe){position:relative;z-index:1}
+html[data-product-page] .pp-leads__globe{--globe:min(2152px,149.5vw);position:absolute;inset:-80px calc(50% - 50vw) -240px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 220px),transparent);mask-image:linear-gradient(#000 calc(100% - 220px),transparent)}
+html[data-product-page] .pp-leads__globe .rd-interactive-globe:not(#_){top:calc(var(--globe)*-.105);width:var(--globe);transform:translate(-50%,0)}
+html[data-product-page] .pp-leads[data-globe] .pp-lead{background:#03080e;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* A tile that leads to a page: the whole tile is the link. */
+html[data-product-page] .pp-lead__tiles li:has(a){position:relative;transition:background-color .2s}
+html[data-product-page] .tp-main .pp-lead__tiles h4 a:not(#_){color:inherit;text-decoration:none}
+html[data-product-page] .pp-lead__tiles h4 a::after{content:'';position:absolute;inset:0;border-radius:20px}
+html[data-product-page] .pp-lead__tiles li:has(a:hover){background:#ffffff1a}
+html[data-product-page] .pp-lead__tiles h4 a:focus-visible{outline:none}
+html[data-product-page] .pp-lead__tiles h4 a:focus-visible::after{outline:2px solid var(--pp-accent);outline-offset:2px}
 @media (max-width:1333px){html[data-product-page] .pp-lead{gap:40px}html[data-product-page] .pp-lead__tiles li{padding:20px}}
 @media (max-width:1023px){html[data-product-page] .pp-lead{grid-template-columns:minmax(0,1fr);gap:32px}}
 @media (max-width:767px){
@@ -582,17 +597,6 @@ html[data-product-page] .tp-main .tp-hero .rd-hero-line:not(#_){white-space:norm
   html[data-product-page] .tp-main .tp-hero[data-art-fit="square"] .tp-hero-art:not(#_){grid-area:2/1;width:var(--pp-sq)!important;height:var(--pp-sq)!important;min-height:0!important;max-width:100%;margin:-58px 0 0!important}
   html[data-product-page] .tp-main .tp-hero[data-art-fit="square"] .tp-hero-art:not(#_) img{width:100%!important;height:100%!important;object-fit:contain}
   html[data-product-page] .tp-main .tp-hero[data-art-fit="square"] .tp-proof:not(#_){grid-area:2/1;justify-self:stretch;align-self:end;margin:0 0 calc(var(--pp-sq)*195/900)!important;transform:none!important}
-
-  /* Local still (9910:6802): the intro 224px under the steps block, the cards 151px under the intro, two 392 × 470 cards
-     17px apart, top-aligned, 40px inside. The cards keep the Local cards' own surface (opaque, with their pattern): Figma's
-     40% black glass let the globe show through and the text was hard to read (Boris 20.12). The globe stands 83px above the
-     cards and is cut at the section's end, as in Figma. */
-  html[data-product-page] .tp-main .tp-local[data-cards="still"]:not(#_){padding-top:224px;padding-bottom:147px;overflow:clip}
-  html[data-product-page] .tp-main .tp-local[data-cards="still"] .tp-section-head:not(#_){margin-bottom:48px}
-  html[data-product-page] .tp-main .tp-local[data-cards="still"] .tp-local-reference-card:not(#_){min-height:0!important;padding:103px 0 17px!important;align-items:flex-start!important}
-  html[data-product-page] .tp-main .tp-local[data-cards="still"] .rd-interactive-globe:not(#_){top:20px;transform:translate(-50%,0)}
-  html[data-product-page] body .tp-main .tp-local[data-cards="still"] .tp-local-reference-card .tp-disclosure-list:not(#_){grid-template-columns:repeat(2,392px)!important;gap:17px!important;align-items:stretch}
-  html[data-product-page] body .tp-main .tp-local[data-cards="still"] .tp-local-reference-card .tp-disclosure-list>.tp-disclosure:not(#_){box-sizing:border-box;min-height:470px!important;margin-top:0!important;padding:40px!important;transform:none!important}
 
   /* Accordion stack (9910:6959) in the manner of Home's Turnkey stack (src/premium/turnkey-stack.*; Boris 21.12): the four
      renders, 700px wide beside the 424px list, the upper over the lower. At rest they lie docked into one block, each tray's
