@@ -34,7 +34,7 @@ html[data-premium][data-altenar-glow] [data-shared-split] [data-name='button-spl
 /* Text on accent-filled controls is black on every page (Boris, 21.12): split buttons (hero, contact dock, form steps),
    form chips while selected or hovered (Contact us — navigation.css). It stays black on hover; case cards keep their glass label and white text. */
 html[data-premium][data-altenar-glow] [data-shared-split]:not([data-name='case__bottom'] *){--ui-button-ink:var(--ui-on-accent)!important}
-html[data-altenar-glow] [data-shared-contact] .choice-chip:is(:hover,:has(input:checked))>p{color:var(--ui-on-accent)!important;-webkit-text-fill-color:var(--ui-on-accent)!important}
+html[data-altenar-glow] :is([data-shared-contact],[data-shared-chips]) .choice-chip:is(:hover,:has(input:checked))>p{color:var(--ui-on-accent)!important;-webkit-text-fill-color:var(--ui-on-accent)!important}
 
 /* Buttons carry no outline: fills only, on both pages. */
 html[data-altenar-glow] :is([data-shared-split],[data-premium-split],.split-button) :is(.glow-continuous-rim,.premium-arrow-panel,.control-morph)>path{stroke:none!important;stroke-width:0!important}
@@ -57,10 +57,10 @@ html[data-altenar-glow] .nav-arrow>.nav-arrow-shape path{fill:rgba(255,255,255,.
 html[data-altenar-glow] .nav-arrow:is(:hover,:focus-visible)>.nav-arrow-shape path{fill:rgba(255,255,255,.16)}
 
 /* Pill hover (form chips, Contact us): a slight lift; chips also fade in the accent gradient under the label. */
-html[data-altenar-glow] :is([data-shared-contact] .choice-chip,[data-name='navbar__cta']){transition:transform .16s cubic-bezier(0,0,.2,1)!important}
-html[data-altenar-glow] :is([data-shared-contact] .choice-chip,[data-name='navbar__cta']):hover{transform:scale(1.02)}
-html[data-altenar-glow] [data-shared-contact] .choice-chip>p{position:relative!important;z-index:1}
-html[data-altenar-glow] [data-shared-contact] .choice-chip::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--ui-accent-gradient);opacity:0;transition:opacity .3s ease;pointer-events:none}
-html[data-altenar-glow] [data-shared-contact] .choice-chip:hover::before{opacity:1}
-@media (prefers-reduced-motion:reduce){html[data-altenar-glow] :is([data-shared-contact] .choice-chip,[data-name='navbar__cta']):hover{transform:none}}
+html[data-altenar-glow] :is(:is([data-shared-contact],[data-shared-chips]) .choice-chip,[data-name='navbar__cta']){transition:transform .16s cubic-bezier(0,0,.2,1)!important}
+html[data-altenar-glow] :is(:is([data-shared-contact],[data-shared-chips]) .choice-chip,[data-name='navbar__cta']):hover{transform:scale(1.02)}
+html[data-altenar-glow] :is([data-shared-contact],[data-shared-chips]) .choice-chip>p{position:relative!important;z-index:1}
+html[data-altenar-glow] :is([data-shared-contact],[data-shared-chips]) .choice-chip::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--ui-accent-gradient);opacity:0;transition:opacity .3s ease;pointer-events:none}
+html[data-altenar-glow] :is([data-shared-contact],[data-shared-chips]) .choice-chip:hover::before{opacity:1}
+@media (prefers-reduced-motion:reduce){html[data-altenar-glow] :is(:is([data-shared-contact],[data-shared-chips]) .choice-chip,[data-name='navbar__cta']):hover{transform:none}}
 .nav-arrow[data-morph][aria-disabled='true']{pointer-events:auto!important;cursor:default}

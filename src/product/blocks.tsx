@@ -16,6 +16,7 @@
 //   Cards     — section head over a grid of glass cards (Figma, Product / Mobile App: Integration, Launch)
 //   Platform, Features and Cards take an optional closing `note` under their content.
 //   Faq       — Home's FAQ section (layout in shared/faq.css); only the heading and questions change
+//   EventFeatured, EventList, TeamGrid (Exhibitions) and their Chips, Select and ArrowSlant live in events.tsx
 //   Closing   — centred heading with CTAs (no Turnkey equivalent; built from its section head)
 import React,{useEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
 import {ButtonSplit} from '../Design';
@@ -53,10 +54,11 @@ export const Icon=({src}:{src:string})=><svg className="tp-icon tp-soft-icon" vi
 export const CtaButton=({label,target,primary}:Cta)=><span className="pp-cta" data-target={target} data-primary={primary?'true':undefined}><ButtonSplit style="White Accent" label={label}/></span>;
 export const CtaRow=({items,className}:{items:Cta[];className:string})=><div className={`${className} pp-cta-row`}>{items.map(item=><CtaButton key={item.label} {...item}/>)}</div>;
 
-/** Section heading as in Platform and Local: eyebrow, two-line title (second line in the gradient), lead. */
-export const SectionHead=({eyebrow,lead,accent,body,draft}:Head&{body?:string})=><div className="tp-section-head" data-entrance="" data-copy-draft={draftMark(draft)}>
+/** Section heading as in Platform and Local: eyebrow, two-line title (second line in the gradient), lead.
+ *  inline: a short title on one line (Exhibitions). */
+export const SectionHead=({eyebrow,lead,accent,body,draft,inline}:Head&{body?:string;inline?:boolean})=><div className="tp-section-head" data-entrance="" data-copy-draft={draftMark(draft)}>
   <p className="tp-eyebrow">{eyebrow}</p>
-  <h2>{lead}{accent&&<><br/><Gradient>{accent}</Gradient></>}</h2>
+  <h2>{lead}{accent&&<>{inline?' ':<br/>}<Gradient>{accent}</Gradient></>}</h2>
   {body&&<p className="tp-body">{body}</p>}
 </div>;
 
@@ -95,10 +97,14 @@ function twoLines(text:string){
  *  translated. The page's own component places it on the device; the layer covers the art box. */
 /** scene: an animated scene from Boris's hero prototype (21.12) instead of the art: an empty box (data-art-fit="scene")
  *  that the page fills from its hero-scene.ts; src/product/hero-scene.css places it between the copy and the strip. */
-export function Hero({eyebrow,lead,accent,body,sub,tags,ctas,art='',artLayers,proof,proofDraft,artFit,code,screen,scene}:Head&{accent:string;body:string;sub?:string;tags?:HeroTag[];ctas:Cta[];art?:string;artLayers?:string[];proof?:Proof[];proofDraft?:boolean;artFit?:'phone'|'wide'|'square';code?:string[][];screen?:ReactNode;scene?:'api'|'ssbt'|'agp'|'mobile'}){
+/** card: a card under the copy instead of the art, the CTAs and the strip (Exhibitions: EventFeatured); such a hero may go
+ *  without the eyebrow and with a one-line title (Figma 10333:59998). Its styles are in events.css. */
+export function Hero({eyebrow,lead,accent,body,sub,tags,ctas,art='',artLayers,proof,proofDraft,artFit,code,screen,scene,card}:Omit<Head,'eyebrow'>&{eyebrow?:string;body:string;card?:ReactNode;sub?:string;tags?:HeroTag[];ctas?:Cta[];art?:string;artLayers?:string[];proof?:Proof[];proofDraft?:boolean;artFit?:'phone'|'wide'|'square';code?:string[][];screen?:ReactNode;scene?:'api'|'ssbt'|'agp'|'mobile'}){
   // Phone variant (Figma, Mobile App): the phones come after the strip and run under the next section.
-  const fit=scene?'scene':artFit;
-  const artNode=scene
+  const fit=card?'card':scene?'scene':artFit;
+  const artNode=card
+    ?<div className="pp-hero-card" data-entrance="">{card}</div>
+    :scene
     ?<div className="tp-hero-art" aria-hidden="true" data-scene={scene}/>
     :artLayers
     ?<div className="tp-hero-art" aria-hidden="true" data-layers={artLayers.length}>{artLayers.map(src=><img key={src} src={src} alt=""/>)}</div>
@@ -106,12 +112,12 @@ export function Hero({eyebrow,lead,accent,body,sub,tags,ctas,art='',artLayers,pr
   return <section className="tp-hero tp-section" data-name="section-hero" data-glow-weights="0.15,0.34" data-art-fit={fit}>
     {code&&<div className="pp-code" aria-hidden="true" data-pool={JSON.stringify(code)}/>}
     <div className="tp-hero-copy" data-entrance="now">
-      <p className="tp-eyebrow">{eyebrow}</p>
-      <h1><span className="rd-hero-line">{lead}</span><span className="rd-hero-line premium-gradient" data-gradient-filled="true">{accent}</span></h1>
+      {eyebrow&&<p className="tp-eyebrow">{eyebrow}</p>}
+      <h1><span className="rd-hero-line">{lead}</span>{accent&&<span className="rd-hero-line premium-gradient" data-gradient-filled="true">{accent}</span>}</h1>
       <p className="tp-body">{body}</p>
       {sub&&<p className="pp-hero-sub">{sub}</p>}
       {tags&&<ul className="pp-hero-tags">{tags.map(tag=><li key={tag.label}>{tag.glyph&&<svg viewBox="0 0 24 24" aria-hidden="true"><path d={GLYPHS[tag.glyph]}/></svg>}{tag.label}</li>)}</ul>}
-      <CtaRow className="tp-hero-cta" items={ctas}/>
+      {ctas&&<CtaRow className="tp-hero-cta" items={ctas}/>}
     </div>
     {fit!=='phone'&&artNode}
     {proof&&<div className="tp-proof" data-count={proof.length} data-smooth="on" data-entrance="" data-copy-draft={draftMark(proofDraft)}>{proof.map(item=><div key={item.text}><Icon src={item.icon}/><span>{twoLines(item.text)}</span></div>)}</div>}

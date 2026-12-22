@@ -16,6 +16,7 @@ export default defineConfig({
       fileURLToPath(new URL('./Widgets-library/index.html', import.meta.url)),
       fileURLToPath(new URL('./SSBT-monitoring/index.html', import.meta.url)),
       fileURLToPath(new URL('./Retail/index.html', import.meta.url)),
+      fileURLToPath(new URL('./Exhibitions/index.html', import.meta.url)),
     ]},
   },
   esbuild: {jsx: 'automatic'},

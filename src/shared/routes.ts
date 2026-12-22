@@ -5,3 +5,4 @@ export const frontEndApiUrl = '/Front-end-API/';
 export const widgetsLibraryUrl = '/Widgets-library/';
 export const ssbtMonitoringUrl = '/SSBT-monitoring/';
 export const retailUrl = '/Retail/';
+export const exhibitionsUrl = '/Exhibitions/';

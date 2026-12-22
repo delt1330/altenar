@@ -1,6 +1,6 @@
 # Дизайн-система Altenar.com
 
-Восемь страниц: Home (`/`) и семь продуктовых (`/Sportsbook/`, `/Retail/`, `/Mobile-app/`, `/Gaming-platform/`, `/Widgets-library/`, `/SSBT-monitoring/`, `/Front-end-API/`). Однотипные блоки на них — экземпляры одного компонента; страница передаёт только контент и явные опции.
+Девять страниц: Home (`/`), семь продуктовых (`/Sportsbook/`, `/Retail/`, `/Mobile-app/`, `/Gaming-platform/`, `/Widgets-library/`, `/SSBT-monitoring/`, `/Front-end-API/`) и Exhibitions (`/Exhibitions/`, «All expos and meetings» в меню Events), собранная на том же каркасе, что продуктовые. Однотипные блоки на них — экземпляры одного компонента; страница передаёт только контент и явные опции.
 
 ## Как менять (Борис, 21.12)
 
@@ -30,7 +30,8 @@
 | Подвал, свитчеры шрифта и языка под копирайтом | `SiteFooter`, `src/shared/footer.ts`, `footer.css`; `src/shared/font-trial.ts`; `src/product/lang.ts`, `lang.css` | Все; язык — все страницы, кроме Home (на ней перевода нет). Выбор языка один на все страницы (Борис, 22.12): хранится в `localStorage` (`altenar-lang`), открытые вкладки переключаются сразу |
 | Кнопка со скосом | `src/shared/split-button.ts`, `controls.css`; на продуктовых `CtaButton` / `CtaRow` | Все |
 | Hero с полосой иконок `.tp-proof` | `Hero` (`src/product/blocks.tsx`); анимированные сцены — опция `scene`, `src/product/hero-scene.*` и `src/<страница>/hero-scene.*` | Продуктовые; у Home свой hero (`src/premium`) |
-| Заголовок секции | `SectionHead` (`blocks.tsx`) | Продуктовые |
+| Hero с карточкой | `Hero` с опцией `card` (`blocks.tsx`, вариант `data-art-fit="card"` в `src/product/events.css`): без надписи, кнопок и полосы иконок, лид в одну строку, под ним карточка на всё поле. Figma 10333:59997 | Exhibitions |
+| Заголовок секции | `SectionHead` (`blocks.tsx`); `inline` — короткий заголовок в одну строку | Продуктовые, Exhibitions (`inline`) |
 | Блок с шагами (список слева, панели справа, без рамки и без закрепления) | `PlatformSteps` (`blocks.tsx`), `mountPlatformSteps` (`src/product/kit.ts`) | Sportsbook, AGP, Widgets, SSBT, API |
 | Tools с телефоном (с закреплением, `pin`) | `Tools` (`blocks.tsx`), `mountScrollSteps`, `fitPhoneStage` (`kit.ts`). Ряд закреплён, пункты листаются прокруткой (60% экрана на пункт), клик прокручивает к пункту; телефон 390 × 770 на 1440 × 900 (экран минус меню или плашка, что больше, и 16), когда меню скрыто — поднимается к 16 px от верха; заголовок гаснет у меню (Борис, 21.12) | Mobile |
 | Аккордеон с картинкой | `Accordion` (`blocks.tsx`) | Sportsbook, Retail |
@@ -44,6 +45,10 @@
 | Client cases (без надписи над заголовком, как и Company news на Home; Борис, 22.12) | `SectionCases` (`src/Design.tsx`), `setupCases` (`src/sections.ts`), `src/shared/cases.css` | Home — карусель всех кейсов; продуктовые — один кейс по центру. На всех страницах за логотипом собственное фото кейса из `cases.json` (абстрактный живой спортивный кадр, Борис 21.12; на Home с того же дня), не рендер продукта: `setupCases({picture:'photo'})`; продуктовые выбирают кейс через `cases: {slug}` |
 | FAQ (без надписи над заголовком) | `Faq` (`blocks.tsx`), `src/shared/faq.ts`, `faq.css` | Все |
 | Contact: форма в три шага и благодарность, плашка Contact us внизу | `src/shared/contact.ts`, `contact.css`; `mountContactDock`. Шаг 1 — продукт, регион, лицензия; шаг 2 — имя, компания, должность, канал связи и контакт; шаг 3 — есть ли спортсбук, откуда узнали, сообщение (поля формы altenar.com, выбор — чипами). Шаги лежат в одной ячейке, высота формы и место кнопки не меняются. Отправки на сервер пока нет | Все |
+| Ближайшая выставка | `EventFeatured` (`src/product/events.tsx`, `events.css`): тег из карточки кейса, когда, где, стенд, кнопка к форме, аватары команды, фото | Exhibitions |
+| Список событий с фильтром | `EventList` (`events.tsx`): строки 93 px, вся строка — ссылка; фильтр — `Chips`. Фон секции почти чёрный (`.pp-listing`): на синем свечении страницы голубые даты пропадали | Exhibitions |
+| Команда с фильтрами | `TeamGrid` (`events.tsx`): портрет, пояс, имя, должность; вся карточка — ссылка; фильтры — `Select` | Exhibitions |
+| Чипсы-фильтр, выпадающий список, стрелка со скосом | `Chips`, `Select`, `ArrowSlant` (`events.tsx`). Чипсы — те же, что в форме Contact: общие стили в `contact.css` и `controls.css` действуют на `[data-shared-contact]` и `[data-shared-chips]`. Стрелка — вторая половина кнопки со скосом, ходит по X при наведении на всю ссылку (`data-arrow-host`). Имена людей и событий помечены `data-proper-name`: точка в конце им не ставится | Exhibitions |
 | UI-панели в иллюстрациях | `Ui*` (`blocks.tsx`) | Продуктовые |
 
 Блоки Home, которых нет на других страницах (Solutions, Partnership, Awards, News, Statement), живут в `src/premium` и `src/Design.tsx`. Если такой блок появится на второй странице, его выносят в общий компонент.

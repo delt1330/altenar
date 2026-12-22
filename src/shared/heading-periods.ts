@@ -13,6 +13,7 @@ const SKIP=[
   '[data-name="contact__panel"] form,[data-name="contact__group"]', // form steps
   '[data-name="section-news"]',                   // news headlines are article titles
   '.solution-panel',                              // Home Solutions: the product name is a name
+  '[data-proper-name]',                           // events and people: a name is a name
   '[aria-hidden="true"]',
 ].join(',');
 const ENDS=/[.?!…:;,]$/;
