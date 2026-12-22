@@ -6,7 +6,8 @@
 //                 as a list beside a stack of five trays, docked, collapsed at rest and spread on hover. The trays stand in for
 //                 now («для наглядности»), from Home's Retail tile; Central control has no SSBT link in this block.
 //                 variant B (?variant=b): a compact bento of the same five with their objects. Boris 17.12: «нужно самим варианты накидать»
-//   local       → TabSteps: one card, mono tabs, the tab's lead on the left and three points with icons on the right (Figma 10265:76645, 21.12)
+//   local       → LeadCards: three cards one under another, the topic's lead on the left and three tiles on the right (the logic of Figma
+//                 10333:61435, Boris 22.12; no tabs, so their labels are gone)
 //   behind      → Bento: four tiles with objects, wide + normal, normal + wide, as Mobile App «Your brand» (Boris 21.12)
 //   features    → Features in light glass, four tabs; payment items waiting for product data stay off the page
 // Client cases (Belgium, Colombia), FAQ, Contact with Retail / Land-based chosen; menu and footer are shared.
@@ -18,7 +19,7 @@ import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
 import {ssbtMonitoringUrl} from '../shared/routes';
-import {Hero,Accordion,Cards,Bento,TabSteps,Features,Faq} from '../product/blocks';
+import {Hero,Accordion,Cards,Bento,LeadCards,Features,Faq} from '../product/blocks';
 import '../shared/controls.css';
 import '../shared/navigation.css';
 import '../shared/typography.css';
@@ -104,25 +105,25 @@ function Page(){
           :<Accordion id="platform" stack {...PLATFORM_HEAD}
               items={COMPONENTS.map(({title,body},i)=>({title,body,...STACK[i]}))}/>}
 
-        <TabSteps
+        <LeadCards
           id="local" eyebrow={t('Local market','Локальный рынок')} lead={t('Connected retail betting.','Розничные ставки.')} accent={t('Built for every market.','Под любой рынок.')}
           body={t('No two retail markets are the same. Venue types, betting habits and regulation all shape how your business runs.','Розничные рынки не похожи друг на друга. Тип площадок, привычки игроков и регуляторика определяют, как работает ваш бизнес.')}
-          tabs={[
-            {label:t('Player journey','Путь игрока'),title:t('One player journey across channels','Один путь игрока во всех каналах'),
+          cards={[
+            {title:t('One player journey across channels','Один путь игрока во всех каналах'),
               body:t('Digital convenience combines with in-store service. Players get a simple, frictionless way to place their bets, from the first selection to the official betslip.','Удобство онлайна и сервис в точке вместе. Игрок проходит путь от первого выбора до официального купона просто и без лишних шагов.'),
               items:[
                 {icon:SOLAR('wallet-money'),title:t('Device or self-service terminal','Телефон или терминал'),body:t('Players prepare their selections on their own device or at a self-service terminal.','Игрок собирает ставку на своём телефоне или на терминале самообслуживания.')},
                 {icon:SOLAR('link'),title:t('Cashier confirms','Кассир подтверждает'),body:t('The cashier retrieves the selections by short code or barcode and confirms the wager.','Кассир находит ставку по короткому коду или штрихкоду и подтверждает её.')},
                 {icon:SOLAR('users-group-rounded'),title:t('Betslip issued','Купон выдан'),body:t('The official betslip is printed and handed to the player.','Официальный купон печатается и выдаётся игроку.')},
               ]},
-            {label:t('Local set-up','Настройка под рынок'),title:t('Set up for local demand','Под местный спрос'),
+            {title:t('Set up for local demand','Под местный спрос'),
               body:t('Our team adapts the technology to regional demand and keeps every location in line with local regulation.','Наша команда адаптирует технологию под региональный спрос и следит, чтобы каждая точка соответствовала местным правилам.'),
               items:[
                 {icon:SOLAR('map-point'),title:t('Venue type','Тип площадки'),body:t('Casinos, betting shops and other venues each get the terminal and cashier set-up that suits them.','Казино, букмекерские точки и другие площадки получают подходящую конфигурацию терминалов и касс.')},
                 {icon:SOLAR('global'),title:t('Local habits','Местные привычки'),body:t('Adjust languages, printouts and operating hours to the habits and preferred betting formats of each location.','Языки, печать купонов и часы работы — под привычки и любимые форматы ставок на каждой точке.')},
                 {icon:SOLAR('shield-check'),title:t('Local rules','Местные правила'),body:t('Set limits and terminal settings per location to stay in line with regulation.','Лимиты и настройки терминалов задаются по точкам в соответствии с регуляторикой.')},
               ]},
-            {label:t('Operating model','Модель работы'),title:t('Retail-only or omnichannel','Только розница или омниканал'),
+            {title:t('Retail-only or omnichannel','Только розница или омниканал'),
               body:t('Choose the model that fits today, with a partner ready for the next stage of your growth.','Выберите модель, которая подходит сейчас, — с партнёром, готовым к следующему этапу роста.'),
               items:[
                 {icon:SOLAR('shop'),title:t('Retail only','Только розница'),body:t('Terminals and cashier betting on Altenar’s sportsbook, managed from one back office.','Терминалы и кассы на спортсбуке Altenar с управлением из одного бэк-офиса.')},

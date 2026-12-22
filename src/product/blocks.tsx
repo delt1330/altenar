@@ -274,28 +274,19 @@ export function PlatformSteps({id,steps,back,device,stage,...head}:Head&{id?:str
 /** A 3D object as a step's panel (device 'object'). */
 export const UiObject=({src}:{src:string})=><img className="pp-ui__object" src={artSrc(src,880,600)} alt=""/>;
 
-/* ── Tabs of points (Retail, Local market; Figma 10265:76645, Boris 21.12): one card under the heading, mono tabs at its top;
-   each tab has its title and lead on the left and three points with an icon on the right. Switching tabs, the points' titles
-   and texts rise into place (Figma motion: from 50px, expo out); the card itself enters with the page's entrance. The panels
-   share one grid cell, so the card keeps the tallest tab's height and the page below doesn't jump. */
-export type TabStepsTab={label:string;title:string;body:string;items:{icon:string;title:string;body:string}[]};
-export function TabSteps({id,tabs,...head}:Head&{id?:string;body?:string;tabs:TabStepsTab[]}){
-  const [tab,setTab]=useState(0),[turns,setTurns]=useState(0);
-  const pick=(i:number)=>{if(i===tab)return;setTab(i);setTurns(n=>n+1);};
-  return <section id={id} className="tp-section pp-tabsteps" data-glow-weights="0.06,0.16">
+/* ── Lead cards (Retail, Local market; the logic of Figma 10333:61435, Boris 22.12, instead of the tabs): a card per topic, one
+   under another, all in sight. In each: the topic's title and lead on the left, centred by height, and a row of tiles on the
+   right — icon, title, text. The tiles' titles share a row, so the texts start on one line. Each card enters on its own. */
+/** Narrow columns: a hyphenated word stays whole (word joiner after the hyphen), a dash never opens a line. */
+const unbroken=(text:string)=>text.replace(/(\p{L})-(?=\p{L})/gu,'$1-\u2060').replace(/ —/g,'\u00a0—');
+export type LeadCard={title:string;body:string;items:{icon:string;title:string;body:string}[]};
+export function LeadCards({id,cards,...head}:Head&{id?:string;body?:string;cards:LeadCard[]}){
+  return <section id={id} className="tp-section pp-leads" data-glow-weights="0.06,0.16">
     <SectionHead {...head}/>
-    <div className="pp-tabsteps__body" data-entrance="">
-      <div className="pp-tabsteps__card" data-switched={turns?'':undefined}>
-        <div className="pp-tabsteps__tabs" role="tablist" aria-label={head.eyebrow}>{tabs.map((item,i)=><button key={item.label} type="button" role="tab" aria-selected={i===tab} tabIndex={i===tab?0:-1} onClick={()=>pick(i)}>{item.label}</button>)}</div>
-        <div className="pp-tabsteps__panels">{tabs.map((item,i)=><div key={item.label} className="pp-tabsteps__panel" role="tabpanel" aria-label={item.label} hidden={i!==tab}>
-          <div className="pp-tabsteps__intro"><h3>{item.title}</h3><p>{item.body}</p></div>
-          {/* A new key each time the tab opens, so its points mount again and play their rise. */}
-          <ul key={i===tab?`on-${turns}`:'off'} className="pp-tabsteps__points">{item.items.map((point,j)=><li key={point.title} style={{'--i':j} as CSSProperties}>
-            <Icon src={point.icon}/><div><h4>{point.title}</h4><p>{point.body}</p></div>
-          </li>)}</ul>
-        </div>)}</div>
-      </div>
-    </div>
+    <div className="pp-leads__list">{cards.map(card=><div key={card.title} data-entrance=""><article className="pp-lead">
+      <div className="pp-lead__intro"><h3>{card.title}</h3><p>{unbroken(card.body)}</p></div>
+      <ul className="pp-lead__tiles">{card.items.map(item=><li key={item.title}><Icon src={item.icon}/><h4>{unbroken(item.title)}</h4><p>{unbroken(item.body)}</p></li>)}</ul>
+    </article></div>)}</div>
   </section>;
 }
 
