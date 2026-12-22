@@ -61,7 +61,7 @@ const TEAM:Member[]=[
   person('matthew-ferrara','Matthew Ferrara',MANAGER,'GMT−3',[US],[NORTH],[293,293]),
   person('francesco-papallo','Francesco Papallo',t('Regional Director','Региональный директор'),'GMT+2',[GB,IT],[EUROPE],[295,295]),
   person('jacob-portelli','Jacob Portelli',MANAGER,'GMT+2',[GB,MT],[EUROPE,AFRICA,ASIA],[306,306]),
-  person('charlie-williams','Charlie Williams',t('Commercial Director','Коммерческий директор'),'GMT+2',[US],[EUROPE,AFRICA,NORTH,LATIN,ASIA,AUSTRALIA],[281,281]),
+  {film:'/exhibitions/charlie-williams.mp4',...person('charlie-williams','Charlie Williams',t('Commercial Director','Коммерческий директор'),'GMT+2',[US],[EUROPE,AFRICA,NORTH,LATIN,ASIA,AUSTRALIA],[281,281])},
 ];
 
 function Page(){

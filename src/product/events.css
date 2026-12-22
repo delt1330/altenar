@@ -52,7 +52,15 @@ html[data-product-page] .tp-main .pp-events p:not(#_){margin:0;font:400 18px/24p
 html[data-product-page] .pp-team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px}
 html[data-product-page] .pp-team>li{display:flex;flex-direction:column;gap:24px}
 html[data-product-page] .pp-team__portrait{position:relative;box-sizing:border-box;height:288px;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:linear-gradient(180deg,rgba(12,36,51,.54),rgba(8,20,38,.2)),#03080e}
-html[data-product-page] .pp-team__portrait>img{position:absolute;left:50%;bottom:-1px;max-width:none;object-fit:cover;translate:-50% 0}
+/* A photo that comes alive under the pointer (alive-photo.tsx). The film stands exactly on the photo; plus-lighter keeps
+   the brightness steady while one fades into the other. */
+html[data-product-page] .pp-team__alive{position:absolute;inset:0;isolation:isolate}
+html[data-product-page] .pp-team__alive>*{transition:opacity .16s linear}
+html[data-product-page] .pp-team__alive>canvas{opacity:0;mix-blend-mode:plus-lighter}
+html[data-product-page] .pp-team__alive[data-playing]>img{opacity:0}
+html[data-product-page] .pp-team__alive[data-playing]>canvas{opacity:1}
+html[data-product-page] .pp-team__alive:not([data-playing])>*{transition-duration:.3s}
+html[data-product-page] :is(.pp-team__portrait,.pp-team__alive)>:is(img,canvas){position:absolute;left:50%;bottom:-1px;max-width:none;object-fit:cover;translate:-50% 0}
 html[data-product-page] .tp-main .pp-team__zone:not(#_){position:absolute;left:15px;top:15px;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.4);font:300 12px/16px var(--ui-mono);letter-spacing:.02em;text-transform:uppercase}
 html[data-product-page] .pp-team__languages{position:absolute;right:15px;bottom:15px;display:flex;gap:6px}
 html[data-product-page] .pp-team__languages>img{display:block;width:34px;height:24px;object-fit:cover;border-radius:6px}
