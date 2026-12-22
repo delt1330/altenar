@@ -129,7 +129,7 @@ const Layout=()=><div className="pb-layout">
   {[t('Live now','В лайве'),t('Welcome offer','Приветственный бонус'),t('Top leagues','Топ-лиги'),t('Casino','Казино')].map((label,i)=><div key={label} className="pb-layout__block" data-i={i}><i/>{label}</div>)}
 </div>;
 const Markets=()=><div className="pb-focus pb-focus--markets">
-  <b className="pb-focus__word">{t('Your','Ваши')} <em>{t('markets.','рынки.')}</em></b>
+  <b className="pb-focus__word">{t('Your','Ваши')} <em>{t('markets','рынки')}</em></b>
   <div className="pb-tags">{[t('Football','Футбол'),t('Cricket','Крикет'),t('Volleyball','Волейбол'),'MMA','1X2',t('Both teams to score','Обе забьют')].map(tag=><b key={tag}>{tag}</b>)}</div>
 </div>;
 // Three greetings, one lit at a time (Boris 18.12: no tags under them, no glow).

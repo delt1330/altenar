@@ -98,7 +98,7 @@ function Page(){
             {size:'tall',kind:'standalone',visual:<Standalone/>,title:t('Standalone or with the full platform','Отдельно или вместе с платформой'),body:t('The app can operate as a focused mobile product or as part of a broader Altenar sportsbook deployment.','Приложение можно запустить как самостоятельный мобильный продукт или как часть спортсбука Altenar.')},
             {size:'small',kind:'journey',visual:<Journey/>,title:t('One player journey across retail, mobile and web','Один аккаунт в рознице, вебе и приложении'),body:t('Shared player accounts and back office connect the app with your web sportsbook and retail outlets. Continuity between channels is maintained, and centralised control keeps sportsbook management coordinated.','Общие аккаунты и бэк-офис связывают приложение с веб-спортсбуком и розничными точками. Игрок свободно переходит между каналами, а вы управляете всем спортсбуком централизованно.')},
           ]}
-          closing={t('Add Altenar’s web sportsbook and retail when you need them.','Веб-спортсбук и розницу Altenar можно подключить позже, когда они понадобятся.')}
+          closing={t('Add Altenar’s web sportsbook and retail when you need them','Веб-спортсбук и розницу Altenar можно подключить позже, когда они понадобятся')}
           chips={[
             {label:t('Web sportsbook','Веб-спортсбук'),icon:WEB_ICON},
             {label:t('Retail','Розница'),icon:symbol('building.2.fill')},
@@ -108,8 +108,8 @@ function Page(){
         <Tools
           pin id="player-experience" eyebrow={t('Player experience','Для игрока')} lead={t('Every market.','Вся линия.')} accent={t('One tap away.','В одно касание.')} artFit="phone" screenSwitch="inner"
           items={[
-            {nav:t('Mobile optimised','Сделано для смартфона'),title:t('Quick to find. Quick to bet.','Быстро нашёл. Быстро поставил.'),body:t('The app is fast and responsive, so players discover events, explore markets and place their selections with ease.','Приложение быстро откликается, поэтому игрок легко находит матчи, смотрит роспись и собирает ставку.'),screen:<ScreenBrowse/>},
-            {nav:t('Pre-match and live','Прематч и лайв'),title:t('Pre-match to live. One app.','Прематч и лайв в одном приложении.'),body:t('Pre-match markets, live betting, bet placement and account management sit in one app, so players never switch channels.','Прематч, лайв, оформление ставок и управление аккаунтом собраны в одном приложении. Переключаться между каналами не приходится.'),screen:<ScreenLive/>},
+            {nav:t('Mobile optimised','Сделано для смартфона'),title:t('Quick to find, quick to bet','Быстро нашёл, быстро поставил'),body:t('The app is fast and responsive, so players discover events, explore markets and place their selections with ease.','Приложение быстро откликается, поэтому игрок легко находит матчи, смотрит роспись и собирает ставку.'),screen:<ScreenBrowse/>},
+            {nav:t('Pre-match and live','Прематч и лайв'),title:t('Pre-match to live, one app','Прематч и лайв в одном приложении'),body:t('Pre-match markets, live betting, bet placement and account management sit in one app, so players never switch channels.','Прематч, лайв, оформление ставок и управление аккаунтом собраны в одном приложении. Переключаться между каналами не приходится.'),screen:<ScreenLive/>},
             {nav:t('Push notifications','Пуш-уведомления'),title:t('Bring players back','Возвращайте игроков'),body:t('Targeted push notifications highlight events, live betting opportunities, personalised content and promotions. You stay in touch with players and rely less on them returning to your website on their own.','Таргетированные пуши напоминают о матчах, лайв-ставках, персональных подборках и акциях. Вы сами возвращаете игроков и меньше зависите от того, вспомнят ли они о сайте.'),screen:<ScreenPush/>},
           ]}
         />

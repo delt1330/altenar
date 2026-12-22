@@ -137,7 +137,7 @@ function Page(){
             {size:'small',kind:'campaign',visual:<Campaign/>,title:t('Campaign landing pages','Лендинги под кампании'),body:t('Build campaign landing pages with live markets for the big sporting events that bring the most traffic.','Собирайте лендинги с живой линией под крупные спортивные события, которые приносят больше всего трафика.')},
             {size:'small',kind:'affiliate',visual:<Affiliate/>,title:t('Affiliate sites','Сайты аффилиатов'),body:t('Give affiliates and partners live betting content for their own pages and extend your brand’s reach to their audiences.','Дайте аффилиатам и партнёрам живую линию для их страниц, и ваш бренд увидит их аудитория.')},
           ]}
-          closing={t('Use one widget or build a whole interface.','Возьмите один виджет или соберите весь интерфейс.')}
+          closing={t('Use one widget or build a whole interface','Возьмите один виджет или соберите весь интерфейс')}
           chips={[
             {label:t('Event widgets','Виджеты событий'),icon:symbol('sportscourt.fill')},
             {label:t('Highlights','Главное'),icon:symbol('sparkles')},

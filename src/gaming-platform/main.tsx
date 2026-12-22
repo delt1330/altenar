@@ -136,7 +136,7 @@ function Page(){
             {size:'wide',kind:'modules',visual:<Modules/>,title:t('Established operators','Действующие операторы'),body:t('Integrate selected modules, consolidate existing systems or connect sportsbook and casino through a more unified architecture. Take only the capabilities you need.','Подключите отдельные модули, объедините уже работающие системы или свяжите спортсбук и казино в единую архитектуру. Берите только то, что нужно.')},
             {size:'small',kind:'session',visual:<Session/>,title:t('Sportsbook and casino','Спортсбук и казино'),body:t('Players move between sports betting, slots, table games and live casino, and you see all activity in one place.','Игрок переходит от ставок на спорт к слотам, настольным играм и лайв-казино, а вы видите всю его активность в одном месте.')},
           ]}
-          closing={t('Add Altenar’s sportsbook, native app, retail, trading and risk services and operational support when you need them, from single components to a full turnkey operation.','Спортсбук, нативное приложение, розница, трейдинг, риск-менеджмент и операционная поддержка Altenar подключаются, когда понадобятся: по отдельности или сразу под ключ.')}
+          closing={t('Add Altenar’s sportsbook, native app, retail, trading and risk services and operational support when you need them, from single components to a full turnkey operation','Спортсбук, нативное приложение, розница, трейдинг, риск-менеджмент и операционная поддержка Altenar подключаются, когда понадобятся: по отдельности или сразу под ключ')}
           chips={[
             {label:t('Sportsbook','Спортсбук'),icon:symbol('sportscourt.fill')},
             {label:t('Native app','Приложение'),icon:PHONE_ICON},

@@ -1,8 +1,8 @@
 // One rule for full stops in headings, for every page and both languages (Boris, 22.12):
-//   one phrase   → a name or a label, no full stop:       «Exhibitions», «Features overview»
-//   two and more → sentences, a full stop after each one: «One API. The whole betting journey.»
-// A question keeps its «?». The same goes for hero, section headings, cards, steps and tiles. Text is not a heading:
-// leads, descriptions and long statements keep their usual punctuation.
+//   big (hero, section headings)            one phrase   → a name, no full stop:              «Exhibitions», «Features overview»
+//                                           two and more → a full stop after each one:        «One API. The whole betting journey.»
+//   small (cards, tiles, steps, list items) never a full stop; two thoughts are joined by a comma: «Quick to find, quick to bet»
+// A question keeps its «?». Leads, descriptions and Home's statement are text and keep their usual punctuation.
 // The copy follows the rule itself; this is the safety net for headings that come from Home's Figma export and the data.
 // Sections may redraw after mounting, so new headings are picked up as they appear.
 const HEADINGS=[
@@ -10,11 +10,11 @@ const HEADINGS=[
   '[data-name="benefit-card"] p:first-of-type', // Home: "Partnership that performs" cards
   '[data-node-id="4001:111760"]',              // Home: hero title (a paragraph in the Figma export)
 ].join(',');
+const SMALL='h3,h4,[data-name="benefit-card"] p';
 const SKIP=[
   '[data-name="navbar--sketch-a"]','[data-name="footer--window"]','.glow-contact-dock','nav',
   '[data-name="faq-item__header"]',               // FAQ questions end with "?"
   '[data-name="statement__plate"]',               // Home: the statement is a sentence, not a heading
-  '[data-sentence]',                              // the same on the product pages
   '[data-name="contact__panel"] form,[data-name="contact__group"]', // form steps
   '[data-name="section-news"]',                   // news headlines are article titles
   '.solution-panel',                              // Home Solutions: the product name is a name
@@ -37,7 +37,7 @@ function punctuate(el:Element){
   if(el.parentElement?.closest(HEADINGS))return;
   const heading=el.textContent!.trim(),text=lastText(el);if(!heading||!text)return;
   const value=text.textContent!.replace(/\s+$/,'');
-  if(MORE_THAN_ONE.test(heading)){if(!ENDS.test(heading))text.textContent=value+'.';}
+  if(!el.matches(SMALL)&&MORE_THAN_ONE.test(heading)){if(!ENDS.test(heading))text.textContent=value+'.';}
   else if(/[^.]\.$/.test(heading))text.textContent=value.slice(0,-1);
 }
 

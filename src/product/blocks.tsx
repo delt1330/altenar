@@ -392,7 +392,7 @@ export function IntegrationBento({id,tiles,closing,chips,...head}:Head&{id?:stri
         <div className="ib-art" aria-hidden="true">{tile.visual}</div>
       </article>)}
       <article className="ib-tile ib-tile--lead">
-        <h3 className="ib-lead" data-sentence="">{closing}</h3>
+        <h3 className="ib-lead">{closing}</h3>
         <ul className="ib-chips">{chips.map(chip=><li key={chip.label}><Glyph icon={chip.icon}/>{chip.label}</li>)}</ul>
       </article>
     </div>
