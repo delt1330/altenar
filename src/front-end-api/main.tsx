@@ -180,7 +180,7 @@ function Page(){
             {size:'wide',kind:'widgets',visual:<WidgetSlots/>,title:'Front-End Widgets Library',body:t('Add ready-made sportsbook components to an existing front end. Implementation is faster, and you keep control over the wider experience.','Готовые компоненты спортсбука встраиваются в существующий фронтенд. Запуск быстрее, а контроль над остальным опытом остаётся у вас.')},
             {size:'small',kind:'front-end',visual:<Release/>,title:'Altenar Sportsbook Front End',body:t('A complete, customisable sportsbook front end, supplied and continuously developed by Altenar. You configure it; we keep developing it.','Полный настраиваемый фронтенд спортсбука, который Altenar поставляет и постоянно развивает. Вы настраиваете — мы развиваем.')},
           ]}
-          lead={t('Combine any option with managed trading and risk services, retail technology or the native mobile app, or choose a turnkey or omnichannel sportsbook.','Любой вариант можно дополнить управляемым трейдингом и риск-менеджментом, розничными технологиями или мобильным приложением — или выбрать спортсбук под ключ или омниканальное решение.')}
+          closing={t('Combine any option with managed trading and risk services, retail technology or the native mobile app, or choose a turnkey or omnichannel sportsbook.','Любой вариант можно дополнить управляемым трейдингом и риск-менеджментом, розничными технологиями или мобильным приложением — или выбрать спортсбук под ключ или омниканальное решение.')}
           chips={[
             {label:t('Trading','Трейдинг'),icon:symbol('chart.bar.xaxis')},
             {label:t('Risk','Риски'),icon:symbol('checkmark.shield.fill')},

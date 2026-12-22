@@ -10,7 +10,7 @@ html[data-product-page] .tp-main .tp-hero[data-art-fit="scene"] .tp-hero-art:not
 html[data-product-page] .tp-main .tp-hero[data-art-fit="scene"] .tp-hero-art[data-scene="api"]:not(#_){aspect-ratio:2304/1856}
 html[data-product-page] .tp-main .tp-hero[data-art-fit="scene"] .tp-proof:not(#_){margin-top:-345px;transform:none}
 /* The Mobile App phones run on under the next section, which stays on top (as the phones hero before). They reach 135px
-   below the hero, so the hero keeps 110px more under it: about 160px from the phones to the next eyebrow (Boris 21.12:
+   below the hero, so the hero keeps 110px more under it: about 160px from the phones to the next heading (Boris 21.12:
    «сделать больше пробел между блоками», it was about 50). */
 html[data-product-page] .tp-main .tp-hero[data-art-fit="scene"]+.tp-section{position:relative;z-index:3}
 html[data-product-page] .tp-main .tp-hero[data-art-fit="scene"]:has([data-scene="mobile"]){margin-bottom:110px}

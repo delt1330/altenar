@@ -24,15 +24,10 @@ const POINTS:Record<string,[number,number]>={
   Hungary:[47.2,19.5],France:[46.6,2.4],Chile:[-33.5,-70.7],
 };
 
-// Shared layout: variant flag for the CSS and the "Local market" eyebrow.
+// Shared layout: variant flag for the CSS.
 export function prepareMarketLayout(variant:'fan'|'globe'){
   const market=$('section-markets');if(!market)return;
   market.dataset.marketMap=variant;
-  const heading=market.querySelector('.premium-heading');
-  if(heading&&!heading.previousElementSibling?.matches('.market-eyebrow')){
-    const eyebrow=document.createElement('p');eyebrow.className='market-eyebrow';eyebrow.dataset.uiType='eyebrow';eyebrow.textContent='Local market';
-    heading.before(eyebrow);
-  }
   risePanelsIn(market);
 }
 

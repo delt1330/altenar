@@ -98,7 +98,7 @@ function Page(){
             {size:'tall',kind:'standalone',visual:<Standalone/>,title:t('Standalone or with the full platform','Отдельно или с платформой'),body:t('The app can operate as a focused mobile product or as part of a broader Altenar sportsbook deployment.','Приложение работает как самостоятельный мобильный продукт или как часть спортсбука Altenar.')},
             {size:'small',kind:'journey',visual:<Journey/>,title:t('One player journey across retail, mobile and web','Один путь игрока в рознице, вебе и приложении'),body:t('Shared player accounts and back office connect the app with your web sportsbook and retail outlets. Continuity between channels is maintained, and centralised control keeps sportsbook management coordinated.','Общие аккаунты игроков и бэк-офис связывают приложение с веб-спортсбуком и розничными точками. Путь игрока не рвётся между каналами, а централизованное управление делает работу спортсбука согласованной.')},
           ]}
-          lead={t('Add Altenar’s web sportsbook and retail when you need them.','Подключите веб-спортсбук и ритейл Altenar, когда они понадобятся.')}
+          closing={t('Add Altenar’s web sportsbook and retail when you need them.','Подключите веб-спортсбук и ритейл Altenar, когда они понадобятся.')}
           chips={[
             {label:t('Web sportsbook','Веб-спортсбук'),icon:WEB_ICON},
             {label:t('Retail','Розница'),icon:symbol('building.2.fill')},

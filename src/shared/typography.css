@@ -178,14 +178,15 @@ html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specifi
 html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is([data-name="contact__lead"]>p:first-child,[data-name="section-clients__intro"] [data-name="eyebrow"] p):not(#_){font:var(--ui-type-eyebrow)!important;letter-spacing:.02em!important;text-transform:uppercase!important;color:var(--ui-eyebrow)!important;-webkit-text-fill-color:var(--ui-eyebrow)!important}
 /* Lead: the paragraph right after a section or hero heading. */
 html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) :is(.tp-section-head h2+.tp-body,.tp-hero-copy>h1+.tp-body,.tp-feature-header h2+.tp-body,.premium-heading+p,[data-name="hero__aside"]>div:first-child p):not(.solution-panel *,[data-name="faq__aside"] *,#_){font:var(--ui-type-lead)!important;letter-spacing:-.02em!important;color:var(--ui-lead)!important;-webkit-text-fill-color:var(--ui-lead)!important}
-/* 24px between eyebrow, heading and lead. Turnkey sections stack them with margins… */
+/* No label above section headings, on every page (Boris 22.12): only the hero keeps its eyebrow. The labels stay in the DOM
+   (typography finds headings by position) but are not shown, like the FAQ's (faq.css). */
+html[data-premium][data-altenar-glow] :is(.tp-eyebrow:not(.tp-hero *),[data-name="statement__plate"]>p:first-child:not(.premium-heading),[data-name="section-clients__intro"]>[data-name="eyebrow"],.premium-solutions .section-heading>.eyebrow,:is([data-name="benefits__heading"],[data-name="cases__heading"],[data-name="awards__header"],[data-name="section-news__heading"],[data-name="contact__lead"])>p:first-child:not(.premium-heading)):not(#_){display:none!important}
+/* 24px between the hero's eyebrow, heading and lead. Turnkey sections stack them with margins… */
 html[data-turnkey-product] .tp-main :is(.tp-section-head,.tp-hero-copy,.rd-sticky>header,.tp-feature-header>div)>.tp-eyebrow:not(#_){margin:0 0 24px!important}
 html[data-turnkey-product] .tp-main :is(.tp-section-head h2,.tp-hero-copy>h1,.rd-sticky>header h2,.tp-feature-header h2):not(#_){margin-top:0!important;margin-bottom:0!important}
 html[data-turnkey-product] .tp-main :is(.tp-section-head h2+.tp-body,.tp-hero-copy>h1+.tp-body,.tp-feature-header h2+.tp-body):not(#_){margin-top:24px!important}
 /* …Home's heading groups are flex columns. */
 html[data-premium][data-altenar-glow] :is([data-name="statement__plate"],[data-name="section-clients__intro"],[data-name="benefits__heading"],[data-name="cases__heading"],[data-name="awards__header"],[data-name="section-news__heading"],[data-name="contact__lead"],.solutions-sticky .section-heading,[data-name="section-markets"] :has(>.premium-heading)):not(#_){gap:24px!important;row-gap:24px!important}
-/* Markets: its eyebrow keeps an 8px margin of its own inside the 24px gap. */
-html[data-premium][data-altenar-glow] [data-name="section-markets"] .market-eyebrow:not(#_){margin-bottom:0!important}
 
 /* Home hero: eyebrow → title → lead, 24px each (was 36 and 32). */
 html[data-premium][data-altenar-glow] :is(.glow-centered-hero-copy,[data-name="hero__main"]):not(#_){gap:24px!important;row-gap:24px!important}
