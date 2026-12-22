@@ -46,9 +46,9 @@ const EVENTS:ListedEvent[]=[
 
 const MANAGER=t('Sales Manager','Менеджер по продажам'),DIRECTOR=t('Sales Director','Директор по продажам');
 // Languages as on altenar.com/meetings, where American and British English have their own flags.
-const US={flag:'/assets/imgCountryIconsUs.svg',name:t('English (US)','Английский (США)')},GB={flag:'/assets/imgGb.svg',name:t('English (UK)','Английский (Великобритания)')};
-const ES={flag:'/assets/imgEs.svg',name:t('Spanish','Испанский')},GR={flag:'/assets/imgGr.svg',name:t('Greek','Греческий')};
-const IT={flag:'/assets/imgIt.svg',name:t('Italian','Итальянский')},MT={flag:'/assets/imgMt.svg',name:t('Maltese','Мальтийский')};
+const US={flag:'/shared/flags/us.svg',name:t('English (US)','Английский (США)')},GB={flag:'/shared/flags/gb.svg',name:t('English (UK)','Английский (Великобритания)')};
+const ES={flag:'/shared/flags/es.svg',name:t('Spanish','Испанский')},GR={flag:'/shared/flags/gr.svg',name:t('Greek','Греческий')};
+const IT={flag:'/shared/flags/it.svg',name:t('Italian','Итальянский')},MT={flag:'/shared/flags/mt.svg',name:t('Maltese','Мальтийский')};
 // The booking page is the same for everyone, as on altenar.com/meetings.
 const CALL='https://calendly.com/d/cx63-5nq-crx?utm_content=english';
 const person=(slug:string,name:string,role:string,zone:string,languages:Language[],regions:Option[],size:[number,number]):Member=>({name,role,zone,languages,call:CALL,regions:regions.map(region=>region.value),size,photo:PHOTO(slug),href:`https://altenar.com/${slug}/`});
