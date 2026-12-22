@@ -171,7 +171,7 @@ html[data-product-page] [data-name='section-faq'] .premium-heading .premium-grad
 /* --pp-field: the side field of every block, the same on every page (Boris, 20.12): 5.55% on each side (Turnkey's .tp-section,
    80px at 1440) and never wider than the centred 1200px column (Figma: everything sits 120px in at 1440). A padding, so the %
    is of the full-width section; the sections that use it drop Turnkey's 1600px/1440px box caps, which would shift that %. */
-html[data-product-page]{--pp-field:max(5.55%,calc((100% - 1200px) / 2));--pp-accent:#0bb4ff;--pp-muted:#ffffff8f;--pp-glass-bg:#ffffff09;--pp-glass-line:#ffffff1f;--pp-glass-shadow:0 30px 80px #00000040}
+html[data-product-page]{--pp-field:max(5.55%,calc((100% - 1200px) / 2));--pp-accent:#0bb4ff;--pp-muted:#ffffff8f;--pp-glass-bg:#ffffff09;--pp-glass-line:#ffffff14;--pp-glass-shadow:0 30px 80px #00000040}
 html[data-product-page] .tp-main .pp-steps{position:relative;z-index:3;margin-top:40px}
 /* Turnkey's own sections (hero, local, grow, features, ...) take the same field instead of their 5.55% with a 1600px box. */
 html[data-product-page] .tp-main :is(.tp-section,.tp-features):not(#_){max-width:none;padding-left:var(--pp-field);padding-right:var(--pp-field)}
