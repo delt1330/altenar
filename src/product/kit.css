@@ -552,16 +552,20 @@ html[data-product-page] .pp-leads__back+*{grid-area:1/1}
 html[data-product-page] .pp-leads__list>:not(.pp-leads__back){position:relative;z-index:1}
 html[data-product-page] .pp-leads__globe{--globe:calc(min(860px,100vw)*1.326);position:absolute;inset:-160px calc(50% - 50vw) auto;height:calc(var(--globe)*.501);overflow:hidden;-webkit-mask-image:linear-gradient(#000 60.8%,transparent);mask-image:linear-gradient(#000 60.8%,transparent)}
 html[data-product-page] .pp-leads__globe .rd-interactive-globe:not(#_){top:calc(var(--globe)*-.105);width:var(--globe);transform:translate(-50%,0)}
-/* The cards layer over one another by scroll (as gladia.io's Why Gladia; Boris 22.12): one height for all, each stands at --stack, the
-   next one slides over it, while the covered one shrinks to 94% towards its top edge (--covered 0..1, mountLeadStack) and its
-   content fades, so no grey smear of its text stays behind the glass on top. --stack
-   leaves the globe's 160px clear under the menu, and the globe stands with the cards. They all leave together with the list.
-   Desktop only, and only where a card fits under --stack. */
+/* The cards layer over one another by scroll (as gladia.io's Why Gladia; Boris 22.12), and the covered ones keep looking out
+   from behind by --peek, a strip each. A covered card shrinks by 6% towards its top edge for every card over it (--covered,
+   mountLeadStack), and its content fades, so no grey smear of its text stays behind the glass on top.
+   All slots stand on one line, --stack, so they leave together with the list and the strips stay as they are; each card hangs
+   --peek lower in its slot than the one before. The slots are shorter than the cards by --peek less the gap: in the flow the
+   cards still stand 20px apart, and the list's margin gives back the height the last one hangs out.
+   --stack leaves the globe's 160px clear under the menu, and the globe stands with the cards. On a low screen the strips are
+   narrower, so three cards still fit. Desktop only, and only where a card fits under --stack. */
 @media (min-width:1024px) and (min-height:680px){
-  html[data-product-page] .pp-leads__list{--stack:128px;grid-auto-rows:1fr}
+  html[data-product-page] .pp-leads__list{--stack:128px;--peek:clamp(24px,20vh - 116px,64px);grid-auto-rows:1fr;gap:0;margin-bottom:calc(var(--peek)*var(--cards) - 20px)}
   html[data-product-page] .pp-leads[data-globe] .pp-leads__list{--stack:280px}
   html[data-product-page] .pp-leads__list>*:not(#_){position:sticky;top:var(--stack)}
-  html[data-product-page] .pp-lead{height:100%;transform-origin:50% 0;scale:calc(1 - .06*var(--covered,0))}
+  html[data-product-page] .pp-leads__list>:not(.pp-leads__back){pointer-events:none}
+  html[data-product-page] .pp-lead{pointer-events:auto;box-sizing:border-box;height:calc(100% + var(--peek) - 20px);margin-bottom:calc(20px - var(--peek));translate:0 calc(var(--peek)*var(--card));transform-origin:50% 0;scale:calc(1 - .06*var(--covered,0))}
   html[data-product-page] .pp-lead>*{opacity:clamp(0,(1 - var(--covered,0))/.6,1)}
 }
 @media (prefers-reduced-motion:reduce){html[data-product-page] .pp-lead{scale:none}}

@@ -323,18 +323,22 @@ export function mountPlatformSteps(section:HTMLElement){
 }
 
 /**
- * Lead cards layering by scroll (LeadCards; the sticky stack is CSS, kit.css): how far the next card covers each one, 0..1 in
- * --covered on the card, which shrinks by it.
+ * Lead cards layering by scroll (LeadCards; the sticky stack is CSS, kit.css): how many cards lie over each one, in --covered on
+ * the card, a fraction while the next one is still sliding over it. The card shrinks by it. In the stack the cards stand --peek
+ * apart, which counts as covered in full.
  */
 export function mountLeadStack(list:HTMLElement){
-  const cards=[...list.querySelectorAll<HTMLElement>('.pp-lead')],slots=cards.map(card=>card.parentElement!);
+  const cards=[...list.querySelectorAll<HTMLElement>('.pp-lead')];
   if(cards.length<2)return;
   let frame=0;
   const update=()=>{
     frame=0;
     const box=list.getBoundingClientRect();if(box.bottom<-innerHeight||box.top>innerHeight*2)return;
-    const tops=slots.map(slot=>slot.getBoundingClientRect().top),reach=slots[0].offsetHeight;
-    cards.slice(0,-1).forEach((card,i)=>card.style.setProperty('--covered',Math.max(0,Math.min(1,1-(tops[i+1]-tops[i])/reach)).toFixed(4)));
+    const tops=cards.map(card=>card.getBoundingClientRect().top),height=cards[0].offsetHeight,first=cards[0].parentElement!.getBoundingClientRect().top;
+    // How far below its slot each next card hangs: --peek, 0 where the stack is off.
+    const last=cards.length-1,peek=(tops[last]-cards[last].parentElement!.getBoundingClientRect().top-(tops[0]-first))/last;
+    let over=0;
+    for(let i=last-1;i>=0;i--){over+=Math.max(0,Math.min(1,1-(tops[i+1]-tops[i]-peek)/(height-peek)));cards[i].style.setProperty('--covered',over.toFixed(4));}
   };
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
   addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);
