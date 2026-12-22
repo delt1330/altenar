@@ -262,12 +262,13 @@ export const UiObject=({src}:{src:string})=><img className="pp-ui__object" src={
 const unbroken=(text:string)=>text.replace(/(\p{L})-(?=\p{L})/gu,'$1-\u2060').replace(/ —/g,'\u00a0—');
 /** href: the whole tile leads to a page of the site (from the root).
  *  globe: the interactive globe stands behind the cards (public/shared/globe.js, loaded by the page's HTML), a haze through
- *  their glass, which is the hero strip's (Boris 22.12). */
+ *  their glass, which is the hero strip's (Boris 22.12). It shares the first card's cell (.pp-leads__back), so it stands and leaves with
+ *  the stack: on desktop the cards layer over one another by scroll (kit.css, mountLeadStack). */
 export type LeadCard={title:string;body:string;items:{icon:string;title:string;body:string;href?:string}[]};
 export function LeadCards({id,cards,globe,...head}:Head&{id?:string;body?:string;globe?:boolean;cards:LeadCard[]}){
   return <section id={id} className="tp-section pp-leads" data-globe={globe?'':undefined} data-glow-weights={globe?'0.1,0.22':'0.06,0.16'}>
     <SectionHead {...head}/>
-    <div className="pp-leads__list">{globe&&<div className="pp-leads__globe" data-ui-globe=""/>}{cards.map(card=><div key={card.title} data-entrance=""><article className="pp-lead">
+    <div className="pp-leads__list">{globe&&<div className="pp-leads__back"><div className="pp-leads__globe" data-ui-globe=""/></div>}{cards.map(card=><div key={card.title} data-entrance=""><article className="pp-lead">
       <div className="pp-lead__intro"><h3>{card.title}</h3><p>{unbroken(card.body)}</p></div>
       <ul className="pp-lead__tiles">{card.items.map(item=><li key={item.title}><Icon src={item.icon}/><h4>{item.href?<a href={item.href}>{unbroken(item.title)}</a>:unbroken(item.title)}</h4><p>{unbroken(item.body)}</p></li>)}</ul>
     </article></div>)}</div>

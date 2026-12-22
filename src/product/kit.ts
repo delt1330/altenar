@@ -323,6 +323,25 @@ export function mountPlatformSteps(section:HTMLElement){
 }
 
 /**
+ * Lead cards layering by scroll (LeadCards; the sticky stack is CSS, kit.css): how far the next card covers each one, 0..1 in
+ * --covered on the card, which shrinks by it.
+ */
+export function mountLeadStack(list:HTMLElement){
+  const cards=[...list.querySelectorAll<HTMLElement>('.pp-lead')],slots=cards.map(card=>card.parentElement!);
+  if(cards.length<2)return;
+  let frame=0;
+  const update=()=>{
+    frame=0;
+    const box=list.getBoundingClientRect();if(box.bottom<-innerHeight||box.top>innerHeight*2)return;
+    const tops=slots.map(slot=>slot.getBoundingClientRect().top),reach=slots[0].offsetHeight;
+    cards.slice(0,-1).forEach((card,i)=>card.style.setProperty('--covered',Math.max(0,Math.min(1,1-(tops[i+1]-tops[i])/reach)).toFixed(4)));
+  };
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);
+  update();
+}
+
+/**
  * Accordion stack (Accordion `stack`, /Sportsbook/ More ways to grow), Home's Turnkey stack in motion
  * (src/premium/turnkey-stack.ts; Boris 21.12). At rest the renders lie collapsed into one block. Pointing at a render, or at
  * an item of the list beside it, spreads them ([data-spread]) and lights that render over the others, which dim ([data-hot],
