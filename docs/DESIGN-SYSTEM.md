@@ -17,8 +17,7 @@
 | Главная кнопка | На внутренних страницах все кнопки, ведущие к форме, — Book a demo (RU: «Записаться на демо»), включая плашку внизу: в ней копия главной кнопки hero, скошенная со стрелкой. В меню — Contact us | Данные страниц: `DEMO` в `src/<страница>/main.tsx` |
 | Текст на синих кнопках | Чёрный на всех страницах (Борис, 21.12): кнопки со скосом (hero, плашка внизу, шаги формы, See solution, View all cases), Contact us в меню, чипсы формы — выбранные и при наведении. При наведении остаётся чёрным. Карточки кейсов со стеклянной подложкой — белый | Токен `--ui-on-accent` в `src/shared/typography.css`; правила в `controls.css`, Contact us — `navigation.css` |
 | Подзаголовки в блоках | Заголовок карточки, плитки, строки, шага, пункта аккордеона, вопроса FAQ, кейса — Inter Medium на всех страницах (Борис, 21.12), как названия в полосе под hero. Текст под ними — Regular. UI в иллюстрациях держит свои веса | `src/shared/typography.css`: правило «Item titles», роль `data-ui-type="title"` для новых блоков |
-| Надпись над заголовком | Только в hero. У секций её нет на всех страницах, включая Contact и FAQ (Борис, 22.12): блок начинается с заголовка | `src/shared/typography.css` |
-| Остальные роли текста | Лид, текст, подписи, кнопки — токены `--ui-type-*` и роли `data-ui-type` | `src/shared/typography.css` |
+| Остальные роли текста | Надпись над заголовком, лид, текст, подписи, кнопки — токены `--ui-type-*` и роли `data-ui-type` | `src/shared/typography.css` |
 | Боковые поля | Одно поле на всех страницах: `max(5.55vw, (100vw − 1200px) / 2)` | Home — `--page-gutter` (`src/premium/theme.css`); продуктовые — `--pp-field` / `--pp-gutter` (`src/product/kit.css`) |
 | UI-иллюстрации кодом | Тема Figma 9914:13592: почти чёрные панели, обводка 1px, радиус 24, синий только у активного | Токены `--ui-*` в `src/product/kit.css` |
 | Шрифты | Пробный Aeonik со свитчером в подвале | `src/shared/font-trial.ts` |
@@ -42,8 +41,8 @@
 | Бенто | `Bento` (`blocks.tsx`, `src/product/bento.css`). Как Your brand (Борис, 21.12): три колонки, широкая + обычная, обычная + широкая (`wide`), зазор 20; плитки без общей рамки, на поле; в плитке заголовок, текст и под ними визуал — живая иллюстрация страницы (`visual`, стили у страницы: `src/mobile-app/brand.css`) или объект-рендер (`art`, 264 px по центру) | Mobile (Your brand), Retail (More than a terminal), SSBT (Network control) |
 | Карточки | `Cards` (`blocks.tsx`) | Retail — только `?variant=b` |
 | Local market с глобусом | `Local` (`blocks.tsx`); глобус `public/shared/globe.js`, `globe.css` | Sportsbook; глобус также на Home |
-| Client cases | `SectionCases` (`src/Design.tsx`), `setupCases` (`src/sections.ts`), `src/shared/cases.css` | Home — карусель всех кейсов; продуктовые — один кейс по центру. На всех страницах за логотипом собственное фото кейса из `cases.json` (абстрактный живой спортивный кадр, Борис 21.12; на Home с того же дня), не рендер продукта: `setupCases({picture:'photo'})`; продуктовые выбирают кейс через `cases: {slug}` |
-| FAQ | `Faq` (`blocks.tsx`), `src/shared/faq.ts`, `faq.css` | Все |
+| Client cases (без надписи над заголовком, как и Company news на Home; Борис, 22.12) | `SectionCases` (`src/Design.tsx`), `setupCases` (`src/sections.ts`), `src/shared/cases.css` | Home — карусель всех кейсов; продуктовые — один кейс по центру. На всех страницах за логотипом собственное фото кейса из `cases.json` (абстрактный живой спортивный кадр, Борис 21.12; на Home с того же дня), не рендер продукта: `setupCases({picture:'photo'})`; продуктовые выбирают кейс через `cases: {slug}` |
+| FAQ (без надписи над заголовком) | `Faq` (`blocks.tsx`), `src/shared/faq.ts`, `faq.css` | Все |
 | Contact: форма в три шага и благодарность, плашка Contact us внизу | `src/shared/contact.ts`, `contact.css`; `mountContactDock`. Шаг 1 — продукт, регион, лицензия; шаг 2 — имя, компания, должность, канал связи и контакт; шаг 3 — есть ли спортсбук, откуда узнали, сообщение (поля формы altenar.com, выбор — чипами). Шаги лежат в одной ячейке, высота формы и место кнопки не меняются. Отправки на сервер пока нет | Все |
 | UI-панели в иллюстрациях | `Ui*` (`blocks.tsx`) | Продуктовые |
 

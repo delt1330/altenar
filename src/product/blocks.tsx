@@ -29,7 +29,6 @@ import './integration-bento.css';
 
 export type Cta={label:string;target:string;primary?:boolean};
 
-/** eyebrow: shown in the Hero only; in the other blocks it is hidden (typography.css, Boris 22.12) and names the lists and tabs for screen readers. */
 export type Head={eyebrow:string;lead:string;accent?:string;draft?:boolean};
 
 export const Gradient=({children}:{children:ReactNode})=><span className="premium-gradient" data-gradient-filled="true">{children}</span>;
@@ -54,7 +53,7 @@ export const Icon=({src}:{src:string})=><svg className="tp-icon tp-soft-icon" vi
 export const CtaButton=({label,target,primary}:Cta)=><span className="pp-cta" data-target={target} data-primary={primary?'true':undefined}><ButtonSplit style="White Accent" label={label}/></span>;
 export const CtaRow=({items,className}:{items:Cta[];className:string})=><div className={`${className} pp-cta-row`}>{items.map(item=><CtaButton key={item.label} {...item}/>)}</div>;
 
-/** Section heading as in Platform and Local: eyebrow (not shown), two-line title (second line in the gradient), lead. */
+/** Section heading as in Platform and Local: eyebrow, two-line title (second line in the gradient), lead. */
 export const SectionHead=({eyebrow,lead,accent,body,draft}:Head&{body?:string})=><div className="tp-section-head" data-entrance="" data-copy-draft={draftMark(draft)}>
   <p className="tp-eyebrow">{eyebrow}</p>
   <h2>{lead}{accent&&<><br/><Gradient>{accent}</Gradient></>}</h2>
