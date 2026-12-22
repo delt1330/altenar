@@ -1,86 +1,64 @@
 /* iGaming Platform · Integration visuals (integration.tsx), from Boris's «Bento blocks», Dark (22.12). The panel, its captions, names,
-   switches and prices: src/product/panel.css. */
+   switches, marks and prices: src/product/panel.css. */
 
 /* Modules: six switches in two columns. */
-html[data-product-page] .ab-picker>.cv-head{margin:0 2px 12px}
-html[data-product-page] .ab-picker>div:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-html[data-product-page] .ab-picker>div:last-child>div{display:flex;align-items:center;gap:10px;height:46px;padding:0 12px;border-radius:var(--ui-radius-row);background:var(--ui-row);transition:background-color .35s ease}
-html[data-product-page] .ab-picker>div:last-child>[data-moved][data-on]{background:var(--ui-row-on)}
-html[data-product-page] .ab-picker>div:last-child small{flex:none;width:34px}
-html[data-product-page] .tp-main .cv.ab-picker>div:last-child b:not(#_){flex:1;min-width:0;font-size:13px;color:var(--ui-text-2);transition:color .35s ease}
-html[data-product-page] .tp-main .cv.ab-picker>div:last-child>[data-on] b:not(#_){color:#fff}
+html[data-product-page] .ab-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+html[data-product-page] .ab-picker>div{display:flex;align-items:center;justify-content:space-between;gap:10px;height:52px;padding:0 14px;border-radius:var(--ui-radius-row);background:#ffffff08;transition:background-color .35s ease}
+html[data-product-page] .ab-picker>[data-on]{background:var(--ui-row-on)}
+html[data-product-page] .tp-main .cv.ab-picker b:not(#_){font-size:13px;color:var(--ui-text-3);transition:color .35s ease}
+html[data-product-page] .tp-main .cv.ab-picker>[data-on] b:not(#_){color:#fff}
 
-/* Launch: the site of a new brand, the part in question outlined in blue and named over the frame. */
-html[data-product-page] .ab-store{position:relative;width:100%;padding-top:34px}
-html[data-product-page] .tp-main .ab-store>em:not(#_){position:absolute;top:0;right:0;padding:6px 10px;border-radius:8px;background:var(--ui-accent);font:600 11px/14px var(--ui-font);color:#00142a;animation:cv-in .35s cubic-bezier(.2,.8,.2,1)}
-html[data-product-page] .ab-store>.cv{padding:14px;transition:border-color .35s ease}
-html[data-product-page] .ab-store>.cv[data-on]{border-color:var(--ui-accent)}
-html[data-product-page] .ab-store__bar{display:flex;align-items:center;gap:4px;margin-bottom:10px}
-html[data-product-page] .tp-main .cv .ab-store__bar>b:not(#_){display:flex;align-items:center;gap:6px;margin-right:4px;font-weight:600}
-html[data-product-page] .ab-store__bar>b>i{width:12px;height:12px;border-radius:50%;background:var(--ui-accent)}
-html[data-product-page] .tp-main .cv .ab-store__bar>small:not(#_){padding:5px 7px;border-radius:7px;font-size:10px;line-height:10px}
-html[data-product-page] .tp-main .cv .ab-store__bar>small[data-on]:not(#_){background:var(--ui-row-on);color:#fff}
-html[data-product-page] .tp-main .cv .ab-store__bar>em:not(#_){margin-left:auto;padding:7px 9px;border-radius:7px;background:var(--ui-row-on);font-size:10px;font-weight:600;line-height:10px;transition:box-shadow .35s ease}
-html[data-product-page] .tp-main .cv .ab-store__bar>em+em:not(#_){display:grid;flex:none;place-items:center;width:24px;height:24px;margin-left:4px;padding:0;border-radius:50%}
-html[data-product-page] .ab-store__body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}
-html[data-product-page] .ab-store__body>div{min-width:0;padding:10px;border-radius:12px;background:var(--ui-row);transition:box-shadow .35s ease}
-html[data-product-page] :is(.ab-store__bar>em,.ab-store__body>div)[data-on]{box-shadow:inset 0 0 0 1.5px var(--ui-accent)}
-html[data-product-page] .tp-main .cv .ab-store__body small:not(#_){display:block;margin-bottom:8px;font-size:10px;line-height:12px}
-html[data-product-page] .tp-main .cv .ab-store__body>div>b:not(#_){display:flex;justify-content:space-between;margin-bottom:4px;font-size:11px;line-height:13px}
-html[data-product-page] .ab-store__body .cv-odds{margin-top:8px}
-html[data-product-page] .ab-store__games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-html[data-product-page] .ab-store__games>i{height:32px;border-radius:7px;background:var(--ui-chart-1)}
-html[data-product-page] .ab-store__games>i:is(:nth-child(2),:nth-child(3)){background:var(--ui-chart-2)}
+/* Launch: the site of a new brand, the part in question tinted blue. */
+html[data-product-page] .ab-store__bar{display:flex;align-items:center;gap:6px;margin-bottom:8px;padding-left:4px}
+html[data-product-page] .tp-main .cv .ab-store__bar>b:not(#_){display:flex;align-items:center;gap:8px;margin-right:auto;font-size:13px}
+html[data-product-page] .ab-store__bar>b>i{width:14px;height:14px;border-radius:50%;background:#fff}
+html[data-product-page] .tp-main .cv .ab-store__bar>em:not(#_){display:flex;align-items:center;height:32px;padding:0 12px;border-radius:var(--ui-radius-row);background:var(--ui-row);font-size:11px;color:var(--ui-text-2);transition:background-color .35s ease,color .35s ease}
+html[data-product-page] .tp-main .cv .ab-store__bar>em+em:not(#_){padding:0 8px}
+html[data-product-page] .ab-store__bar .cv-glyph{width:16px;height:16px}
+html[data-product-page] .ab-store__body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:6px}
+html[data-product-page] .ab-store__body>div{min-width:0;height:124px;box-sizing:border-box;padding:12px;border-radius:var(--ui-radius-row);background:var(--ui-row);transition:background-color .35s ease}
+html[data-product-page] .tp-main .cv.ab-store [data-pick][data-on]:not(#_){background:var(--cv-hot);color:#fff}
+html[data-product-page] .ab-store__body>div:first-child{display:flex;flex-direction:column;gap:7px}
+html[data-product-page] .tp-main .cv .ab-store__body>div>b:not(#_){display:flex;justify-content:space-between}
+html[data-product-page] .ab-store__body .cv-odds{margin-top:auto}
+html[data-product-page] .ab-store__body>[data-on] .cv-odds>b:first-child:not(#_){background:var(--ui-accent)!important;color:#00142a!important}
+html[data-product-page] .ab-store__body>div:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));place-items:center;color:var(--ui-text-3)}
+html[data-product-page] .ab-store__body>div:last-child>i{transition:color .35s ease}
+html[data-product-page] .ab-store__body>[data-on]:last-child>i{color:var(--ui-accent)}
 
 /* Session: the player, the balance and the last three lines of the wallet. */
-html[data-product-page] .ab-session__head{display:flex;align-items:center;gap:10px;margin-bottom:6px;padding-bottom:10px;border-bottom:1px solid #ffffff1a}
-html[data-product-page] .tp-main .cv .ab-session__head>em:not(#_){display:grid;flex:none;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ui-row-on);font-size:11px;font-weight:600}
-html[data-product-page] .ab-session__head>div{display:grid;gap:2px;min-width:0}
-html[data-product-page] .ab-session__head>div:last-child{justify-items:end;margin-left:auto}
-html[data-product-page] .tp-main .cv .ab-session__head b:not(#_){font-size:13px;line-height:16px;font-variant-numeric:tabular-nums}
-html[data-product-page] .ab-session__head>div:last-child>b{animation:ab-balance .6s ease}
+html[data-product-page] .ab-session__head{display:flex;align-items:center;gap:10px;margin-bottom:8px;padding:4px 6px 6px}
+html[data-product-page] .ab-session__head>.cv-glyph{width:26px;height:26px;color:var(--ui-text-2)}
+html[data-product-page] .tp-main .cv .ab-session__head>b:not(#_){margin-right:auto;font-size:13px;line-height:16px}
+html[data-product-page] .tp-main .cv .ab-session__head>em:not(#_){font:400 22px/26px var(--ui-font);letter-spacing:-.02em;animation:ab-balance .6s ease}
 @keyframes ab-balance{0%{color:var(--ui-accent)}}
-html[data-product-page] .ab-session__list{height:84px;overflow:hidden}
-html[data-product-page] .ab-session__list>div{display:grid;grid-template-columns:32px 22px minmax(0,1fr) auto;align-items:center;gap:8px;box-sizing:border-box;height:28px;border-bottom:1px solid #ffffff0f;animation:ab-row .5s cubic-bezier(.2,.8,.2,1)}
+html[data-product-page] .ab-session__list{display:grid;gap:6px;height:126px;align-content:start;overflow:hidden}
+html[data-product-page] .ab-session__list>div{display:flex;align-items:center;gap:10px;box-sizing:border-box;height:38px;padding:0 12px;border-radius:var(--ui-radius-row);background:var(--ui-row);color:var(--ui-text-2);animation:ab-row .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes ab-row{0%{opacity:0;transform:translateY(-8px)}}
-html[data-product-page] .ab-session__list i:not(.cv-glyph){display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--ui-row)}
-html[data-product-page] .ab-session__list .cv-glyph{width:12px;height:12px;background:#ffffffb3}
-html[data-product-page] .ab-session__list>div>div{overflow:hidden;font-size:12px;line-height:16px;white-space:nowrap;text-overflow:ellipsis}
-html[data-product-page] .tp-main .cv .ab-session__list>div>div>:is(b,small):not(#_){line-height:16px}
-html[data-product-page] .tp-main .cv .ab-session__list>div>div>small:not(#_){font-size:12px;color:var(--ui-text-2)}
-html[data-product-page] .tp-main .cv .ab-session__list em:not(#_){color:#ffffffb3}
+html[data-product-page] .ab-session__list .cv-glyph{width:16px;height:16px}
+html[data-product-page] .ab-session__list>div>b{margin-right:auto}
+html[data-product-page] .tp-main .cv .ab-session__list em:not(#_){color:var(--ui-text-2)}
 html[data-product-page] .tp-main .cv .ab-session__list em[data-plus]:not(#_){color:var(--ui-up)}
 
-/* Catalogue: six products and how far the operation has grown. */
-html[data-product-page] .ab-cat{padding:20px}
-html[data-product-page] .ab-cat__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-html[data-product-page] .ab-cat__grid>div{display:flex;align-items:center;gap:10px;min-width:0;height:52px;padding:0 10px 0 12px;border-radius:var(--ui-radius-row);background:var(--ui-row);transition:background-color .35s ease}
-html[data-product-page] .ab-cat__grid>[data-on]{background:var(--ui-row-on)}
-html[data-product-page] .ab-cat .cv-glyph{background:var(--ui-text-3);transition:background-color .35s ease}
-html[data-product-page] .ab-cat [data-on] .cv-glyph{background:var(--ui-accent)}
-html[data-product-page] .tp-main .cv.ab-cat b:not(#_){flex:1;min-width:0;font-size:13px;line-height:15px;white-space:normal;color:var(--ui-text-2);transition:color .35s ease}
-html[data-product-page] .tp-main .cv.ab-cat [data-on] b:not(#_){color:#fff}
-html[data-product-page] .tp-main .cv.ab-cat em:not(#_){flex:none;padding:6px 9px;border-radius:7px;background:var(--ui-row-on);font-size:10px;font-weight:600;line-height:10px}
-html[data-product-page] .tp-main .cv.ab-cat [data-on] em:not(#_){padding-inline:0;background:none;color:var(--ui-accent)}
-html[data-product-page] .ab-cat__track{height:4px;margin-top:20px;border-radius:2px;overflow:hidden;background:var(--ui-row-on)}
-html[data-product-page] .ab-cat__track>i{display:block;height:100%;border-radius:2px;background:var(--ui-accent);transform:scaleX(var(--fill));transform-origin:0 50%;transition:transform .5s cubic-bezier(.4,0,.2,1)}
-html[data-product-page] .ab-cat__ends{display:flex;justify-content:space-between;margin-top:10px}
-html[data-product-page] .ab-cat__ends small{transition:color .35s ease}
-html[data-product-page] .tp-main .cv .ab-cat__ends>[data-on]:not(#_){color:#fff}
+/* Catalogue: six products, a plus until each is in place. */
+html[data-product-page] .ab-cat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+html[data-product-page] .ab-cat>div{position:relative;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;min-width:0;height:88px;padding:14px;border-radius:var(--ui-radius-row);background:#ffffff08;transition:background-color .35s ease}
+html[data-product-page] .ab-cat>[data-on]{background:var(--ui-row-on)}
+html[data-product-page] .ab-cat .cv-mark{position:absolute;top:14px;right:14px}
+html[data-product-page] .ab-cat .cv-glyph{color:var(--ui-text-3);transition:background-color .35s ease}
+html[data-product-page] .ab-cat>[data-on] .cv-glyph{color:#fff}
+html[data-product-page] .tp-main .cv.ab-cat b:not(#_){font-size:13px;line-height:16px;color:var(--ui-text-3);transition:color .35s ease}
+html[data-product-page] .tp-main .cv.ab-cat>[data-on] b:not(#_){color:#fff}
 
-@media (max-width:1279px){
-  html[data-product-page] .ab-store__bar>small{display:none}
-  html[data-product-page] .ab-cat__grid>div{gap:7px;padding:0 8px 0 10px}
-  html[data-product-page] .tp-main .cv.ab-cat em:not(#_){padding-inline:7px}
-}
 @media (max-width:1199px){
-  html[data-product-page] .ab-cat{padding:14px}
-  html[data-product-page] .ab-cat__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  html[data-product-page] .ab-cat__grid>div{height:42px}
-  html[data-product-page] .ab-store>.cv{padding:12px}
-  html[data-product-page] .ab-store__body{gap:6px}
-  html[data-product-page] .ab-store__body>div{padding:8px}
-  html[data-product-page] .ab-session__list>div{grid-template-columns:22px minmax(0,1fr) auto}
-  html[data-product-page] .ab-session__list small{display:none}
+  html[data-product-page] .ab-store__body>div{padding:10px}
+  html[data-product-page] .tp-main .cv .ab-store__bar>em:not(#_){padding:0 9px}
+  html[data-product-page] .tp-main .cv .ab-session__head>em:not(#_){font-size:18px}
+  html[data-product-page] .ab-cat>div{padding:12px}
 }
-@media (max-width:767px){html[data-product-page] :is(.ab-picker>div:last-child,.ab-cat__grid){grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px){
+  html[data-product-page] .ab-store__bar{gap:4px;padding-left:0}
+  html[data-product-page] .tp-main .cv .ab-store__bar>b:not(#_){gap:6px;font-size:12px}
+  html[data-product-page] .tp-main .cv .ab-store__bar>em:not(#_){height:28px;padding:0 6px}
+}
+@media (max-width:767px){html[data-product-page] :is(.ab-picker,.ab-cat){grid-template-columns:minmax(0,1fr)}}

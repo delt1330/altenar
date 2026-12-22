@@ -12,10 +12,10 @@ import './integration.css';
 /** The page is built for one audience, then for the next: its widget takes the large place at the top. */
 export function Pages({turn}:{turn?:number}){
   const {ref,step,pick}=usePlay(3,()=>2800,turn);
-  const audiences:[string,string,number[]][]=[
-    [t('Football fans','Любители футбола'),t('Leagues first','Сначала турниры'),[0,1,3,2]],
-    [t('Live bettors','Ставят в лайве'),t('Live matches first','Сначала матчи в лайве'),[1,0,2,3]],
-    [t('Casual players','Заходят иногда'),t('Best offers first','Сначала акции'),[2,1,0,3]],
+  const audiences:[string,number[]][]=[
+    [t('Football fans','Любители футбола'),[0,1,3,2]],
+    [t('Live bettors','Ставят в лайве'),[1,0,2,3]],
+    [t('Casual players','Заходят иногда'),[2,1,0,3]],
   ];
   const widgets:[string,string,ReactNode][]=[
     [t('Competitions','Турниры'),'flag.fill',<div className="cv-tags">{['Brasileirão','Premier League','LaLiga'].map(name=><b key={name}>{name}</b>)}</div>],
@@ -23,9 +23,9 @@ export function Pages({turn}:{turn?:number}){
     [t('Boosted odds','Акции'),'percent',<div className="wl-match"><b>{t('Flamengo to win','Победит Flamengo')}</b><s>2.10</s><em>2.40</em></div>],
     [t('Upcoming','Скоро'),'newspaper.fill',null],
   ];
-  const order=audiences[step][2];
+  const order=audiences[step][1];
   return <div ref={ref} className="cv wl-pages">
-    <div><small>{t('Your players','Ваши игроки')}</small>{audiences.map(([name,note],i)=><div key={name} data-hot={on(i===step)} data-pick="" onPointerEnter={()=>pick(i)}><i/><div><b>{name}</b><small>{note}</small></div></div>)}</div>
+    <div>{audiences.map(([name],i)=><div key={name} data-hot={on(i===step)} data-pick="" onPointerEnter={()=>pick(i)}><b>{name}</b></div>)}</div>
     <div><Url>your-site.com</Url><div className="wl-pages__site">{widgets.map(([name,icon,detail],i)=>{const at=order.indexOf(i);return <div key={name} data-at={at} style={css({'--at':at})}><Glyph icon={symbol(icon)}/><b>{name}</b><div>{detail}</div></div>;})}</div></div>
   </div>;
 }
@@ -46,7 +46,7 @@ export function Campaign({turn}:{turn?:number}){
   const beat=Math.floor(step/3)%PRICES.length,prices=PRICES[beat],before=PRICES[(beat+PRICES.length-1)%PRICES.length];
   const moved=step>2?prices.findIndex((price,i)=>price!==before[i]):-1;
   return <div ref={ref} className="cv wl-camp">
-    <div className="cv-head"><small>{t('The final starts in','До финала')}</small><small>{t('Sunday, 20:00','Воскресенье, 20:00')}</small></div>
+    <small>{t('The final starts in','До финала')}</small>
     <em className="cv-value">{two(Math.floor(left/3600))}:{two(Math.floor(left/60)%60)}:{two(left%60)}</em>
     <div className="wl-camp__match"><b>Flamengo – Palmeiras</b><Odds items={prices} at={moved}/></div>
   </div>;
@@ -56,7 +56,7 @@ export function Affiliate({turn}:{turn?:number}){
   const {ref,step}=usePlay(6,()=>1200,turn,2);
   return <div ref={ref} className="cv wl-aff">
     <Url>partner-site.com</Url>
-    <div className="wl-aff__text"><i/><i/><i/></div>
+    <div className="wl-aff__text"><i/><i/></div>
     <Slot filled={step>0}><div className="wl-match"><small>{t('Your brand','Ваш бренд')}</small><Live>63′</Live></div><b>Flamengo – Palmeiras</b><Odds items={[step>3?'2.05':'2.10','3.40','3.80']} at={step>1?0:-1}/></Slot>
   </div>;
 }

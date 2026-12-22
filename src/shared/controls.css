@@ -81,4 +81,4 @@ html[data-altenar-glow] :is([data-shared-contact],[data-shared-chips]) .choice-c
 :is([data-name='cases__slide'].case-card,[data-name='benefit-card'],.premium-stats-card,.tp-disclosure,[data-alive-host],
   [data-name='awards__row'],.country-card-cta,[data-name='footer__links']>*,.split-button,.nav-arrow,
   .glow-white-label.is-active .white-label-stack,.glow-retail.has-active-layer .glow-retail-canvas,
-  [data-pick],.bc-ribbon>.bc-card:not([data-open])){cursor:pointer}
+  [data-pick]){cursor:pointer}

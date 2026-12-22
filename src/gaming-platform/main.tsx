@@ -3,7 +3,7 @@
 //   hero        → Hero: the back-office tablet render under the strip (Figma 10110:59694, 20.12), mono lines on the sides (2052917359, 2052983060)
 //   platform    → PlatformSteps: five modules on a growing track, a back-office panel per module (2052911892)
 //   integration → Bento (Boris 22.12: his «Bento blocks», Dark): three tiles and the summary, each with a live panel (integration.tsx)
-//   benefits    → Benefits: five rows that slide in with the scroll (2052948450)
+//   benefits    → Benefits: five cards with one large object each (benefit-visuals.tsx; Boris 22.12, Figma Bento 10350:29174)
 //   features    → Features in light glass, four tabs of six (2052949928, 2052977456)
 // Client cases (two, Home's carousel without the progress bar: 2052951228), FAQ (Home's, «Questions? Answers.»), Contact
 // with iGaming Platform chosen; menu and footer are shared. English and Russian (?lang=ru): Contact, menu and footer stay English.
@@ -17,6 +17,7 @@ import {mountProductPage,CONTACT} from '../product/page';
 import {mountAgpScene} from './hero-scene';
 import {Modules,Launch,Session,Catalogue} from './integration';
 import {Hero,PlatformSteps,Bento,Benefits,Features,Faq,UiTabs,UiRow,UiCheck} from '../product/blocks';
+import {Consolidate,Automatic,OnePlayer,Earnings,Headroom} from '../product/benefit-visuals';
 import '../shared/controls.css';
 import '../shared/navigation.css';
 import '../shared/typography.css';
@@ -142,11 +143,11 @@ function Page(){
           id="benefits" eyebrow={t('Benefits','Преимущества')} lead={t('Fewer systems.','Меньше систем.')} accent={t('Clearer view.','Больше ясности.')}
           body={t('With the core of your operation on one platform, the business is easier to read and the player journey stays consistent across products, which supports retention and engagement.','Когда весь бизнес на одной платформе, им проще управлять, а игроку удобно переходить между продуктами. Он чаще возвращается и дольше остаётся.')}
           items={[
-            {icon:DRAFT('lower-technology-costs'),title:t('Lower technology costs','Меньше расходов на технологии'),body:t('Consolidate essential platform capabilities in one place. Working with fewer systems and suppliers lowers technology overheads and reduces the complexity of keeping several platforms in step.','Всё нужное уже есть на одной платформе. Чем меньше систем и поставщиков, тем меньше расходов и сил на то, чтобы связать их между собой.')},
-            {icon:DRAFT('less-manual-work'),title:t('Less manual work','Меньше ручной работы'),body:t('Workflows and information are connected across modules instead of passed between separate tools. Day-to-day management takes fewer manual steps and less administration.','Данные не нужно переносить из одной системы в другую. На ежедневную работу уходит меньше сил.')},
-            {icon:DRAFT('stronger-player-relationships'),title:t('Stronger player relationships','Крепче связь с игроками'),body:t('Connected player data shows how each player behaves across sportsbook and casino. Use it to find valuable segments and coordinate engagement across products instead of running each one separately.','Видно, как игрок ведёт себя и в ставках, и в казино. Проще находить ценных игроков и общаться с ними сразу по всем продуктам.')},
-            {icon:DRAFT('commercial-visibility'),title:t('Commercial visibility','Видно, где вы зарабатываете'),body:t('Financial, transactional, player and game data sit together. See where revenue is generated and how each part of the operation performs, and base decisions on the full picture.','Деньги, операции, игроки и игры собраны в одном месте. Понятно, как работает каждое направление, и решения принимать проще.')},
-            {icon:DRAFT('room-to-expand'),title:t('Room to expand','Запас для роста'),body:t('Add products, services and market-specific capabilities on the same platform as you grow. The infrastructure supports business continuity and adapts as your operational requirements change.','Добавляйте продукты, сервисы и функции для новых стран на той же платформе. Она поддерживает непрерывную работу и меняется вместе с бизнесом.')},
+            {visual:<Consolidate turn={0}/>,title:t('Lower technology costs','Меньше расходов на технологии'),body:t('Consolidate essential platform capabilities in one place. Working with fewer systems and suppliers lowers technology overheads and reduces the complexity of keeping several platforms in step.','Всё нужное уже есть на одной платформе. Чем меньше систем и поставщиков, тем меньше расходов и сил на то, чтобы связать их между собой.')},
+            {visual:<Automatic turn={1}/>,title:t('Less manual work','Меньше ручной работы'),body:t('Workflows and information are connected across modules instead of passed between separate tools. Day-to-day management takes fewer manual steps and less administration.','Данные не нужно переносить из одной системы в другую. На ежедневную работу уходит меньше сил.')},
+            {visual:<OnePlayer turn={2}/>,title:t('Stronger player relationships','Крепче связь с игроками'),body:t('Connected player data shows how each player behaves across sportsbook and casino. Use it to find valuable segments and coordinate engagement across products instead of running each one separately.','Видно, как игрок ведёт себя и в ставках, и в казино. Проще находить ценных игроков и общаться с ними сразу по всем продуктам.')},
+            {visual:<Earnings turn={3}/>,title:t('Commercial visibility','Видно, где вы зарабатываете'),body:t('Financial, transactional, player and game data sit together. See where revenue is generated and how each part of the operation performs, and base decisions on the full picture.','Деньги, операции, игроки и игры собраны в одном месте. Понятно, как работает каждое направление, и решения принимать проще.')},
+            {visual:<Headroom turn={4}/>,title:t('Room to expand','Запас для роста'),body:t('Add products, services and market-specific capabilities on the same platform as you grow. The infrastructure supports business continuity and adapts as your operational requirements change.','Добавляйте продукты, сервисы и функции для новых стран на той же платформе. Она поддерживает непрерывную работу и меняется вместе с бизнесом.')},
           ]}
         />
 

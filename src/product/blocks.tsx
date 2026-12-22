@@ -10,7 +10,7 @@
 //   Tools     — .rd-tools "The tools to engage players": nav · art · copy per step, on click; pin: steps by scroll (Mobile)
 //   Accordion — section head over an accordion beside a large picture that follows the open item (Figma, Turnkey: More ways to grow)
 //   PlatformSteps    — stepper (no pin, steps on click): items on a growing track, a UI panel per step beside a back panel (AGP prototype, rule 3)
-//   Benefits  — a list of rows that slide in with the scroll (Figma AGP section-benefits; ethiack «Core Highlights»)
+//   Benefits  — five cards, wide + normal over three normal, each with one large object (Boris 22.12, Figma Bento 10350:29174)
 //   Features  — .tp-features "Features Overview": icon tiles, optional tabs; shell="light" for the light glass card
 //   Cards     — section head over a grid of glass cards (Figma, Product / Mobile App: Integration, Launch)
 //   Platform, Features and Cards take an optional closing `note` under their content.
@@ -323,20 +323,6 @@ export const PHONE_ICON='url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%
 /** A browser-window glyph («Web»). */
 export const WEB_ICON='url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M5%203h14a3%203%200%200%201%203%203v12a3%203%200%200%201-3%203H5a3%203%200%200%201-3-3V6a3%203%200%200%201%203-3zm-1%206v9a1%201%200%200%200%201%201h14a1%201%200%200%200%201-1V9zm2.5-3.6a1.1%201.1%200%201%200%200%202.2%201.1%201.1%200%200%200%200-2.2zm3.4%200a1.1%201.1%200%201%200%200%202.2%201.1%201.1%200%200%200%200-2.2z%22%2F%3E%3C%2Fsvg%3E")';
 
-/* ── Benefits (rule 5): rows under the heading; each row's content slides in from 25px right with the scroll and back
-   (shared/panel-rise.ts, scrubRows). The row's glass stays put, only [data-row-content] moves. */
-export type Benefit={icon:string;title:string;body:string;link?:{label:string;href:string}};
-/** One look on every page, as on AGP (Boris 21.12: SSBT lost its side-by-side variant). A row can end with a link
- *  (SSBT: «Retail Sportsbook →»). */
-export function Benefits({id,items,...head}:Head&{id?:string;body?:string;items:Benefit[]}){
-  return <section id={id} className="tp-section pp-benefits" data-glow-weights="0.06,0.16" data-entrance-own="">
-    <SectionHead {...head}/>
-    <ul className="pp-benefits__list" data-scroll-rows="">{items.map(item=><li key={item.title} className="pp-benefit">
-      <div data-row-content=""><Icon src={item.icon}/><div><h3>{item.title}</h3><p>{item.body}</p>{item.link&&<a className="pp-benefit__link" href={item.link.href}>{item.link.label}</a>}</div></div>
-    </li>)}</ul>
-  </section>;
-}
-
 export type Feature={icon:string;title:string;text?:string};
 export type FeatureGroup={label:string;items:Feature[]};
 /** shell="light": the card in light glass, as the menu cards and FAQ items (Figma 18.12, product pages). */
@@ -376,20 +362,25 @@ export function Cards({id,rows,note,...head}:Head&{id?:string;body?:string;note?
   </section>;
 }
 
-/** Bento (Mobile App «Your brand», Sportsbook «More ways to grow», Retail «More than a terminal», SSBT «Network control», AGP
- *  benefits, Integration on the products; Boris 22.12: as his «Bento blocks», Dark): tiles on three columns, wide + normal,
- *  normal + wide; five tiles: wide + normal, three normal; each carries its title, its whole text (the summary of an integration
- *  block has only a title) and a visual under them: a live panel (visual; kind names it for the page's styles) or an object
- *  render (art). No frame around the block. Styles: bento.css. */
-export type BentoTile={title:string;body?:string;wide?:boolean;kind?:string;visual?:ReactNode;art?:string};
-export function Bento({id,tiles,...head}:Head&{id?:string;body?:string;tiles:BentoTile[]}){
-  return <section id={id} className="tp-section pp-bento" data-glow-weights="0.10,0.22">
+/** Bento (Boris 22.12): tiles on three columns, wide + normal, normal + wide; five tiles: wide + normal, three normal. No frame
+ *  around the block. Styles: bento.css. Two looks:
+ *  - default, «Bento blocks», Dark: Sportsbook «More ways to grow», Retail «More than a terminal», SSBT «Network control» and
+ *    Integration on the products. Clear glass; the title, the text (the summary of an integration block has only a title) and, at
+ *    the foot, a live panel (visual; kind names it for the page's styles) or an object render (art).
+ *  - object, Figma Bento 10350:29174: the products' Benefits. A graphite card with one large object over the title and the text. */
+export type BentoTile={title:string;body?:string;wide?:boolean;kind?:string;visual?:ReactNode;art?:string;link?:{label:string;href:string}};
+export function Bento({id,tiles,look,...head}:Head&{id?:string;body?:string;look?:'object';tiles:BentoTile[]}){
+  return <section id={id} className="tp-section pp-bento" data-look={look} data-glow-weights={look?'0.06,0.16':'0.10,0.22'}>
     <SectionHead {...head}/>
     <div className="pp-bento__grid" data-entrance="">{tiles.map(tile=><article key={tile.title} className="pp-bento__tile" data-wide={tile.wide?'':undefined} data-visual={tile.kind}>
-      <h3>{tile.title}</h3>{tile.body&&<p>{tile.body}</p>}
+      <h3>{tile.title}</h3>{tile.body&&<p>{tile.body}</p>}{tile.link&&<a className="pp-bento__link" href={tile.link.href}>{tile.link.label}</a>}
       <div className="pp-bento__visual" aria-hidden="true">{tile.art?<img className="pp-bento__art" src={artSrc(tile.art,720,720)} alt="" loading="lazy" decoding="async"/>:tile.visual}</div>
     </article>)}</div>
   </section>;
+}
+/** Benefits of a product (and «Launch and compliance» on Mobile App): five cards, the first one wide. Visuals: benefit-visuals.tsx. */
+export function Benefits({items,...rest}:Head&{id?:string;body?:string;items:BentoTile[]}){
+  return <Bento look="object" {...rest} tiles={items.map((item,i)=>({...item,wide:!i}))}/>;
 }
 
 export function Closing({ctas,...head}:Head&{body?:string;ctas:Cta[]}){

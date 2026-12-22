@@ -3,7 +3,7 @@
 //   hero        → Hero: laptop with a code editor and a phone in another brand's colours (stand-in until the render), mono lines
 //   platform    → PlatformSteps device="pair": five steps without numbers, a JSON card in front of the screen it builds
 //   integration → Bento (Boris 22.12: his «Bento blocks», Dark): three tiles and the line «Combine any option…», each with a live panel (integration.tsx)
-//   benefits    → Benefits: five rows; High availability without the 99.99% figure (no source yet)
+//   benefits    → Benefits: five cards with one large object each (benefit-visuals.tsx; Boris 22.12, Figma Bento 10350:29174); High availability without the 99.99% figure (no source yet)
 //   features    → Features in light glass, three tabs; items waiting for product data stay off the page
 // Client cases (Home's two, temporary), FAQ, Contact with Sportsbook API chosen; menu and footer are shared.
 // English and Russian (?lang=ru): Contact, menu and footer stay English. The code is demo data: no endpoints, timings or figures.
@@ -16,6 +16,7 @@ import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
 import {mountApiScene} from './hero-scene';
 import {Hero,PlatformSteps,Bento,Benefits,Features,Faq,UiTabs,UiRow,UiCheck,UiPair,UiOdds,UiMatch} from '../product/blocks';
+import {Load,Nearest,Failover,Hosting,Together} from '../product/benefit-visuals';
 import '../shared/controls.css';
 import '../shared/navigation.css';
 import '../shared/typography.css';
@@ -186,11 +187,11 @@ function Page(){
           id="benefits" eyebrow={t('Benefits','Преимущества')} lead={t('Peak traffic.','Пиковая нагрузка.')} accent={t('Steady performance.','Стабильная работа.')}
           body={t('Cloud architecture with stateless services, caching and geographic data distribution keeps your front end responsive when activity spikes.','Когда игроков резко становится больше, сайт остаётся быстрым. Нагрузка распределяется по облаку, а данные хранятся в разных регионах.')}
           items={[
-            {icon:DRAFT('scales-with-demand'),title:t('Scales with demand','Выдерживает наплыв игроков'),body:t('Distributed cloud architecture with stateless services scales as activity spikes around major sporting events, so the front end stays responsive when the most players are betting.','Во время крупных матчей ставок резко становится больше. Мощности в облаке растут вместе с нагрузкой, и сайт работает быстро.')},
-            {icon:DRAFT('low-latency'),title:t('Low latency','Быстрый отклик'),body:t('Geographic data distribution and intelligent caching deliver data from locations close to your players, in every market you operate in.','Данные хранятся в разных регионах, и игрок получает их с ближайшего сервера.')},
-            {icon:DRAFT('high-availability'),title:t('High availability','Защита от сбоев'),body:t('Availability across the whole technology stack.','Стабильная работа заложена на всех уровнях системы.')},
-            {icon:DRAFT('flexible-hosting'),title:t('Flexible hosting','Хостинг на выбор'),body:t('Choose the hosting configuration that suits your set-up.','Выберите вариант размещения, который подходит вам.')},
-            {icon:DRAFT('integration-support'),title:t('Integration support','Помощь с интеграцией'),body:t('Our technical and product teams work with yours through integration, implementation and launch. After go-live, the partnership continues with ongoing operational support.','Наши специалисты вместе с вашей командой проходят подключение и запуск. После него мы остаёмся на связи и помогаем в работе.')},
+            {visual:<Load turn={0}/>,title:t('Scales with demand','Выдерживает наплыв игроков'),body:t('Distributed cloud architecture with stateless services scales as activity spikes around major sporting events, so the front end stays responsive when the most players are betting.','Во время крупных матчей ставок резко становится больше. Мощности в облаке растут вместе с нагрузкой, и сайт работает быстро.')},
+            {visual:<Nearest turn={1}/>,title:t('Low latency','Быстрый отклик'),body:t('Geographic data distribution and intelligent caching deliver data from locations close to your players, in every market you operate in.','Данные хранятся в разных регионах, и игрок получает их с ближайшего сервера.')},
+            {visual:<Failover turn={2}/>,title:t('High availability','Защита от сбоев'),body:t('Availability across the whole technology stack.','Стабильная работа заложена на всех уровнях системы.')},
+            {visual:<Hosting turn={3}/>,title:t('Flexible hosting','Хостинг на выбор'),body:t('Choose the hosting configuration that suits your set-up.','Выберите вариант размещения, который подходит вам.')},
+            {visual:<Together turn={4}/>,title:t('Integration support','Помощь с интеграцией'),body:t('Our technical and product teams work with yours through integration, implementation and launch. After go-live, the partnership continues with ongoing operational support.','Наши специалисты вместе с вашей командой проходят подключение и запуск. После него мы остаёмся на связи и помогаем в работе.')},
           ]}
         />
 

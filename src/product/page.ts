@@ -3,7 +3,6 @@
 // The page renders its blocks; this wires them once they are in the DOM (call it from useLayoutEffect).
 import {setupCases,node} from '../sections';
 import {prepareNavbar,mountPageGlow,mountHeroBackdrop,mountHeroLayers,mountScrollSteps,mountEntrances,mountBlockReveal,fitPhoneStage,mountPlatformSteps,mountAccordionStack,mountLeadStack,mountCodeBackdrop} from './kit';
-import {scrubRows} from '../shared/panel-rise';
 import {mountLangSwitch,restoreScroll} from './lang';
 import {softenBorders} from '../shared/border-opacity';
 import {setupSmoothScroll} from '../premium/smooth-scroll';
@@ -100,7 +99,6 @@ export function mountProductPage({cases:caseOptions,ecosystemGlow,languages}:Pro
   main.querySelectorAll<HTMLElement>('.pp-steps').forEach(mountPlatformSteps);
   main.querySelectorAll<HTMLElement>('.pp-accordion[data-art="stack"]').forEach(mountAccordionStack);
   main.querySelectorAll<HTMLElement>('.pp-leads__list').forEach(mountLeadStack);
-  main.querySelectorAll<HTMLElement>('[data-scroll-rows]').forEach(scrubRows);
   hero.querySelectorAll<HTMLElement>('.pp-code').forEach(mountCodeBackdrop);
   // The hero enters line by line; every block after it glides in whole as it scrolls into view.
   // Blocks with their own motion (pinned stepper, sticky stack, scrolled rows) enter part by part instead

@@ -4,7 +4,6 @@
 // Text uses b, i, em, s and small: the glow theme paints p, span and li white with !important.
 import React,{useEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
 import {BALLS} from './balls';
-import {t} from './lang';
 import './panel.css';
 
 export const css=(vars:Record<string,string|number>)=>vars as CSSProperties;
@@ -12,7 +11,7 @@ export const on=(value:boolean)=>value?'':undefined;
 export const range=(n:number)=>Array.from({length:n},(_,i)=>i);
 
 /** Whether at least 40% of the visual is on screen. */
-function useSeen(ref:React.RefObject<HTMLDivElement|null>){
+export function useSeen(ref:React.RefObject<HTMLDivElement|null>){
   const [seen,setSeen]=useState(false);
   useEffect(()=>{
     const el=ref.current;if(!el)return;
@@ -41,6 +40,8 @@ export const Segments=({items,active,pick}:{items:ReactNode[];active:number;pick
 /** A line of a panel: its name, then a value or a switch; hot marks what has just changed. */
 export const Row=({name,children,hot}:{name:string;children:ReactNode;hot?:boolean})=><div className="cv-row" data-hot={on(!!hot)}><b>{name}</b>{children}</div>;
 export const Switch=({value}:{value:boolean})=><i className="cv-switch" data-on={on(value)}/>;
+/** Not here yet (+) or in place (a tick on blue). */
+export const Mark=({value}:{value:boolean})=><i className="cv-mark" data-on={on(value)}/>;
 /** What the panel is and, on the right, its state: a dot (white by default) and a word. */
 export const HeadLine=({name,state,tone}:{name:ReactNode;state?:string;tone?:'alert'|'busy'})=><div className="cv-head">{name}{state&&<em data-tone={tone}><i/>{state}</em>}</div>;
 export const Ball=({sport}:{sport:number})=><svg className="cv-ball" viewBox="0 0 64 64">{BALLS[sport][1]}</svg>;
@@ -52,5 +53,5 @@ export const Url=({children,end}:{children:ReactNode;end?:ReactNode})=><div clas
 export const Live=({children}:{children:ReactNode})=><em className="cv-minute"><i className="cv-live"/>{children}</em>;
 /** Three prices; on is the one in blue. */
 export const Odds=({items,at=-1}:{items:string[];at?:number})=><div className="cv-odds">{items.map((item,i)=><b key={i} data-on={on(i===at)}><em key={item}>{item}</em></b>)}</div>;
-/** An empty place on a page («+ Widget») that takes a ready widget: it lands with a blue outline, which then fades. */
-export const Slot=({filled,children,className=''}:{filled:boolean;children:ReactNode;className?:string})=><div className={`cv-slot ${className}`} data-on={on(filled)}><small>+ {t('Widget','Виджет')}</small><div>{children}</div></div>;
+/** An empty place on a page (+) that takes a ready widget: it lands tinted blue, then takes the page's grey. */
+export const Slot=({filled,children,className=''}:{filled:boolean;children:ReactNode;className?:string})=><div className={`cv-slot ${className}`} data-on={on(filled)}><small>+</small><div>{children}</div></div>;

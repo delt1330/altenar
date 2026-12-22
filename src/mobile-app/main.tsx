@@ -3,9 +3,9 @@
 //   hero               → Hero: phones (28% smaller) with themed objects behind them, mono lines on the sides, the sub line
 //   player-experience  → Tools with the phone: an HTML app screen per step (17.12; phone-player.webp has generated text);
 //                        right after the hero, as the platform block of every product (Boris 22.12)
-//   brand              → BrandBento (brand.tsx): four tiles on the shared Bento, each the app in thin phone outlines (Boris 22.12)
+//   brand              → Accordion stack, as Flexible platform on the solutions (Boris 22.12): four of Home's Turnkey tiles, one per item
 //   integration        → Bento (Boris 22.12: his «Bento blocks», Dark): three tiles and the summary, each with a live panel (integration.tsx)
-//   launch             → Benefits: five rows that slide in with the scroll, as AGP (2052961456)
+//   launch             → Benefits: five cards with one large object each (benefit-visuals.tsx; Boris 22.12, Figma Bento 10350:29174)
 //   features           → Features in light glass, four tabs (2052977568, 2052961705)
 // Experience: the phone fades up and stays; only the interface inside it changes with the scroll (screens.tsx and screens.css,
 // Tools with screenSwitch="inner"; experience.css fades the phone up; Boris 18.12 cancelled the flight).
@@ -18,9 +18,9 @@ import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
 import {mountMobileScene} from './hero-scene';
-import {Hero,Bento,Tools,Benefits,Features,Faq} from '../product/blocks';
+import {Hero,Accordion,Bento,Tools,Benefits,Features,Faq} from '../product/blocks';
+import {Unlock,Licences,Review,Update,Launching} from '../product/benefit-visuals';
 import {Connect,Standalone,Journey,Later} from './integration';
-import {BrandBento} from './brand';
 import {ScreenBrowse,ScreenLive,ScreenPush} from './screens';
 import './experience.css';
 import '../shared/controls.css';
@@ -35,6 +35,8 @@ import '../shared/card-pattern.css';
 // Icons: the accepted ones (lab/features) and, until Boris picks, the lab's candidate for the tile.
 const ICON=(name:string)=>`/shared/feature-icons/accepted/${name}.svg`;
 const DRAFT=(name:string)=>`/shared/feature-icons/draft/mobile/${name}.svg`;
+// Home's Turnkey tiles, 1280px; tray: measured on them (src/turnkey/main.tsx).
+const TILE=(name:string)=>`/premium-media/turnkey/${name}.webp`;
 const DEMO={label:t('Book a demo','Записаться на демо'),target:CONTACT,primary:true};
 
 // Mono lines on the hero's sides: neutral demo lines (refs.md), no endpoints, intervals or figures.
@@ -88,14 +90,15 @@ function Page(){
           ]}
         />
 
-        <BrandBento
-          id="brand" eyebrow={t('Flexible platform','Гибкая платформа')} lead={t('Your brand.','Ваш бренд.')} accent={t('Your mobile sportsbook.','Ваш мобильный спортсбук.')}
+        {/* 3. Flexible platform: as on the solutions, the list beside a stack of Home's Turnkey tiles (Boris 22.12) */}
+        <Accordion
+          id="brand" stack eyebrow={t('Flexible platform','Гибкая платформа')} lead={t('Your brand.','Ваш бренд.')} accent={t('Your mobile sportsbook.','Ваш мобильный спортсбук.')}
           body={t('Your mobile application should give players another reason to recognise and choose your sportsbook. Customisation capabilities allow the app to be shaped around your brand identity, target audience and regional priorities.','Приложение должно выделяться и давать игроку повод выбрать именно вас. Настройте его под свой стиль, аудиторию и страну.')}
-          tiles={[
-            {title:t('Brand-specific design and visual styling','Фирменный дизайн и стиль'),body:t('Colours, fonts and visual style follow your brand guidelines on every screen.','Цвета, шрифты и визуальный стиль на каждом экране соответствуют вашему брендбуку.'),visual:'design',wide:true},
-            {title:t('Customisable layouts and content priorities','Расположение блоков и контента'),body:t('Adapt layouts, content placement and promotional elements around your target audience and regional priorities, for a recognisable experience that reflects your positioning.','Расставьте блоки, контент и акции под свою аудиторию и страну. Приложение останется узнаваемым и будет отличаться от других.'),visual:'layout'},
-            {title:t('Multilingual content','Многоязычный контент'),body:t('Offer the app in the languages your markets need.','Приложение на тех языках, которые нужны вашим рынкам.'),visual:'languages'},
-            {title:t('Market-relevant sportsbook configuration','Настройка под рынок'),body:t('Prioritise the sports, markets and features that matter in each region, in line with local preferences and your commercial objectives.','В каждой стране любят свой спорт и свои ставки. Покажите их первыми и учтите свои бизнес-цели.'),visual:'markets',wide:true},
+          items={[
+            {title:t('Brand-specific design and visual styling','Фирменный дизайн и стиль'),body:t('Colours, fonts and visual style follow your brand guidelines on every screen.','Цвета, шрифты и визуальный стиль на каждом экране соответствуют вашему брендбуку.'),art:TILE('frontend-v2'),tray:[55,1249,1034,1101]},
+            {title:t('Customisable layouts and content priorities','Расположение блоков и контента'),body:t('Adapt layouts, content placement and promotional elements around your target audience and regional priorities, for a recognisable experience that reflects your positioning.','Расставьте блоки, контент и акции под свою аудиторию и страну. Приложение останется узнаваемым и будет отличаться от других.'),art:TILE('sports-content-v2'),tray:[55,1249,1034,1101]},
+            {title:t('Multilingual content','Многоязычный контент'),body:t('Offer the app in the languages your markets need.','Приложение на языках тех стран, где вы работаете.'),art:TILE('operations-v2'),tray:[54,1243,938,1096]},
+            {title:t('Market-relevant sportsbook configuration','Настройка под рынок'),body:t('Prioritise the sports, markets and features that matter in each region, in line with local preferences and your commercial objectives.','В каждой стране любят свой спорт и свои ставки. Покажите их первыми и учтите свои бизнес-цели.'),art:TILE('trading-v2'),tray:[55,1243,938,1097]},
           ]}
         />
 
@@ -114,11 +117,11 @@ function Page(){
           id="launch" eyebrow={t('Launch and compliance','Запуск и правила')} lead={t('Ready for the stores.','Готово к публикации.')} accent={t('Ready for regulators.','И к проверкам.')}
           body={t('Launching a native application involves more than developing the product. Operators also need to navigate distribution requirements, application updates and ongoing maintenance.','Сделать приложение мало. Нужно выполнить требования App Store и Google Play, выпускать обновления и постоянно поддерживать продукт.')}
           items={[
-            {icon:DRAFT('secure-by-design'),title:t('Secure by design','Безопасность по умолчанию'),body:t('Passcodes, fingerprint recognition and Face ID keep player accounts secure without slowing players down. A smooth, safe sign-in helps your brand build trust and keep players coming back.','Код-пароль, отпечаток пальца и Face ID защищают аккаунт и не отнимают времени. Быстрый и безопасный вход вызывает доверие, и игроки возвращаются.')},
-            {icon:DRAFT('licensed-markets'),title:t('Licensed markets','Страны с лицензией'),body:t('Set geo-restriction and responsible gaming information for each licensed market. The app supports the requirements of different licensed markets and is ready when your brand expands into new ones.','Для каждой страны с лицензией настраиваются ограничения по геолокации и информация об ответственной игре. Приложение учитывает местные правила и готово к выходу в новые страны.')},
-            {icon:DRAFT('app-store-and-google-play'),title:t('App Store and Google Play','App Store и Google Play'),body:t('Altenar supports the technical and product requirements for publishing a betting app on the App Store and Google Play.','Altenar помогает выполнить технические и продуктовые требования App Store и Google Play к приложениям для ставок.')},
-            {icon:DRAFT('updates'),title:t('Updates','Обновления'),body:t('Version notifications tell players when a new version is available, so more of them use the latest features and improvements.','Когда выходит новая версия, игрок получает уведомление. Так больше людей пользуются свежими функциями и улучшениями.')},
-            {icon:DRAFT('integration-and-launch'),title:t('Integration and launch','Интеграция и запуск'),body:t('Altenar’s product and technical teams support integration, configuration and launch around your existing infrastructure.','Наши специалисты помогают подключить, настроить и запустить приложение с учётом ваших систем.')},
+            {visual:<Unlock turn={0}/>,title:t('Secure by design','Безопасность по умолчанию'),body:t('Passcodes, fingerprint recognition and Face ID keep player accounts secure without slowing players down. A smooth, safe sign-in helps your brand build trust and keep players coming back.','Код-пароль, отпечаток пальца и Face ID защищают аккаунт и не отнимают времени. Быстрый и безопасный вход вызывает доверие, и игроки возвращаются.')},
+            {visual:<Licences turn={1}/>,title:t('Licensed markets','Страны с лицензией'),body:t('Set geo-restriction and responsible gaming information for each licensed market. The app supports the requirements of different licensed markets and is ready when your brand expands into new ones.','Для каждой страны с лицензией настраиваются ограничения по геолокации и информация об ответственной игре. Приложение учитывает местные правила и готово к выходу в новые страны.')},
+            {visual:<Review turn={2}/>,title:t('App Store and Google Play','App Store и Google Play'),body:t('Altenar supports the technical and product requirements for publishing a betting app on the App Store and Google Play.','Altenar помогает выполнить технические и продуктовые требования App Store и Google Play к приложениям для ставок.')},
+            {visual:<Update turn={3}/>,title:t('Updates','Обновления'),body:t('Version notifications tell players when a new version is available, so more of them use the latest features and improvements.','Когда выходит новая версия, игрок получает уведомление. Так больше людей пользуются свежими функциями и улучшениями.')},
+            {visual:<Launching turn={4}/>,title:t('Integration and launch','Интеграция и запуск'),body:t('Altenar’s product and technical teams support integration, configuration and launch around your existing infrastructure.','Наши специалисты помогают подключить, настроить и запустить приложение с учётом ваших систем.')},
           ]}
         />
 
@@ -153,7 +156,7 @@ function Page(){
               {icon:ICON('management'),title:t('Custom layouts','Расположение экранов'),text:t('Arrange layouts and screens around your target audience and regional priorities.','Располагайте блоки и экраны под свою аудиторию и страну.')},
               {icon:DRAFT('content-placement'),title:t('Content placement','Размещение контента'),text:t('Decide which sports, events and promotions players see first.','Решайте, какие виды спорта, события и акции игрок видит первыми.')},
               {icon:DRAFT('promotional-elements'),title:t('Promotional elements','Акции'),text:t('Place promotional elements and offers in the app where players will notice them.','Размещайте акции и предложения там, где игрок их заметит.')},
-              {icon:DRAFT('multilingual-content'),title:t('Multilingual content','Многоязычный контент'),text:t('Offer the interface and content in the languages your markets need.','Интерфейс и контент на тех языках, которые нужны вашим рынкам.')},
+              {icon:DRAFT('multilingual-content'),title:t('Multilingual content','Многоязычный контент'),text:t('Offer the interface and content in the languages your markets need.','Интерфейс и контент на языках тех стран, где вы работаете.')},
               {icon:DRAFT('casino-and-payments'),title:t('Casino and payments','Казино и платежи'),text:t('Integrate your existing casino and payment products into the app.','Подключите к приложению своё казино и платёжные сервисы.')},
             ]},
           ]}

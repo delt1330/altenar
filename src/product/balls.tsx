@@ -1,4 +1,4 @@
-// Four sports drawn as line icons, 64 × 64: Mobile App «Markets» (brand.tsx) and Sportsbook «More ways to grow» (Priority in card-visuals.tsx).
+// Four sports drawn as line icons, 64 × 64: Sportsbook «More ways to grow» (Priority, LiveEdit in card-visuals.tsx) and the Widgets benefits (benefit-visuals.tsx).
 import React,{type ReactNode} from 'react';
 import {t} from './lang';
 

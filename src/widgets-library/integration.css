@@ -7,18 +7,16 @@ html[data-product-page] .tp-main .cv .cv-slot :is(.wl-match>b,.wl-match>small,.c
 html[data-product-page] .tp-main .cv .wl-match>b:not(#_){overflow:hidden;min-width:0;text-overflow:ellipsis}
 
 /* Pages: the audiences on the left, on the right the site whose widgets change places. */
-html[data-product-page] .wl-pages{display:grid;grid-template-columns:236px minmax(0,1fr);gap:20px}
+html[data-product-page] .wl-pages{display:grid;grid-template-columns:216px minmax(0,1fr);gap:20px}
 html[data-product-page] .wl-pages>div:first-child{display:flex;flex-direction:column;gap:6px;min-width:0}
-html[data-product-page] .wl-pages>div:first-child>small{margin:0 2px 4px}
-html[data-product-page] .wl-pages>div:first-child>div{display:flex;align-items:center;gap:10px;height:48px;padding:0 12px;border-radius:var(--ui-radius-row);background:var(--ui-row);transition:background-color .35s ease,box-shadow .35s ease}
-html[data-product-page] .wl-pages>div:first-child>[data-hot]{background:#08b4ff1a;box-shadow:inset 0 0 0 1px #08b4ff66}
-html[data-product-page] .wl-pages>div:first-child>div>i{flex:none;width:7px;height:7px;border-radius:50%;background:#ffffff4d;transition:background-color .35s ease}
-html[data-product-page] .wl-pages>div:first-child>[data-hot]>i{background:var(--ui-accent)}
-html[data-product-page] .wl-pages>div:first-child>div>div{display:grid;gap:2px;min-width:0}
+html[data-product-page] .wl-pages>div:first-child>div{display:flex;flex:1;align-items:center;padding:0 14px;border-radius:var(--ui-radius-row);background:var(--ui-row);transition:background-color .35s ease}
+html[data-product-page] .wl-pages>div:first-child>[data-hot]{background:var(--cv-hot)}
+html[data-product-page] .tp-main .cv.wl-pages>div:first-child>div:not([data-hot])>b:not(#_){color:var(--ui-text-2)}
 /* Places on the site: 0 is the large one, 1–3 stand under it. */
-html[data-product-page] .wl-pages__site{--gap:8px;--third:calc((100% - var(--gap)*2)/3);position:relative;height:148px;margin-top:10px}
-html[data-product-page] .wl-pages__site>div{position:absolute;top:88px;left:calc((var(--third) + var(--gap))*(var(--at) - 1));display:flex;flex-direction:column;gap:8px;box-sizing:border-box;width:var(--third);height:60px;padding:10px;overflow:hidden;border-radius:var(--ui-radius-row);background:#14171c;color:var(--ui-text-2);transition:top .7s cubic-bezier(.22,1,.36,1),left .7s cubic-bezier(.22,1,.36,1),width .7s cubic-bezier(.22,1,.36,1),height .7s cubic-bezier(.22,1,.36,1),background-color .4s ease,box-shadow .4s ease}
-html[data-product-page] .wl-pages__site>[data-at="0"]{z-index:1;top:0;left:0;width:100%;height:80px;padding:12px;background:#042235;box-shadow:inset 0 0 0 1px #08b4ff66;color:var(--ui-accent)}
+html[data-product-page] .wl-pages .cv-url{padding:4px 4px 0}
+html[data-product-page] .wl-pages__site{--gap:6px;--third:calc((100% - var(--gap)*2)/3);position:relative;height:146px;margin-top:12px}
+html[data-product-page] .wl-pages__site>div{position:absolute;top:86px;left:calc((var(--third) + var(--gap))*(var(--at) - 1));display:flex;flex-direction:column;gap:8px;box-sizing:border-box;width:var(--third);height:60px;padding:10px;overflow:hidden;border-radius:var(--ui-radius-row);background:#14171c;color:var(--ui-text-2);transition:top .7s cubic-bezier(.22,1,.36,1),left .7s cubic-bezier(.22,1,.36,1),width .7s cubic-bezier(.22,1,.36,1),height .7s cubic-bezier(.22,1,.36,1),background-color .4s ease}
+html[data-product-page] .wl-pages__site>[data-at="0"]{z-index:1;top:0;left:0;width:100%;height:80px;padding:12px;background:var(--cv-hot);color:var(--ui-accent)}
 html[data-product-page] .wl-pages__site .cv-glyph{width:16px;height:16px}
 html[data-product-page] .tp-main .cv .wl-pages__site>div>b:not(#_){margin-top:auto;line-height:14px;color:var(--ui-text-2);transition:color .4s ease}
 html[data-product-page] .tp-main .cv .wl-pages__site>[data-at="0"]>b:not(#_){position:absolute;top:13px;left:36px;margin:0;color:#fff}
@@ -31,18 +29,21 @@ html[data-product-page] .tp-main .cv .wl-match>s:not(#_){margin-left:auto;font:5
 html[data-product-page] .tp-main .cv .wl-match>em:not(.cv-minute):not(#_){font-weight:600;color:var(--ui-accent)}
 
 /* Casino: three games and the place for a match under them. */
-html[data-product-page] .wl-casino__games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 8px}
+html[data-product-page] .wl-casino__games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 6px}
 html[data-product-page] .wl-casino__games>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:68px;border-radius:var(--ui-radius-row);background:var(--ui-row);color:var(--ui-text-2)}
-html[data-product-page] .wl-casino .cv-slot{height:68px}
+html[data-product-page] :is(.wl-casino,.wl-aff)>.cv-url{padding:4px 4px 0}
+html[data-product-page] .wl-casino .cv-slot{height:72px}
 html[data-product-page] :is(.wl-casino,.wl-aff) .cv-slot .cv-odds{margin-top:auto}
 
 /* Campaign: the countdown in large type, the match and its prices. */
-html[data-product-page] .wl-camp{display:flex;flex-direction:column;gap:14px;padding:20px}
-html[data-product-page] .wl-camp>.cv-value{font-variant-numeric:tabular-nums}
+html[data-product-page] .wl-camp{display:flex;flex-direction:column;gap:12px}
+html[data-product-page] .wl-camp>:is(small,.cv-value){margin-inline:6px}
+html[data-product-page] .wl-camp>small{margin-top:6px}
+html[data-product-page] .wl-camp>.cv-value{margin-bottom:8px;font-variant-numeric:tabular-nums}
 html[data-product-page] .wl-camp__match{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:var(--ui-radius-row);background:var(--ui-row)}
 
 /* Affiliate: the lines of an article and the widget among them. */
-html[data-product-page] .wl-aff__text{display:grid;gap:7px;margin:14px 0 12px}
+html[data-product-page] .wl-aff__text{display:grid;gap:8px;margin:18px 4px 16px}
 html[data-product-page] .wl-aff__text>i{height:6px;border-radius:3px;background:#ffffff14}
 html[data-product-page] .wl-aff__text>i:first-child{width:46%;height:10px;border-radius:4px;background:#ffffff29}
 html[data-product-page] .wl-aff__text>i:last-child{width:72%}
@@ -50,7 +51,7 @@ html[data-product-page] .wl-aff .cv-slot{height:88px}
 html[data-product-page] .wl-aff .cv-slot>div{padding:10px}
 
 /* Assemble: five places, the first one across the page. */
-html[data-product-page] .wl-all>div:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+html[data-product-page] .wl-all>div:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
 html[data-product-page] .wl-all .cv-slot{height:44px}
 html[data-product-page] .wl-all .cv-slot:first-child{grid-column:1/-1}
 html[data-product-page] .wl-all .cv-slot>div{flex-direction:row;align-items:center;gap:8px;padding:0 10px;color:var(--ui-accent)}
@@ -58,9 +59,7 @@ html[data-product-page] .wl-all .cv-glyph{width:14px;height:14px}
 html[data-product-page] .tp-main .cv.wl-all .cv-slot b:not(#_){overflow:hidden;font-size:11px;text-overflow:ellipsis}
 
 @media (max-width:1199px){
-  html[data-product-page] .wl-pages{grid-template-columns:180px minmax(0,1fr);gap:14px}
-  html[data-product-page] .wl-pages>div:first-child>div{gap:8px;padding:0 10px}
+  html[data-product-page] .wl-pages{grid-template-columns:164px minmax(0,1fr);gap:14px}
   html[data-product-page] .wl-pages__site .cv-odds{width:108px}
-  html[data-product-page] .wl-camp{padding:14px}
 }
 @media (max-width:767px){html[data-product-page] .wl-pages{grid-template-columns:minmax(0,1fr)}}

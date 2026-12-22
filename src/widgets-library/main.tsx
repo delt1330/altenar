@@ -4,7 +4,7 @@
 //   platform    → PlatformSteps: four roles without numbers; the back panel is the widget configuration, the front a widget per role
 //   integration → Bento (Boris 22.12): four channels and the hero's «Use one widget or build a whole interface», each with a live panel
 //                 (integration.tsx)
-//   benefits    → Benefits: five rows
+//   benefits    → Benefits: five cards with one large object each (benefit-visuals.tsx; Boris 22.12, Figma Bento 10350:29174)
 //   features    → Features in light glass, four tabs; the full catalogue waits for product data
 // Client cases (Home's two, temporary), FAQ, Contact with Widgets Library chosen; menu and footer are shared.
 // English and Russian (?lang=ru): Contact, menu and footer stay English. No embed snippet: the embedding method is not confirmed.
@@ -15,6 +15,7 @@ import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
 import {Hero,PlatformSteps,Bento,Benefits,Features,Faq,UiZones,UiSports,UiMatch} from '../product/blocks';
+import {Brands,Styling,Countries,Schedule,Rollout} from '../product/benefit-visuals';
 import {Pages,CasinoSell,Campaign,Affiliate,Assemble} from './integration';
 import '../shared/controls.css';
 import '../shared/navigation.css';
@@ -143,11 +144,11 @@ function Page(){
           id="benefits" eyebrow={t('Benefits','Преимущества')} lead={t('Styled to fit.','В вашем стиле.')} accent={t('Updated when you choose.','Обновления по графику.')}
           body={t('Every widget runs on Altenar’s sportsbook technology and does one specific job in the player journey. Choose the components that fit your product strategy.','Все виджеты работают на технологии спортсбука Altenar, и у каждого своя задача. Выберите те, что нужны вашему продукту.')}
           items={[
-            {icon:DRAFT('multi-skin-management'),title:t('Multi-skin management','Несколько брендов'),body:t('Manage widgets for several brands or skins from a single back office, with brand- and market-specific configuration for each one.','Виджеты всех ваших брендов управляются из одного бэк-офиса. У каждого свои настройки под стиль и страну.')},
-            {icon:DRAFT('layouts-and-styling'),title:t('Layouts and styling','Расположение и стиль'),body:t('Customise layouts and styling so every widget matches your brand, whether it sits on your sportsbook, a casino page or a partner site.','Настройте виджет так, чтобы он смотрелся как родной на вашем сайте, на странице казино или у партнёра.')},
-            {icon:DRAFT('market-configuration'),title:t('Market configuration','Настройка под рынок'),body:t('Configure each widget by brand and market and keep full control over which content appears where.','Настраивайте каждый виджет под бренд и страну и сами решайте, что где показывать.')},
-            {icon:DRAFT('real-time-or-scheduled-updates'),title:t('Real-time or scheduled updates','Сразу или по расписанию'),body:t('Update the front end in real time when something changes, or schedule changes in advance and let them go live on time.','Меняйте сайт в реальном времени или запланируйте изменения заранее, и они выйдут точно в срок.')},
-            {icon:DRAFT('improvements-included'),title:t('Improvements included','Обновления включены'),body:t('Improvements roll out across all deployed widgets, so every placement gets new functionality.','Улучшения появляются во всех установленных виджетах, где бы они ни стояли.')},
+            {visual:<Brands turn={0}/>,title:t('Multi-skin management','Несколько брендов'),body:t('Manage widgets for several brands or skins from a single back office, with brand- and market-specific configuration for each one.','Виджеты всех ваших брендов управляются из одного бэк-офиса. У каждого свои настройки под стиль и страну.')},
+            {visual:<Styling turn={1}/>,title:t('Layouts and styling','Расположение и стиль'),body:t('Customise layouts and styling so every widget matches your brand, whether it sits on your sportsbook, a casino page or a partner site.','Настройте виджет так, чтобы он смотрелся как родной на вашем сайте, на странице казино или у партнёра.')},
+            {visual:<Countries turn={2}/>,title:t('Market configuration','Настройка под рынок'),body:t('Configure each widget by brand and market and keep full control over which content appears where.','Настраивайте каждый виджет под бренд и страну и сами решайте, что где показывать.')},
+            {visual:<Schedule turn={3}/>,title:t('Real-time or scheduled updates','Сразу или по расписанию'),body:t('Update the front end in real time when something changes, or schedule changes in advance and let them go live on time.','Меняйте сайт в реальном времени или запланируйте изменения заранее, и они выйдут точно в срок.')},
+            {visual:<Rollout turn={4}/>,title:t('Improvements included','Обновления включены'),body:t('Improvements roll out across all deployed widgets, so every placement gets new functionality.','Улучшения появляются во всех установленных виджетах, где бы они ни стояли.')},
           ]}
         />
 

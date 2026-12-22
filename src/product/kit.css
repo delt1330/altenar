@@ -207,7 +207,7 @@ html[data-product-page] .pp-steps__art:not([data-back]) .pp-steps__panels{left:0
    borders, tinted fills or gradients on surfaces; up/down only as small toned-down text. The panel's scrim is denser than
    Figma's black 20%: the pages' blue glows behind the art would tint that, so this gives the colour Figma renders.
    Token names stay clear of typography.css (its --ui-muted greys the page copy; --ui-mono comes from there). */
-html[data-product-page]{--ui-font:Inter,system-ui,sans-serif;--ui-panel-bg:#02050ae0;--ui-panel-bg-over:#02050af2;--ui-panel-blur:blur(23.5px);--ui-panel-border:#ffffff1f;--ui-panel-shadow:0 18.8px 56.4px #03080e75;--ui-row:#ffffff0d;--ui-row-on:#ffffff1a;--ui-event:#ffffff12;--ui-odds:#f8fafc0d;--ui-text:#fff;--ui-text-2:#ffffff99;--ui-text-3:#ffffff66;--ui-text-muted:#6b7280;--ui-accent:#08b4ff;--ui-up:#4ade80;--ui-down:#f87171;--ui-chart-1:#ffffff1f;--ui-chart-2:#ffffff3d;--ui-chart-3:#ffffff66;--ui-chart-4:#ffffff99;--ui-radius-panel:24px;--ui-radius-row:11px;--ui-radius-event:13px;--ui-radius-chip:10.4px;--ui-radius-tile:8.3px;--ui-radius-odds:5.5px}
+html[data-product-page]{--ui-font:Inter,system-ui,sans-serif;--ui-panel-bg:#02050ae0;--ui-panel-bg-over:#02050af2;--ui-panel-blur:blur(23.5px);--ui-panel-border:transparent;--ui-panel-shadow:0 18.8px 56.4px #03080e75;--ui-row:#ffffff0d;--ui-row-on:#ffffff1a;--ui-event:#ffffff12;--ui-odds:#f8fafc0d;--ui-text:#fff;--ui-text-2:#ffffff99;--ui-text-3:#ffffff66;--ui-text-muted:#6b7280;--ui-accent:#08b4ff;--ui-up:#4ade80;--ui-down:#f87171;--ui-chart-1:#ffffff1f;--ui-chart-2:#ffffff3d;--ui-chart-3:#ffffff66;--ui-chart-4:#ffffff99;--ui-radius-panel:24px;--ui-radius-row:11px;--ui-radius-event:13px;--ui-radius-chip:10.4px;--ui-radius-tile:8.3px;--ui-radius-odds:5.5px}
 html[data-product-page] .pp-ui:not(#_){color:var(--ui-text)!important;-webkit-backdrop-filter:var(--ui-panel-blur);backdrop-filter:var(--ui-panel-blur);background:var(--ui-panel-bg);border:1px solid var(--ui-panel-border);border-radius:var(--ui-radius-panel);font-family:var(--ui-font);box-shadow:var(--ui-panel-shadow)}
 html[data-product-page] .pp-ui--back{width:280px;padding:22px;position:absolute;top:72px;left:0}
 html[data-product-page] .pp-ui__title{margin:0;font:500 19px/23.390625px var(--ui-font)}
@@ -328,23 +328,6 @@ html[data-product-page] .pp-ui__match[data-compact] .pp-ui__odds small{display:n
 }
 @media (prefers-reduced-motion:reduce){
   html[data-product-page] .pp-steps__bar,html[data-product-page] .pp-steps__body,html[data-product-page] .pp-ui--front,html[data-product-page] .pp-ui__modules li{transition:none}
-}
-
-/* ── Benefits as rows (Figma AGP, section-benefits 10101:63598): a 638px column; a row is glass (black 40%, blur 40)
-   over a white 20% divider; inside, a 32px icon 20px before the title (24px) and its text (18/24, white 60%), 40px around.
-   The content slides in with the scroll (panel-rise.ts, scrubRows). */
-html[data-product-page] .pp-benefits__list{width:min(638px,100%);margin:0 auto;padding:0;list-style:none}
-/* Rows without a fill, thin lines only (Boris 18.12). */
-html[data-product-page] .pp-benefit{background:none;border-bottom:1px solid rgba(255,255,255,.2)}
-html[data-product-page] .pp-benefit>[data-row-content]{display:grid;grid-template-columns:32px minmax(0,1fr);gap:20px;padding:40px}
-html[data-product-page] .tp-main .pp-benefit svg.tp-soft-icon:not(#_){display:block;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;background:linear-gradient(89deg,#018dff,#0bdaff);-webkit-mask:var(--feature-icon) center/contain no-repeat;mask:var(--feature-icon) center/contain no-repeat}
-html[data-product-page] .tp-main .pp-benefit svg.tp-soft-icon>*{display:none}
-html[data-product-page] .tp-main .pp-benefit h3:not(#_){margin:0 0 12px;font:400 24px/1.286 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:#fff;-webkit-text-fill-color:#fff}
-html[data-product-page] .tp-main .pp-benefit p:not(#_){margin:0;font:400 18px/24px Inter,system-ui,sans-serif;color:rgba(255,255,255,.6);-webkit-text-fill-color:rgba(255,255,255,.6)}
-@media (max-width:767px){
-  html[data-product-page] .pp-benefit>[data-row-content]{gap:16px;padding:28px 4px}
-  html[data-product-page] .tp-main .pp-benefit h3:not(#_){font-size:20px}
-  html[data-product-page] .tp-main .pp-benefit p:not(#_){font-size:16px;line-height:22px}
 }
 
 /* ── Code on the hero's sides (Hero code; kit.ts mountCodeBackdrop; rule 9, after ethiack.com): mono 10px, uppercase as
@@ -516,8 +499,6 @@ html[data-product-page] .pp-ui__form i{display:grid;place-items:center;width:22p
 html[data-product-page] .pp-ui__form i[data-r=W]{color:var(--ui-up)}
 html[data-product-page] .pp-ui__form i[data-r=L]{color:var(--ui-down)}
 
-html[data-product-page] .pp-benefit__link:not(#_){display:inline-block;margin-top:14px;color:var(--pp-accent)!important;-webkit-text-fill-color:var(--pp-accent);font:400 14px/1 JetBrains Mono,monospace;letter-spacing:.02em;text-transform:uppercase;text-decoration:none}
-html[data-product-page] .pp-benefit__link:not(#_):hover{color:#fff!important;-webkit-text-fill-color:#fff}
 html[data-product-page] .pp-ui__alert{margin-bottom:14px;padding:14px;border-radius:var(--ui-radius-row);background:var(--ui-row)}
 html[data-product-page] .pp-ui__alert b{display:block;margin-top:6px;font-size:15px;font-weight:500}
 

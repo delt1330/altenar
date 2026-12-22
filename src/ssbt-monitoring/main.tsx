@@ -4,7 +4,7 @@
 //   platform    → PlatformSteps at the Figma geometry: the network summary behind, a monitoring screen per step in front (demo data)
 //   control     → Bento: Network and Terminal wide, Region and Shop normal, a live panel each (card-visuals.tsx; Boris 22.12,
 //                 one to one with his «Bento blocks», Dark)
-//   benefits    → Benefits as on AGP: the heading above, the rows below sliding in with the scroll (Boris 21.12); the Retail Sportsbook link stays
+//   benefits    → Benefits: five cards with one large object each (benefit-visuals.tsx; Boris 22.12, Figma Bento 10350:29174); the Retail Sportsbook link stays
 //   features    → Features in light glass, three tabs of six
 // Client cases (Home's two, temporary), FAQ, Contact with Retail / Land-based chosen (copy.js); menu and footer are shared.
 // English and Russian (?lang=ru): Contact, menu and footer stay English. Answers waiting for product data stay off the page.
@@ -17,6 +17,7 @@ import {mountProductPage,CONTACT} from '../product/page';
 import {mountSsbtScene} from './hero-scene';
 import {retailUrl} from '../shared/routes';
 import {Hero,PlatformSteps,Bento,Benefits,Features,Faq} from '../product/blocks';
+import {Uptime,Remote,Diagnose,Levels,OneSystem} from '../product/benefit-visuals';
 import {NetworkPanel,RegionPanel,ShopPanel,TerminalPanel} from '../product/card-visuals';
 import '../shared/controls.css';
 import '../shared/navigation.css';
@@ -169,11 +170,11 @@ function Page(){
           id="benefits" eyebrow={t('Benefits','Преимущества')} lead={t('Less downtime.','Меньше простоев.')} accent={t('Less legwork.','Меньше разъездов.')}
           body={t('Centralised monitoring, configuration and maintenance reduce manual workloads and unnecessary site visits, so a growing terminal estate doesn’t bring growing costs and complexity.','Следить за терминалами, настраивать и обслуживать их можно из одного места. Меньше ручной работы и лишних поездок, и с ростом сети расходы не растут так же быстро.')}
           items={[
-            {icon:DRAFT('higher-terminal-availability'),title:t('Higher terminal availability','Терминалы реже простаивают'),body:t('Faster responses to faults keep more terminals taking bets. Less downtime means fewer interruptions for players and more value from the retail infrastructure you already have.','Чем быстрее устранён сбой, тем больше терминалов принимают ставки. Игроки реже остаются без игры, а оборудование, которое у вас уже есть, приносит больше.')},
-            {icon:DRAFT('fewer-site-visits'),title:t('Fewer site visits','Меньше выездов на точки'),body:t('Remote configuration and over-the-air updates cut trips to each location. Technical and operational teams handle more of the network from one place.','Настройка и обновления идут удалённо, поэтому ездить на точки нужно реже. Большей частью сети команда управляет из одного места.')},
-            {icon:DRAFT('faster-fault-diagnosis'),title:t('Faster fault diagnosis','Быстрая диагностика'),body:t('Hardware alerts show the status of terminal components and where intervention is needed. Teams diagnose faults faster, coordinate maintenance and limit the impact of failures.','Система показывает, что сломалось в терминале и куда нужно вмешаться. Команда быстрее находит причину и планирует ремонт.')},
-            {icon:DRAFT('consistent-standards'),title:t('Consistent standards','Единые стандарты'),body:t('Central settings keep every shop on the same standard, while regional and shop-level controls cover local requirements without extra complexity.','Общие настройки держат все точки на одном уровне, а местные требования легко учесть для региона или точки.')},
-            {icon:DRAFT('part-of-retail-sportsbook'),title:t('Part of Retail Sportsbook','Часть спортсбука для розницы'),body:t('Works with Altenar’s terminals, cashier systems, central reporting and digital betting channels, so terminal management and the sportsbook don’t live in separate systems.','Мониторинг работает вместе с терминалами, кассами, отчётами и онлайн-ставками Altenar. Всё в одной системе, а не в разных.'),link:{label:t('Retail Sportsbook →','Спортсбук для розницы →'),href:retailUrl}},
+            {visual:<Uptime turn={0}/>,title:t('Higher terminal availability','Терминалы реже простаивают'),body:t('Faster responses to faults keep more terminals taking bets. Less downtime means fewer interruptions for players and more value from the retail infrastructure you already have.','Чем быстрее устранён сбой, тем больше терминалов принимают ставки. Игроки реже остаются без игры, а оборудование, которое у вас уже есть, приносит больше.')},
+            {visual:<Remote turn={1}/>,title:t('Fewer site visits','Меньше выездов на точки'),body:t('Remote configuration and over-the-air updates cut trips to each location. Technical and operational teams handle more of the network from one place.','Настройка и обновления идут удалённо, поэтому ездить на точки нужно реже. Большей частью сети команда управляет из одного места.')},
+            {visual:<Diagnose turn={2}/>,title:t('Faster fault diagnosis','Быстрая диагностика'),body:t('Hardware alerts show the status of terminal components and where intervention is needed. Teams diagnose faults faster, coordinate maintenance and limit the impact of failures.','Система показывает, что сломалось в терминале и куда нужно вмешаться. Команда быстрее находит причину и планирует ремонт.')},
+            {visual:<Levels turn={3}/>,title:t('Consistent standards','Единые стандарты'),body:t('Central settings keep every shop on the same standard, while regional and shop-level controls cover local requirements without extra complexity.','Общие настройки держат все точки на одном уровне, а местные требования легко учесть для региона или точки.')},
+            {visual:<OneSystem turn={4}/>,title:t('Part of Retail Sportsbook','Часть спортсбука для розницы'),body:t('Works with Altenar’s terminals, cashier systems, central reporting and digital betting channels, so terminal management and the sportsbook don’t live in separate systems.','Мониторинг работает вместе с терминалами, кассами, отчётами и онлайн-ставками Altenar. Всё в одной системе, а не в разных.'),link:{label:t('Retail Sportsbook →','Спортсбук для розницы →'),href:retailUrl}},
           ]}
         />
 
