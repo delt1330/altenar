@@ -629,7 +629,7 @@ html[data-product-page] .tp-main .tp-hero .rd-hero-line:not(#_){white-space:norm
   html[data-product-page] .pp-accordion[data-art="stack"] .pp-accordion__art{aspect-ratio:700/859;--rest:.05714;--spread:.14286;--gap:.06}
   html[data-product-page] .pp-accordion[data-art="stack"] .pp-accordion__art img{inset:auto;top:calc(82/859*100%);left:0;width:100%;height:auto;aspect-ratio:1;opacity:1;z-index:calc(var(--n,4) - var(--i,0));scale:var(--s,1);translate:calc(var(--dx,0)*100%) calc(var(--y,(var(--i,0) - (var(--n,4) - 1)/2)*var(--rest))*100%);transition:translate .3s cubic-bezier(.215,.61,.355,1),opacity .3s cubic-bezier(.215,.61,.355,1),filter .3s cubic-bezier(.215,.61,.355,1)}
   html[data-product-page] .pp-accordion[data-art="stack"] .pp-accordion__art[data-spread] img{translate:calc(var(--dx,0)*100%) calc(var(--y-open,(var(--i,0) - (var(--n,4) - 1)/2)*var(--spread))*100%)}
-  html[data-product-page] .pp-accordion[data-art="stack"] .pp-accordion__art[data-hot]{cursor:pointer}
+  html[data-product-page] .pp-accordion[data-art="stack"] :is(.pp-accordion__art[data-hot],.pp-accordion__item){cursor:pointer}
   html[data-product-page] .pp-accordion[data-art="stack"] .pp-accordion__art[data-hot] img{opacity:.5;filter:brightness(.55) saturate(.65);transition-duration:.25s}
   html[data-product-page] .pp-accordion[data-art="stack"] .pp-accordion__art[data-hot] img[data-lit]{z-index:10;opacity:1;filter:brightness(1.08)}
   @media (prefers-reduced-motion:reduce){html[data-product-page] .pp-accordion[data-art="stack"] .pp-accordion__art img{transition:none}}

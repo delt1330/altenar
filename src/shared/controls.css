@@ -72,4 +72,11 @@ html[data-altenar-glow] :is([data-shared-contact],[data-shared-chips]) .choice-c
 html[data-altenar-glow] :is([data-shared-contact],[data-shared-chips]) .choice-chip::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--ui-accent-gradient);opacity:0;transition:opacity .3s ease;pointer-events:none}
 html[data-altenar-glow] :is([data-shared-contact],[data-shared-chips]) .choice-chip:hover::before{opacity:1}
 @media (prefers-reduced-motion:reduce){html[data-altenar-glow] :is(:is([data-shared-contact],[data-shared-chips]) .choice-chip,[data-name='navbar__cta']):hover{transform:none}}
-.nav-arrow[data-morph][aria-disabled='true']{pointer-events:auto!important;cursor:default}
+.nav-arrow[data-morph][aria-disabled='true']{pointer-events:auto!important}
+
+/* The hand cursor on everything that answers the pointer (Boris 22.12), link or not: cards that light up, team cards with
+   a film, award rows, footer items without a page yet, the arrows at the end of a list, the Solutions stacks. New elements
+   with a hover join this list. Exceptions: text fields keep the text cursor, the globe the grabbing hand (it is dragged). */
+:is([data-name='cases__slide'].case-card,[data-name='benefit-card'],.premium-stats-card,.tp-disclosure,[data-alive-host],
+  [data-name='awards__row'],.country-card-cta,[data-name='footer__links']>*,.split-button,.nav-arrow,
+  .glow-white-label.is-active .white-label-stack,.glow-retail.has-active-layer .glow-retail-canvas){cursor:pointer}

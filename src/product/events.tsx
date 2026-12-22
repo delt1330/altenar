@@ -120,7 +120,7 @@ export function TeamGrid({id,members,regions,zones,regionLabel,zoneLabel,languag
       <Select label={zoneLabel} options={zones} value={zone} onChange={setZone}/>
     </div>
     <ul className="pp-team" hidden={!shown.includes(true)}>
-      {members.map((member,i)=><li key={member.name} hidden={!shown[i]} data-alive-host="">
+      {members.map((member,i)=><li key={member.name} hidden={!shown[i]} data-alive-host={member.film?'':undefined}>
         <div className="pp-team__portrait">
           {member.film?<AlivePhoto photo={member.photo} film={member.film} size={member.size} filmSize={member.filmSize}/>:<img src={member.photo} width={member.size[0]} height={member.size[1]} loading="lazy" alt=""/>}
           <span className="pp-team__zone">{member.zone}</span>
