@@ -54,7 +54,7 @@ const CALL='https://calendly.com/d/cx63-5nq-crx?utm_content=english';
 const person=(slug:string,name:string,role:string,zone:string,languages:Language[],regions:Option[],size:[number,number]):Member=>({name,role,zone,languages,call:CALL,regions:regions.map(region=>region.value),size,photo:PHOTO(slug),href:`https://altenar.com/${slug}/`});
 const TEAM:Member[]=[
   person('nicolas-seccatore','Nicolás Seccatore',MANAGER,'GMT−3',[US,ES],[LATIN],[261,266]),
-  person('alejandro-cazorla','Alejandro Cazorla',DIRECTOR,'GMT+2',[GB,ES],[EUROPE,LATIN],[308,269]),
+  {film:'/exhibitions/alejandro-cazorla.mp4',filmSize:[384,288],...person('alejandro-cazorla','Alejandro Cazorla',DIRECTOR,'GMT+2',[GB,ES],[EUROPE,LATIN],[308,269])},
   person('mitchell-harrison','Mitchell Harrison',DIRECTOR,'GMT+1',[GB],[EUROPE],[296,296]),
   person('diego-salas','Diego Salas Larrota',DIRECTOR,'GMT+2',[GB,ES],[EUROPE,LATIN,ASIA,AUSTRALIA],[285,285]),
   person('vagelis-bairlis','Vagelis Bairlis',t('Head of Sales Operations','Руководитель Sales Operations'),'GMT+2',[GB,GR],[EUROPE,AFRICA,ASIA,AUSTRALIA],[285,285]),

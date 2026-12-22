@@ -108,8 +108,8 @@ export function EventList({id,events,regions,filterLabel,empty,...head}:Head&{id
 /** A language a person speaks: a country flag (public/shared/flags, drawn 46 × 32, shown 34 × 24), the language's name for the tooltip and screen readers. */
 export type Language={flag:string;name:string};
 /** size: the portrait's drawn size in the 384 × 288 box; it stands on the box's bottom edge, centred.
- *  film: the photo coming alive under the pointer, see alive-photo.tsx. */
-export type Member={film?:string;name:string;role:string;zone:string;languages:Language[];regions:string[];call:string;href:string;photo:string;size:[number,number]};
+ *  film: the photo coming alive under the pointer, see alive-photo.tsx; filmSize: its drawn size when it is larger than the photo. */
+export type Member={film?:string;filmSize?:[number,number];name:string;role:string;zone:string;languages:Language[];regions:string[];call:string;href:string;photo:string;size:[number,number]};
 export function TeamGrid({id,members,regions,zones,regionLabel,zoneLabel,languagesLabel,callLabel,aboutLabel,empty,...head}:Head&{id?:string;body?:string;members:Member[];regions:Option[];zones:Option[];regionLabel:string;zoneLabel:string;languagesLabel:string;callLabel:string;aboutLabel:string;empty:string}){
   const [region,setRegion]=useState(regions[EVERYTHING].value),[zone,setZone]=useState(zones[EVERYTHING].value);
   const shown=members.map(member=>passes(regions,region,member.regions)&&passes(zones,zone,[member.zone]));
@@ -122,7 +122,7 @@ export function TeamGrid({id,members,regions,zones,regionLabel,zoneLabel,languag
     <ul className="pp-team" hidden={!shown.includes(true)}>
       {members.map((member,i)=><li key={member.name} hidden={!shown[i]} data-alive-host="">
         <div className="pp-team__portrait">
-          {member.film?<AlivePhoto photo={member.photo} film={member.film} size={member.size}/>:<img src={member.photo} width={member.size[0]} height={member.size[1]} loading="lazy" alt=""/>}
+          {member.film?<AlivePhoto photo={member.photo} film={member.film} size={member.size} filmSize={member.filmSize}/>:<img src={member.photo} width={member.size[0]} height={member.size[1]} loading="lazy" alt=""/>}
           <span className="pp-team__zone">{member.zone}</span>
           <div className="pp-team__languages" role="img" aria-label={`${languagesLabel}: ${member.languages.map(language=>language.name).join(', ')}`}>
             {member.languages.map(language=><img key={language.flag} src={language.flag} width="34" height="24" title={language.name} alt=""/>)}

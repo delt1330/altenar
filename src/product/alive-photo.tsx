@@ -1,7 +1,8 @@
 // A portrait that comes alive while the pointer is on its card ([data-alive-host]): the film plays once and holds its last
 // frame, leaving the card brings the photo back.
 // The film is an H.264 video with two pictures one above the other: the colours (already multiplied by the alpha) and the
-// alpha itself. It has the photo's pixel grid and starts from the photo, so the canvas stands on the photo one to one.
+// alpha itself. It starts from the photo and stands on it one to one. A film with room around the figure (an object that
+// leaves the photo) is drawn larger than the photo, `filmSize`: both stand on the bottom edge, centred.
 // Every browser plays such a file, while video with real transparency needs a separate format for Safari.
 import React,{useEffect,useRef} from 'react';
 
@@ -33,7 +34,7 @@ function painter(canvas:HTMLCanvasElement){
   };
 }
 
-export function AlivePhoto({photo,film,size}:{photo:string;film:string;size:[number,number]}){
+export function AlivePhoto({photo,film,size,filmSize=size}:{photo:string;film:string;size:[number,number];filmSize?:[number,number]}){
   const root=useRef<HTMLDivElement>(null),canvas=useRef<HTMLCanvasElement>(null);
   useEffect(()=>{
     const box=root.current!,host=box.closest<HTMLElement>('[data-alive-host]')??box;
@@ -64,6 +65,6 @@ export function AlivePhoto({photo,film,size}:{photo:string;film:string;size:[num
   },[film]);
   return <div ref={root} className="pp-team__alive">
     <img src={photo} width={size[0]} height={size[1]} loading="lazy" alt=""/>
-    <canvas ref={canvas} style={{width:size[0],height:size[1]}} aria-hidden="true"/>
+    <canvas ref={canvas} style={{width:filmSize[0],height:filmSize[1]}} aria-hidden="true"/>
   </div>;
 }
