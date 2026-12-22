@@ -27,7 +27,7 @@
 | Блок | Компонент и стили | Страницы |
 | --- | --- | --- |
 | Меню и выпадающие панели | `SiteNavbar` (`src/Design.tsx`), `src/shared/navigation.ts`, `navigation.css` | Все |
-| Подвал, свитчеры шрифта и языка под копирайтом | `SiteFooter`, `src/shared/footer.ts`, `footer.css`; `src/shared/font-trial.ts`; `src/product/lang.ts`, `lang.css` | Все; язык — только страницы с переводом (Mobile, AGP, Widgets, SSBT, API) |
+| Подвал, свитчеры шрифта и языка под копирайтом | `SiteFooter`, `src/shared/footer.ts`, `footer.css`; `src/shared/font-trial.ts`; `src/product/lang.ts`, `lang.css` | Все; язык — все страницы, кроме Home (на ней перевода нет). Выбор языка один на все страницы (Борис, 22.12): хранится в `localStorage` (`altenar-lang`), открытые вкладки переключаются сразу |
 | Кнопка со скосом | `src/shared/split-button.ts`, `controls.css`; на продуктовых `CtaButton` / `CtaRow` | Все |
 | Hero с полосой иконок `.tp-proof` | `Hero` (`src/product/blocks.tsx`); анимированные сцены — опция `scene`, `src/product/hero-scene.*` и `src/<страница>/hero-scene.*` | Продуктовые; у Home свой hero (`src/premium`) |
 | Заголовок секции | `SectionHead` (`blocks.tsx`) | Продуктовые |

@@ -1,12 +1,34 @@
-// Product pages' language: English by default, Russian with ?lang=ru. The switch sits in the footer's bottom row, beside
-// the font switch (shared/font-trial.ts); choosing the other language reloads the page and returns to the same relative place.
+// Product pages' language, one for all of them (Boris, 22.12): the choice is kept in localStorage, so the other pages open in
+// it and those already open in other tabs switch at once. English by default. The address shows ?lang=ru while the page is
+// Russian, so a copied link opens in Russian; a followed link with ?lang=ru or ?lang=en sets the language for every page.
+// The switch sits in the footer's bottom row, beside the font switch (shared/font-trial.ts); choosing the other language
+// reloads the page and returns to the same relative place.
 import './lang.css';
 
 export type Lang='en'|'ru';
 const LANGS:Lang[]=['en','ru'];
-const SCROLL_KEY='product-lang-scroll';
-export const LANG:Lang=new URLSearchParams(location.search).get('lang')==='ru'?'ru':'en';
+const KEY='altenar-lang',SCROLL_KEY='product-lang-scroll';
+const known=(value:string|null):Lang|null=>LANGS.find(lang=>lang===value)??null;
+// Storage can be blocked (private windows): the address alone sets the language then.
+const stored=()=>{try{return known(localStorage.getItem(KEY));}catch{return null;}};
+const store=(lang:Lang)=>{try{localStorage.setItem(KEY,lang);}catch{/* the address keeps it */}};
+/** This page's address in the language: ?lang=ru, or no lang for English. */
+const address=(lang:Lang)=>{
+  const url=new URL(location.href);
+  if(lang==='en')url.searchParams.delete('lang');else url.searchParams.set('lang',lang);
+  return url;
+};
+
+function initial():Lang{
+  const asked=known(new URLSearchParams(location.search).get('lang')),kept=stored();
+  // Back, forward and reload return to an address written before the last switch: the kept choice wins there.
+  const type=(performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming|undefined)?.type;
+  return (type==='navigate'||!kept?asked??kept:kept)??'en';
+}
+export const LANG:Lang=initial();
 document.documentElement.lang=LANG;
+if(stored()!==LANG)store(LANG);
+if(new URLSearchParams(location.search).get('lang')!==(LANG==='en'?null:LANG))history.replaceState(history.state,'',address(LANG));
 
 /** The copy in the page's language: t('English', 'Русский'). */
 export const t=(en:string,ru:string)=>LANG==='ru'?ru:en;
@@ -22,10 +44,13 @@ function choose(lang:Lang){
   if(lang===LANG)return;
   const range=document.documentElement.scrollHeight-innerHeight;
   sessionStorage.setItem(SCROLL_KEY,String(range>0?scrollY/range:0));
-  const url=new URL(location.href);
-  if(lang==='en')url.searchParams.delete('lang');else url.searchParams.set('lang',lang);
-  location.assign(url);
+  store(lang);
+  location.replace(address(lang));
 }
+// The language chosen on another page: an open tab follows at once, a page restored by Back as it comes back.
+const follow=()=>{const kept=stored();if(kept)choose(kept);};
+addEventListener('storage',event=>{if(event.key===KEY)follow();});
+addEventListener('pageshow',event=>{if(event.persisted)follow();});
 
 /**
  * EN / RU in the footer's bottom row: a switch like the font switch beside it (Boris, 21.12), EN on the left, RU on the right,
