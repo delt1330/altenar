@@ -6,12 +6,15 @@ const NS='http://www.w3.org/2000/svg';let sequence=0;
 function svg(width:number,className:string){const el=document.createElementNS(NS,'svg');el.setAttribute('width',String(width));el.setAttribute('height','44');el.setAttribute('viewBox',`0 0 ${width} 44`);el.setAttribute('aria-hidden','true');el.classList.add('control-morph',className);return el;}
 function path(fill:string){const el=document.createElementNS(NS,'path');el.setAttribute('fill',fill);return el;}
 
+// Quiet glass button (Figma core/button-split, Glass): white at 12%, 16% on hover.
+const GLASS='rgba(255,255,255,.12)',GLASS_HOVER='rgba(255,255,255,.16)';
+
 export function mountSplitButtons(scope: ParentNode = document){
   const disposers:(()=>void)[]=[];
   scope.querySelectorAll<HTMLElement>('[data-premium-split]:not([data-shared-split])').forEach(root=>{
     const label=$('button-split__label',root)!,arrow=$('button-split__arrow',root)!,cap=$('button__cap',label)?.firstElementChild as HTMLElement,icon=$('button__icon',arrow),image=icon?.querySelector('img');if(!image||!cap)return;root.dataset.sharedSplit='true';
-    const hero=root.dataset.splitVariant==='light',defaultFill=hero?'#FFFFFF':'#019CFC',defaultText=hero?'#1A2C42':'#FFFFFF',hoverGlyph=hero?'#1A2C42':'#FFFFFF';
-    root.style.setProperty('--premium-label-paint',defaultFill);root.style.setProperty('--premium-arrow-paint',hero?'#08B4FF':'#FFFFFF');root.style.setProperty('--premium-glyph-paint','#1A2C42');
+    const hero=root.dataset.splitVariant==='light',glass=root.dataset.splitVariant==='glass',defaultFill=glass?GLASS:hero?'#FFFFFF':'#019CFC',defaultText=hero?'#1A2C42':'#FFFFFF',hoverGlyph=hero?'#1A2C42':'#FFFFFF';
+    root.style.setProperty('--premium-label-paint',defaultFill);root.style.setProperty('--premium-arrow-paint',glass?GLASS:hero?'#08B4FF':'#FFFFFF');root.style.setProperty('--premium-glyph-paint',glass?'#FFFFFF':'#1A2C42');
     root.style.setProperty('--button-label','var(--premium-label-paint)');root.style.setProperty('--button-arrow','var(--premium-arrow-paint)');root.style.setProperty('--arrow-glyph-color','var(--premium-glyph-paint)');root.style.setProperty('--ui-button-ink',defaultText);
     // Retain the original label plate, 20px cap and 51px arrow layout slot.
     // Both endpoints come from the approved component, including its curves.
@@ -39,18 +42,19 @@ export function mountSplitButtons(scope: ParentNode = document){
     // same-size parent owns pointer hover; the actual disabled button and form
     // action remain untouched. This previews NEXT STEP without inventing steps.
     const disabledButton=root instanceof HTMLButtonElement&&root.disabled;
-    const hitarea=disabledButton?document.createElement('span'):root;
+    // A button drawn inside a link of its own ([data-split-host]) answers to the link's hover and keyboard focus.
+    const hitarea=disabledButton?document.createElement('span'):root.closest<HTMLElement>('[data-split-host]')??root;
     if(disabledButton){hitarea.className='premium-split-hitarea';root.before(hitarea);hitarea.append(root);}
     let hover=false,focus=false;
     const tl=gsap.timeline({paused:true,defaults:{ease:'power2.inOut'}})
-      .to(root,{'--premium-label-paint':hero?'#08B4FF':'#FFFFFF',duration:.28},0)
+      .to(root,glass?{'--premium-label-paint':GLASS_HOVER,'--premium-arrow-paint':GLASS_HOVER,duration:.28}:{'--premium-label-paint':hero?'#08B4FF':'#FFFFFF',duration:.28},0)
       .to(root,{'--ui-button-ink':'#FFFFFF',duration:.28},0)
       .to(value,{progress:1,scale:.92,duration:.28,onUpdate:paint},0)
       .to(front,{x:distance,duration:.4,ease:'power2.out'},0).to(back,{x:0,duration:.4,ease:'power2.out'},0);
     const update=()=>{const on=hover||focus;root.dataset.splitHover=String(on);if(reduced())tl.progress(on?1:0).pause();else if(on)tl.play();else tl.reverse();};
-    const enter=()=>{hover=true;update();},leave=()=>{hover=false;update();},focusIn=()=>{focus=true;update();},focusOut=(e:FocusEvent)=>{if(e.relatedTarget instanceof Node&&root.contains(e.relatedTarget))return;focus=false;update();};
-    hitarea.addEventListener('pointerenter',enter);hitarea.addEventListener('pointerleave',leave);root.addEventListener('focusin',focusIn);root.addEventListener('focusout',focusOut);root.dataset.rollover=distance<0?'prev':'next';
-    disposers.push(()=>{rim.dispose();seam.dispose();tl.kill();hitarea.removeEventListener('pointerenter',enter);hitarea.removeEventListener('pointerleave',leave);root.removeEventListener('focusin',focusIn);root.removeEventListener('focusout',focusOut);if(disabledButton&&hitarea.isConnected)hitarea.replaceWith(root);});
+    const enter=()=>{hover=true;update();},leave=()=>{hover=false;update();},focusIn=()=>{focus=true;update();},focusOut=(e:FocusEvent)=>{if(e.relatedTarget instanceof Node&&hitarea.contains(e.relatedTarget))return;focus=false;update();};
+    hitarea.addEventListener('pointerenter',enter);hitarea.addEventListener('pointerleave',leave);hitarea.addEventListener('focusin',focusIn);hitarea.addEventListener('focusout',focusOut);root.dataset.rollover=distance<0?'prev':'next';
+    disposers.push(()=>{rim.dispose();seam.dispose();tl.kill();hitarea.removeEventListener('pointerenter',enter);hitarea.removeEventListener('pointerleave',leave);hitarea.removeEventListener('focusin',focusIn);hitarea.removeEventListener('focusout',focusOut);if(disabledButton&&hitarea.isConnected)hitarea.replaceWith(root);});
   });return()=>disposers.forEach(fn=>fn());
 }
 

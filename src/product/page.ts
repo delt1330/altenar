@@ -87,6 +87,10 @@ export function mountProductPage({cases:caseOptions,ecosystemGlow,languages}:Pro
     button.addEventListener('click',run);
     button.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});
   });
+  root.querySelectorAll<HTMLElement>('.pp-glass-link').forEach(link=>{
+    link.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+    (link.firstElementChild as HTMLElement).dataset.splitVariant='glass';
+  });
   root.querySelector(CONTACT)?.querySelectorAll<HTMLElement>('[data-name="button-split__label"]').forEach(label=>label.parentElement!.classList.add('premium-primary'));
   nav.querySelectorAll<HTMLElement>('[data-name="navbar__cta"]').forEach(cta=>{cta.setAttribute('role','button');cta.tabIndex=0;cta.addEventListener('click',()=>go(CONTACT));});
 

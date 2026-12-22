@@ -52,6 +52,9 @@ export const Icon=({src}:{src:string})=><svg className="tp-icon tp-soft-icon" vi
 
 /** Home's split button; the page wires .pp-cta into a working control. */
 export const CtaButton=({label,target,primary}:Cta)=><span className="pp-cta" data-target={target} data-primary={primary?'true':undefined}><ButtonSplit style="White Accent" label={label}/></span>;
+/** The quiet glass button of a card (core/button-split, Glass), a link to another page; `name` tells apart buttons that read
+ *  the same. */
+export const GlassLink=({label,href,name}:{label:string;href:string;name?:string})=><a className="pp-glass-link" href={href} target="_blank" rel="noopener" data-split-host="" aria-label={name&&`${label}: ${name}`}><ButtonSplit label={label}/></a>;
 export const CtaRow=({items,className}:{items:Cta[];className:string})=><div className={`${className} pp-cta-row`}>{items.map(item=><CtaButton key={item.label} {...item}/>)}</div>;
 
 /** Section heading as in Platform and LeadCards: eyebrow, two-line title (second line in the gradient), lead.

@@ -47,14 +47,23 @@ html[data-product-page] .tp-main .pp-events__date:not(#_){display:block;font:500
 html[data-product-page] .tp-main .pp-listing h3:not(#_){margin:0;font-size:24px!important;line-height:1.286!important;letter-spacing:-.02em!important}
 html[data-product-page] .tp-main .pp-events p:not(#_){margin:0;font:400 18px/24px var(--ui-sans-heading)!important;letter-spacing:-.02em!important;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6)!important}
 
-/* Team cards (team-card): the portrait box 384 × 288, the name, role and arrow under it. */
+/* Team cards (team__member 10289:28112): the portrait box 384 × 288 with the time zone and the flags of the languages as tags in its corners,
+   the name and role, the call button and the profile link under them, 24px apart. */
 html[data-product-page] .pp-team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px}
-html[data-product-page] .pp-team a{display:flex;flex-direction:column;gap:20px}
+html[data-product-page] .pp-team>li{display:flex;flex-direction:column;gap:24px}
 html[data-product-page] .pp-team__portrait{position:relative;box-sizing:border-box;height:288px;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:linear-gradient(180deg,rgba(12,36,51,.54),rgba(8,20,38,.2)),#03080e}
-html[data-product-page] .pp-team__portrait img{position:absolute;left:50%;bottom:-1px;max-width:none;object-fit:cover;translate:-50% 0}
-html[data-product-page] .tp-main .pp-team__zone:not(#_){position:absolute;left:15px;top:15px;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.4);font:300 12px/16px var(--ui-mono);letter-spacing:.02em;text-transform:uppercase}
-html[data-product-page] .pp-team__info{display:flex;align-items:center;justify-content:space-between;gap:8px}
+html[data-product-page] .pp-team__portrait>img{position:absolute;left:50%;bottom:-1px;max-width:none;object-fit:cover;translate:-50% 0}
+html[data-product-page] .tp-main .pp-team__tag:not(#_){padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.4);font:300 12px/16px var(--ui-mono);letter-spacing:.02em;text-transform:uppercase}
+html[data-product-page] .tp-main .pp-team__tag[data-tag="zone"]:not(#_){position:absolute;left:15px;top:15px}
+/* The flags may lie on a light jacket: a denser plate looks the same there as the time zone's does on the dark box. */
+html[data-product-page] .tp-main .pp-team__tag[data-tag="languages"]:not(#_){position:absolute;right:15px;bottom:15px;display:flex;gap:6px;padding:7px 10px;background:rgba(2,6,10,.85)}
+html[data-product-page] .pp-team__tag>img{display:block;width:18px;height:18px}
 html[data-product-page] .tp-main .pp-team__info p:not(#_){margin:8px 0 0;font:400 14px/20px var(--ui-sans-heading)!important;letter-spacing:-.02em!important;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6)!important}
+html[data-product-page] .pp-team__actions{display:flex;align-items:center;justify-content:space-between;gap:16px}
+html[data-product-page] .pp-team__about{display:flex;align-items:center;height:44px;white-space:nowrap;text-decoration:none;outline:none;border-radius:8px;transition:color .2s ease,-webkit-text-fill-color .2s ease}
+html[data-product-page] .tp-main .pp-team__about:not(#_){color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:currentColor!important}
+html[data-product-page] .tp-main .pp-team__about:is(:hover,:focus-visible):not(#_){color:#fff!important}
+html[data-product-page] .pp-team__about:focus-visible{outline:2px solid #08b4ff;outline-offset:2px}
 
 /* Slanted arrow (core/arrow-slant, glass): the plate and its colours as on the case card (shared/cases.css). */
 .arrow-slant{--arrow-glyph-color:#fff;--arrow-plate:url('/assets/imgDirectionNextStyleSecondaryStateDefault.svg');position:relative;flex:none;display:block;width:51px;height:44px}

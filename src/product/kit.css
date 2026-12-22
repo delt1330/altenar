@@ -1,6 +1,8 @@
 /* Product-page kit. Sections repeat the Turnkey markup (blocks.tsx); rules here cover only what Turnkey has no equivalent for. */
 html[data-product-page] .pp-cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
 html[data-product-page] .pp-cta{display:inline-flex}
+html[data-product-page] .pp-glass-link{display:inline-flex;flex:none;text-decoration:none;outline:none;border-radius:10px}
+html[data-product-page] .pp-glass-link:focus-visible{outline:2px solid #08b4ff;outline-offset:2px}
 
 /* Closing: heading and CTAs read as one block. */
 html[data-product-page] .tp-main .pp-closing .tp-section-head:not(#_){margin-bottom:0}

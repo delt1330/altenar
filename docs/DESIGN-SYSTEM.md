@@ -29,7 +29,7 @@
 | --- | --- | --- |
 | Меню и выпадающие панели | `SiteNavbar` (`src/Design.tsx`), `src/shared/navigation.ts`, `navigation.css` | Все |
 | Подвал, свитчеры шрифта и языка под копирайтом | `SiteFooter`, `src/shared/footer.ts`, `footer.css`; `src/shared/font-trial.ts`; `src/product/lang.ts`, `lang.css` | Все; язык — все страницы, кроме Home (на ней перевода нет). Выбор языка один на все страницы (Борис, 22.12): хранится в `localStorage` (`altenar-lang`), открытые вкладки переключаются сразу |
-| Кнопка со скосом | `src/shared/split-button.ts`, `controls.css`; на продуктовых `CtaButton` / `CtaRow` | Все |
+| Кнопка со скосом | `src/shared/split-button.ts`, `controls.css`; на продуктовых `CtaButton` / `CtaRow`. Тихий стеклянный вариант для действия внутри карточки — `GlassLink` (`data-split-variant="glass"`): белый 12%, при наведении 16%, белый текст | Все; `GlassLink` — Exhibitions |
 | Hero с полосой иконок `.tp-proof` | `Hero` (`src/product/blocks.tsx`); анимированные сцены — опция `scene`, `src/product/hero-scene.*` и `src/<страница>/hero-scene.*` | Продуктовые; у Home свой hero (`src/premium`) |
 | Hero с карточкой | `Hero` с опцией `card` (`blocks.tsx`, вариант `data-art-fit="card"` в `src/product/events.css`): без надписи, кнопок и полосы иконок, лид в одну строку, под ним карточка на всё поле. Figma 10333:59997 | Exhibitions |
 | Заголовок секции | `SectionHead` (`blocks.tsx`); `inline` — короткий заголовок в одну строку | Продуктовые, Exhibitions (`inline`) |
@@ -47,7 +47,7 @@
 | Contact: форма в три шага и благодарность, плашка Contact us внизу | `src/shared/contact.ts`, `contact.css`; `mountContactDock`. Шаг 1 — продукт, регион, лицензия; шаг 2 — имя, компания, должность, канал связи и контакт; шаг 3 — есть ли спортсбук, откуда узнали, сообщение (поля формы altenar.com, выбор — чипами). Шаги лежат в одной ячейке, высота формы и место кнопки не меняются. Отправки на сервер пока нет | Все |
 | Ближайшая выставка | `EventFeatured` (`src/product/events.tsx`, `events.css`): тег из карточки кейса, когда, где, стенд, кнопка к форме, аватары команды, фото | Exhibitions |
 | Список событий с фильтром | `EventList` (`events.tsx`): строки 93 px, вся строка — ссылка; фильтр — `Chips`. Фон секции почти чёрный (`.pp-listing`): на синем свечении страницы голубые даты пропадали | Exhibitions |
-| Команда с фильтрами | `TeamGrid` (`events.tsx`): портрет, пояс, имя, должность; вся карточка — ссылка; фильтры — `Select` | Exhibitions |
+| Команда с фильтрами | `TeamGrid` (`events.tsx`, Figma 10289:28112): на портрете теги — пояс слева вверху, языки справа внизу (круглые флаги стран, название языка в подсказке); имя, должность, под ними кнопка Book a call (`GlassLink`, общий Calendly) и ссылка About me на страницу человека; фильтры — `Select` | Exhibitions |
 | Чипсы-фильтр, выпадающий список, стрелка со скосом | `Chips`, `Select`, `ArrowSlant` (`events.tsx`). Чипсы — те же, что в форме Contact: общие стили в `contact.css` и `controls.css` действуют на `[data-shared-contact]` и `[data-shared-chips]`. Стрелка — вторая половина кнопки со скосом, ходит по X при наведении на всю ссылку (`data-arrow-host`). Имена людей и событий помечены `data-proper-name`: точка в конце им не ставится | Exhibitions |
 | UI-панели в иллюстрациях | `Ui*` (`blocks.tsx`) | Продуктовые |
 

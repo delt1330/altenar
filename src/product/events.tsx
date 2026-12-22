@@ -1,12 +1,12 @@
 // Exhibitions blocks (Figma ALTENAR.COM · Redesign, page-exhibitions 10333:59997), for any page that lists events or people.
 //   EventFeatured — the next event as a card: facts and the button on the left, a photo on the right (Hero `card`)
 //   EventList     — rows of events, filtered by region chips
-//   TeamGrid      — portraits with a time zone, filtered by two selects
+//   TeamGrid      — portraits with a time zone and languages, a call button and a profile link, filtered by two selects
 // Small controls they share: ArrowSlant (core/arrow-slant), Chips (the Contact form's chips), Select (core/select).
 // Styles in events.css; chips take theirs from the Contact form (shared/contact.css, controls.css, data-shared-chips), the tag
 // from the case card (shared/cases.css, which the page imports with the other shared styles).
 import React,{useEffect,useId,useRef,useState,type KeyboardEvent} from 'react';
-import {CtaButton,SectionHead,type Cta,type Head} from './blocks';
+import {CtaButton,GlassLink,SectionHead,type Cta,type Head} from './blocks';
 import './events.css';
 
 export type Option={value:string;label:string};
@@ -104,9 +104,11 @@ export function EventList({id,events,regions,filterLabel,empty,...head}:Head&{id
   </section>;
 }
 
+/** A language a person speaks: a round country flag, the language's name for the tooltip and screen readers. */
+export type Language={flag:string;name:string};
 /** size: the portrait's drawn size in the 384 × 288 box; it stands on the box's bottom edge, centred. */
-export type Member={name:string;role:string;zone:string;regions:string[];href:string;photo:string;size:[number,number]};
-export function TeamGrid({id,members,regions,zones,regionLabel,zoneLabel,empty,...head}:Head&{id?:string;body?:string;members:Member[];regions:Option[];zones:Option[];regionLabel:string;zoneLabel:string;empty:string}){
+export type Member={name:string;role:string;zone:string;languages:Language[];regions:string[];call:string;href:string;photo:string;size:[number,number]};
+export function TeamGrid({id,members,regions,zones,regionLabel,zoneLabel,languagesLabel,callLabel,aboutLabel,empty,...head}:Head&{id?:string;body?:string;members:Member[];regions:Option[];zones:Option[];regionLabel:string;zoneLabel:string;languagesLabel:string;callLabel:string;aboutLabel:string;empty:string}){
   const [region,setRegion]=useState(regions[EVERYTHING].value),[zone,setZone]=useState(zones[EVERYTHING].value);
   const shown=members.map(member=>passes(regions,region,member.regions)&&passes(zones,zone,[member.zone]));
   return <section id={id} className="tp-section pp-listing" data-glow-weights="0.10,0.22">
@@ -117,16 +119,18 @@ export function TeamGrid({id,members,regions,zones,regionLabel,zoneLabel,empty,.
     </div>
     <ul className="pp-team" hidden={!shown.includes(true)}>
       {members.map((member,i)=><li key={member.name} hidden={!shown[i]}>
-        <a href={member.href} target="_blank" rel="noopener" data-arrow-host="">
-          <div className="pp-team__portrait">
-            <img src={member.photo} width={member.size[0]} height={member.size[1]} loading="lazy" alt=""/>
-            <span className="pp-team__zone">{member.zone}</span>
+        <div className="pp-team__portrait">
+          <img src={member.photo} width={member.size[0]} height={member.size[1]} loading="lazy" alt=""/>
+          <span className="pp-team__tag" data-tag="zone">{member.zone}</span>
+          <div className="pp-team__tag" data-tag="languages" role="img" aria-label={`${languagesLabel}: ${member.languages.map(language=>language.name).join(', ')}`}>
+            {member.languages.map(language=><img key={language.flag} src={language.flag} width="18" height="18" title={language.name} alt=""/>)}
           </div>
-          <div className="pp-team__info">
-            <div><h3 data-proper-name="">{member.name}</h3><p>{member.role}</p></div>
-            <ArrowSlant/>
-          </div>
-        </a>
+        </div>
+        <div className="pp-team__info"><h3 data-proper-name="">{member.name}</h3><p>{member.role}</p></div>
+        <div className="pp-team__actions">
+          <GlassLink label={callLabel} href={member.call} name={member.name}/>
+          <a className="pp-team__about" data-ui-type="button" href={member.href} target="_blank" rel="noopener" aria-label={`${aboutLabel}: ${member.name}`}>{aboutLabel}</a>
+        </div>
       </li>)}
     </ul>
     <p className="pp-listing__empty" role="status">{shown.includes(true)?'':empty}</p>

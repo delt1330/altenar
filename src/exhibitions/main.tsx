@@ -12,7 +12,7 @@ import {SiteNavbar,SiteFooter,SectionContact} from '../Design';
 import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
 import {Hero} from '../product/blocks';
-import {EventFeatured,EventList,TeamGrid,type ListedEvent,type Member,type Option} from '../product/events';
+import {EventFeatured,EventList,TeamGrid,type Language,type ListedEvent,type Member,type Option} from '../product/events';
 import '../shared/controls.css';
 import '../shared/navigation.css';
 import '../shared/typography.css';
@@ -45,17 +45,23 @@ const EVENTS:ListedEvent[]=[
 ];
 
 const MANAGER=t('Sales Manager','Менеджер по продажам'),DIRECTOR=t('Sales Director','Директор по продажам');
-const person=(slug:string,name:string,role:string,zone:string,regions:Option[],size:[number,number]):Member=>({name,role,zone,regions:regions.map(region=>region.value),size,photo:PHOTO(slug),href:`https://altenar.com/${slug}/`});
+// Languages as on altenar.com/meetings, where American and British English have their own flags.
+const US={flag:'/assets/imgCountryIconsUs.svg',name:t('English (US)','Английский (США)')},GB={flag:'/assets/imgGb.svg',name:t('English (UK)','Английский (Великобритания)')};
+const ES={flag:'/assets/imgEs.svg',name:t('Spanish','Испанский')},GR={flag:'/assets/imgGr.svg',name:t('Greek','Греческий')};
+const IT={flag:'/assets/imgIt.svg',name:t('Italian','Итальянский')},MT={flag:'/assets/imgMt.svg',name:t('Maltese','Мальтийский')};
+// The booking page is the same for everyone, as on altenar.com/meetings.
+const CALL='https://calendly.com/d/cx63-5nq-crx?utm_content=english';
+const person=(slug:string,name:string,role:string,zone:string,languages:Language[],regions:Option[],size:[number,number]):Member=>({name,role,zone,languages,call:CALL,regions:regions.map(region=>region.value),size,photo:PHOTO(slug),href:`https://altenar.com/${slug}/`});
 const TEAM:Member[]=[
-  person('nicolas-seccatore','Nicolás Seccatore',MANAGER,'GMT−3',[LATIN],[261,266]),
-  person('alejandro-cazorla','Alejandro Cazorla',DIRECTOR,'GMT+2',[EUROPE,LATIN],[308,269]),
-  person('mitchell-harrison','Mitchell Harrison',DIRECTOR,'GMT+1',[EUROPE],[296,296]),
-  person('diego-salas','Diego Salas Larrota',DIRECTOR,'GMT+2',[EUROPE,LATIN,ASIA,AUSTRALIA],[285,285]),
-  person('vagelis-bairlis','Vagelis Bairlis',t('Head of Sales Operations','Руководитель Sales Operations'),'GMT+2',[EUROPE,AFRICA,ASIA,AUSTRALIA],[285,285]),
-  person('matthew-ferrara','Matthew Ferrara',MANAGER,'GMT−3',[NORTH],[293,293]),
-  person('francesco-papallo','Francesco Papallo',t('Regional Director','Региональный директор'),'GMT+2',[EUROPE],[295,295]),
-  person('jacob-portelli','Jacob Portelli',MANAGER,'GMT+2',[EUROPE,AFRICA,ASIA],[306,306]),
-  person('charlie-williams','Charlie Williams',t('Commercial Director','Коммерческий директор'),'GMT+2',[EUROPE,AFRICA,NORTH,LATIN,ASIA,AUSTRALIA],[281,281]),
+  person('nicolas-seccatore','Nicolás Seccatore',MANAGER,'GMT−3',[US,ES],[LATIN],[261,266]),
+  person('alejandro-cazorla','Alejandro Cazorla',DIRECTOR,'GMT+2',[GB,ES],[EUROPE,LATIN],[308,269]),
+  person('mitchell-harrison','Mitchell Harrison',DIRECTOR,'GMT+1',[GB],[EUROPE],[296,296]),
+  person('diego-salas','Diego Salas Larrota',DIRECTOR,'GMT+2',[GB,ES],[EUROPE,LATIN,ASIA,AUSTRALIA],[285,285]),
+  person('vagelis-bairlis','Vagelis Bairlis',t('Head of Sales Operations','Руководитель Sales Operations'),'GMT+2',[GB,GR],[EUROPE,AFRICA,ASIA,AUSTRALIA],[285,285]),
+  person('matthew-ferrara','Matthew Ferrara',MANAGER,'GMT−3',[US],[NORTH],[293,293]),
+  person('francesco-papallo','Francesco Papallo',t('Regional Director','Региональный директор'),'GMT+2',[GB,IT],[EUROPE],[295,295]),
+  person('jacob-portelli','Jacob Portelli',MANAGER,'GMT+2',[GB,MT],[EUROPE,AFRICA,ASIA],[306,306]),
+  person('charlie-williams','Charlie Williams',t('Commercial Director','Коммерческий директор'),'GMT+2',[US],[EUROPE,AFRICA,NORTH,LATIN,ASIA,AUSTRALIA],[281,281]),
 ];
 
 function Page(){
@@ -88,6 +94,7 @@ function Page(){
         <TeamGrid
           id="team" eyebrow={t('Sales contacts','Отдел продаж')} lead={t('Meet','Наша')} accent={t('our team','команда')}
           regionLabel={t('Region','Регион')} zoneLabel={t('Time zone','Часовой пояс')}
+          languagesLabel={t('Languages','Языки')} callLabel={t('Book a call','Назначить звонок')} aboutLabel={t('About me','Обо мне')}
           regions={[...REGIONS,AUSTRALIA]} zones={ZONES} members={TEAM} empty={EMPTY}
         />
       </main>
