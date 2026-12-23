@@ -18,6 +18,8 @@ const SUPABASE_KEY='sb_publishable_8O71wnlUeqq8y6vG4dH-EA_jsOgQNo_'; // public k
 const NAME_KEY='altenar-review-name';
 const SEEN_KEY='altenar-review-seen';
 const ADMIN_NAME='Boris';
+const SETUP_SQL="alter table public.review_comments add column if not exists decision text check (decision in ('accepted','rejected'));";
+const SQL_EDITOR='https://supabase.com/dashboard/project/xraxhrxqaoueebvhfvcb/sql/new';
 const PIN=32;
 
 type Comment={
@@ -227,6 +229,7 @@ export function startReview(){
   }
 
   // ---------- status ----------
+  let needsSetup=false;
   const MARK:Record<Decision,string>={
     accepted:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     rejected:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
@@ -254,6 +257,14 @@ export function startReview(){
       b.addEventListener('click',()=>setDecision(c,on?null:d));row.append(b);
     });
     const move=h('button','link',c.resolved?'Restore':'To backlog');move.type='button';move.addEventListener('click',()=>setResolved(c,!c.resolved));row.append(move);
+    // The database has no status column yet: say so in the card and hand over the SQL.
+    if(needsSetup){
+      const note=h('div','setup');note.append(h('p','',"The status isn't saved: the database needs one update. Run this SQL in Supabase, then press the button again."));
+      const copy=h('button','link','Copy SQL');copy.type='button';
+      copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(SETUP_SQL);copy.textContent='Copied';}catch{flash(SETUP_SQL);}});
+      const open=h('a','link','Open SQL Editor');open.href=SQL_EDITOR;open.target='_blank';open.rel='noopener';
+      const links=h('div','setup__links');links.append(copy,open);note.append(links);row.append(note);
+    }
   }
 
   // ---------- cards ----------
@@ -338,8 +349,9 @@ export function startReview(){
   }
   async function setDecision(c:Comment,decision:Decision|null){
     const {data,error}=await sb.from('review_comments').update({decision}).eq('id',c.id).select().single();
-    if(error||!data){flash(error?(/decision/.test(error.message)?'Statuses need the database update: run supabase/review-comments.sql':`Couldn't update: ${error.message}`):'Only admins can set a status');return;}
-    upsert(data as Comment);
+    if(error&&/decision/.test(error.message)){needsSetup=true;const row=card.querySelector<HTMLElement>('.status');if(row)fillStatus(row,c);return;}
+    if(error||!data){flash(error?`Couldn't update: ${error.message}`:'Only admins can set a status');return;}
+    needsSetup=false;upsert(data as Comment);
   }
   async function remove(c:Comment){
     const {data,error}=await sb.from('review_comments').delete().eq('id',c.id).select('id');

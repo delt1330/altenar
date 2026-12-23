@@ -138,7 +138,7 @@ p{margin:0}
 @media(prefers-reduced-motion:reduce){.notice{transition:none}}
 
 /* Status of a comment: set by an admin in the thread, shown on the pin, the area and in the list. */
-.status{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
 .status[hidden]{display:none}
 .status .link{margin-left:auto;font-size:13px}
 .choice{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 8px;border-radius:8px;border:1px solid var(--line);color:#444;font-size:13px;font-weight:500}
@@ -159,3 +159,6 @@ p{margin:0}
 .msg__del{width:24px;height:24px;margin-left:auto;opacity:0}
 .msg__del svg{width:15px;height:15px}
 .msg:hover .msg__del,.msg__del.is-armed,.msg__del:focus-visible{opacity:1}
+.setup{flex:0 0 100%;margin-top:4px;padding:10px 12px;border-radius:8px;background:#fdecea;color:#8c1d18;font-size:13px}
+.setup__links{display:flex;gap:16px;margin-top:6px}
+.status .setup .link{margin:0;text-decoration:none}
