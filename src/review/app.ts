@@ -556,8 +556,15 @@ export function startReview(){
     }
     if(unread().length)showNotice();
   }
+  let autoTried=false;
   async function refreshAdmin(){
     const {data:{session}}=await sb.auth.getSession();email=session?.user.email??null;
+    // On the dev server the admin signs in by himself from .env.local (never in git, never in the build),
+    // so every local port and computer is signed in. The published site keeps the session of one manual sign-in.
+    if(!session&&import.meta.env.DEV&&!autoTried){
+      autoTried=true;const mail=import.meta.env.VITE_REVIEW_EMAIL,pass=import.meta.env.VITE_REVIEW_PASSWORD;
+      if(mail&&pass){const {error}=await sb.auth.signInWithPassword({email:mail,password:pass});if(error)flash(`Auto sign-in failed: ${AUTH_ERRORS[error.message]??error.message}`);else return;}
+    }
     if(!session){admin=false;render();return;}
     const {data}=await sb.from('review_admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
     admin=!!data;if(justSignedIn){justSignedIn=false;panelOpen=true;if(admin)flash('Signed in as admin');}render();
