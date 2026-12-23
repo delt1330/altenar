@@ -176,3 +176,5 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 .card__head,.card--draft{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
 .card.is-dragging,.card.is-dragging *{cursor:grabbing}
 .card.is-dragging{box-shadow:0 16px 44px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.04)}
+.msg__link{color:var(--blue);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.msg__link:hover{text-decoration-thickness:2px}

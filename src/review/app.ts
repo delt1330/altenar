@@ -327,12 +327,22 @@ export function startReview(){
     }));
   }
 
+  // Web addresses in a message open in a new tab; punctuation right after an address stays text.
+  function linked(el:HTMLElement,text:string){
+    let at=0;
+    for(const m of text.matchAll(/https?:\/\/[^\s<>"«»]+/gi)){
+      const url=m[0].replace(/[.,;:!?)\]'’…]+$/,'');if(!URL.canParse(url))continue;
+      const a=h('a','msg__link',url);a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+      el.append(text.slice(at,m.index),a);at=m.index!+url.length;
+    }
+    el.append(text.slice(at));return el;
+  }
   function message(c:Comment){
     const item=h('div','msg');const head=h('div','msg__head');
     head.append(avatar(c.author,'sm'),h('span','msg__author',c.author),h('span','msg__time',ago(c.created_at)));
     // A single reply can be deleted by an admin; the first message goes with the whole thread (the card's bin).
 if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__del','Delete reply',TRASH,()=>ask(c.id)));
-    item.append(head,h('p','msg__body',c.body));return item;
+    item.append(head,linked(h('p','msg__body'),c.body));return item;
   }
 
   function fillThread(list:HTMLElement,c:Comment){const all=[c,...replies(c.id)];list.replaceChildren(...all.map(message));markSeen(all);}
