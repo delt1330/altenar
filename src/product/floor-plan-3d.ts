@@ -1,6 +1,6 @@
 // The hall in 3D (FloorPlan, events.tsx; Figma section-floor-plan 10416:39887). A real scene drawn on a 2D canvas, no 3D
 // library: the plan's own SVG is read, its blocks are raised, and an orthographic camera looks at them. The flat view is the
-// same scene seen from above (tilt 90°, turn 0): one look, no second picture, no morph between them (Boris, 23.12).
+// same scene seen from above (tilt 90°, turn 0), so the switch is one smooth camera move, never a swap of pictures (Boris, 23.12).
 // The SVG marks its parts: [data-hall] the walls, [data-walkway] the blocks outside the hall and [data-way] the route,
 // both hidden on the flat plan, [data-stand] our stand and its number; the other white shapes are blocks. A block
 // with [data-label] is a named zone (WC, food, stage, lounge): tinted blue, its name written on the roof ("|" breaks the line).
@@ -14,8 +14,9 @@ export type FloorPlan3D={show:(raised:boolean)=>void;dispose:()=>void};
 const TURN=41*Math.PI/180,TILT=35.26*Math.PI/180,FLAT=Math.PI/2;
 const BLOCK=13,WALL=11,WAY=BLOCK+1.5,DECK=BLOCK+5,ROOF=43; // heights, in plan units
 const FLAT_FIT=1120/1200,RAISED_FIT=.98; // pixels in a plan unit for every 1200px of the canvas' width × width/plan width
-const LAP=4200;
+const MOVE=1100,LAP=4200;
 const clamp=(v:number,a:number,b:number)=>Math.min(b,Math.max(a,v)),mix=(a:number,b:number,k:number)=>a+(b-a)*k;
+const ease=(k:number)=>k*k*k*(k*(k*6-15)+10); // no speed and no jolt at either end
 
 /** M L H V C Z in absolute coordinates, as Figma exports; curves become short lines. */
 function points(d:string){
@@ -62,17 +63,18 @@ export async function mountFloorPlan3D(canvas:HTMLCanvasElement,plan:string):Pro
   const lengths=scene.way.map((p,i)=>i?Math.hypot(p[0]-scene.way[i-1][0],p[1]-scene.way[i-1][1]):0);
   const total=lengths.reduce((a,b)=>a+b,0);
 
-  let raised=true;
+  // raise runs evenly to 0 (from above) or 1 (3D), lift is the same eased: a switch halfway turns back without a jump.
+  let raised=true,raise=1,lift=1,last=0;
   let turn=TURN,tilt=TILT,visible=false,frame=0,w=0,h=0,dpr=1;
   // The camera of the frame being drawn.
   let cos=1,sin=0,sinT=1,cosT=0,scale=1,ox=0,oy=0;
   const at=(x:number,y:number,z=0):Point=>[ox+(x*cos-y*sin)*scale,oy+((x*sin+y*cos)*sinT-z*cosT)*scale];
   function aim(){
-    const a=raised?turn:0,t=raised?tilt:FLAT;
-    cos=Math.cos(a);sin=Math.sin(a);sinT=Math.sin(t);cosT=raised?Math.cos(t):0;
-    scale=(raised?RAISED_FIT:FLAT_FIT)*w/1200*(1120/scene.width);ox=oy=0;
-    // Turned by hand, the hall stands taller than the canvas: it steps back just enough to stay whole.
-    const ys=corners.map(([x,y])=>at(x,y)[1]);scale*=Math.min(1,(h-16)/(Math.max(...ys)-Math.min(...ys)));
+    lift=ease(raise);const a=turn*lift,t=mix(FLAT,tilt,lift);
+    cos=Math.cos(a);sin=Math.sin(a);sinT=Math.sin(t);cosT=Math.cos(t);
+    scale=mix(FLAT_FIT,RAISED_FIT,lift)*w/1200*(1120/scene.width);ox=oy=0;
+    // Halfway, or turned by hand, the hall stands taller than the canvas: it steps back softly to stay whole.
+    const ys=corners.map(([x,y])=>at(x,y)[1]);scale*=(1+((Math.max(...ys)-Math.min(...ys))/(h-16))**16)**(-1/16);
     const c=corners.map(([x,y])=>at(x,y)),mid=(i:0|1)=>(Math.min(...c.map(p=>p[i]))+Math.max(...c.map(p=>p[i])))/2;
     const dx=w/2-mid(0),dy=h/2-mid(1);ox=dx;oy=dy;
   }
@@ -134,7 +136,7 @@ export async function mountFloorPlan3D(canvas:HTMLCanvasElement,plan:string):Pro
     ctx.beginPath();trace(hall,WALL,false);stroke('rgba(110,165,215,.7)',1.3);
     // Light of the stand on what is around it.
     const heart=at(sx+size/2,sy+size/2,BLOCK),reach=118*scale;
-    ctx.save();ctx.globalCompositeOperation='lighter';ctx.translate(heart[0],heart[1]);ctx.scale(1,raised?.62:1);
+    ctx.save();ctx.globalCompositeOperation='lighter';ctx.translate(heart[0],heart[1]);ctx.scale(1,mix(1,.62,lift));
     const halo=ctx.createRadialGradient(0,0,0,0,0,reach);halo.addColorStop(0,'rgba(0,150,255,.5)');halo.addColorStop(.45,'rgba(0,120,230,.18)');halo.addColorStop(1,'rgba(0,110,220,0)');
     ctx.fillStyle=halo;ctx.fillRect(-reach,-reach,reach*2,reach*2);ctx.restore();
     names();
@@ -151,7 +153,7 @@ export async function mountFloorPlan3D(canvas:HTMLCanvasElement,plan:string):Pro
       const xs=shape.map(p=>p[0]),ys=shape.map(p=>p[1]),[x,y]=at((Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2,BLOCK),k=dpr*scale;
       ctx.setTransform(k*cos,k*sin*sinT,-k*sin,k*cos*sinT,x*dpr,y*dpr);
       // Larger in 3D, where the roof is seen at an angle; a name never fills more than .86 of its roof.
-      let size=raised?17:12;font(size);
+      let size=mix(12,17,lift);font(size);
       const wide=Math.max(...lines.map(line=>ctx.measureText(line).width)),room=(Math.max(...xs)-Math.min(...xs))*.86;
       if(wide>room)font(size*=room/wide);
       lines.forEach((line,i)=>ctx.fillText(line,0,(i-(lines.length-1)/2)*size*1.3+.5));
@@ -160,7 +162,7 @@ export async function mountFloorPlan3D(canvas:HTMLCanvasElement,plan:string):Pro
   }
   /** The stand's number faces the viewer: over the roof in 3D, beside the stand from above. */
   function tag(){
-    const [x,y]=raised?at(sx+size/2,sy+size/2,ROOF):at(sx,sy+size/2),W=48,H=28,left=raised?x-W/2:x-W-8,top=raised?y-34*scale-H:y-H/2;
+    const [x,y]=at(sx+size/2,sy+size/2,ROOF),W=48,H=28,left=x-W/2-mix(size/2*scale+W/2+8,0,lift),top=y-H/2-(34*scale+H/2)*lift;
     ctx.beginPath();ctx.roundRect(left,top,W,H,8);const paint=ctx.createLinearGradient(left,top,left+W,top+H);paint.addColorStop(0,'#018dff');paint.addColorStop(1,'#0bdaff');fill(paint);
     ctx.fillStyle='#000';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='400 14px Inter, Arial, sans-serif';ctx.fillText(scene.number,left+W/2,top+H/2+1);
   }
@@ -184,7 +186,11 @@ export async function mountFloorPlan3D(canvas:HTMLCanvasElement,plan:string):Pro
     box(roof,ROOF-4,ROOF+2,'#f3f6fa',['#10151d','#1b2430']);
   }
 
-  function tick(now:number){frame=0;draw(now);if(!still.matches)request();}
+  function tick(now:number){
+    frame=0;const goal=raised?1:0,step=still.matches?1:Math.min(50,now-last)/MOVE;last=now;
+    raise=raise<goal?Math.min(goal,raise+step):Math.max(goal,raise-step);
+    draw(now);if(!still.matches)request();
+  }
   const request=()=>{if(!frame&&visible)frame=requestAnimationFrame(tick);};
   const resize=new ResizeObserver(()=>{w=canvas.clientWidth;h=canvas.clientHeight;dpr=Math.min(2,devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);request();});
   resize.observe(canvas);
@@ -200,7 +206,6 @@ export async function mountFloorPlan3D(canvas:HTMLCanvasElement,plan:string):Pro
     show(next){
       if(next===raised)return;
       raised=next;drop();request();
-      if(!still.matches)canvas.animate([{opacity:0},{opacity:1}],{duration:250,easing:'ease-out'});
     },
     dispose(){cancelAnimationFrame(frame);resize.disconnect();seen.disconnect();canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',drag);canvas.removeEventListener('pointerup',drop);canvas.removeEventListener('pointercancel',drop);},
   };
