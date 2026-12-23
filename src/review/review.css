@@ -15,6 +15,12 @@ p{margin:0}
 .outline.is-on::before{content:'';position:absolute;left:-9px;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .outline.is-point::before{left:-8px;top:-8px}
 
+/* The commented area of every pin; the open or hovered one is the outline above. */
+.areas{position:fixed;inset:0;display:none;pointer-events:none}
+.areas.is-on{display:block}
+.area{position:absolute;left:0;top:0;border:1.5px dashed rgba(47,140,255,.75);border-radius:2px;background:rgba(47,140,255,.07)}
+.area[hidden]{display:none}
+.outline.is-on:not(.is-point){background:rgba(47,140,255,.1)}
 .pins{position:fixed;inset:0;display:none;pointer-events:none}
 .pins.is-on{display:block}
 .pin{position:absolute;left:0;top:0;width:32px;height:32px;padding:2px;border-radius:50% 50% 50% 0;background:#fff;

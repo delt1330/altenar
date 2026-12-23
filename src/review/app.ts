@@ -1,7 +1,8 @@
 // Figma-style review comments on the live page, stored in Supabase
 // (schema and access rules: supabase/review-comments.sql).
 // - C toggles comment mode: drag to mark an area or click a point, then write.
-// - Pins sit on the commented block and follow it while the page moves.
+// - Pins sit on the commented block and follow it while the page moves; every pin shows
+//   its area: the marked rectangle, or for a click the element that was clicked.
 // - Anyone with the link reads, comments and replies; signed-in admins resolve.
 // - Comments of every page are loaded: the island's badge and a notice above it
 //   show what this browser has not opened yet, the list groups them by page.
@@ -83,10 +84,10 @@ export function startReview(){
   const anchors=new Map<string,Element|null>();
 
   // ---------- layout ----------
-  const overlay=h('div','overlay');const outline=h('div','outline');const pins=h('div','pins');
+  const overlay=h('div','overlay');const areas=h('div','areas');const outline=h('div','outline');const pins=h('div','pins');
   const card=h('div','card');const preview=h('div','card card--preview');
   const toolbar=h('div','toolbar');const panel=h('aside','panel');const toast=h('div','toast');const notice=h('div','notice');
-  root.append(overlay,outline,pins,preview,card,notice,toolbar,panel,toast);
+  root.append(overlay,areas,outline,pins,preview,card,notice,toolbar,panel,toast);
 
   // `comments` holds every page; pins and numbers use this page's threads only.
   const allRoots=()=>comments.filter(c=>!c.parent_id);
@@ -122,6 +123,9 @@ export function startReview(){
     if(el&&c.rx!==null){const r=el.getBoundingClientRect();if(r.width||r.height)return {x:r.left+c.rx*r.width,y:r.top+(c.ry??0)*r.height,w:(c.rw??0)*r.width,h:(c.rh??0)*r.height};}
     return {x:c.px-scrollX,y:c.py-scrollY,w:c.pw,h:c.ph};
   }
+  // What the comment is about: the marked area, or for a click the clicked element itself.
+  const boxOf=(el:Element|null|undefined):Box|null=>{if(!el||!el.isConnected)return null;const r=el.getBoundingClientRect();return r.width&&r.height?{x:r.left,y:r.top,w:r.width,h:r.height}:null;};
+  const objectOf=(c:Comment):Box=>{const b=areaOf(c);return b.w>4||b.h>4?b:boxOf(anchorOf(c))??b;};
   // The pin's tail points at the bottom-right corner of the area (or the clicked point).
   const tip=(b:Box)=>({x:b.x+b.w,y:b.y+b.h});
 
@@ -298,8 +302,9 @@ export function startReview(){
   function renderPins(){
     const list=mode||panelOpen||openId?visibleRoots():[];
     const keep=new Set(list.map(c=>c.id));
-    [...pins.children].forEach(p=>{if(!keep.has((p as HTMLElement).dataset.id!))p.remove();});
+    [...pins.children,...areas.children].forEach(p=>{if(!keep.has((p as HTMLElement).dataset.id!))p.remove();});
     list.forEach(c=>{
+      if(!areas.querySelector(`[data-id="${c.id}"]`)){const area=h('div','area');area.dataset.id=c.id;areas.append(area);}
       let pin=pins.querySelector<HTMLElement>(`[data-id="${c.id}"]`);
       if(!pin){
         pin=Object.assign(h('button','pin'),{type:'button' as const});pin.dataset.id=c.id;
@@ -433,19 +438,27 @@ export function startReview(){
   }
 
   // ---------- frame sync: pins, outline and cards follow the page ----------
-  let frame=0;
+  let frame=0,shown=false;
   function sync(){if(!frame)frame=requestAnimationFrame(place);}
   function place(){
     frame=0;renderToolbar();
     const show=mode||panelOpen||!!openId;
-    pins.classList.toggle('is-on',show);
+    if(show!==shown){shown=show;renderPins();} // pins are built when comment work starts, not only when data changes
+    pins.classList.toggle('is-on',show);areas.classList.toggle('is-on',show);
+    areas.querySelectorAll<HTMLElement>('.area').forEach(area=>{
+      const c=comments.find(x=>x.id===area.dataset.id);if(!c)return;const b=objectOf(c);
+      // The open or hovered one is drawn by the outline.
+      area.hidden=!(b.w||b.h)||openId===c.id||hoverId===c.id;
+      Object.assign(area.style,{transform:`translate(${Math.round(b.x)}px,${Math.round(b.y)}px)`,width:`${Math.round(b.w)}px`,height:`${Math.round(b.h)}px`});
+    });
     pins.querySelectorAll<HTMLElement>('.pin').forEach(pin=>{
       const c=comments.find(x=>x.id===pin.dataset.id);if(!c)return;const t=tip(areaOf(c));
       pin.style.transform=`translate(${Math.round(t.x)}px,${Math.round(t.y-PIN)}px)`;
       pin.classList.toggle('is-active',openId===c.id||hoverId===c.id);
     });
     const focus=draft?draftArea():(openId||hoverId)?(()=>{const c=comments.find(x=>x.id===(openId??hoverId));return c?areaOf(c):null;})():null;
-    if(!drag)showOutline(focus);
+    const lit=draft?(focus&&(focus.w>4||focus.h>4)?focus:boxOf(anchors.get('draft'))??focus):(()=>{const c=comments.find(x=>x.id===(openId??hoverId));return c?objectOf(c):null;})();
+    if(!drag)showOutline(lit);
     const anchorBox=focus;
     [[card,openId||draft?anchorBox:null],[preview,hoverId&&hoverId!==openId?anchorBox:null]].forEach(([el,b])=>{
       const node=el as HTMLElement,box=b as Box|null;if(!box||!node.classList.contains('is-on'))return;
