@@ -140,11 +140,6 @@ p{margin:0}
 /* Status of a comment: set by an admin in the thread, shown on the pin, the area and in the list. */
 .status{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
 .status[hidden]{display:none}
-.status .link{margin-left:auto;font-size:13px}
-.choice{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 8px;border-radius:8px;border:1px solid var(--line);color:#444;font-size:13px;font-weight:500}
-.choice:hover{background:var(--soft)}
-.choice--accepted.is-active{background:#e7f6ec;border-color:#1f9d55;color:#15723d}
-.choice--rejected.is-active{background:#fdecea;border-color:#d93025;color:#b3261e}
 .chip{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px 0 6px;border-radius:6px;font-size:12px;font-weight:600}
 .chip--accepted{background:#e7f6ec;color:#15723d}
 .chip--rejected{background:#fdecea;color:#b3261e}
@@ -155,10 +150,25 @@ p{margin:0}
 .pin__mark--rejected{background:#d93025}
 .area--accepted{border-color:rgba(31,157,85,.8);background:rgba(31,157,85,.08)}
 .area--rejected{border-color:rgba(217,48,37,.7);background:rgba(217,48,37,.06)}
-.icon-btn.is-armed,.icon-btn.is-armed:hover{background:#d93025;color:#fff}
 .msg__del{width:24px;height:24px;margin-left:auto;opacity:0}
 .msg__del svg{width:15px;height:15px}
-.msg:hover .msg__del,.msg__del.is-armed,.msg__del:focus-visible{opacity:1}
+.msg:hover .msg__del,.msg__del:focus-visible{opacity:1}
 .setup{flex:0 0 100%;margin-top:4px;padding:10px 12px;border-radius:8px;background:#fdecea;color:#8c1d18;font-size:13px}
 .setup__links{display:flex;gap:16px;margin-top:6px}
 .status .setup .link{margin:0;text-decoration:none}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+/* Admin icons: in the thread's header and under every comment in the list. */
+.tools{display:flex;align-items:center;gap:2px}
+.mark svg{width:18px;height:18px}
+.mark--accepted:hover{background:#e7f6ec;color:#15723d}
+.mark--rejected:hover{background:#fdecea;color:#b3261e}
+.mark--accepted.is-active{background:#1f9d55;color:#fff}
+.mark--rejected.is-active{background:#d93025;color:#fff}
+.entry{border-radius:12px}
+.entry:hover{background:var(--soft)}
+.entry .tools{padding:0 12px 8px 38px}
+.entry .icon-btn:not(.mark):hover{background:#e4e4e4}
+.confirm{display:flex;align-items:center;gap:10px;min-height:32px;font-size:13px}
+.msg__head .confirm{margin-left:auto;min-height:24px}
+.confirm__yes{height:28px;padding:0 10px;border-radius:8px;background:#d93025;color:#fff;font-weight:600}
+.confirm__yes:disabled{opacity:.6}
