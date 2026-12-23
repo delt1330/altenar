@@ -3,7 +3,9 @@
 // - C toggles comment mode: drag to mark an area or click a point, then write.
 // - Pins sit on the commented block and follow it while the page moves; every pin shows
 //   its area: the marked rectangle, or for a click the element that was clicked.
-// - Anyone with the link reads, comments and replies; signed-in admins resolve.
+// - Anyone with the link reads, comments and replies inside a comment's thread.
+// - Signed-in admins give a comment a status (accepted or rejected: a mark on its pin), move
+//   worked-out comments to the backlog (the `resolved` flag) and delete comments or single replies.
 // - Comments of every page are loaded: the island's badge and a notice above it
 //   show what this browser has not opened yet, the list groups them by page.
 // The UI lives in a shadow root so the site's global styles and observers
@@ -22,7 +24,10 @@ type Comment={
   rx:number|null;ry:number|null;rw:number|null;rh:number|null;
   px:number;py:number;pw:number;ph:number;vw:number|null;
   author:string;body:string;resolved:boolean;resolved_at:string|null;created_at:string;
+  decision?:Decision|null;
 };
+type Decision='accepted'|'rejected';
+type Tab='open'|Decision|'backlog';
 type Box={x:number;y:number;w:number;h:number};
 type Draft={box:Box;anchor:string|null;rel:Box|null};
 
@@ -78,7 +83,7 @@ export function startReview(){
   document.documentElement.append(host);
 
   // ---------- state ----------
-  let comments:Comment[]=[];let mode=false,panelOpen=false,tab:'open'|'resolved'='open';
+  let comments:Comment[]=[];let mode=false,panelOpen=false,tab:Tab='open';
   let admin=false,email:string|null=null;let openId:string|null=null,hoverId:string|null=null;
   let draft:Draft|null=null;let drag:{x:number;y:number}|null=null;let signingIn=false;
   const anchors=new Map<string,Element|null>();
@@ -220,6 +225,36 @@ export function startReview(){
     return {x:draft.box.x-scrollX,y:draft.box.y-scrollY,w:draft.box.w,h:draft.box.h};
   }
 
+  // ---------- status ----------
+  const MARK:Record<Decision,string>={
+    accepted:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    rejected:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  };
+  const LABEL:Record<Decision,string>={accepted:'Accepted',rejected:'Rejected'};
+  const TRASH='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2m-7 0 1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function chip(d:Decision){const el=h('span',`chip chip--${d}`);el.innerHTML=MARK[d];el.append(h('span','',LABEL[d]));return el;}
+  // Deleting takes two clicks on the same button: the first arms it for 3 s.
+  function twoStep(btn:HTMLButtonElement,run:()=>void){
+    let armed=0;const title=btn.title;
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      if(armed){clearTimeout(armed);armed=0;run();return;}
+      btn.classList.add('is-armed');btn.title='Click again to delete';flash('Click again to delete');
+      armed=window.setTimeout(()=>{armed=0;btn.classList.remove('is-armed');btn.title=title;},3000);
+    });
+  }
+  // The row under a thread's title: admins set the status and move the thread to the backlog, everyone else sees the status.
+  function fillStatus(row:HTMLElement,c:Comment){
+    row.replaceChildren();row.hidden=!admin&&!c.decision;
+    if(!admin){if(c.decision)row.append(chip(c.decision));return;}
+    (['accepted','rejected'] as const).forEach(d=>{
+      const on=c.decision===d;const b=h('button',`choice choice--${d}`);b.type='button';b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));
+      b.innerHTML=MARK[d];b.append(h('span','',on?LABEL[d]:d==='accepted'?'Accept':'Reject'));
+      b.addEventListener('click',()=>setDecision(c,on?null:d));row.append(b);
+    });
+    const move=h('button','link',c.resolved?'Restore':'To backlog');move.type='button';move.addEventListener('click',()=>setResolved(c,!c.resolved));row.append(move);
+  }
+
   // ---------- cards ----------
   function closeCard(){card.className='card';card.replaceChildren();delete card.dataset.kind;delete card.dataset.id;openId=null;draft=null;sync();}
 
@@ -263,6 +298,8 @@ export function startReview(){
   function message(c:Comment){
     const item=h('div','msg');const head=h('div','msg__head');
     head.append(avatar(c.author,'sm'),h('span','msg__author',c.author),h('span','msg__time',ago(c.created_at)));
+    // A single reply can be deleted by an admin; the first message goes with the whole thread (the card's bin).
+    if(admin&&c.parent_id){const del=h('button','icon-btn msg__del');del.type='button';del.title='Delete reply';del.innerHTML=TRASH;twoStep(del,()=>remove(c));head.append(del);}
     item.append(head,h('p','msg__body',c.body));return item;
   }
 
@@ -274,19 +311,16 @@ export function startReview(){
     const head=h('div','card__head');head.append(h('span','card__title',`Comment #${number(c)}`));
     const actions=h('div','card__actions');
     if(admin){
-      const resolve=h('button','icon-btn');resolve.type='button';resolve.title=c.resolved?'Reopen':'Resolve';
-      resolve.innerHTML=c.resolved?'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8 12.5 2.7 2.7L16 9.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      resolve.addEventListener('click',()=>setResolved(c,!c.resolved));actions.append(resolve);
-      const del=h('button','icon-btn');del.type='button';del.title='Delete';
-      del.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2m-7 0 1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      del.addEventListener('click',()=>remove(c));actions.append(del);
+      const del=h('button','icon-btn');del.type='button';del.title='Delete comment';del.innerHTML=TRASH;
+      twoStep(del,()=>remove(c));actions.append(del);
     }
     const close=h('button','icon-btn');close.type='button';close.title='Close';
     close.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
     close.addEventListener('click',closeCard);actions.append(close);head.append(actions);
+    const status=h('div','status');fillStatus(status,c);
     const list=h('div','thread');fillThread(list,c);
-    card.append(head,list);
-    if(c.resolved)card.append(h('p','card__note','Resolved'));
+    card.append(head,status,list);
+    if(c.resolved)card.append(h('p','card__note','In the backlog'));
     else card.append(composer('Reply',async(body,author)=>{
       const {data,error}=await sb.from('review_comments').insert({page,parent_id:c.id,px:c.px,py:c.py,pw:0,ph:0,author,body}).select().single();
       if(error){flash(`Couldn't send: ${error.message}`);return false;}
@@ -298,14 +332,18 @@ export function startReview(){
 
   async function setResolved(c:Comment,resolved:boolean){
     const {data,error}=await sb.from('review_comments').update({resolved,resolved_at:resolved?new Date().toISOString():null}).eq('id',c.id).select().single();
-    if(error||!data){flash(error?`Couldn't update: ${error.message}`:'Only admins can resolve');return;}
-    upsert(data as Comment);if(resolved){closeCard();flash(`Comment #${number(c)} resolved`);}else openThread(c.id);
+    if(error||!data){flash(error?`Couldn't update: ${error.message}`:'Only admins can move comments');return;}
+    upsert(data as Comment);if(resolved){closeCard();flash(`Comment #${number(c)} moved to the backlog`);}else openThread(c.id);
+  }
+  async function setDecision(c:Comment,decision:Decision|null){
+    const {data,error}=await sb.from('review_comments').update({decision}).eq('id',c.id).select().single();
+    if(error||!data){flash(error?(/decision/.test(error.message)?'Statuses need the database update: run supabase/review-comments.sql':`Couldn't update: ${error.message}`):'Only admins can set a status');return;}
+    upsert(data as Comment);
   }
   async function remove(c:Comment){
-    if(!confirm('Delete this comment and its replies? This cannot be undone.'))return;
-    const {error}=await sb.from('review_comments').delete().eq('id',c.id);
-    if(error){flash(`Couldn't delete: ${error.message}`);return;}
-    comments=comments.filter(x=>x.id!==c.id&&x.parent_id!==c.id);closeCard();render();
+    const {data,error}=await sb.from('review_comments').delete().eq('id',c.id).select('id');
+    if(error||!data?.length){flash(error?`Couldn't delete: ${error.message}`:'Only admins can delete');return;}
+    comments=comments.filter(x=>x.id!==c.id&&x.parent_id!==c.id);if(!c.parent_id){closeCard();flash('Comment deleted');}render();
   }
 
   // ---------- pins ----------
@@ -314,7 +352,9 @@ export function startReview(){
     const keep=new Set(list.map(c=>c.id));
     [...pins.children,...areas.children].forEach(p=>{if(!keep.has((p as HTMLElement).dataset.id!))p.remove();});
     list.forEach(c=>{
-      if(!areas.querySelector(`[data-id="${c.id}"]`)){const area=h('div','area');area.dataset.id=c.id;areas.append(area);}
+      let area=areas.querySelector<HTMLElement>(`[data-id="${c.id}"]`);
+      if(!area){area=h('div','area');area.dataset.id=c.id;areas.append(area);}
+      area.className=c.decision?`area area--${c.decision}`:'area';
       let pin=pins.querySelector<HTMLElement>(`[data-id="${c.id}"]`);
       if(!pin){
         pin=Object.assign(h('button','pin'),{type:'button' as const});pin.dataset.id=c.id;
@@ -325,13 +365,14 @@ export function startReview(){
       }
       pin.replaceChildren(avatar(c.author,'pin'));
       const count=replies(c.id).length;if(count)pin.append(h('span','pin__count',String(count+1)));
-      pin.title=`#${number(c)} · ${c.author}`;
+      if(c.decision){const mark=h('span',`pin__mark pin__mark--${c.decision}`);mark.innerHTML=MARK[c.decision];pin.append(mark);}
+      pin.title=`#${number(c)} · ${c.author}${c.decision?` · ${LABEL[c.decision]}`:''}`;
     });
   }
   function renderPreview(){
     const c=hoverId&&hoverId!==openId?comments.find(x=>x.id===hoverId):null;
     preview.classList.toggle('is-on',!!c);preview.replaceChildren();if(!c)return;
-    preview.append(message(c));const n=replies(c.id).length;if(n)preview.append(h('p','card__note',`${n} ${n===1?'reply':'replies'}`));
+    preview.append(message(c));if(c.decision)preview.append(chip(c.decision));const n=replies(c.id).length;if(n)preview.append(h('p','card__note',`${n} ${n===1?'reply':'replies'}`));
     sync();
   }
 
@@ -375,29 +416,33 @@ export function startReview(){
     const actions=h('div','notice__actions');
     if(unread().length){const read=h('button','link','Mark all read');read.type='button';read.addEventListener('click',()=>markSeen(unread()));actions.append(read);}
     actions.append(close);head.append(actions);panel.append(head);
-    const open=allRoots().filter(c=>!c.resolved),done=allRoots().filter(c=>c.resolved);
+    // Admins sort the open comments by status; everyone else sees them in one list with the status on each.
+    const live=allRoots().filter(c=>!c.resolved);
+    const sets:Record<Tab,Comment[]>={open:admin?live.filter(c=>!c.decision):live,accepted:live.filter(c=>c.decision==='accepted'),
+      rejected:live.filter(c=>c.decision==='rejected'),backlog:allRoots().filter(c=>c.resolved)};
     if(admin){
       const tabs=h('div','tabs');
-      ([['open',`Open ${open.length}`],['resolved',`Resolved ${done.length}`]] as const).forEach(([key,label])=>{
-        const b=h('button','tab',label);b.type='button';b.classList.toggle('is-active',tab===key);
+      ([['open','New'],['accepted','Accepted'],['rejected','Rejected'],['backlog','Backlog']] as const).forEach(([key,label])=>{
+        const b=h('button','tab',`${label} ${sets[key].length}`);b.type='button';b.classList.toggle('is-active',tab===key);
         b.addEventListener('click',()=>{tab=key;renderPanel();});tabs.append(b);
       });panel.append(tabs);
     }else tab='open';
-    const items=(tab==='open'?open:done).slice().reverse();
+    const items=sets[tab].slice().reverse();
     const list=h('div','panel__list');
     // This page first, then the other pages that have comments.
     const groups=[page,...new Set(items.map(c=>c.page).filter(p=>p!==page))];
-    if(tab!=='open'&&!items.length)list.append(h('p','panel__empty','Nothing resolved yet.'));
+    if(tab!=='open'&&!items.length)list.append(h('p','panel__empty','Nothing here yet.'));
     else groups.forEach(p=>{
      const group=items.filter(c=>c.page===p);
      if(groups.length>1)list.append(h('p','panel__group',p===page?`${pageLabel(p)} · this page`:pageLabel(p)));
-     if(!group.length)list.append(h('p','panel__empty',tab==='open'?'No open comments on this page. Press C to add one.':'Nothing resolved here.'));
+     if(!group.length)list.append(h('p','panel__empty',tab==='open'?'No open comments on this page. Press C to add one.':'Nothing here on this page.'));
      group.forEach(c=>{
       const item=h('button','item');item.type='button';item.classList.toggle('is-active',openId===c.id);
       item.classList.toggle('is-new',[c,...replies(c.id)].some(isUnread));
       const top=h('div','item__top');top.append(avatar(c.author,'sm'),h('span','item__meta',`#${number(c)} · ${c.author} · ${ago(c.created_at)}`));
       item.append(top,h('p','item__body',c.body));
       const n=replies(c.id).length;if(n)item.append(h('span','item__replies',`${n} ${n===1?'reply':'replies'}`));
+      if(c.decision&&tab!==c.decision)item.append(chip(c.decision));
       item.addEventListener('click',()=>go(c));list.append(item);
      });
     });
@@ -442,7 +487,7 @@ export function startReview(){
       return foot;
     }
     if(!signingIn){
-      const b=h('button','link','Sign in to resolve');b.type='button';b.addEventListener('click',()=>{signingIn=true;renderPanel();});foot.append(b);return foot;
+      const b=h('button','link','Sign in to manage comments');b.type='button';b.addEventListener('click',()=>{signingIn=true;renderPanel();});foot.append(b);return foot;
     }
     foot.append(signinUi());return foot;
   }
@@ -490,7 +535,10 @@ export function startReview(){
       const c=comments.find(x=>x.id===openId);
       if(!c||(c.resolved&&!admin))closeCard();
       // While someone types a reply only the message list refreshes, so the draft and focus stay.
-      else if(card.contains(root.activeElement)){const list=card.querySelector<HTMLElement>('.thread');if(list){fillThread(list,c);list.scrollTop=list.scrollHeight;}}
+      else if(card.contains(root.activeElement)&&editable(root.activeElement)){
+        const list=card.querySelector<HTMLElement>('.thread'),status=card.querySelector<HTMLElement>('.status');
+        if(status)fillStatus(status,c);if(list){fillThread(list,c);list.scrollTop=list.scrollHeight;}
+      }
       else openThread(openId);
     }
     sync();

@@ -2,7 +2,8 @@
 -- Run once in Supabase → SQL Editor. Safe to re-run.
 --
 -- Anyone with the review link can read comments and add comments or replies.
--- Only users listed in review_admins can resolve or delete them. Add yourself
+-- Only users listed in review_admins can set a status (accepted / rejected), move a
+-- comment to the backlog (resolved) or delete it. Add yourself
 -- after creating your user in Authentication → Users:
 --   insert into public.review_admins (user_id)
 --   select id from auth.users where email = '<your email>';
@@ -21,6 +22,9 @@ create table if not exists public.review_comments (
   resolved_at timestamptz,
   created_at  timestamptz not null default now()
 );
+-- Status set by an admin: null = new, 'accepted' = to be done, 'rejected' = declined.
+alter table public.review_comments add column if not exists decision text
+  check (decision in ('accepted','rejected'));
 create index if not exists review_comments_page_idx on public.review_comments (page, created_at);
 
 create table if not exists public.review_admins (
@@ -41,7 +45,7 @@ create policy "read comments" on public.review_comments
 
 drop policy if exists "add comments" on public.review_comments;
 create policy "add comments" on public.review_comments
-  for insert with check (resolved = false and resolved_at is null);
+  for insert with check (resolved = false and resolved_at is null and decision is null);
 
 drop policy if exists "admins resolve" on public.review_comments;
 create policy "admins resolve" on public.review_comments
