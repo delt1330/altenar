@@ -72,6 +72,9 @@ p{margin:0}
 .toolbar.is-out .grip__bars{display:none}
 .toolbar.is-out .grip__chevron{display:block}
 @media(prefers-reduced-motion:reduce){.toolbar{transition:none}}
+.toolbar__badge{position:absolute;right:-9px;top:-9px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--blue);color:#fff;
+  font-size:11px;line-height:20px;font-weight:600;text-align:center;box-shadow:0 0 0 2px #fff;pointer-events:none}
+.toolbar__badge[hidden]{display:none}
 .tool{display:grid;place-items:center;min-width:40px;height:40px;padding:0 10px;border-radius:10px;color:#333;font-weight:600}
 .tool:hover{background:var(--soft)}
 .tool.is-active{background:var(--blue);color:#fff}
@@ -109,3 +112,20 @@ p{margin:0}
 .toast{position:fixed;left:50%;bottom:20px;translate:-50% 12px;opacity:0;padding:10px 16px;border-radius:12px;background:#1e1e1e;color:#fff;font-size:13px;
   pointer-events:none;transition:opacity .2s ease,translate .2s ease}
 .toast.is-on{opacity:1;translate:-50% 0}
+
+/* Unread comments: a card above the island (app.ts). */
+.notice{position:fixed;left:16px;bottom:76px;width:320px;max-width:calc(100vw - 32px);padding:4px;background:#fff;border-radius:16px;
+  box-shadow:0 8px 30px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.04);pointer-events:none;opacity:0;visibility:hidden;translate:0 8px;
+  transition:opacity .25s ease,translate .35s cubic-bezier(.22,1,.36,1),visibility 0s .35s}
+.notice.is-on{pointer-events:auto;opacity:1;visibility:visible;translate:0 0;transition-delay:0s}
+.notice__head{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 4px 12px}
+.notice__title{font-weight:600}
+.notice__actions{display:flex;align-items:center;gap:8px;font-size:13px}
+.notice__more{display:block;width:100%;padding:10px 12px;border-radius:12px;text-align:left;color:var(--blue);font-size:13px;font-weight:500}
+.notice__more:hover{background:var(--soft)}
+.notice .item__body{-webkit-line-clamp:2}
+.panel__group{padding:14px 12px 4px;color:var(--muted);font-size:12px;font-weight:600;text-transform:capitalize}
+.panel__group+.panel__empty{padding:8px 12px 12px;text-align:left}
+.item.is-new .item__meta{color:var(--ink);font-weight:600}
+.item.is-new .item__top::after{content:'';flex:0 0 auto;width:8px;height:8px;margin-left:auto;border-radius:50%;background:var(--blue)}
+@media(prefers-reduced-motion:reduce){.notice{transition:none}}

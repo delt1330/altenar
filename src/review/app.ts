@@ -3,6 +3,8 @@
 // - C toggles comment mode: drag to mark an area or click a point, then write.
 // - Pins sit on the commented block and follow it while the page moves.
 // - Anyone with the link reads, comments and replies; signed-in admins resolve.
+// - Comments of every page are loaded: the island's badge and a notice above it
+//   show what this browser has not opened yet, the list groups them by page.
 // The UI lives in a shadow root so the site's global styles and observers
 // (mono type, corner smoothing) never touch it.
 import {createClient, type RealtimeChannel} from '@supabase/supabase-js';
@@ -11,6 +13,7 @@ import css from './review.css?inline';
 const SUPABASE_URL='https://xraxhrxqaoueebvhfvcb.supabase.co';
 const SUPABASE_KEY='sb_publishable_8O71wnlUeqq8y6vG4dH-EA_jsOgQNo_'; // public key; access is limited by RLS
 const NAME_KEY='altenar-review-name';
+const SEEN_KEY='altenar-review-seen';
 const PIN=32;
 
 type Comment={
@@ -30,6 +33,9 @@ function pageKey(){
   path=path.replace(/index\.html$/,'');
   return path.endsWith('/')?path:path+'/';
 }
+
+const pageLabel=(p:string)=>p==='/'?'Home':p.replace(/^\/|\/$/g,'').replace(/-/g,' ');
+const pageUrl=(p:string,id:string)=>`${(import.meta.env.BASE_URL||'/').replace(/\/$/,'')}${p}${location.search}#comment=${id}`;
 
 // ---------- helpers ----------
 const h=<K extends keyof HTMLElementTagNameMap>(tag:K,cls?:string,text?:string)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
@@ -79,13 +85,31 @@ export function startReview(){
   // ---------- layout ----------
   const overlay=h('div','overlay');const outline=h('div','outline');const pins=h('div','pins');
   const card=h('div','card');const preview=h('div','card card--preview');
-  const toolbar=h('div','toolbar');const panel=h('aside','panel');const toast=h('div','toast');
-  root.append(overlay,outline,pins,preview,card,toolbar,panel,toast);
+  const toolbar=h('div','toolbar');const panel=h('aside','panel');const toast=h('div','toast');const notice=h('div','notice');
+  root.append(overlay,outline,pins,preview,card,notice,toolbar,panel,toast);
 
-  const roots=()=>comments.filter(c=>!c.parent_id);
+  // `comments` holds every page; pins and numbers use this page's threads only.
+  const allRoots=()=>comments.filter(c=>!c.parent_id);
+  const roots=()=>allRoots().filter(c=>c.page===page);
   const visibleRoots=()=>roots().filter(c=>!c.resolved);
   const replies=(id:string)=>comments.filter(c=>c.parent_id===id);
-  const number=(c:Comment)=>roots().indexOf(c)+1;
+  const number=(c:Comment)=>allRoots().filter(x=>x.page===c.page).indexOf(c)+1;
+  const rootOf=(c:Comment)=>c.parent_id?comments.find(x=>x.id===c.parent_id)??null:c;
+
+  // ---------- unread ----------
+  // Seen ids live in this browser. Unread = someone else's comment or reply in an open thread that was never opened here.
+  const seen=new Set<string>((()=>{try{return JSON.parse(storage.get(SEEN_KEY)||'[]') as string[];}catch{return [];}})());
+  const isUnread=(c:Comment)=>{if(seen.has(c.id)||c.author===storage.get(NAME_KEY))return false;const r=rootOf(c);return !!r&&!r.resolved;};
+  const unread=()=>comments.filter(isUnread);
+  function markSeen(list:Comment[]){
+    let changed=false;list.forEach(c=>{if(!seen.has(c.id)){seen.add(c.id);changed=true;}});
+    if(changed){storage.set(SEEN_KEY,JSON.stringify([...seen]));renderNotice();if(panelOpen)renderPanel();}
+  }
+  function go(c:Comment){
+    const r=rootOf(c);if(!r)return;
+    if(r.page!==page){location.href=pageUrl(r.page,r.id);return;}
+    hideNotice();focusComment(r);
+  }
   function flash(text:string){toast.textContent=text;toast.classList.add('is-on');clearTimeout((toast as any)._t);(toast as any)._t=setTimeout(()=>toast.classList.remove('is-on'),2600);}
 
   function anchorOf(c:Comment){
@@ -110,7 +134,8 @@ export function startReview(){
   // The grip also hides it on demand; it stays tucked until the next hover or C.
   const grip=h('button','toolbar__grip');grip.type='button';grip.title='Hide';
   grip.innerHTML='<span class="grip__bars"></span><svg class="grip__chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  toolbar.append(toolBtn,listBtn,grip);
+  const badge=h('span','toolbar__badge');badge.hidden=true;
+  toolbar.append(toolBtn,listBtn,grip,badge);
   toolBtn.addEventListener('click',()=>setMode(!mode));
   listBtn.addEventListener('click',()=>{panelOpen=!panelOpen;renderPanel();sync();});
   const HIDE_AFTER=3000;let hovered=false,hideTimer=0,tucked=false,leftSinceTuck=false;
@@ -123,7 +148,7 @@ export function startReview(){
     hideTimer=window.setTimeout(()=>{hideTimer=0;if(!hovered&&!busy()&&!toolbar.contains(root.activeElement))toolbar.classList.remove('is-out');},HIDE_AFTER);
   }
   // A tucked island stays away (even mid-work) until the pointer leaves and hovers it again.
-  toolbar.addEventListener('pointerenter',()=>{hovered=true;if(tucked&&leftSinceTuck)tucked=false;if(!tucked)reveal();});
+  toolbar.addEventListener('pointerenter',()=>{hovered=true;if(tucked&&leftSinceTuck)tucked=false;if(!tucked)reveal();if(unread().length)showNotice();});
   toolbar.addEventListener('pointerleave',()=>{hovered=false;if(tucked){leftSinceTuck=true;return;}if(!busy())scheduleHide();});
   toolbar.addEventListener('focusin',reveal);
   toolbar.addEventListener('focusout',()=>{if(!hovered&&!busy())scheduleHide();});
@@ -227,7 +252,7 @@ export function startReview(){
     item.append(head,h('p','msg__body',c.body));return item;
   }
 
-  function fillThread(list:HTMLElement,c:Comment){list.replaceChildren(...[c,...replies(c.id)].map(message));}
+  function fillThread(list:HTMLElement,c:Comment){const all=[c,...replies(c.id)];list.replaceChildren(...all.map(message));markSeen(all);}
 
   function openThread(id:string){
     const c=comments.find(x=>x.id===id);if(!c){closeCard();return;}
@@ -295,15 +320,47 @@ export function startReview(){
     sync();
   }
 
+  // ---------- notice ----------
+  // A card above the island: the three latest unread comments of any page. It shows on load and when
+  // a comment arrives, then folds into the badge; hovering the island brings it back.
+  const NOTICE_FOR=12000;let noticeTimer=0,noticeHover=false;
+  const CLOSE_ICON='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  function hideNotice(){clearTimeout(noticeTimer);noticeTimer=0;notice.classList.remove('is-on');}
+  function showNotice(){
+    if(!notice.childElementCount)return;notice.classList.add('is-on');clearTimeout(noticeTimer);
+    noticeTimer=window.setTimeout(()=>{noticeTimer=0;if(noticeHover)showNotice();else hideNotice();},NOTICE_FOR);
+  }
+  notice.addEventListener('pointerenter',()=>{noticeHover=true;});
+  notice.addEventListener('pointerleave',()=>{noticeHover=false;});
+  function renderNotice(popup=false){
+    const list=unread().reverse();
+    badge.hidden=!list.length;badge.textContent=list.length>9?'9+':String(list.length);
+    notice.replaceChildren();if(!list.length){hideNotice();return;}
+    const head=h('div','notice__head');head.append(h('span','notice__title',`${list.length} new ${list.length===1?'comment':'comments'}`));
+    const read=h('button','link','Mark all read');read.type='button';read.addEventListener('click',()=>markSeen(unread()));
+    const close=h('button','icon-btn');close.type='button';close.title='Close';close.innerHTML=CLOSE_ICON;close.addEventListener('click',hideNotice);
+    const actions=h('div','notice__actions');actions.append(read,close);head.append(actions);notice.append(head);
+    list.slice(0,3).forEach(c=>{
+      const r=rootOf(c)!;const item=h('button','item');item.type='button';
+      const top=h('div','item__top');top.append(avatar(c.author,'sm'),h('span','item__meta',`${c.author}${c.parent_id?' replied':''} · ${pageLabel(r.page)} · ${ago(c.created_at)}`));
+      item.append(top,h('p','item__body',c.body));item.addEventListener('click',()=>go(c));notice.append(item);
+    });
+    if(list.length>3){const more=h('button','notice__more',`${list.length-3} more in the list`);more.type='button';more.addEventListener('click',()=>{hideNotice();panelOpen=true;renderPanel();sync();});notice.append(more);}
+    if(popup)showNotice();
+  }
+
   // ---------- panel ----------
   function renderPanel(){
     panel.classList.toggle('is-on',panelOpen);if(!panelOpen){panel.replaceChildren();return;}
     panel.replaceChildren();
     const head=h('div','panel__head');head.append(h('span','panel__title','Comments'));
     const close=h('button','icon-btn');close.type='button';close.title='Close';
-    close.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-    close.addEventListener('click',()=>{panelOpen=false;renderPanel();sync();});head.append(close);panel.append(head);
-    const open=visibleRoots(),done=roots().filter(c=>c.resolved);
+    close.innerHTML=CLOSE_ICON;
+    close.addEventListener('click',()=>{panelOpen=false;renderPanel();sync();});
+    const actions=h('div','notice__actions');
+    if(unread().length){const read=h('button','link','Mark all read');read.type='button';read.addEventListener('click',()=>markSeen(unread()));actions.append(read);}
+    actions.append(close);head.append(actions);panel.append(head);
+    const open=allRoots().filter(c=>!c.resolved),done=allRoots().filter(c=>c.resolved);
     if(admin){
       const tabs=h('div','tabs');
       ([['open',`Open ${open.length}`],['resolved',`Resolved ${done.length}`]] as const).forEach(([key,label])=>{
@@ -313,13 +370,21 @@ export function startReview(){
     }else tab='open';
     const items=(tab==='open'?open:done).slice().reverse();
     const list=h('div','panel__list');
-    if(!items.length)list.append(h('p','panel__empty',tab==='open'?'No open comments on this page. Press C to add one.':'Nothing resolved yet.'));
-    items.forEach(c=>{
+    // This page first, then the other pages that have comments.
+    const groups=[page,...new Set(items.map(c=>c.page).filter(p=>p!==page))];
+    if(tab!=='open'&&!items.length)list.append(h('p','panel__empty','Nothing resolved yet.'));
+    else groups.forEach(p=>{
+     const group=items.filter(c=>c.page===p);
+     if(groups.length>1)list.append(h('p','panel__group',p===page?`${pageLabel(p)} · this page`:pageLabel(p)));
+     if(!group.length)list.append(h('p','panel__empty',tab==='open'?'No open comments on this page. Press C to add one.':'Nothing resolved here.'));
+     group.forEach(c=>{
       const item=h('button','item');item.type='button';item.classList.toggle('is-active',openId===c.id);
+      item.classList.toggle('is-new',[c,...replies(c.id)].some(isUnread));
       const top=h('div','item__top');top.append(avatar(c.author,'sm'),h('span','item__meta',`#${number(c)} · ${c.author} · ${ago(c.created_at)}`));
       item.append(top,h('p','item__body',c.body));
       const n=replies(c.id).length;if(n)item.append(h('span','item__replies',`${n} ${n===1?'reply':'replies'}`));
-      item.addEventListener('click',()=>focusComment(c));list.append(item);
+      item.addEventListener('click',()=>go(c));list.append(item);
+     });
     });
     panel.append(list,renderAccount());
   }
@@ -397,7 +462,7 @@ export function startReview(){
   // ---------- data ----------
   function upsert(c:Comment){const i=comments.findIndex(x=>x.id===c.id);if(i<0)comments.push(c);else comments[i]=c;comments.sort((a,b)=>a.created_at.localeCompare(b.created_at));render();}
   function render(){
-    renderPins();renderPanel();renderPreview();
+    renderPins();renderPanel();renderPreview();renderNotice();
     if(card.dataset.kind==='thread'&&openId){
       const c=comments.find(x=>x.id===openId);
       if(!c||(c.resolved&&!admin))closeCard();
@@ -408,9 +473,17 @@ export function startReview(){
     sync();
   }
   async function load(){
-    const {data,error}=await sb.from('review_comments').select('*').eq('page',page).order('created_at');
+    const {data,error}=await sb.from('review_comments').select('*').order('created_at');
     if(error){flash(`Comments unavailable: ${error.message}`);return;}
     comments=(data??[]) as Comment[];anchors.clear();render();
+    // A link from another page's notice or list: #comment=<id> opens that thread here.
+    const linked=location.hash.match(/^#comment=([\w-]+)$/);
+    if(linked){
+      history.replaceState(null,'',location.pathname+location.search);
+      const c=roots().find(x=>x.id===linked[1]);
+      if(c)setTimeout(()=>focusComment(c),900); // the page lays out its sections first
+    }
+    if(unread().length)showNotice();
   }
   async function refreshAdmin(){
     const {data:{session}}=await sb.auth.getSession();email=session?.user.email??null;
@@ -419,10 +492,11 @@ export function startReview(){
     admin=!!data;if(justSignedIn){justSignedIn=false;panelOpen=true;if(admin)flash('Signed in as admin');}render();
   }
   sb.auth.onAuthStateChange(()=>{setTimeout(refreshAdmin,0);});
-  const channel:RealtimeChannel=sb.channel(`review:${page}`)
-    .on('postgres_changes',{event:'*',schema:'public',table:'review_comments',filter:`page=eq.${page}`},payload=>{
+  const channel:RealtimeChannel=sb.channel('review:all')
+    .on('postgres_changes',{event:'*',schema:'public',table:'review_comments'},payload=>{
       if(payload.eventType==='DELETE'){const id=(payload.old as {id:string}).id;comments=comments.filter(x=>x.id!==id&&x.parent_id!==id);render();return;}
-      upsert(payload.new as Comment);
+      const c=payload.new as Comment,fresh=!comments.some(x=>x.id===c.id);
+      upsert(c);if(fresh&&isUnread(c))showNotice();
     }).subscribe();
   window.addEventListener('pagehide',()=>{sb.removeChannel(channel);});
 
