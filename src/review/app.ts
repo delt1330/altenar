@@ -157,9 +157,11 @@ export function startReview(){
   const grip=h('button','toolbar__grip');grip.type='button';grip.title='Hide';
   grip.innerHTML='<span class="grip__bars"></span><svg class="grip__chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const badge=h('span','toolbar__badge');badge.hidden=true;
-  toolbar.append(toolBtn,listBtn,grip,badge);
+  const hint=h('span','toolbar__hint');hint.append(h('span','','Click an element or drag an area'),h('kbd','','Esc'));
+  toolbar.append(toolBtn,hint,listBtn,grip,badge);
+  const listIcon=h('span','tool__icon');listIcon.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   toolBtn.addEventListener('click',()=>setMode(!mode));
-  listBtn.addEventListener('click',()=>{panelOpen=!panelOpen;renderPanel();sync();});
+  listBtn.addEventListener('click',()=>{if(panelOpen)closePanel();else{hideNotice();panelOpen=true;renderPanel();sync();}});
   const HIDE_AFTER=3000;let hovered=false,hideTimer=0,tucked=false,leftSinceTuck=false;
   const busy=()=>mode||panelOpen||!!openId||!!draft;
   function reveal(){clearTimeout(hideTimer);hideTimer=0;if(!tucked)toolbar.classList.add('is-out');grip.title='Hide';}
@@ -176,8 +178,8 @@ export function startReview(){
   toolbar.addEventListener('focusout',()=>{if(!hovered&&!busy())scheduleHide();});
   let wasBusy=false;
   function renderToolbar(){
-    toolBtn.classList.toggle('is-active',mode);
-    listBtn.textContent=String(visibleRoots().length);listBtn.classList.toggle('is-active',panelOpen);
+    toolBtn.classList.toggle('is-active',mode);toolbar.classList.toggle('is-mode',mode);
+    listBtn.replaceChildren(listIcon.cloneNode(true),h('span','',String(visibleRoots().length)));listBtn.classList.toggle('is-active',panelOpen);
     const now=busy();
     if(now)reveal();else if(wasBusy&&!hovered)scheduleHide();
     wasBusy=now;
@@ -195,7 +197,16 @@ export function startReview(){
     closeCard();drag={x:e.clientX,y:e.clientY};try{overlay.setPointerCapture(e.pointerId);}catch{/* synthetic pointer */}
     showOutline({x:e.clientX,y:e.clientY,w:0,h:0});
   });
+  // In comment mode the element under the cursor is outlined: a click comments on exactly that element.
+  let pointer:{x:number;y:number}|null=null;
+  const under=(x:number,y:number)=>document.elementsFromPoint(x,y).find(n=>n!==host)??null;
+  function underCursor(){
+    if(!mode||!pointer||drag||draft||openId||hoverId)return null;
+    const el=under(pointer.x,pointer.y);return el&&el!==document.body&&el!==document.documentElement?boxOf(el):null;
+  }
+  overlay.addEventListener('pointerleave',()=>{pointer=null;});
   overlay.addEventListener('pointermove',e=>{
+    pointer={x:e.clientX,y:e.clientY};
     if(!drag)return;
     showOutline({x:Math.min(drag.x,e.clientX),y:Math.min(drag.y,e.clientY),w:Math.abs(e.clientX-drag.x),h:Math.abs(e.clientY-drag.y)});
   });
@@ -212,9 +223,7 @@ export function startReview(){
   }
   function startDraft(box:Box){
     // Anchor = smallest element that holds the whole area, so the pin follows layout changes.
-    host.style.display='none';
-    let el=document.elementFromPoint(box.x+box.w/2,box.y+box.h/2);
-    host.style.display='';
+    let el=under(box.x+box.w/2,box.y+box.h/2);
     while(el&&el!==document.body){const r=el.getBoundingClientRect();if(r.width>0&&r.left<=box.x+1&&r.top<=box.y+1&&r.right>=box.x+box.w-1&&r.bottom>=box.y+box.h-1)break;el=el.parentElement;}
     const anchor=el&&el!==document.body?cssPath(el):null;let rel:Box|null=null;
     if(anchor&&el){const r=el.getBoundingClientRect();rel={x:(box.x-r.left)/r.width,y:(box.y-r.top)/(r.height||1),w:box.w/r.width,h:box.h/(r.height||1)};}
@@ -405,9 +414,8 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
         pin.addEventListener('pointerleave',()=>{if(hoverId===c.id){hoverId=null;renderPreview();}});
         pins.append(pin);
       }
-      pin.replaceChildren(avatar(c.author,'pin'));
-      const count=replies(c.id).length;if(count)pin.append(h('span','pin__count',String(count+1)));
-      if(c.decision){const mark=h('span',`pin__mark pin__mark--${c.decision}`);mark.innerHTML=MARK[c.decision];pin.append(mark);}
+      pin.replaceChildren(h('span','pin__n',String(number(c))));pin.classList.toggle('is-new',[c,...replies(c.id)].some(isUnread));
+            if(c.decision){const mark=h('span',`pin__mark pin__mark--${c.decision}`);mark.innerHTML=MARK[c.decision];pin.append(mark);}
       pin.title=`#${number(c)} · ${c.author}${c.decision?` · ${LABEL[c.decision]}`:''}`;
     });
   }
@@ -435,9 +443,8 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     badge.hidden=!list.length;badge.textContent=list.length>9?'9+':String(list.length);
     notice.replaceChildren();if(!list.length){hideNotice();return;}
     const head=h('div','notice__head');head.append(h('span','notice__title',`${list.length} new ${list.length===1?'comment':'comments'}`));
-    const read=h('button','link','Mark all read');read.type='button';read.addEventListener('click',()=>markSeen(unread()));
     const close=h('button','icon-btn');close.type='button';close.title='Close';close.innerHTML=CLOSE_ICON;close.addEventListener('click',hideNotice);
-    const actions=h('div','notice__actions');actions.append(read,close);head.append(actions);notice.append(head);
+    const actions=h('div','notice__actions');actions.append(close);head.append(actions);notice.append(head);
     list.slice(0,3).forEach(c=>{
       const r=rootOf(c)!;const item=h('button','item');item.type='button';
       const top=h('div','item__top');top.append(avatar(c.author,'sm'),h('span','item__meta',`${c.author}${c.parent_id?' replied':''} · ${pageLabel(r.page)} · ${ago(c.created_at)}`));
@@ -448,15 +455,15 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   }
 
   // ---------- panel ----------
+  function closePanel(){panelOpen=false;renderPanel();markSeen(unread());sync();}
   function renderPanel(){
-    const scrolled=panel.querySelector('.panel__list')?.scrollTop??0;panel.classList.toggle('is-on',panelOpen);if(!panelOpen){panel.replaceChildren();return;}
+    const scrolled=panel.querySelector('.panel__list')?.scrollTop??0;panel.classList.toggle('is-on',panelOpen);panel.inert=!panelOpen;if(!panelOpen)return;
     panel.replaceChildren();
     const head=h('div','panel__head');head.append(h('span','panel__title','Comments'));
     const close=h('button','icon-btn');close.type='button';close.title='Close';
     close.innerHTML=CLOSE_ICON;
-    close.addEventListener('click',()=>{panelOpen=false;renderPanel();sync();});
+    close.addEventListener('click',closePanel);
     const actions=h('div','notice__actions');
-    if(unread().length){const read=h('button','link','Mark all read');read.type='button';read.addEventListener('click',()=>markSeen(unread()));actions.append(read);}
     actions.append(close);head.append(actions);panel.append(head);
     // Admins sort the open comments by status; everyone else sees them in one list with the status on each.
     const live=allRoots().filter(c=>!c.resolved);
@@ -465,7 +472,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     if(admin){
       const tabs=h('div','tabs');
       ([['open','New'],['accepted','Accepted'],['rejected','Rejected'],['backlog','Backlog']] as const).forEach(([key,label])=>{
-        const b=h('button','tab',`${label} ${sets[key].length}`);b.type='button';b.classList.toggle('is-active',tab===key);
+        const b=h('button','tab',label);b.append(h('span','tab__n',String(sets[key].length)));b.type='button';b.classList.toggle('is-active',tab===key);
         b.addEventListener('click',()=>{tab=key;renderPanel();});tabs.append(b);
       });panel.append(tabs);
     }else tab='open';
@@ -527,7 +534,8 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   function renderAccount(){
     const foot=h('div','account');
     if(admin||email){
-      foot.append(h('span',admin?'account__who':'account__who account__who--warn',admin?`Signed in as admin${email?` · ${email}`:''}`:`Signed in as ${email}, but this account is not an admin. Run the review_admins insert in Supabase.`));
+      if(admin){const who=storage.get(NAME_KEY)||ADMIN_NAME;const me=h('span','account__who');me.title=email??'';me.append(avatar(who,'sm'),h('span','account__name',who),h('span','','Admin'));foot.append(me);}
+      else foot.append(h('span','account__who account__who--warn',`Signed in as ${email}, but this account is not an admin. Run the review_admins insert in Supabase.`));
       const out=h('button','link','Sign out');out.type='button';out.addEventListener('click',async()=>{await sb.auth.signOut();});foot.append(out);
       return foot;
     }
@@ -558,13 +566,14 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     });
     const focus=draft?draftArea():(openId||hoverId)?(()=>{const c=comments.find(x=>x.id===(openId??hoverId));return c?areaOf(c):null;})():null;
     const lit=draft?(focus&&(focus.w>4||focus.h>4)?focus:boxOf(anchors.get('draft'))??focus):(()=>{const c=comments.find(x=>x.id===(openId??hoverId));return c?objectOf(c):null;})();
-    if(!drag)showOutline(lit);
+    const aim=lit?null:underCursor();outline.classList.toggle('is-aim',!!aim);
+    if(!drag)showOutline(lit??aim);
     const anchorBox=focus;
     [[card,openId||draft?anchorBox:null],[preview,hoverId&&hoverId!==openId?anchorBox:null]].forEach(([el,b])=>{
       const node=el as HTMLElement,box=b as Box|null;if(!box||!node.classList.contains('is-on'))return;
       const t=tip(box);const w=node.offsetWidth,hh=node.offsetHeight;
       let x=t.x+PIN+12,y=t.y-PIN;
-      const right=innerWidth-(panelOpen?panel.offsetWidth:0)-16; // keep cards clear of the side panel
+      const right=innerWidth-(panelOpen?panel.offsetWidth+12:0)-16; // keep cards clear of the side panel
       if(x+w>right)x=Math.max(16,Math.min(t.x-w-16,right-w));
       if(node===card&&moved){x=Math.min(Math.max(8,moved.x),innerWidth-w-8);y=moved.y;}
       y=Math.min(Math.max(16,y),innerHeight-hh-16);
@@ -632,7 +641,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     const active=root.activeElement??document.activeElement;
     if(e.key==='Escape'){
       if(card.classList.contains('is-on')){closeCard();e.preventDefault();return;}
-      if(panelOpen&&!mode){panelOpen=false;renderPanel();sync();return;}
+      if(panelOpen&&!mode){closePanel();return;}
       if(mode){setMode(false);e.preventDefault();}
       return;
     }
