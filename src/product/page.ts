@@ -86,10 +86,14 @@ export function mountProductPage({cases:caseOptions,ecosystemGlow,languages}:Pro
     button.addEventListener('click',run);
     button.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});
   });
-  root.querySelectorAll<HTMLElement>('.pp-glass-link').forEach(link=>{
-    link.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
-    (link.firstElementChild as HTMLElement).dataset.splitVariant='glass';
+  // A split button drawn inside a card that is one link (SplitFace): glass at rest, the primary one over it on hover.
+  root.querySelectorAll<HTMLElement>('.pp-split-face').forEach(face=>{
+    const button=face.firstElementChild as HTMLElement;
+    [button,...button.querySelectorAll('[id]')].forEach(el=>el.removeAttribute('id'));
+    if(face.dataset.tone==='glass')button.dataset.splitVariant='glass';else button.classList.add('tp-original-cta','premium-primary');
   });
+  // Links to a place on this page (linkTo, controls.tsx) scroll as the buttons do.
+  main.querySelectorAll<HTMLAnchorElement>('[data-scroll-to]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();go(link.hash);}));
   root.querySelector(CONTACT)?.querySelectorAll<HTMLElement>('[data-name="button-split__label"]').forEach(label=>label.parentElement!.classList.add('premium-primary'));
   nav.querySelectorAll<HTMLElement>('[data-name="navbar__cta"]').forEach(cta=>{cta.setAttribute('role','button');cta.tabIndex=0;cta.addEventListener('click',()=>go(CONTACT));});
 

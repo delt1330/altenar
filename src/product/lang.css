@@ -8,8 +8,13 @@
 [data-shared-footer] .footer-lang .footer-lang__label:not(#_){color:rgba(255,255,255,.5)!important;transition:color .2s ease}
 [data-shared-footer] .footer-lang[aria-checked='false'] .footer-lang__label:first-child:not(#_),
 [data-shared-footer] .footer-lang[aria-checked='true'] .footer-lang__label:last-child:not(#_){color:#fff!important}
-[data-shared-footer] .footer-lang__track{position:relative;flex:none;width:32px;height:18px;border-radius:9px;background:rgba(255,255,255,.25)}
+/* Hover, as the font switch: the labels and the track brighten. */
+[data-shared-footer] .footer-lang:hover .footer-lang__label:not(#_){color:#fff!important}
+[data-shared-footer] .footer-lang__track{position:relative;flex:none;width:32px;height:18px;border-radius:9px;background:rgba(255,255,255,.25);transition:background-color .2s ease}
+[data-shared-footer] .footer-lang:hover .footer-lang__track{background:rgba(255,255,255,.4)}
+[data-shared-footer] [data-font-trial-toggle]{transition:color .2s ease}
+[data-shared-footer] [data-font-trial-toggle]:hover{color:#fff!important}
 [data-shared-footer] .footer-lang__track>span{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .18s ease}
 [data-shared-footer] .footer-lang[aria-checked='true'] .footer-lang__track>span{transform:translateX(14px)}
-[data-shared-footer] .footer-lang:focus-visible{outline:1px solid #0bdaff;outline-offset:4px;border-radius:2px}
+[data-shared-footer] .footer-lang:focus-visible{outline:1px solid var(--ui-focus);outline-offset:4px;border-radius:2px}
 @media(prefers-reduced-motion:reduce){[data-shared-footer] .footer-lang__track>span{transition:none}}

@@ -27,7 +27,7 @@
 [data-name='contact__group']{gap:24px}
 [data-name='contact-group__options']{width:100%;gap:8px;display:flex;flex-wrap:wrap}
 .choice-chip{position:relative;cursor:pointer}
-.choice-chip:has(input:focus-visible){outline:2px solid #0099ef;outline-offset:3px}
+.choice-chip:has(input:focus-visible){outline:2px solid var(--ui-focus);outline-offset:3px}
 [data-name='contact__actions']{gap:24px}
 [data-name='contact__actions'] button{padding:0;background:none;text-align:inherit;color:inherit}
 /* Morph geometry and arrow translation are independent. */
@@ -45,8 +45,6 @@
 [data-name='awards__header']{width:100%;height:auto;min-height:0;flex:none;align-items:flex-start}
 [data-name='awards__header']>p{flex:none;min-height:0}
 [data-node-id='I4011:36550;3933:59146']{line-height:1.1}
-[data-name='awards__list']{width:100%;border-color:#d9e6f1}
-[data-name='awards__row']{border-color:#d9e6f1}
 .partner-placeholder-copy{font-size:16px;line-height:1.4;letter-spacing:-.32px;color:rgba(20,26,34,.6);margin-top:24px}
 [data-name='news-card-slant']:hover [data-name='news-card__arrow']::before{background:#1a2c42}
 [data-name='news-card-slant']:hover [data-name='news-card__arrow'] [data-name='button__icon'] img{filter:brightness(0) invert(1)}

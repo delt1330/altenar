@@ -1,0 +1,57 @@
+/* Small controls (controls.tsx; Figma exhibitions__components 10358:29140). Default · hover · on · focus of each are here and
+   take the shared tokens (shared/tokens.css). The glow theme paints p/span/a/button white with !important: another colour
+   needs :not(#_) and !important. */
+
+/* Slanted arrow (core/arrow-slant, glass): the plate and its colours as on the case card (shared/cases.css). Light while the
+   pointer is on its link; in a card that has other buttons ([data-tone="glass"]) only a touch brighter. */
+.arrow-slant{--arrow-glyph-color:#fff;--arrow-plate:url('/assets/imgDirectionNextStyleSecondaryStateDefault.svg');position:relative;flex:none;display:block;width:51px;height:44px}
+.arrow-slant::before{content:'';position:absolute;inset:0;background:var(--ui-glass);-webkit-mask:var(--arrow-plate) 0 0/100% 100% no-repeat;mask:var(--arrow-plate) 0 0/100% 100% no-repeat;transition:background-color .3s ease}
+.arrow-slant>.arrow-rollover-window{-webkit-mask:var(--arrow-plate) 0 0/100% 100% no-repeat;mask:var(--arrow-plate) 0 0/100% 100% no-repeat}
+[data-arrow-host]:not([data-tone]):is(:hover,:focus-visible) .arrow-slant{--arrow-glyph-color:#1a2c42}
+[data-arrow-host]:not([data-tone]):is(:hover,:focus-visible) .arrow-slant::before{background:#f1f6fb}
+[data-arrow-host][data-tone='glass']:is(:hover,:focus-visible) .arrow-slant::before{background:var(--ui-glass-hover)}
+
+/* Chips: the Contact form's look comes from shared/contact.css and controls.css; here only their row. */
+html[data-product-page] .pp-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+
+/* Select (core/select): 50px high, 240px wide among filters, the full width in a form. The menu lies on dark glass, dense
+   enough to read over portraits. */
+html[data-product-page] .pp-select{position:relative;width:240px}
+html[data-product-page] [data-shared-contact] .pp-select{width:100%}
+html[data-product-page] .pp-select__trigger:not(#_){display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;width:100%;height:50px;padding:0 15px;border:1px solid var(--ui-line);border-radius:16px;background:var(--ui-field);cursor:pointer;outline:none;transition:background-color var(--ui-hover-time) ease,border-color var(--ui-hover-time) ease}
+html[data-product-page] .pp-select__trigger:not(#_):hover{background:var(--ui-field-hover)}
+html[data-product-page] .pp-select__trigger:not(#_):focus-visible,html[data-product-page] .pp-select[data-open] .pp-select__trigger:not(#_){border-color:var(--ui-focus);background:var(--ui-field-hover)}
+html[data-product-page] .pp-select__trigger svg{flex:none;color:#fff;transition:rotate var(--ui-hover-time) ease}
+html[data-product-page] .pp-select[data-open] .pp-select__trigger svg{rotate:180deg}
+html[data-product-page] .pp-select[data-open]{z-index:5}
+html[data-product-page] .pp-select :is(.pp-select__trigger span,li span):not(#_){font:400 16px/24px var(--ui-sans-heading)!important;letter-spacing:-.02em!important;text-transform:none;white-space:nowrap}
+html[data-product-page] .pp-select__menu:not(#_){position:absolute;left:0;top:calc(100% + 8px);z-index:5;display:flex;flex-direction:column;gap:4px;box-sizing:border-box;width:100%;margin:0;padding:4px;list-style:none;border:1px solid var(--ui-line);border-radius:16px;background:rgba(20,26,34,.94);-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px);box-shadow:0 16px 48px rgba(0,0,0,.4)}
+html[data-product-page] .pp-select__menu[hidden]:not(#_){display:none}
+html[data-product-page] .pp-select__menu li{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:8px 12px;border-radius:12px;color:#fff;cursor:pointer;transition:background-color var(--ui-hover-time) ease}
+html[data-product-page] .pp-select__menu li[data-active]{background:var(--ui-field)}
+
+/* Language chip (core/language-chip): 50px, a round flag 24px; on — the accent fill. */
+html[data-product-page] .pp-flag{display:block;flex:none;width:24px;height:24px;border-radius:50%;object-fit:cover}
+html[data-product-page] .pp-flag[src$='/us.svg']{object-position:left}
+html[data-product-page] .pp-flag-toggle:not(#_){display:grid;place-items:center;box-sizing:border-box;width:50px;height:50px;padding:0;border:1px solid var(--ui-line);border-radius:16px;background:var(--ui-field);cursor:pointer;outline:none;transition:background-color var(--ui-hover-time) ease,border-color var(--ui-hover-time) ease}
+html[data-product-page] .pp-flag-toggle:not(#_):hover{background:var(--ui-field-hover)}
+html[data-product-page] .pp-flag-toggle:not(#_):focus-visible{border-color:var(--ui-focus);background:var(--ui-field-hover)}
+html[data-product-page] .pp-flag-toggle[aria-pressed='true']:not(#_){border-color:transparent;background:var(--ui-accent-start)}
+html[data-product-page] .pp-flag-toggle[aria-pressed='true']:not(#_):focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+
+/* Quiet button (core/button-quiet): glass; the accent gradient fades in under the pointer and the text turns black, as on
+   every accent fill. Pressed — a shade darker; disabled — 6% glass, 32% text. */
+html[data-product-page] .pp-quiet:not(#_){position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:44px;padding:0 20px;border:0;border-radius:12px;background:var(--ui-glass);cursor:pointer;white-space:nowrap;text-decoration:none;text-transform:uppercase;outline:none}
+html[data-product-page] .pp-quiet::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--ui-accent-gradient);opacity:0;transition:opacity .3s ease}
+html[data-product-page] .pp-quiet:not(:disabled):is(:hover,:focus-visible)::before{opacity:1}
+html[data-product-page] .pp-quiet:not(:disabled):active::before{filter:brightness(.92)}
+html[data-product-page] .pp-quiet>span:not(#_){font:inherit;letter-spacing:inherit;transition:color var(--ui-hover-time) ease,-webkit-text-fill-color var(--ui-hover-time) ease}
+html[data-product-page] .pp-quiet:not(:disabled):is(:hover,:focus-visible)>span:not(#_){color:var(--ui-on-accent)!important;-webkit-text-fill-color:var(--ui-on-accent)!important}
+html[data-product-page] .pp-quiet:focus-visible:not(#_){outline:2px solid var(--ui-focus);outline-offset:2px}
+html[data-product-page] .pp-quiet:disabled:not(#_){background:var(--ui-field);cursor:default}
+html[data-product-page] .pp-quiet:disabled>span:not(#_){color:rgba(255,255,255,.32)!important;-webkit-text-fill-color:rgba(255,255,255,.32)!important}
+
+/* Text link (core/text-link): white, the accent blue under the pointer. */
+html[data-product-page] .pp-text-link:not(#_){display:inline-block;padding:5px 4px;border:0;border-radius:4px;background:none;cursor:pointer;white-space:nowrap;text-decoration:none;text-transform:uppercase;outline:none;-webkit-text-fill-color:currentColor!important;transition:color var(--ui-hover-time) ease}
+html[data-product-page] .pp-text-link:not(#_):hover{color:var(--ui-focus)!important}
+html[data-product-page] .pp-text-link:not(#_):focus-visible{outline:1px solid var(--ui-focus)}

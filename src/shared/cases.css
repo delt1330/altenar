@@ -126,7 +126,7 @@ html[data-altenar-glow] [data-name='cases__slide'] .case-card__arrow::before{con
 html[data-altenar-glow] [data-name='cases__slide'] .case-card__arrow>.arrow-rollover-window{-webkit-mask:var(--case-arrow-shape) 0 0/100% 100% no-repeat;mask:var(--case-arrow-shape) 0 0/100% 100% no-repeat}
 html[data-altenar-glow] [data-name='cases__slide'].case-card:is(:hover,:focus-within) .case-card__arrow{--arrow-glyph-color:#1a2c42}
 html[data-altenar-glow] [data-name='cases__slide'].case-card:is(:hover,:focus-within) .case-card__arrow::before{background:#f1f6fb}
-html[data-altenar-glow] [data-name='cases__slide'] .case-card__arrow:focus-visible{outline:2px solid #08b4ff;outline-offset:2px;border-radius:10px}
+html[data-altenar-glow] [data-name='cases__slide'] .case-card__arrow:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px;border-radius:10px}
 /* The logo sits at 60% over the picture, as every placed card on Figma Home 1440 (8301:3336, 8301:3422) and the product
    pages sets it; the master's 100% is not used anywhere at this width. */
 @media(min-width:1025px){html[data-altenar-glow] [data-name='cases__slide'].case-card{flex-basis:min(1012px,calc(100vw - var(--page-gutter) * 2));width:min(1012px,calc(100vw - var(--page-gutter) * 2));height:500px!important;aspect-ratio:auto!important;min-height:0}

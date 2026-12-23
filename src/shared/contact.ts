@@ -8,6 +8,9 @@ type ContactProps = {
   /** Product pages: the first question lists every product (copy.js, common.form) with this page's product chosen.
    *  Without it (Home, Sportsbook) the list and the choice stay as they are. */
   product?: string;
+  /** Event pages: the form books a meeting there. The heading and the first step change (the day, the person, the topic);
+   *  steps 2 and 3 stay. `who` is the page's own select of people. */
+  meeting?: {title: [string, string], text: string, days: string[], who: ReactNode};
 };
 
 // Every product, for the product pages' form (copy.js, common.form).
@@ -92,7 +95,7 @@ export function createContactSection({createElement: h, useId, useState}: {
     }, value));
   }
 
-  return function ContactSection({className, onNext, product}: ContactProps) {
+  return function ContactSection({className, onNext, product, meeting}: ContactProps) {
     const id = useId();
     const [step, setStep] = useState(1);
     const [channel, setChannel] = useState<Channel>('Email');
@@ -134,19 +137,20 @@ export function createContactSection({createElement: h, useId, useState}: {
       'data-shared-contact': '',
       // Background glow strength over Contact (altenar-glow.js), same as the hero.
       'data-glow-weights': '0.15,0.34',
+      'data-meeting': meeting ? '' : undefined,
     }, h('div', part('d72 d68 d6 d13 d73', 'contact__panel', 111617),
       h('div', part('d9 d20 d0 d1 d66 d83 d67 d84 d68 d85 d86', 'contact__lead', 111620),
-        h('p', part('d7 d8 d87 d61 d88 d6 d13 d89 d90 d91 d17 d73', undefined, 111621), 'Contact sales'),
+        h('p', part('d7 d8 d87 d61 d88 d6 d13 d89 d90 d91 d17 d73', undefined, 111621), meeting ? 'Meeting request' : 'Contact sales'),
         h('div', part('d92 d93 d11 d94 d6 d13 d95 d50 d96 d73 premium-heading', undefined, 111622),
-          h('p', null, 'Ready to grow?'),
+          h('p', null, meeting ? meeting.title[0] : 'Ready to grow?'),
           h('p', null, h('span', {
             className: 'premium-gradient', 'data-gradient-filled': 'false', style: {'--gradient-angle': '89.3524deg'} as CSSProperties,
-          }, "Let's talk"))),
+          }, meeting ? meeting.title[1] : "Let's talk"))),
         h('p', part('d100 d101 d11 d62 d6 d13 d102 d103 d91 d16 d73', undefined, 111623),
-          'Partner with the sportsbook platform trusted by operators across 50+ regulated markets. Tailored technology, proven performance.')),
+          meeting ? meeting.text : 'Partner with the sportsbook platform trusted by operators across 50+ regulated markets. Tailored technology, proven performance.')),
       h('form', {
         ...part('d20 d0 d1 d66 d104 d67 d105 d106 d107', 'contact__form', 111624),
-        'aria-label': 'Contact sales',
+        'aria-label': meeting ? meeting.title.join(' ') : 'Contact sales',
         noValidate: true,
         onSubmit: (event: FormEvent<HTMLFormElement>) => {
           event.preventDefault();
@@ -173,10 +177,14 @@ export function createContactSection({createElement: h, useId, useState}: {
         box(1,
           h('p', {...part(stepLabel, undefined, 111625), 'data-ui-type': 'form-step', tabIndex: -1}, 'Step 1 of 3'),
           h('div', part('d0 d1 d66 d111 d67 d6 d13 d73', 'contact__groups', 111626),
-            groups.map(item => product && item.node === groups[0].node ? {...item, options: allProducts, initial: product} : item)
+            meeting ? [
+              group('day', 'Which day suits you?', meeting.days.map((day, i) => chip(`${id}-day`, day, i === 0))),
+              group('who', 'Who would you like to meet?', meeting.who),
+              group('topic', 'What would you like to discuss?', groups[0].options.map(value => chip(`${id}-topic`, value, value === groups[0].initial))),
+            ] : groups.map(item => product && item.node === groups[0].node ? {...item, options: allProducts, initial: product} : item)
               .map(({node, question, options, initial}) => group(node, question, options.map(value => chip(`${id}-${node}`, value, value === initial))))),
           actions(
-            h('p', part('d9 d116 d100 d101 d11 d62 d117 d6 d102 d110 d91 d16', undefined, 111650), 'No sales call unless you ask for one.'),
+            h('p', part('d9 d116 d100 d101 d11 d62 d117 d6 d102 d110 d91 d16', undefined, 111650), meeting ? 'Contact details come next.' : 'No sales call unless you ask for one.'),
             nextButton('Next step'))),
         box(2,
           label('Step 2 of 3'),

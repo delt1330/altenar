@@ -8,7 +8,7 @@ import {gsap} from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {SplitText} from 'gsap/SplitText';
 import Design from './premium/Design.tsx';
-import {$,all,node,reduced,button,setupLayout,setupPartners,setupCarousels,setupMarkets,setupTabs,setupCases,setupAwards,setupButtonStates} from './sections';
+import {$,all,node,reduced,button,setupLayout,setupPartners,setupCarousels,setupMarkets,setupTabs,setupCases,setupButtonStates} from './sections';
 import './base.css';
 import './design.css';
 import './layout.css';
@@ -40,7 +40,7 @@ function App(){
     let alive=true;
     const heroNav=(event:MouseEvent)=>{if((event.target as Element).closest('[data-name="section-hero"] #node-3962_24892')){event.preventDefault();event.stopImmediatePropagation();window.location.assign(turnkeyProductUrl);}};
     document.addEventListener('click',heroNav,true);
-    setupLayout();setupPartners();const disposeCases=setupCases({picture:'photo'});setupTabs();setupAwards();
+    setupLayout();setupPartners();const disposeCases=setupCases({picture:'photo'});setupTabs();
     const disposeMorph=setupMorphSections();const disposeVideos=setupSectionVideos();let disposeControls=()=>{},disposeText=()=>{},disposeArrows=()=>{},disposeBenefits=()=>{},disposeStatement=()=>{};
     Promise.resolve(document.fonts.ready).then(()=>{
       if(!alive)return;setupCarousels();setupButtonStates();const disposeDefaultControls=setupControlMotion(),disposeSplitControls=mountSplitButtons();disposeControls=()=>{disposeDefaultControls();disposeSplitControls();};disposeBenefits=()=>{};setupNavigation();setupMarkets();disposeArrows=setupArrowRollovers();disposeText=setupGlobalText();disposeStatement=setupMotion();document.documentElement.classList.add('ready');

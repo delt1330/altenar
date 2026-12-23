@@ -96,8 +96,6 @@
 [data-name='section-awards']{padding:160px var(--page-gutter);overflow:visible}
 [data-name='awards__header']{height:auto}
 [data-node-id='I4011:36550;3933:59146']{font-size:var(--h2);width:100%}
-[data-name='awards__list']{overflow:visible}
-[data-name='awards__row']{width:100%;overflow:visible}
 /* FAQ */
 [data-name='section-faq']{padding:160px var(--page-gutter);gap:80px}
 [data-name='section-faq']>div:first-child{width:34%;min-width:0}

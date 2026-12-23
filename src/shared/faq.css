@@ -86,7 +86,7 @@ html[data-altenar-glow] [data-name='section-faq'] [data-name='faq__list']>.glow-
 html[data-altenar-glow] [data-name='section-faq'] [data-name='faq__list']>.glow-faq-item:has([data-name='faq-item__header']:hover){background:rgba(255,255,255,.09)}
 html[data-altenar-glow] [data-name='section-faq'] [data-name='faq__list']>.glow-faq-item[data-expanded='true']{background:rgba(255,255,255,.12)}
 html[data-altenar-glow] [data-name='section-faq'] .glow-faq-item [data-name='faq-item__header']{width:100%;gap:24px;padding:24px!important;border-radius:16px;cursor:pointer}
-html[data-altenar-glow] [data-name='section-faq'] .glow-faq-item [data-name='faq-item__header']:focus-visible{outline:2px solid #08b4ff;outline-offset:-2px}
+html[data-altenar-glow] [data-name='section-faq'] .glow-faq-item [data-name='faq-item__header']:focus-visible{outline:2px solid var(--ui-focus);outline-offset:-2px}
 html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) [data-name='section-faq'] .glow-faq-item [data-name='faq-item__header'] p{font:400 18px/24px Inter,Arial,sans-serif!important;letter-spacing:-.02em!important;color:#fff!important}
 html[data-premium][data-altenar-glow] .premium-page:is(.premium-page,.ui-specificity) [data-name='section-faq'] .glow-faq-item .glow-faq-toggle{flex:0 0 24px!important;width:24px!important;min-width:24px!important;height:24px!important}
 html[data-altenar-glow] [data-name='section-faq'] .glow-faq-item .glow-faq-toggle::before,

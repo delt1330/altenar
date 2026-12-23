@@ -1,4 +1,4 @@
-import {gamingPlatformUrl,mobileAppUrl,turnkeyProductUrl,frontEndApiUrl,widgetsLibraryUrl,ssbtMonitoringUrl,retailUrl,exhibitionsUrl} from './routes';
+import {gamingPlatformUrl,mobileAppUrl,turnkeyProductUrl,frontEndApiUrl,widgetsLibraryUrl,ssbtMonitoringUrl,retailUrl,exhibitionsUrl,iceBarcelonaUrl} from './routes';
 export function mountNavigation(){
   const nav=document.querySelector<HTMLElement>('[data-name="navbar--sketch-a"]');
   const links=Array.from(nav?.querySelectorAll<HTMLElement>('[data-name="navbar__link"]')||[]);
@@ -54,13 +54,13 @@ export function mountNavigation(){
   const group=(label:string,items:string)=>`<div class="glow-mega-group"><div class="glow-mega-label">${label}</div><div class="glow-mega-links">${items}</div></div>`;
   // Events panel: the prototype's lists (21.12) — Expos with All expos and meetings and the upcoming expos with their dates,
   // then Altenar Events — and the next event card on the right, with no label over it (Boris, 21.12).
-  // All expos and meetings leads to the Exhibitions page (22.12); the rest have no pages yet and only close the menu.
+  // All expos and meetings leads to the Exhibitions page (22.12), the card to the event's own page (23.12); the rest have no pages yet and only close the menu.
   if(events){
     const dated=(title:string,date:string)=>`<button type="button" class="glow-mega-dated"><span class="glow-mega-item">${title}</span><span class="glow-mega-date">${date}</span></button>`;
     const upcoming=([['SIGMA Africa','15–17 Feb · Cape Town'],['Africa Gaming Expo','16–19 Mar · Lagos'],['GAT Expo Cartagena','30 Mar – 1 Apr · Cartagena']] as const).map(([title,date])=>dated(title,date)).join('');
     const expos=`<div class="glow-mega-group"><div class="glow-mega-label">Expos</div><div class="glow-mega-links"><a href="${exhibitionsUrl}"><span class="glow-mega-item">All expos and meetings</span></a></div><div class="glow-mega-label glow-mega-label--next">Upcoming</div><div class="glow-mega-links">${upcoming}</div></div>`;
     const own=group('Altenar Events',`${item('Malta Tech Talks')}${item('Malta Business Talks')}`);
-    const next=`<div class="glow-mega-next"><button type="button" class="glow-mega-promo"><img src="/shared/mega-menu/next-event.webp" alt="" width="560" height="528" loading="lazy"><span class="glow-mega-promo__tag">January 2027</span><span class="glow-mega-promo__text"><span class="glow-mega-promo__title">ICE Barcelona</span><span class="glow-mega-promo__sub">Expo · Barcelona</span></span></button></div>`;
+    const next=`<div class="glow-mega-next"><a href="${iceBarcelonaUrl}" class="glow-mega-promo"><img src="/shared/mega-menu/next-event.webp" alt="" width="560" height="528" loading="lazy"><span class="glow-mega-promo__tag">January 2027</span><span class="glow-mega-promo__text"><span class="glow-mega-promo__title">ICE Barcelona</span><span class="glow-mega-promo__sub">Expo · Barcelona</span></span></a></div>`;
     menus.push(mountDropdown(nav,events,burger,stage,{order:order(events),id:'glow-events',variant:'events',menu:`<div class="glow-mega-nav"><div class="glow-mega-groups">${expos}${own}</div></div>${next}`,sub:`${expos}${own}`,onButton:()=>{},closeOthers}));
   }
 

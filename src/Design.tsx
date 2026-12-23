@@ -1,5 +1,6 @@
 import React from 'react';
 import {createContactSection} from './shared/contact';
+import {AwardList} from './shared/awards';
 import {GlowFaqItem as FaqItemSlant} from './premium/glow/faq';
 const imgButtonTextChevron = "/assets/imgButtonTextChevron.svg";
 const imgButtonCap = "/assets/imgButtonCap.svg";
@@ -2232,72 +2233,7 @@ export default function MainPageDesktopPremium() {
             Excellence recognised
           </p>
         </div>
-        <div className="d118 d119 d120 d613 d614 d615 d6 d13 d73" data-node-id="I4011:36550;3933:59147" data-name="awards__list">
-          <div className="d118 d616 d119 d0 d1 d193 d617 d618 d186 d619 d6 d13 d309" data-node-id="I4011:36550;3933:59148" data-name="awards__row">
-            <p className="d7 d8 d87 d61 d88 d6 d13 d89 d110 d91 d17 d620" data-node-id="I4011:36550;3933:59148;1940:24229">
-              2026
-            </p>
-            <p className="d116 d92 d93 d11 d160 d117 d6 d63 d184 d99 d185" data-node-id="I4011:36550;3933:59148;1940:24230">
-              Best Sportbook Supplier pf the year
-            </p>
-            <p className="d100 d101 d11 d62 d6 d13 d102 d110 d91 d305 d16 d621" data-node-id="I4011:36550;3933:59148;1940:24231">
-              SBC Awards Latinoamerica
-            </p>
-          </div>
-          <div className="d118 d616 d119 d0 d1 d193 d617 d618 d186 d619 d6 d13 d309" data-node-id="I4011:36550;3933:59149" data-name="awards__row">
-            <p className="d7 d8 d87 d61 d88 d6 d13 d89 d110 d91 d17 d620" data-node-id="I4011:36550;3933:59149;1940:24229">
-              2026
-            </p>
-            <p className="d116 d92 d93 d11 d160 d117 d6 d63 d184 d99 d185" data-node-id="I4011:36550;3933:59149;1940:24230">
-              Best Work place
-            </p>
-            <p className="d100 d101 d11 d62 d6 d13 d102 d110 d91 d305 d16 d621" data-node-id="I4011:36550;3933:59149;1940:24231">
-              SIGMA Europe Awards
-            </p>
-          </div>
-          <div className="d622 d616 d119 d0 d1 d193 d617 d618 d186 d619 d6 d13 d309" data-node-id="I4011:36550;3933:59150" data-name="awards__row">
-            <p className="d7 d8 d87 d61 d88 d6 d13 d623 d89 d91 d17 d620" data-node-id="I4011:36550;3933:59150;1940:24229">
-              2026
-            </p>
-            <p className="d116 d92 d93 d11 d160 d117 d6 d14 d184 d99 d185" data-node-id="I4011:36550;3933:59150;1940:24230">
-              Best Online Sportbook providers
-            </p>
-            <p className="d100 d101 d11 d62 d6 d13 d623 d102 d91 d305 d16 d621" data-node-id="I4011:36550;3933:59150;1940:24231">
-              SIGMA Brazil
-            </p>
-          </div>
-          <div className="d118 d616 d119 d0 d1 d193 d617 d618 d186 d619 d6 d13 d309" data-node-id="I4011:36550;3933:59151" data-name="awards__row">
-            <p className="d7 d8 d87 d61 d88 d6 d13 d89 d110 d91 d17 d620" data-node-id="I4011:36550;3933:59151;1940:24229">
-              2025
-            </p>
-            <p className="d116 d92 d93 d11 d160 d117 d6 d63 d184 d99 d185" data-node-id="I4011:36550;3933:59151;1940:24230">
-              Best Live Betting Product
-            </p>
-            <p className="d100 d101 d11 d62 d6 d13 d102 d110 d91 d305 d16 d621" data-node-id="I4011:36550;3933:59151;1940:24231">
-              SIGMA South Asia Awards
-            </p>
-          </div>
-          <div className="d118 d616 d119 d0 d1 d193 d617 d618 d186 d619 d6 d13 d309" data-node-id="I4011:36550;3933:59152" data-name="awards__row">
-            <p className="d7 d8 d87 d61 d88 d6 d13 d89 d110 d91 d17 d620" data-node-id="I4011:36550;3933:59152;1940:24229">
-              2025
-            </p>
-            <p className="d116 d92 d93 d11 d160 d117 d6 d63 d184 d99 d185" data-node-id="I4011:36550;3933:59152;1940:24230">
-              Most Innovative Sportbook feature
-            </p>
-            <p className="d100 d101 d11 d62 d6 d13 d102 d110 d91 d305 d16 d621" data-node-id="I4011:36550;3933:59152;1940:24231">
-              SIGMA Euro-Med Awards
-            </p>
-          </div>
-          <div className="d118 d616 d119 d0 d1 d193 d617 d618 d186 d619 d6 d13 d309" data-node-id="I4011:36550;3933:59153" data-name="awards__row">
-            <p className="d7 d8 d87 d61 d88 d6 d13 d89 d110 d91 d17 d620" data-node-id="I4011:36550;3933:59153;1940:24229">
-              2025
-            </p>
-            <p className="d116 d92 d93 d11 d160 d117 d6 d63 d184 d99 d185" data-node-id="I4011:36550;3933:59153;1940:24230">
-              Best Work place
-            </p>
-            <p className="d100 d101 d11 d62 d6 d13 d102 d110 d91 d305 d16 d621" data-node-id="I4011:36550;3933:59153;1940:24231">{`SIGMA Europe Awards `}</p>
-          </div>
-        </div>
+        <AwardList/>
       </div>
       <div className="d0 d1 d66 d624 d67 d625 d548 d549 d6 d13 d73" data-node-id="I4011:36550;3933:59154" data-name="section-news">
         <div className="d0 d1 d144 d145 d68 d6 d13 d73" data-node-id="I4011:36550;3933:59155" data-name="section-news__header">

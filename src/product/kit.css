@@ -1,8 +1,11 @@
 /* Product-page kit. Sections repeat the Turnkey markup (blocks.tsx); rules here cover only what Turnkey has no equivalent for. */
 html[data-product-page] .pp-cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
 html[data-product-page] .pp-cta{display:inline-flex}
-html[data-product-page] .pp-glass-link{display:inline-flex;flex:none;text-decoration:none;outline:none;border-radius:10px}
-html[data-product-page] .pp-glass-link:focus-visible{outline:2px solid #08b4ff;outline-offset:2px}
+/* SplitFace: the glass button and the primary one lie on each other; the card's hover cross-fades them. */
+html[data-product-page] .pp-split-faces{display:inline-grid}
+html[data-product-page] .pp-split-face{grid-area:1/1;display:inline-flex;transition:opacity .28s ease}
+html[data-product-page] .pp-split-face[data-tone='primary'],html[data-product-page] [data-split-host]:is(:hover,:focus-visible) .pp-split-face[data-tone='glass']{opacity:0}
+html[data-product-page] [data-split-host]:is(:hover,:focus-visible) .pp-split-face[data-tone='primary']{opacity:1}
 
 /* Closing: heading and CTAs read as one block. */
 html[data-product-page] .tp-main .pp-closing .tp-section-head:not(#_){margin-bottom:0}
@@ -117,7 +120,7 @@ html[data-product-page] .tp-main .rd-tools .rd-sticky>header .tp-body:not(#_){ma
    15px blur, and its 1px outline is a diagonal gradient where our blue (#018DFF → #0BDAFF) alternates with a faint white,
    so the edge lights up in bands. The outline is a ring cut out of a gradient layer (::after) laid over the card (::before). */
 html[data-product-page] .tp-main .tp-platform[data-glass="edge"]:not(#_)::before{border-color:transparent;background:rgba(18,18,20,.2);-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);box-shadow:none}
-html[data-product-page] .tp-main .tp-platform[data-glass="edge"]::after{content:'';position:absolute;z-index:-1;top:0;bottom:20px;left:var(--platform-card-inset);right:var(--platform-card-inset);padding:1px;border-radius:34px;background:linear-gradient(150deg,#018dff,rgba(255,255,255,.08) 25%,#0bdaff 50%,rgba(255,255,255,.08) 75%,#018dff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+html[data-product-page] .tp-main .tp-platform[data-glass="edge"]::after{content:'';position:absolute;z-index:-1;top:0;bottom:20px;left:var(--platform-card-inset);right:var(--platform-card-inset);padding:1px;border-radius:34px;background:linear-gradient(150deg,var(--ui-accent-start),rgba(255,255,255,.08) 25%,var(--ui-accent-end) 50%,rgba(255,255,255,.08) 75%,var(--ui-accent-start));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
 @supports (corner-shape:superellipse(1.78)){html[data-product-page] .tp-main .tp-platform[data-glass="edge"]::after{border-radius:54.4px;corner-shape:superellipse(1.78)}}
 
 /* Hero art in layers (artLayers): pictures of one size stacked in the art box, back to front (kit.ts, mountHeroLayers). */
@@ -135,7 +138,7 @@ html[data-product-page] .pp-accordion__item button{display:flex;align-items:cent
 html[data-product-page] .pp-accordion__item button:hover,html[data-product-page] .pp-accordion__item[data-open='true'] button{color:#fff}
 html[data-product-page] .pp-accordion__item button svg{flex:none;transition:transform .4s cubic-bezier(.22,1,.36,1)}
 html[data-product-page] .pp-accordion__item[data-open='true'] button svg{transform:rotate(180deg)}
-html[data-product-page] .pp-accordion__item button:focus-visible{outline:1px solid #0bdaff;outline-offset:4px;border-radius:4px}
+html[data-product-page] .pp-accordion__item button:focus-visible{outline:1px solid var(--ui-focus);outline-offset:4px;border-radius:4px}
 html[data-product-page] .pp-accordion__body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1)}
 html[data-product-page] .pp-accordion__item[data-open='true'] .pp-accordion__body{grid-template-rows:1fr}
 html[data-product-page] .pp-accordion__body>div{overflow:hidden}
@@ -186,7 +189,7 @@ html[data-product-page] .pp-steps__stage{display:grid;grid-template-columns:320p
 @media (min-width:1024px) and (max-width:1279px){html[data-product-page] .pp-steps__stage{grid-template-columns:280px minmax(0,1fr);gap:48px}}
 html[data-product-page] .pp-steps__nav{position:relative;display:flex;gap:32px}
 html[data-product-page] .pp-steps__track{position:relative;flex:none;width:2px;border-radius:2px;background:#ffffff1f;overflow:hidden}
-html[data-product-page] .pp-steps__bar{position:absolute;top:0;left:0;width:2px;height:0;border-radius:2px;background:linear-gradient(#018dff,#0bdaff);transition:height .12s linear}
+html[data-product-page] .pp-steps__bar{position:absolute;top:0;left:0;width:2px;height:0;border-radius:2px;background:linear-gradient(var(--ui-accent-start),var(--ui-accent-end));transition:height .12s linear}
 html[data-product-page] .pp-steps__list{display:flex;flex-direction:column;gap:24px;min-width:0;margin:0;padding:0;list-style:none}
 html[data-product-page] .tp-main .pp-steps__title:not(#_){all:unset;display:block;cursor:pointer;color:#fff;opacity:.5;font:500 18px/1.4 Inter,system-ui,sans-serif;letter-spacing:-.01em;transition:opacity .4s}
 html[data-product-page] .pp-steps__item[data-active=true] .pp-steps__title:not(#_){opacity:1}
@@ -207,7 +210,7 @@ html[data-product-page] .pp-steps__art:not([data-back]) .pp-steps__panels{left:0
    borders, tinted fills or gradients on surfaces; up/down only as small toned-down text. The panel's scrim is denser than
    Figma's black 20%: the pages' blue glows behind the art would tint that, so this gives the colour Figma renders.
    Token names stay clear of typography.css (its --ui-muted greys the page copy; --ui-mono comes from there). */
-html[data-product-page]{--ui-font:Inter,system-ui,sans-serif;--ui-panel-bg:#02050ae0;--ui-panel-bg-over:#02050af2;--ui-panel-blur:blur(23.5px);--ui-panel-border:transparent;--ui-panel-shadow:0 18.8px 56.4px #03080e75;--ui-row:#ffffff0d;--ui-row-on:#ffffff1a;--ui-event:#ffffff12;--ui-odds:#f8fafc0d;--ui-text:#fff;--ui-text-2:#ffffff99;--ui-text-3:#ffffff66;--ui-text-muted:#6b7280;--ui-accent:#08b4ff;--ui-up:#4ade80;--ui-down:#f87171;--ui-chart-1:#ffffff1f;--ui-chart-2:#ffffff3d;--ui-chart-3:#ffffff66;--ui-chart-4:#ffffff99;--ui-radius-panel:24px;--ui-radius-row:11px;--ui-radius-event:13px;--ui-radius-chip:10.4px;--ui-radius-tile:8.3px;--ui-radius-odds:5.5px}
+html[data-product-page]{--ui-font:Inter,system-ui,sans-serif;--ui-panel-bg:#02050ae0;--ui-panel-bg-over:#02050af2;--ui-panel-blur:blur(23.5px);--ui-panel-border:transparent;--ui-panel-shadow:0 18.8px 56.4px #03080e75;--ui-row:#ffffff0d;--ui-row-on:#ffffff1a;--ui-event:#ffffff12;--ui-odds:#f8fafc0d;--ui-text:#fff;--ui-text-2:#ffffff99;--ui-text-3:#ffffff66;--ui-text-muted:#6b7280;--ui-accent:var(--ui-focus);--ui-up:#4ade80;--ui-down:#f87171;--ui-chart-1:#ffffff1f;--ui-chart-2:#ffffff3d;--ui-chart-3:#ffffff66;--ui-chart-4:#ffffff99;--ui-radius-panel:24px;--ui-radius-row:11px;--ui-radius-event:13px;--ui-radius-chip:10.4px;--ui-radius-tile:8.3px;--ui-radius-odds:5.5px}
 html[data-product-page] .pp-ui:not(#_){color:var(--ui-text)!important;-webkit-backdrop-filter:var(--ui-panel-blur);backdrop-filter:var(--ui-panel-blur);background:var(--ui-panel-bg);border:1px solid var(--ui-panel-border);border-radius:var(--ui-radius-panel);font-family:var(--ui-font);box-shadow:var(--ui-panel-shadow)}
 html[data-product-page] .pp-ui--back{width:280px;padding:22px;position:absolute;top:72px;left:0}
 html[data-product-page] .pp-ui__title{margin:0;font:500 19px/23.390625px var(--ui-font)}
@@ -444,7 +447,7 @@ html[data-product-page] .tp-main .tp-hero .pp-hero-sub:not(#_){margin:20px 0 0!i
 /* Platform, plain rows (Figma, Turnkey 18.12): no numbers or icons; a track on the left, the open row marked by the blue bar. */
 html[data-product-page] .tp-platform[data-plain] .tp-disclosure-list::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:2px;background:#ffffff1f}
 html[data-product-page] .tp-platform[data-plain] .tp-disclosure{position:relative}
-html[data-product-page] .tp-platform[data-plain] .tp-disclosure::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:2px;background:linear-gradient(#018dff,#0bdaff);opacity:0;transition:opacity .3s ease}
+html[data-product-page] .tp-platform[data-plain] .tp-disclosure::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:2px;background:linear-gradient(var(--ui-accent-start),var(--ui-accent-end));opacity:0;transition:opacity .3s ease}
 html[data-product-page] .tp-platform[data-plain] .tp-disclosure[data-open=true]::before{opacity:1}
 /* Platform bare (Turnkey, Figma): the UI panels stand on the card, no placeholder frame, fill or glow; the art takes the column's width. */
 html[data-product-page] .tp-main .tp-platform[data-art="bare"] .tp-platform-illustrations:not(#_):not(#_){border:0!important;background:none!important;box-shadow:none!important;padding-inline:0!important}

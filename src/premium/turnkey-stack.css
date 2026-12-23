@@ -13,7 +13,7 @@ html[data-premium] .premium-solutions .turnkey-stack.is-active{pointer-events:au
 .turnkey-stack.has-active-layer{cursor:pointer}
 .turnkey-stack.has-active-layer .turnkey-layer{filter:brightness(.55) saturate(.65);opacity:.5;transition-duration:.25s}
 .turnkey-stack.has-active-layer .turnkey-layer.is-highlighted{z-index:10;opacity:1;filter:brightness(1.08);}
-.turnkey-layer:focus-visible{outline:2px solid #018dfe;outline-offset:4px;border-radius:16px}
+.turnkey-layer:focus-visible{outline:2px solid var(--ui-focus);outline-offset:4px;border-radius:16px}
 .turnkey-tooltip{position:absolute;z-index:20;width:max-content;max-width:min(264px,calc(100vw - 32px));padding:12px 15px;border:1px solid #e1e8ef;border-radius:12px;background:rgba(255,255,255,.98);color:#141a22;box-shadow:0 6px 22px #172d4614;pointer-events:none;opacity:0;transform:translate(-50%,-100%);transition:top .25s cubic-bezier(.215,.61,.355,1),left .25s cubic-bezier(.215,.61,.355,1),opacity .25s cubic-bezier(.215,.61,.355,1),transform .25s cubic-bezier(.215,.61,.355,1);font:400 13px/1.45 Inter,sans-serif;text-align:left}
 .turnkey-tooltip strong{display:block;font-size:14px;font-weight:500}
 .turnkey-tooltip span{display:block;margin-top:4px;color:#526174}

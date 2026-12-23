@@ -1,4 +1,4 @@
-/* Exhibitions blocks (events.tsx; Figma page-exhibitions 10333:59997). Field, section padding, headings and eyebrows are the
+/* Event blocks (events.tsx; Figma: Exhibitions 10333:59997, ICE Barcelona 10301:22496, components 10358:29140). Field, section padding, headings and eyebrows are the
    shared ones. The glow theme paints p/span/h3 white with !important: muted text uses :not(#_) and !important. */
 
 /* Hero with a card (Hero `card`): the title and lead, the card 48px under them in place of the art and the strip. */
@@ -7,51 +7,97 @@ html[data-product-page] .tp-main .tp-hero[data-art-fit="card"] .tp-hero-copy>.tp
 html[data-product-page] .tp-main .tp-hero[data-art-fit="card"] .tp-hero-copy:not(#_){display:flex;flex-direction:column;align-items:center;width:100%;min-height:0;padding:0!important;text-align:center}
 html[data-product-page] .pp-hero-card{position:relative;z-index:2;width:100%;margin-top:48px;text-align:left}
 
-/* Next event (event-featured 10333:60914): the case card's glass, the photo 552 × 400. */
-html[data-product-page] .pp-featured{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,552px);gap:48px;box-sizing:border-box;padding:24px 24px 24px 40px;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:40px;background:rgba(0,0,0,.2)}
-html[data-product-page] .pp-featured__content{display:flex;flex-direction:column;align-items:flex-start;padding:16px 0}
-html[data-product-page] .tp-main .pp-featured h2:not(#_){margin:24px 0!important;font:400 44px/1.125 var(--ui-sans-heading)!important;letter-spacing:-.03em!important}
-html[data-product-page] .pp-featured dl{display:flex;flex-direction:column;gap:12px;margin:0}
-html[data-product-page] .pp-featured dl>div{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:24px}
+html[data-product-page] .tp-main .tp-hero h1[data-inline] .rd-hero-line:not(#_){display:inline}
+html[data-product-page] .tp-main .tp-hero[data-art-fit="card"] .tp-hero-cta:not(#_){margin-top:32px}
+
+/* Next event (event-featured 10360:24873): the glass card, the photo 552 × 400. With a page of its own the whole card is the
+   link (the name's, stretched), the button stays above it. */
+html[data-product-page] .pp-featured{position:relative;display:grid;grid-template-columns:minmax(0,1fr) min(552px,48.6%);gap:48px;box-sizing:border-box;padding:24px 24px 24px 40px;overflow:hidden;border:1px solid var(--ui-line);border-radius:40px;background:rgba(0,0,0,.2);transition:border-color var(--ui-hover-time) ease}
+html[data-product-page] .pp-featured__content{display:flex;flex-direction:column;align-items:flex-start;padding:16px 0;text-align:left}
+html[data-product-page] .tp-main .pp-featured h2:not(#_){margin:24px 0!important;text-align:left!important;font:400 44px/1.125 var(--ui-sans-heading)!important;letter-spacing:-.03em!important}
+html[data-product-page] .tp-main .pp-featured h2>a:not(#_){color:inherit;text-decoration:none;outline:none}
+html[data-product-page] .pp-featured h2>a::after{content:'';position:absolute;inset:0;border-radius:inherit}
+html[data-product-page] .pp-featured dl{display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:12px 24px;margin:0}
+html[data-product-page] .pp-featured dl>div{display:contents}
 html[data-product-page] .pp-featured dt{font:300 12px/16px var(--ui-mono);letter-spacing:.02em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 html[data-product-page] .pp-featured dd{margin:0;font:400 18px/24px var(--ui-sans-heading);letter-spacing:-.02em;color:#fff}
-html[data-product-page] .pp-featured__footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;width:100%;margin-top:auto;padding-top:32px}
-html[data-product-page] .pp-featured__team{display:flex;align-items:center;gap:12px}
-html[data-product-page] .tp-main .pp-featured__team p:not(#_){margin:0;font:400 14px/20px var(--ui-sans-heading)!important;letter-spacing:-.02em!important;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6)!important}
-html[data-product-page] .pp-featured__photo{display:block;width:100%;height:400px;object-fit:cover;border-radius:16px}
-/* Overlapping portraits, 40px each, 12px over the one before; the face in the middle. */
-html[data-product-page] .pp-avatars{display:flex}
-html[data-product-page] .pp-avatars i{position:relative;flex:none;box-sizing:border-box;width:40px;height:40px;overflow:hidden;border:2px solid #03080e;border-radius:50%;background:#1a2c42}
-html[data-product-page] .pp-avatars i+i{margin-left:-12px}
-html[data-product-page] .pp-avatars img{position:absolute;left:-14px;top:-2px;width:68px;height:68px;max-width:none;object-fit:cover}
+html[data-product-page] .pp-featured__footer{position:relative;z-index:1;margin-top:auto;padding-top:32px}
+html[data-product-page] .pp-featured__photo{height:400px;overflow:hidden;border-radius:16px}
+html[data-product-page] .pp-featured__photo>img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.215,.61,.355,1)}
+html[data-product-page] .pp-featured[data-linked]:is(:hover,:has(h2>a:focus-visible)){border-color:var(--ui-line-hover)}
+html[data-product-page] .pp-featured[data-linked]:hover .pp-featured__photo>img{scale:1.03}
+
+/* Facts (stats-row 10360:24790): one glass row, 220px a line, 44px values in the accent gradient. */
+html[data-product-page] .tp-main .pp-stats:not(#_){--columns:3;display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));box-sizing:border-box;width:100%;margin:0;padding:0;overflow:hidden;list-style:none;border:1px solid var(--ui-line);border-radius:32px;background:var(--card-glass);-webkit-backdrop-filter:var(--card-glass-blur);backdrop-filter:var(--card-glass-blur)}
+html[data-product-page] .tp-main .pp-stats:is([data-count='4'],[data-count='8']):not(#_){--columns:4}
+html[data-product-page] .tp-main .pp-stats>li:not(#_){display:flex;flex-direction:column;align-items:center;gap:16px;margin:0 -1px -1px 0;padding:64px 40px;border:solid var(--ui-line);border-width:0 1px 1px 0;text-align:center}
+html[data-product-page] .tp-main .pp-stats strong:not(#_){font:400 44px/50px var(--ui-sans-heading)!important;letter-spacing:-.03em!important;white-space:nowrap}
+html[data-product-page] .tp-main .pp-stats span:not(#_){font:400 18px/24px var(--ui-sans-heading)!important;letter-spacing:-.02em!important}
+
+/* The stand (hero__visual 10325:37787): 628 × 400, its foot behind the glass of the facts. */
+html[data-product-page] .pp-stand{display:flex;flex-direction:column;align-items:center}
+html[data-product-page] .pp-stand__art{display:block;width:628px;max-width:100%;height:auto;margin-bottom:-52px}
+html[data-product-page] .pp-stand .pp-stats{position:relative;z-index:1}
+html[data-product-page] .pp-stand>.pp-text-link:not(#_){margin-top:48px}
+
+/* The hall's plan (section-floor-plan 10319:23207). */
+html[data-product-page] .tp-main .pp-plan .tp-section-head:not(#_){margin-bottom:24px}
+html[data-product-page] .tp-main .pp-plan .tp-section-head .tp-body:not(#_){max-width:400px!important;margin-inline:auto}
+html[data-product-page] .pp-plan__link{display:flex;justify-content:center;margin-bottom:64px}
+html[data-product-page] .pp-plan__map{box-sizing:border-box;padding:40px;border-radius:40px;background:linear-gradient(180deg,rgba(12,36,51,.54),rgba(8,20,38,.2)),#03080e}
+html[data-product-page] .pp-plan__map>img{display:block;width:100%;height:auto}
+
+/* A film (video-cover 10360:24946): 1200 × 560; the play button turns white under the pointer. */
+html[data-product-page] .tp-main :is(.pp-video,.pp-headed) .tp-section-head:not(#_){margin-bottom:64px}
+html[data-product-page] .pp-video__cover{position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:1200/560;border-radius:32px;outline:none}
+html[data-product-page] .pp-video__cover>*{grid-area:1/1}
+html[data-product-page] .pp-video__cover>img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.215,.61,.355,1)}
+html[data-product-page] .pp-video__cover::after{content:'';position:absolute;inset:0;background:rgba(3,9,17,.27);pointer-events:none}
+html[data-product-page] .tp-main .pp-video__cover>span:not(#_){z-index:1;display:grid;place-items:center;box-sizing:border-box;width:80px;height:80px;padding-left:4px;border-radius:50%;background:rgba(0,0,0,.4);color:#fff!important;-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px);transition:background-color var(--ui-hover-time) ease,color var(--ui-hover-time) ease}
+html[data-product-page] .pp-video__cover:hover>img{scale:1.02}
+html[data-product-page] .tp-main .pp-video__cover:is(:hover,:focus-visible)>span:not(#_){background:#fff;color:#1a2c42!important}
+html[data-product-page] .pp-video__cover:focus-visible{outline:2px solid var(--ui-focus);outline-offset:4px}
 
 /* A list with filters: the filters 32px under the heading, the list 48px under them. The page glow moves behind the section,
    and the blue dates would vanish over its blue: as in Figma, the section is almost dark, fading into its neighbours. */
 html[data-product-page] .tp-main .pp-listing:not(#_){background:linear-gradient(transparent,rgba(3,8,14,.88) 200px,rgba(3,8,14,.88) calc(100% - 200px),transparent)}
 html[data-product-page] .tp-main .pp-listing .tp-section-head:not(#_){margin-bottom:32px}
-html[data-product-page] .pp-listing__filters{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:48px}
+html[data-product-page] .tp-main .pp-listing .tp-section-head:not(#_):has(+.pp-team){margin-bottom:64px}
+html[data-product-page] .pp-listing__filters{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:48px}
+html[data-product-page] .pp-listing__filters[data-split]{justify-content:space-between}
+html[data-product-page] .pp-listing__filters[data-split]>div{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+html[data-product-page] .pp-listing__filters[data-split]>div+div{gap:8px}
+html[data-product-page] .tp-main .pp-listing__label:not(#_){margin-right:4px;font:400 16px/24px var(--ui-sans-heading);letter-spacing:-.02em;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6)!important}
 html[data-product-page] .tp-main .pp-listing :is(.pp-events,.pp-team):not(#_){margin:0;padding:0;list-style:none}
 html[data-product-page] .tp-main .pp-listing [hidden]:not(#_){display:none!important}
-html[data-product-page] .tp-main .pp-listing :is(.pp-events,.pp-team)>li{margin:0;padding:0;animation:pp-listing-in .4s cubic-bezier(.215,.61,.355,1)}
-html[data-product-page] .tp-main .pp-listing__empty:not(#_){margin:0;font:400 18px/24px var(--ui-sans-heading)!important;text-align:center;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6)!important}
+html[data-product-page] .tp-main .pp-listing :is(.pp-events,.pp-team)>li{margin:0;animation:pp-listing-in .4s cubic-bezier(.215,.61,.355,1)}
 html[data-product-page] .pp-listing a[data-arrow-host]{color:#fff;text-decoration:none;outline:none}
-html[data-product-page] .pp-listing a[data-arrow-host]:focus-visible .arrow-slant{outline:2px solid #08b4ff;outline-offset:2px;border-radius:10px}
 @keyframes pp-listing-in{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){html[data-product-page] .tp-main .pp-listing :is(.pp-events,.pp-team)>li{animation:none}}
+/* Nothing found (team-empty 10461:52064). */
+html[data-product-page] .pp-listing__empty:not(:empty){display:flex;flex-direction:column;align-items:center;padding:96px 0;text-align:center}
+html[data-product-page] .tp-main .pp-listing .pp-listing__empty h3:not(#_){font:400 36px/1.083 var(--ui-sans-heading)!important;letter-spacing:-.03em!important}
+html[data-product-page] .tp-main .pp-listing__empty p:not(#_){margin:16px 0 40px;font:400 18px/24px var(--ui-sans-heading)!important;letter-spacing:-.02em!important;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6)!important}
 
-/* Event rows (event-row): date 216 · name 480 · place · arrow, 24px apart, a line above the first and under each. */
-html[data-product-page] .pp-events{border-top:1px solid rgba(255,255,255,.12)}
-html[data-product-page] .pp-events>li{border-bottom:1px solid rgba(255,255,255,.12)}
+/* Event rows (event-row 10360:24830): date 216 · name 480 · place · arrow, 24px apart, a line above the first and under each;
+   under the pointer the row's own line turns blue. */
+html[data-product-page] .pp-events{border-top:1px solid var(--ui-line)}
+html[data-product-page] .tp-main .pp-listing .pp-events>li{padding:0;border-bottom:1px solid var(--ui-line);transition:border-color var(--ui-hover-time) ease}
+html[data-product-page] .tp-main .pp-listing .pp-events>li:hover{border-bottom-color:var(--ui-line-hover)}
 html[data-product-page] .pp-events a{display:grid;grid-template-columns:216px minmax(0,480px) minmax(0,1fr) 51px;align-items:center;gap:24px;padding:24px 0}
+html[data-product-page] .pp-events a:focus-visible{outline:1px solid var(--ui-focus)}
 html[data-product-page] .tp-main .pp-events__date:not(#_){display:block;font:500 16px/24px var(--ui-mono)!important;letter-spacing:.02em!important;text-transform:uppercase}
 html[data-product-page] .tp-main .pp-listing h3:not(#_){margin:0;font-size:24px!important;line-height:1.286!important;letter-spacing:-.02em!important}
 html[data-product-page] .tp-main .pp-events p:not(#_){margin:0;font:400 18px/24px var(--ui-sans-heading)!important;letter-spacing:-.02em!important;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6)!important}
 
-/* Team cards (team__member 10289:28112): the portrait box 384 × 288 with the time zone as a tag and the languages as flags,
-   24px high, in its corners; the name and role, then the call button and the profile link under it, 24px apart. */
-html[data-product-page] .pp-team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px}
-html[data-product-page] .pp-team>li{display:flex;flex-direction:column;gap:24px}
-html[data-product-page] .pp-team__portrait{position:relative;box-sizing:border-box;height:288px;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:linear-gradient(180deg,rgba(12,36,51,.54),rgba(8,20,38,.2)),#03080e}
+/* Team cards (team-card 10359:24267): 384 × 451. The outline has a notch in the bottom right corner for the arrow: the box
+   draws its own border without that corner (84 × 80, the mask), .pp-team__notch draws the rest. */
+html[data-product-page] .pp-team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+html[data-product-page] .tp-main .pp-listing .pp-team__card{position:relative;display:flex;flex-direction:column;box-sizing:border-box;min-height:451px;padding:12px;border-radius:24px}
+html[data-product-page] .pp-team__card::before{content:'';position:absolute;inset:0;border:1px solid var(--ui-line);border-radius:inherit;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 80px) no-repeat,linear-gradient(#000 0 0) 0 100%/calc(100% - 84px) 80px no-repeat;mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 80px) no-repeat,linear-gradient(#000 0 0) 0 100%/calc(100% - 84px) 80px no-repeat}
+html[data-product-page] .pp-team__notch{position:absolute;right:0;bottom:0;pointer-events:none}
+html[data-product-page] .pp-team__notch>path{stroke:var(--ui-line)}
+html[data-product-page] .pp-team__portrait{position:relative;height:232px;overflow:hidden;border-radius:12px;background:radial-gradient(468px 328px at 29px 100%,rgba(1,141,255,.25),rgba(1,141,255,0) 72%)}
 /* A photo that comes alive under the pointer (alive-photo.tsx). The film stands exactly on the photo; plus-lighter keeps
    the brightness steady while one fades into the other. */
 html[data-product-page] .pp-team__alive{position:absolute;inset:0;isolation:isolate}
@@ -60,39 +106,30 @@ html[data-product-page] .pp-team__alive>canvas{opacity:0;mix-blend-mode:plus-lig
 html[data-product-page] .pp-team__alive[data-playing]>img{opacity:0}
 html[data-product-page] .pp-team__alive[data-playing]>canvas{opacity:1}
 html[data-product-page] .pp-team__alive:not([data-playing])>*{transition-duration:.3s}
-html[data-product-page] :is(.pp-team__portrait,.pp-team__alive)>:is(img,canvas){position:absolute;left:50%;bottom:-1px;max-width:none;object-fit:cover;translate:-50% 0}
-html[data-product-page] .tp-main .pp-team__zone:not(#_){position:absolute;left:15px;top:15px;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.4);font:300 12px/16px var(--ui-mono);letter-spacing:.02em;text-transform:uppercase}
-html[data-product-page] .pp-team__languages{position:absolute;right:15px;bottom:15px;display:flex;gap:6px}
-html[data-product-page] .pp-team__languages>img{display:block;width:34px;height:24px;object-fit:cover;border-radius:6px}
-html[data-product-page] .tp-main .pp-team__info p:not(#_){margin:8px 0 0;font:400 14px/20px var(--ui-sans-heading)!important;letter-spacing:-.02em!important;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6)!important}
-html[data-product-page] .pp-team__actions{display:flex;align-items:center;justify-content:space-between;gap:16px}
-html[data-product-page] .pp-team__about{display:flex;align-items:center;height:44px;white-space:nowrap;text-decoration:none;outline:none;border-radius:8px;transition:color .2s ease,-webkit-text-fill-color .2s ease}
-html[data-product-page] .tp-main .pp-team__about:not(#_){color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:currentColor!important}
-html[data-product-page] .tp-main .pp-team__about:is(:hover,:focus-visible):not(#_){color:#fff!important}
-html[data-product-page] .pp-team__about:focus-visible{outline:2px solid #08b4ff;outline-offset:2px}
-
-/* Slanted arrow (core/arrow-slant, glass): the plate and its colours as on the case card (shared/cases.css). */
-.arrow-slant{--arrow-glyph-color:#fff;--arrow-plate:url('/assets/imgDirectionNextStyleSecondaryStateDefault.svg');position:relative;flex:none;display:block;width:51px;height:44px}
-.arrow-slant::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.12);-webkit-mask:var(--arrow-plate) 0 0/100% 100% no-repeat;mask:var(--arrow-plate) 0 0/100% 100% no-repeat;transition:background-color .3s ease}
-.arrow-slant>.arrow-rollover-window{-webkit-mask:var(--arrow-plate) 0 0/100% 100% no-repeat;mask:var(--arrow-plate) 0 0/100% 100% no-repeat}
-[data-arrow-host]:is(:hover,:focus-visible) .arrow-slant{--arrow-glyph-color:#1a2c42}
-[data-arrow-host]:is(:hover,:focus-visible) .arrow-slant::before{background:#f1f6fb}
-
-/* Chips: the Contact form's look comes from shared/contact.css and controls.css; here only their row. */
-html[data-product-page] .pp-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-
-/* Select (core/select): 240 × 50; the menu under it on dark glass, dense enough to read over the portraits. */
-html[data-product-page] .pp-select{position:relative;width:240px}
-html[data-product-page] .pp-select__trigger{display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;width:100%;height:50px;padding:0 15px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.06);cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
-html[data-product-page] .pp-select__trigger:hover{background:rgba(255,255,255,.12)}
-html[data-product-page] .pp-select__trigger:focus-visible,html[data-product-page] .pp-select[data-open] .pp-select__trigger{border-color:#08b4ff;outline:none}
-html[data-product-page] .pp-select[data-open] .pp-select__trigger{background:rgba(255,255,255,.12)}
-html[data-product-page] .pp-select__trigger svg{flex:none;color:#fff;transition:rotate .2s ease}
-html[data-product-page] .pp-select[data-open] .pp-select__trigger svg{rotate:180deg}
-html[data-product-page] .tp-main .pp-select :is(.pp-select__trigger span,li span):not(#_){font:400 16px/24px var(--ui-sans-heading)!important;letter-spacing:-.02em!important;white-space:nowrap}
-html[data-product-page] .tp-main .pp-select__menu:not(#_){position:absolute;left:0;top:calc(100% + 8px);display:flex;flex-direction:column;gap:4px;box-sizing:border-box;width:100%;margin:0;padding:4px;list-style:none;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(3,8,14,.8);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-html[data-product-page] .pp-select__menu li{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:8px 12px;border-radius:12px;color:#fff;cursor:pointer}
-html[data-product-page] .pp-select__menu li[data-active]{background:rgba(255,255,255,.06)}
+html[data-product-page] :is(.pp-team__portrait,.pp-team__alive)>:is(img,canvas){position:absolute;left:50%;bottom:0;max-width:none;object-fit:cover;translate:-50% 0}
+/* Under the pointer the portrait grows from its bottom edge, 4% as in Figma. */
+html[data-product-page] .pp-team__portrait>:is(img,.pp-team__alive){transform-origin:50% 100%;transition:scale .4s cubic-bezier(.215,.61,.355,1)}
+html[data-product-page] .pp-team__card:hover .pp-team__portrait>:is(img,.pp-team__alive){scale:1.04}
+html[data-product-page] .tp-main .pp-team__tag:not(#_){position:absolute;left:12px;top:12px;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.4);font:300 12px/16px var(--ui-mono);letter-spacing:.02em;text-transform:uppercase}
+html[data-product-page] .pp-team__info{padding:24px 12px 0}
+html[data-product-page] .tp-main .pp-team__info p:not(#_){margin:4px 0 0;font:400 14px/20px var(--ui-sans-heading)!important;letter-spacing:-.02em!important;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6)!important}
+html[data-product-page] .pp-team__languages{display:flex;align-items:center;gap:8px;padding:16px 12px 24px}
+html[data-product-page] .pp-team__languages>.pp-flag{width:20px;height:20px}
+html[data-product-page] .tp-main .pp-team__languages>span:not(#_){font:400 14px/20px var(--ui-sans-heading);letter-spacing:-.02em}
+html[data-product-page] .pp-team__call{position:relative;z-index:2;align-self:flex-start;margin-top:auto;padding:0 12px 12px}
+/* The arrow leads to the person's page; its link covers the card, the button lies above it. */
+html[data-product-page] .pp-team__profile::after{content:'';position:absolute;inset:0;z-index:1;border-radius:inherit}
+html[data-product-page] .pp-team__profile>.arrow-slant{position:absolute;right:0;bottom:0}
+html[data-product-page] .pp-team__card:hover .arrow-slant::before{background:var(--ui-glass-hover)}
+html[data-product-page] .pp-team__profile:focus-visible>.arrow-slant{outline:2px solid var(--ui-focus);outline-offset:2px;border-radius:10px}
+/* Not sure who to meet (team-request 10360:24996): the rest of the last row, one link. */
+html[data-product-page] .tp-main .pp-listing .pp-team__request{grid-column:span 2;padding:0}
+html[data-product-page] .pp-team__request>a{display:flex;flex-direction:column;align-items:flex-start;box-sizing:border-box;height:100%;padding:39px;border:1px solid transparent;border-radius:24px;background:linear-gradient(180deg,rgba(12,36,51,.54),rgba(8,20,38,.2)) border-box,#03080e border-box;text-decoration:none;outline:none;transition:border-color var(--ui-hover-time) ease}
+html[data-product-page] .pp-team__request>a:hover{border-color:var(--ui-line-hover)}
+html[data-product-page] .pp-team__request>a:focus-visible{border-color:var(--ui-focus)}
+html[data-product-page] .tp-main .pp-listing .pp-team__request h3:not(#_){font:400 36px/1.083 var(--ui-sans-heading)!important;letter-spacing:-.03em!important}
+html[data-product-page] .tp-main .pp-team__request>a>p:not(#_){max-width:448px;margin:16px 0 24px;font:400 18px/24px var(--ui-sans-heading)!important;letter-spacing:-.02em!important;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6)!important}
+html[data-product-page] .pp-team__request .pp-split-faces{margin-top:auto}
 
 @media(max-width:1023px){
   html[data-product-page] .pp-featured{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px}
@@ -102,4 +139,10 @@ html[data-product-page] .pp-select__menu li[data-active]{background:rgba(255,255
   html[data-product-page] .pp-events .arrow-slant{grid-area:1/2/4/3}
   html[data-product-page] .pp-team{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:767px){html[data-product-page] .pp-team{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:767px){
+  html[data-product-page] .pp-team{grid-template-columns:minmax(0,1fr)}
+  html[data-product-page] .tp-main .pp-listing .pp-team__request{grid-column:auto}
+  html[data-product-page] .tp-main .pp-stats:not(#_){--columns:1}
+  html[data-product-page] .pp-plan__map{padding:16px;overflow-x:auto;border-radius:24px}
+  html[data-product-page] .pp-plan__map>img{min-width:720px}
+}

@@ -22,8 +22,6 @@
 [data-name='news__arrows'] .nav-arrow:hover,[data-name='news__arrows'] .nav-arrow:focus-visible{--arrow-glyph-color:#ffffff}
 [data-name='news-card-slant']:hover [data-name='news-card__arrow']::before{background:#1a2c42}
 [data-name='awards__header']>p:first-child{align-self:center;text-align:center}
-[data-award-event='sigma-brazil']>p:last-of-type{color:#70747a}
-[data-award-event='sigma-brazil']:hover>p:last-of-type,[data-award-event='sigma-brazil']:focus-visible>p:last-of-type{color:#1d1d1f}
 /* Both rollover glyphs inherit the same section-specific hover color. */
 [data-name='section-benefits'] :is(.nav-arrow,.split-button,.slant-button):is(:hover,:focus-visible){--arrow-glyph-color:#fff}
 @media(prefers-reduced-motion:reduce){.cases-track{transition:none}.rollover-glyph{transition:none}}

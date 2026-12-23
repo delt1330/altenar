@@ -3,7 +3,6 @@ import {mountArrow,mountArrowRollover} from './shared/arrows';
 import {prepareSplitButtons} from './shared/split-button';
 import {gsap} from 'gsap';
 import assets from '../assets-map.json';
-import hoverAssets from '../hover-assets-map.json';
 import countrySource from '../country-popup-data.json';
 import partners from './partners.json';
 import cases from './cases.json';
@@ -228,15 +227,6 @@ export function setupCases({limit,pick,picture:themePicture}:{limit?:number;pick
   viewport.addEventListener('focusin',align);
   viewport.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update,{passive:true});update();
   return ()=>{viewport.removeEventListener('focusin',align);viewport.removeEventListener('scroll',update);window.removeEventListener('resize',update);disposers.forEach(fn=>fn());};
-}
-
-export function setupAwards(){
-  all('awards__row').forEach(row=>{
-    const labels=row.querySelectorAll(':scope > p'),event=labels[2]?.textContent?.trim();
-    row.dataset.awardEvent=event?.toLowerCase().replace(/\s+/g,'-');
-    const asset=hoverAssets.awards.find(a=>a.name===event)||hoverAssets.awards[0];
-    const preview=document.createElement('div');preview.className='award-preview';preview.setAttribute('aria-hidden','true');const img=document.createElement('img');img.src=asset.path;img.alt=event||'';img.width=231;img.height=143;preview.append(img);row.append(preview);row.tabIndex=0;
-  });
 }
 
 export function setupButtonStates(){

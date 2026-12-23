@@ -77,7 +77,7 @@
 .nma-push{z-index:8;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#fff;text-align:left;opacity:0;background:#1c202cd1;border:1px solid #ffffff1f;border-radius:22px;align-items:center;gap:12px;padding:14px;transition:transform .6s cubic-bezier(.2,.9,.25,1.1),opacity .4s;display:flex;position:absolute;top:50px;left:12px;right:12px;transform:translateY(-150%);box-shadow:0 16px 40px #0006}
 .nma-push.is-on{opacity:1;transform:none}
 .nma-push p{margin:0}
-.nma-push__icon{background:linear-gradient(135deg,#018dff,#0bdaff);border-radius:10px;flex:none;width:38px;height:38px}
+.nma-push__icon{background:linear-gradient(135deg,var(--ui-accent-start),var(--ui-accent-end));border-radius:10px;flex:none;width:38px;height:38px}
 .nma-push__app{letter-spacing:.06em;color:#fff9;font:600 12px/16px Inter,system-ui,sans-serif}
 .nma-push__text{font:500 15px/20px Inter,system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){.nma-app,.nma-push{transition:none}.nma-badge i{animation:none}}

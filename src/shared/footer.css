@@ -9,7 +9,7 @@ html[data-premium] [data-name='footer__logos-row'] [data-name='Mask']{background
 html[data-premium] [data-name='footer__bottom']{padding-top:20px;border-top:1px solid rgba(255,255,255,.5)}
 html[data-premium] [data-name='footer__bottom'] p{color:#fff}
 html[data-premium] [data-name='footer__bottom'] img{filter:brightness(0) invert(1)}
-html[data-premium] [data-name='footer__links']>:is(:hover,:focus-visible){color:#4eff83}
+html[data-premium] [data-name='footer__links']>:is(:hover,:focus-visible){color:var(--ui-focus)}
 html[data-premium] [data-name='footer__logos-row']{flex-wrap:wrap;justify-content:flex-start;gap:24px 32px;width:100%;min-width:0}
 html[data-premium] [data-name='footer__logos-row']>img{display:block;flex:none;filter:none;object-fit:contain;max-width:none;background:transparent}
 /* Contact and footer scroll one after another without a fixed underlay. */
@@ -37,13 +37,15 @@ html[data-premium] [data-shared-footer] .premium-footer-wordmark[data-comet] .wm
 @keyframes wm-comet-fade{0%{opacity:0}18%{opacity:1}78%{opacity:1}100%{opacity:0}}
 html[data-premium] [data-shared-footer] [data-name='footer__nav']{grid-area:nav;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:50px 30px;width:100%;position:relative}
 html[data-premium] [data-shared-footer] [data-name='footer__column']{display:flex!important;flex-direction:column;gap:32px;min-width:0}
-html[data-premium] [data-shared-footer] [data-name='footer__column']>p{font:500 16px/1.2 'JetBrains Mono',monospace!important;color:#08b4ff!important;-webkit-text-fill-color:#08b4ff!important;letter-spacing:0;text-transform:uppercase;margin:0;text-box:trim-both cap alphabetic}
+html[data-premium] [data-shared-footer] [data-name='footer__column']>p{font:500 16px/1.2 'JetBrains Mono',monospace!important;color:var(--ui-focus)!important;-webkit-text-fill-color:var(--ui-focus)!important;letter-spacing:0;text-transform:uppercase;margin:0;text-box:trim-both cap alphabetic}
 html[data-premium] [data-shared-footer] [data-name='footer__links']{display:flex!important;flex-direction:column;align-items:flex-start;gap:17px}
 html[data-premium] [data-shared-footer] [data-name='footer__links'] :is(p,a,button){font:400 16px/1.4 Inter,sans-serif!important;letter-spacing:-.32px;text-transform:none!important;color:#fff!important;-webkit-text-fill-color:currentColor!important;text-decoration:none;margin:0}
-html[data-premium] [data-shared-footer] [data-name='footer__links']>:is(:hover,:focus-visible){color:#4eff83!important}
+/* The glow theme paints links, p and span white with !important, hence :not(#_). */
+html[data-premium] [data-shared-footer] [data-name='footer__links']>*{transition:color var(--ui-hover-time) ease}
+html[data-premium] [data-shared-footer] [data-name='footer__links']>:is(:hover,:focus-visible):not(#_),html[data-premium] [data-shared-footer] [data-name='footer__links']>:is(:hover,:focus-visible) :is(p,span,a):not(#_){color:var(--ui-focus)!important;-webkit-text-fill-color:var(--ui-focus)!important}
 html[data-premium] [data-shared-footer] [data-name='footer__bottom']{grid-area:bottom;display:flex!important;flex-direction:row;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin-top:64px;padding:24px 0 0!important;border:0!important;border-top:1px solid rgba(255,255,255,.1)!important;position:relative;min-width:0;width:100%}
 html[data-premium] [data-shared-footer] .premium-footer-legal{display:flex;align-items:center;gap:16px 30px;flex-wrap:wrap;min-width:0}
-html[data-premium] [data-shared-footer] .premium-footer-legal>p{font:300 14px/1.2 'JetBrains Mono',monospace!important;letter-spacing:0!important;text-transform:uppercase!important;color:#08b4ff!important;-webkit-text-fill-color:#08b4ff!important;white-space:normal!important;margin:0}
+html[data-premium] [data-shared-footer] .premium-footer-legal>p{font:300 14px/1.2 'JetBrains Mono',monospace!important;letter-spacing:0!important;text-transform:uppercase!important;color:var(--ui-focus)!important;-webkit-text-fill-color:var(--ui-focus)!important;white-space:normal!important;margin:0}
 html[data-premium] [data-shared-footer] .premium-footer-legal>div p{font:400 16px/1.4 Inter,Arial,sans-serif!important;letter-spacing:-.32px!important;text-transform:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 html[data-premium] [data-shared-footer] .premium-footer-legal :is([data-name='button-text__track'],[data-name='button-text__fill']){display:none!important}
 html[data-premium] [data-shared-footer] .premium-footer-socials{display:flex;align-items:center;gap:15px;margin:0;padding:0;list-style:none}

@@ -8,8 +8,8 @@
 .g3-glare{pointer-events:none;border-radius:inherit;background:linear-gradient(118deg,#ffffff12 0%,#ffffff05 28%,#0000 42%),radial-gradient(140% 100%,#0000 70%,#00000059 100%);position:absolute;inset:0}
 .g3-side{background:#0a0c10;border-right:1px solid #ffffff0f;flex-direction:column;flex:none;align-items:center;gap:22px;width:68px;padding-top:24px;display:flex}
 .g3-side i{background:#ffffff24;border-radius:7px;width:22px;height:22px}
-.g3-side i.is-on{background:linear-gradient(135deg,#018dff,#0bdaff)}
-.g3-side .g3-logo{clip-path:polygon(0 0,62% 0,100% 50%,62% 100%,0 100%,0 62%,38% 62%,38% 38%,0 38%);background:linear-gradient(135deg,#018dff,#0bdaff);border-radius:8px;width:28px;height:28px;margin-bottom:12px}
+.g3-side i.is-on{background:linear-gradient(135deg,var(--ui-accent-start),var(--ui-accent-end))}
+.g3-side .g3-logo{clip-path:polygon(0 0,62% 0,100% 50%,62% 100%,0 100%,0 62%,38% 62%,38% 38%,0 38%);background:linear-gradient(135deg,var(--ui-accent-start),var(--ui-accent-end));border-radius:8px;width:28px;height:28px;margin-bottom:12px}
 .g3-body{flex-direction:column;flex:1;gap:14px;min-width:0;padding:22px 24px;display:flex}
 .g3-top{justify-content:space-between;align-items:center;display:flex}
 .g3-title{letter-spacing:-.02em;font:500 24px/30px Inter,system-ui,sans-serif}

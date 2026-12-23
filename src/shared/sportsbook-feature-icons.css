@@ -2,7 +2,7 @@
    Material Symbols Rounded (fill), Apache 2.0 — public/shared/feature-icons/. The bundle re-renders tabs,
    so the icon is swapped in CSS by data-icon-name: the original Phosphor artwork is hidden and the new
    glyph is painted as a gradient through a mask. */
-html[data-turnkey-product] .tp-main .tp-feature-tile svg.tp-soft-icon[data-icon-name$='-feature']{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex:0 0 36px!important;background:linear-gradient(89deg,#018dff,#0bdaff);-webkit-mask:var(--feature-icon) center/contain no-repeat;mask:var(--feature-icon) center/contain no-repeat}
+html[data-turnkey-product] .tp-main .tp-feature-tile svg.tp-soft-icon[data-icon-name$='-feature']{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex:0 0 36px!important;background:linear-gradient(89deg,var(--ui-accent-start),var(--ui-accent-end));-webkit-mask:var(--feature-icon) center/contain no-repeat;mask:var(--feature-icon) center/contain no-repeat}
 html[data-turnkey-product] .tp-main .tp-feature-tile svg.tp-soft-icon[data-icon-name$='-feature']>*{display:none}
 .tp-feature-tile svg[data-icon-name='builder-feature']{--feature-icon:url('/shared/feature-icons/builder.svg')}
 .tp-feature-tile svg[data-icon-name='specials-feature']{--feature-icon:url('/shared/feature-icons/specials.svg')}
@@ -29,10 +29,10 @@ html[data-turnkey-product] .tp-main .tp-feature-tile svg.tp-soft-icon[data-icon-
 .tp-feature-tile svg[data-icon-name='newmarket-feature']{--feature-icon:url('/shared/feature-icons/newmarket.svg')}
 .tp-feature-tile svg[data-icon-name='casino-feature']{--feature-icon:url('/shared/feature-icons/casino.svg')}
 /* Hero proof row (regulated / difference / support): same treatment as Features Overview. */
-html[data-turnkey-product] .tp-main .tp-proof svg.tp-soft-icon:is([data-icon-name='regulated'],[data-icon-name='difference'],[data-icon-name='support']){width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex:0 0 36px!important;background:linear-gradient(89deg,#018dff,#0bdaff);-webkit-mask:var(--feature-icon) center/contain no-repeat;mask:var(--feature-icon) center/contain no-repeat}
+html[data-turnkey-product] .tp-main .tp-proof svg.tp-soft-icon:is([data-icon-name='regulated'],[data-icon-name='difference'],[data-icon-name='support']){width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex:0 0 36px!important;background:linear-gradient(89deg,var(--ui-accent-start),var(--ui-accent-end));-webkit-mask:var(--feature-icon) center/contain no-repeat;mask:var(--feature-icon) center/contain no-repeat}
 html[data-turnkey-product] .tp-main .tp-proof svg.tp-soft-icon:is([data-icon-name='regulated'],[data-icon-name='difference'],[data-icon-name='support'])>*{display:none}
 /* Product pages pass their own symbol through --feature-icon (src/product/blocks.tsx, Icon). */
-html[data-turnkey-product] .tp-main .tp-proof svg.tp-soft-icon[data-icon-name$='-feature']{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex:0 0 36px!important;background:linear-gradient(89deg,#018dff,#0bdaff);-webkit-mask:var(--feature-icon) center/contain no-repeat;mask:var(--feature-icon) center/contain no-repeat}
+html[data-turnkey-product] .tp-main .tp-proof svg.tp-soft-icon[data-icon-name$='-feature']{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex:0 0 36px!important;background:linear-gradient(89deg,var(--ui-accent-start),var(--ui-accent-end));-webkit-mask:var(--feature-icon) center/contain no-repeat;mask:var(--feature-icon) center/contain no-repeat}
 .tp-proof svg[data-icon-name='regulated']{--feature-icon:url('/shared/sf-symbols/checkmark.shield.fill.png')}
 .tp-proof svg[data-icon-name='difference']{--feature-icon:url('/shared/sf-symbols/sparkles.png')}
 .tp-proof svg[data-icon-name='support']{--feature-icon:url('/shared/sf-symbols/headset.png')}
@@ -71,4 +71,4 @@ html:not([data-feature-icons='old']) .tp-feature-tile svg[data-icon-name='winnin
 .feature-icon-compare{position:absolute;top:16px;right:16px;z-index:2;display:flex;gap:2px;padding:2px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font:500 11px/1 inherit;letter-spacing:.02em}
 .feature-icon-compare button{appearance:none;border:0;border-radius:999px;padding:6px 10px;background:none;color:rgba(255,255,255,.55);font:inherit;cursor:pointer;transition:background .2s,color .2s}
 .feature-icon-compare button[aria-pressed='true']{background:rgba(255,255,255,.14);color:#fff}
-.feature-icon-compare button:focus-visible{outline:2px solid #0bdaff;outline-offset:1px}
+.feature-icon-compare button:focus-visible{outline:2px solid var(--ui-focus);outline-offset:1px}

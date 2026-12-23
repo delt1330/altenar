@@ -7,7 +7,7 @@
    --bo-on stays the flat accent for strokes and text (Boris, 22.12). */
 @property --bo-shift{syntax:'<percentage>';inherits:true;initial-value:0%}
 @keyframes bo-flow{to{--bo-shift:200%}}
-html[data-product-page] .bo{--bo-fill:linear-gradient(89deg,#018dff,#0bdaff,#018dff) var(--bo-shift) 0/200% 100%;animation:bo-flow 12s linear infinite;--bo-on:var(--ui-accent);--bo-off:#ffffff12;--bo-face:#f4f2ee;--bo-light:0 0 10px #08b4ff59;--bo-ease:cubic-bezier(.22,1,.36,1);position:relative;box-sizing:border-box;width:100%;height:200px;font-family:var(--ui-font);color:#fff}
+html[data-product-page] .bo{--bo-fill:linear-gradient(89deg,var(--ui-accent-start),var(--ui-accent-end),var(--ui-accent-start)) var(--bo-shift) 0/200% 100%;animation:bo-flow 12s linear infinite;--bo-on:var(--ui-accent);--bo-off:#ffffff12;--bo-face:#f4f2ee;--bo-light:0 0 10px #08b4ff59;--bo-ease:cubic-bezier(.22,1,.36,1);position:relative;box-sizing:border-box;width:100%;height:200px;font-family:var(--ui-font);color:#fff}
 html[data-product-page] .bo :is(b,i,em,s,small){font-style:normal;text-decoration:none}
 html[data-product-page] .bo i{display:block}
 html[data-product-page] .tp-main .bo b:not(#_){font:500 14px/18px var(--ui-font);letter-spacing:0;white-space:nowrap;color:#fff}
@@ -175,7 +175,7 @@ html[data-product-page] .bo-remote{display:flex;flex-direction:column;align-item
 html[data-product-page] .bo-remote>svg{width:160px;height:70px;margin-bottom:-8px;stroke-width:7;color:#ffffff24}
 html[data-product-page] .bo-remote[data-step="1"]>svg>path{animation:bo-wave .9s ease calc(var(--i)*180ms) infinite}
 html[data-product-page] .bo-remote[data-step="2"]>svg>path{stroke:var(--bo-on)}
-@keyframes bo-wave{40%{stroke:#08b4ff}}
+@keyframes bo-wave{40%{stroke:var(--ui-focus)}}
 html[data-product-page] .bo-remote>div{display:flex;flex-direction:column;align-items:center;gap:12px;box-sizing:border-box;width:112px;height:128px;padding:12px;border-radius:22px 22px 10px 10px;background:#3a3e46}
 html[data-product-page] .bo-remote>div>div{position:relative;display:grid;place-items:center;width:100%;flex:1;overflow:hidden;border-radius:10px;background:#15171b;color:#00142a}
 html[data-product-page] .bo-remote>div>div>i{position:absolute;inset:0;background:var(--bo-fill);translate:0 100%}

@@ -21,7 +21,7 @@
 .s2-kpi__value span{color:#ffffff80;font-size:14px}
 .s2-pct{font-variant-numeric:tabular-nums;margin-left:auto;color:#fff!important}
 .s2-meter{background:#ffffff14;border-radius:3px;height:5px;overflow:hidden}
-.s2-meter i{border-radius:inherit;background:linear-gradient(90deg,#018dff,#0bdaff);width:0;height:100%;display:block}
+.s2-meter i{border-radius:inherit;background:linear-gradient(90deg,var(--ui-accent-start),var(--ui-accent-end));width:0;height:100%;display:block}
 .s2-meter:not(.s2-meter--upd) i,.s2-screen.is-deployed .s2-meter--upd i{background:#36d887}
 .s2-screen.is-deployed .s2-upd-state{color:#36d887!important}
 .s2-dots{grid-template-columns:repeat(12,1fr);gap:4px;display:grid}
@@ -43,7 +43,7 @@
 .s2-pill[data-level=fault]{color:#ff6b78;background:#ff4d5e29}
 .s2-rowver{color:#ffffffb3}
 .s2-rowver.is-flip{animation:.7s s2-flip}
-@keyframes s2-flip{0%{color:#0bdaff;text-shadow:0 0 8px #0bdaffcc}to{color:#ffffffb3}}
+@keyframes s2-flip{0%{color:var(--ui-accent-end);text-shadow:0 0 8px #0bdaffcc}to{color:#ffffffb3}}
 .s2-feed{flex-direction:column;gap:10px;padding:14px 14px 8px;display:flex;overflow:hidden}
 .s2-feed__head{padding:0 4px}
 .s2-feed__list{flex-direction:column;gap:8px;margin:0;padding:0;list-style:none;display:flex}

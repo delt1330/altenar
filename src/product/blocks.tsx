@@ -15,7 +15,7 @@
 //   Cards     — section head over a grid of glass cards (Figma, Product / Mobile App: Integration, Launch)
 //   Platform, Features and Cards take an optional closing `note` under their content.
 //   Faq       — Home's FAQ section (layout in shared/faq.css); only the heading and questions change
-//   EventFeatured, EventList, TeamGrid (Exhibitions) and their Chips, Select and ArrowSlant live in events.tsx
+//   Event blocks (Exhibitions and the event page) live in events.tsx, small controls (Chips, Select, QuietButton…) in controls.tsx
 //   Closing   — centred heading with CTAs (no Turnkey equivalent; built from its section head)
 import React,{useEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
 import {ButtonSplit} from '../Design';
@@ -50,9 +50,9 @@ export const Icon=({src}:{src:string})=><svg className="tp-icon tp-soft-icon" vi
 
 /** Home's split button; the page wires .pp-cta into a working control. */
 export const CtaButton=({label,target,primary}:Cta)=><span className="pp-cta" data-target={target} data-primary={primary?'true':undefined}><ButtonSplit style="White Accent" label={label}/></span>;
-/** The quiet glass button of a card (core/button-split, Glass), a link to another page; `name` tells apart buttons that read
- *  the same. */
-export const GlassLink=({label,href,name}:{label:string;href:string;name?:string})=><a className="pp-glass-link" href={href} target="_blank" rel="noopener" data-split-host="" aria-label={name&&`${label}: ${name}`}><ButtonSplit label={label}/></a>;
+/** A split button as the face of a card that is one link itself ([data-split-host]): glass at rest, the gradient primary
+ *  while the pointer is on the card. */
+export const SplitFace=({label}:{label:string})=><span className="pp-split-faces"><span className="pp-split-face" data-tone="glass"><ButtonSplit label={label}/></span><span className="pp-split-face" data-tone="primary" aria-hidden="true"><ButtonSplit style="White Accent" label={label}/></span></span>;
 export const CtaRow=({items,className}:{items:Cta[];className:string})=><div className={`${className} pp-cta-row`}>{items.map(item=><CtaButton key={item.label} {...item}/>)}</div>;
 
 /** Section heading as in Platform and LeadCards: eyebrow, two-line title (second line in the gradient), lead.
@@ -99,8 +99,8 @@ function twoLines(text:string){
 /** scene: an animated scene from Boris's hero prototype (21.12) instead of the art: an empty box (data-art-fit="scene")
  *  that the page fills from its hero-scene.ts; src/product/hero-scene.css places it between the copy and the strip. */
 /** card: a card under the copy instead of the art, the CTAs and the strip (Exhibitions: EventFeatured); such a hero may go
- *  without the eyebrow and with a one-line title (Figma 10333:59998). Its styles are in events.css. */
-export function Hero({eyebrow,lead,accent,body,sub,tags,ctas,art='',artLayers,proof,proofDraft,artFit,code,screen,scene,card}:Omit<Head,'eyebrow'>&{eyebrow?:string;body:string;card?:ReactNode;sub?:string;tags?:HeroTag[];ctas?:Cta[];art?:string;artLayers?:string[];proof?:Proof[];proofDraft?:boolean;artFit?:'phone'|'wide'|'square';code?:string[][];screen?:ReactNode;scene?:'api'|'ssbt'|'agp'|'mobile'}){
+ *  without the eyebrow (Figma 10333:59998). Its styles are in events.css. inline: the title on one line. */
+export function Hero({eyebrow,lead,accent,body,sub,tags,ctas,art='',artLayers,proof,proofDraft,artFit,code,screen,scene,card,inline}:Omit<Head,'eyebrow'>&{eyebrow?:string;body:string;inline?:boolean;card?:ReactNode;sub?:string;tags?:HeroTag[];ctas?:Cta[];art?:string;artLayers?:string[];proof?:Proof[];proofDraft?:boolean;artFit?:'phone'|'wide'|'square';code?:string[][];screen?:ReactNode;scene?:'api'|'ssbt'|'agp'|'mobile'}){
   // Phone variant (Figma, Mobile App): the phones come after the strip and run under the next section.
   const fit=card?'card':scene?'scene':artFit;
   const artNode=card
@@ -114,7 +114,7 @@ export function Hero({eyebrow,lead,accent,body,sub,tags,ctas,art='',artLayers,pr
     {code&&<div className="pp-code" aria-hidden="true" data-pool={JSON.stringify(code)}/>}
     <div className="tp-hero-copy" data-entrance="now">
       {eyebrow&&<p className="tp-eyebrow">{eyebrow}</p>}
-      <h1><span className="rd-hero-line">{lead}</span>{accent&&<span className="rd-hero-line premium-gradient" data-gradient-filled="true">{accent}</span>}</h1>
+      <h1 data-inline={inline?'':undefined}><span className="rd-hero-line">{lead}</span>{accent&&inline&&' '}{accent&&<span className="rd-hero-line premium-gradient" data-gradient-filled="true">{accent}</span>}</h1>
       <p className="tp-body">{body}</p>
       {sub&&<p className="pp-hero-sub">{sub}</p>}
       {tags&&<ul className="pp-hero-tags">{tags.map(tag=><li key={tag.label}>{tag.glyph&&<svg viewBox="0 0 24 24" aria-hidden="true"><path d={GLYPHS[tag.glyph]}/></svg>}{tag.label}</li>)}</ul>}

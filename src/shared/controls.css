@@ -78,7 +78,7 @@ html[data-altenar-glow] :is([data-shared-contact],[data-shared-chips]) .choice-c
    a film, award rows, footer items without a page yet, the arrows at the end of a list, the Solutions stacks,
    what can be picked in the card visuals ([data-pick]). New elements
    with a hover join this list. Exceptions: text fields keep the text cursor, the globe the grabbing hand (it is dragged). */
-:is([data-name='cases__slide'].case-card,[data-name='benefit-card'],.premium-stats-card,.tp-disclosure,[data-alive-host],
+:is([data-name='cases__slide'].case-card,[data-name='benefit-card'],.premium-stats-card,.tp-disclosure,.pp-team__card,
   [data-name='awards__row'],.country-card-cta,[data-name='footer__links']>*,.split-button,.nav-arrow,
   .glow-white-label.is-active .white-label-stack,.glow-retail.has-active-layer .glow-retail-canvas,
   [data-pick]){cursor:pointer}

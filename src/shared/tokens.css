@@ -1,0 +1,22 @@
+/* Design tokens every page shares: colours of states and surfaces. Type tokens are in typography.css, the side field in
+   premium/theme.css (Home) and product/kit.css, tokens of drawn UI (--ui-panel-*) in kit.css.
+   The whole system, shelf by shelf: docs/DESIGN-SYSTEM.md. */
+:root{
+  /* Accent: highlighted words, digits, icons, primary buttons, selected states. Text on it is black (Boris, 21.12). */
+  --ui-accent-start:#018DFF;
+  --ui-accent-end:#0BDAFF;
+  --ui-accent-gradient:linear-gradient(to bottom right,var(--ui-accent-start) 0%,var(--ui-accent-end) 100%);
+  --ui-on-accent:#02050A;
+  /* Keyboard focus and an open field: one blue everywhere (Figma border/focus). */
+  --ui-focus:#08b4ff;
+  /* Lines: at rest, and of a card or row under the pointer. */
+  --ui-line:rgba(255,255,255,.12);
+  --ui-line-hover:rgba(8,180,255,.32);
+  /* Glass fills. Fields and language chips: field → field-hover. Quiet buttons, chips, slanted arrows: glass → glass-hover. */
+  --ui-field:rgba(255,255,255,.06);
+  --ui-field-hover:rgba(255,255,255,.12);
+  --ui-glass:rgba(255,255,255,.12);
+  --ui-glass-hover:rgba(255,255,255,.16);
+  /* One speed for colour changes on hover. */
+  --ui-hover-time:.2s;
+}

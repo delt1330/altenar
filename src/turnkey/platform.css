@@ -17,7 +17,7 @@ html[data-product-page] #turnkey .pp-steps__art[data-stage] .pp-ui--front{min-he
 html[data-product-page] #turnkey .tk-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
 html[data-product-page] #turnkey .tk-meta:not(#_){display:inline-flex;align-items:center;gap:6px;color:#ffffff80!important;font:500 10.5px/1.2 Inter,system-ui,sans-serif;white-space:nowrap}
 html[data-product-page] #turnkey .tk-meta--on i{width:6px;height:6px;border-radius:50%;background:var(--ui-text)}
-html[data-product-page] #turnkey .tk-action:not(#_){color:#08b4ff!important;font:500 11px/1.2 Inter,system-ui,sans-serif;white-space:nowrap}
+html[data-product-page] #turnkey .tk-action:not(#_){color:var(--ui-focus)!important;font:500 11px/1.2 Inter,system-ui,sans-serif;white-space:nowrap}
 html[data-product-page] #turnkey .tk-list{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none}
 html[data-product-page] #turnkey .tk-list li:not(#_){display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:10px;background:#ffffff0d;color:#fff!important;font:500 11.75px/1.2 Inter,system-ui,sans-serif}
 html[data-product-page] #turnkey .tk-list li[data-on]:not(#_){background:var(--ui-row-on)}
@@ -29,7 +29,7 @@ html[data-product-page] #turnkey .tk-toggle[data-on]{background:var(--ui-text)}
 html[data-product-page] #turnkey .tk-toggle[data-on]:after{background:#02050a}
 html[data-product-page] #turnkey .tk-toggle[data-on]:after{left:12px}
 html[data-product-page] #turnkey .tk-foot:not(#_){display:flex;justify-content:space-between;gap:12px;margin:12px 0 0;color:var(--ui-text-2)!important;font:400 10.4px/1.4 var(--ui-font)}
-html[data-product-page] #turnkey .tk-foot span:not(#_){color:#08b4ff!important}
+html[data-product-page] #turnkey .tk-foot span:not(#_){color:var(--ui-focus)!important}
 
 html[data-product-page] #turnkey .tk-table{margin-top:16px}
 html[data-product-page] #turnkey .tk-table p:not(#_){display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;height:32px;margin:0 0 5px;padding:0 10px;border-radius:10px;background:#ffffff0d;color:#fff!important;font:500 11.5px/1.2 Inter,system-ui,sans-serif}
