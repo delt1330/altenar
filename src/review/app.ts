@@ -17,6 +17,7 @@ const SUPABASE_URL='https://xraxhrxqaoueebvhfvcb.supabase.co';
 const SUPABASE_KEY='sb_publishable_8O71wnlUeqq8y6vG4dH-EA_jsOgQNo_'; // public key; access is limited by RLS
 const NAME_KEY='altenar-review-name';
 const SEEN_KEY='altenar-review-seen';
+const ADMIN_NAME='Boris';
 const PIN=32;
 
 type Comment={
@@ -567,7 +568,10 @@ export function startReview(){
     }
     if(!session){admin=false;render();return;}
     const {data}=await sb.from('review_admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
-    admin=!!data;if(justSignedIn){justSignedIn=false;panelOpen=true;if(admin)flash('Signed in as admin');}render();
+    admin=!!data;
+    // The admin never types a name: it comes from the account (user metadata `name`), by default Boris.
+    if(admin&&!storage.get(NAME_KEY))storage.set(NAME_KEY,String(session.user.user_metadata?.name||ADMIN_NAME).slice(0,60));
+    if(justSignedIn){justSignedIn=false;panelOpen=true;if(admin)flash('Signed in as admin');}render();
   }
   sb.auth.onAuthStateChange(()=>{setTimeout(refreshAdmin,0);});
   const channel:RealtimeChannel=sb.channel('review:all')
