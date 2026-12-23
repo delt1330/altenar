@@ -73,25 +73,25 @@ export const EventStand=({stand,stats,site,wide}:{stand:string;stats:[string,str
   {site&&<TextLink href={site.href}>{site.label}</TextLink>}
 </div>;
 
-/** Opens in 3D: the hall rises from the flat plan when it comes on screen. The SVG marks its parts for that, see floor-plan-3d.ts. */
+/** Opens in 3D; both views are one drawn scene, see floor-plan-3d.ts. The SVG it reads shows itself only if that fails. */
 export function FloorPlan({id,plan,alt,link,...head}:Head&{id?:string;body?:string;plan:string;alt:string;link:{label:string;href:string}}){
   const views:Option[]=[{value:'3d',label:t('3D','3D')},{value:'flat',label:t('Flat','Плоская')}];
-  const canvas=useRef<HTMLCanvasElement>(null),scene=useRef<FloorPlan3D|null>(null),[view,setView]=useState('3d'),[ready,setReady]=useState(false);
+  const canvas=useRef<HTMLCanvasElement>(null),scene=useRef<FloorPlan3D|null>(null),[view,setView]=useState('3d'),[state,setState]=useState<'loading'|'ready'|'failed'>('loading');
   useEffect(()=>{
     let gone=false;
     const near=new IntersectionObserver(([entry])=>{
       if(!entry.isIntersecting)return;near.disconnect();
-      import('./floor-plan-3d').then(m=>m.mountFloorPlan3D(canvas.current!,plan)).then(made=>{if(gone)return made.dispose();scene.current=made;setReady(true);}).catch(()=>setView('flat'));
+      import('./floor-plan-3d').then(m=>m.mountFloorPlan3D(canvas.current!,plan)).then(made=>{if(gone)return made.dispose();scene.current=made;setState('ready');}).catch(()=>setState('failed'));
     },{rootMargin:'600px'});
     near.observe(canvas.current!);
     return ()=>{gone=true;near.disconnect();scene.current?.dispose();scene.current=null;};
   },[plan]);
-  useEffect(()=>{scene.current?.show(view==='3d');},[view,ready]);
+  useEffect(()=>{scene.current?.show(view==='3d');},[view,state]);
   return <section id={id} className="tp-section pp-plan">
     <SectionHead inline {...head}/>
     <div className="pp-plan__link"><TextLink href={link.href}>{link.label}</TextLink></div>
-    <div className="pp-plan__views"><Switcher label={t('View of the map','Вид карты')} options={views} value={view} onChange={setView}/></div>
-    <div className="pp-plan__map" data-view={ready?view:'flat'}><img src={plan} width="1120" height="454" loading="lazy" alt={alt}/><canvas ref={canvas} aria-hidden="true"/></div>
+    <div className="pp-plan__views" hidden={state==='failed'}><Switcher label={t('View of the map','Вид карты')} options={views} value={view} onChange={setView}/></div>
+    <div className="pp-plan__map" data-view={view} data-state={state}><img src={plan} width="1120" height="454" loading="lazy" alt={alt}/><canvas ref={canvas} aria-hidden="true"/></div>
   </section>;
 }
 

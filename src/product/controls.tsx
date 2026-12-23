@@ -39,6 +39,7 @@ export function NavArrow({direction,label,disabled=false,onClick}:{direction:'pr
 export function Switcher({label,options,value,onChange}:{label:string;options:Option[];value:string;onChange:(value:string)=>void}){
   const name=useId(),at=Math.max(0,options.findIndex(option=>option.value===value));
   return <div className="pp-switcher" role="radiogroup" aria-label={label} style={{'--count':options.length,'--at':at} as CSSProperties}>
+    <i aria-hidden="true"/>
     {options.map(option=><label key={option.value}>
       <input type="radio" name={name} value={option.value} checked={option.value===value} onChange={()=>onChange(option.value)}/>
       <span>{option.label}</span>

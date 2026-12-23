@@ -46,17 +46,13 @@ html[data-product-page] .tp-main .pp-plan .tp-section-head:not(#_){margin-bottom
 html[data-product-page] .tp-main .pp-plan .tp-section-head .tp-body:not(#_){max-width:400px!important;margin-inline:auto}
 html[data-product-page] .pp-plan__link{display:flex;justify-content:center;margin-bottom:32px}
 html[data-product-page] .pp-plan__views{position:relative;z-index:1;margin-bottom:48px}
-/* One height in both views, so the page never jumps. In 3D the panel and the drawn plan fade, the hall stands on the page itself
-   and takes a little more room above and below. */
+/* The SVG keeps the height (one for both views, so the page never jumps); the canvas over it has room above and below for 3D. */
 html[data-product-page] .pp-plan__map{position:relative;box-sizing:border-box;padding:40px}
-html[data-product-page] .pp-plan__map::before{content:'';position:absolute;inset:0;border-radius:40px;background:linear-gradient(180deg,rgba(12,36,51,.54),rgba(8,20,38,.2)),#03080e;transition:opacity .5s ease .5s}
-html[data-product-page] .pp-plan__map>img{position:relative;transition:opacity .35s ease .95s}
-html[data-product-page] .pp-plan__map>canvas{position:absolute;left:0;top:-72px;width:100%;height:calc(100% + 144px);opacity:0;pointer-events:none;touch-action:pan-y;cursor:grab;transition:opacity .35s ease 1s}
-html[data-product-page] .pp-plan__map[data-view='3d']::before{opacity:0;transition-delay:0s}
-html[data-product-page] .pp-plan__map[data-view='3d']>img{opacity:0;transition-delay:0s}
-html[data-product-page] .pp-plan__map[data-view='3d']>canvas{opacity:1;pointer-events:auto;transition-delay:0s}
-html[data-product-page] .pp-plan__map>canvas[data-grabbed]{cursor:grabbing}
-@media(prefers-reduced-motion:reduce){html[data-product-page] .pp-plan__map:is(*,::before),html[data-product-page] .pp-plan__map>*{transition:none!important}}
+html[data-product-page] .pp-plan__map>canvas{position:absolute;left:0;top:-72px;width:100%;height:calc(100% + 144px);touch-action:pan-y}
+html[data-product-page] .pp-plan__map[data-view='3d']>canvas{cursor:grab}
+html[data-product-page] .pp-plan__map:not([data-state='failed'])>img{opacity:0}
+html[data-product-page] .pp-plan__map[data-state='failed']>canvas{display:none}
+html[data-product-page] .pp-plan__map[data-view]>canvas[data-grabbed]{cursor:grabbing}
 html[data-product-page] .pp-plan__map>img{display:block;width:100%;height:auto}
 
 /* A film (video-cover 10360:24946): 1200 × 560; the play button turns white under the pointer. */

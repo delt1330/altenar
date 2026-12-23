@@ -49,17 +49,17 @@
 <path d="M808 367.2H827.2V399.2H808V367.2Z" fill="white" fill-opacity="0.06"/>
 </g>
 <g data-blocks="">
-<path d="M29.60 56.8V204.8H60.00V218.4H164.8V56.8H29.60Z" fill="white" fill-opacity="0.12"/>
-<path d="M392 57.6H484V95.2H392V57.6Z" fill="white" fill-opacity="0.12"/>
-<path d="M192 324H252.8V399.2H192V324Z" fill="white" fill-opacity="0.12"/>
-<path d="M314.4 6.40H445.6V33.6H314.4V6.40Z" fill="white" fill-opacity="0.12"/>
-<path d="M773.6 6.40H887.2V33.6H773.6V6.40Z" fill="white" fill-opacity="0.12"/>
-<path d="M84 420H215.2V447.2H84V420Z" fill="white" fill-opacity="0.12"/>
-<path d="M544.8 420H676V447.2H544.8V420Z" fill="white" fill-opacity="0.12"/>
-<path d="M521.6 6.40H670.4V33.6H521.6V6.40Z" fill="white" fill-opacity="0.12"/>
-<path d="M349.6 420H470.4V447.2H349.6V420Z" fill="white" fill-opacity="0.12"/>
+<path data-label="Enterprise Stage" d="M29.60 56.8V204.8H60.00V218.4H164.8V56.8H29.60Z" fill="white" fill-opacity="0.12"/>
+<path data-label="ICE Seating" d="M392 57.6H484V95.2H392V57.6Z" fill="white" fill-opacity="0.12"/>
+<path data-label="ICE|Lounge" d="M192 324H252.8V399.2H192V324Z" fill="white" fill-opacity="0.12"/>
+<path data-label="WC" d="M314.4 6.40H445.6V33.6H314.4V6.40Z" fill="white" fill-opacity="0.12"/>
+<path data-label="WC" d="M773.6 6.40H887.2V33.6H773.6V6.40Z" fill="white" fill-opacity="0.12"/>
+<path data-label="WC" d="M84 420H215.2V447.2H84V420Z" fill="white" fill-opacity="0.12"/>
+<path data-label="WC" d="M544.8 420H676V447.2H544.8V420Z" fill="white" fill-opacity="0.12"/>
+<path data-label="Sunrise Bistro" d="M521.6 6.40H670.4V33.6H521.6V6.40Z" fill="white" fill-opacity="0.12"/>
+<path data-label="Bella Italia" d="M349.6 420H470.4V447.2H349.6V420Z" fill="white" fill-opacity="0.12"/>
 </g>
-<g data-stand="">
+<g data-stand="M20">
 <path d="M732.8 247.2V309.6H794.4V236.8H755.2V247.2H732.8Z" fill="#018DFF"/>
 </g>
 <g data-hall="">
