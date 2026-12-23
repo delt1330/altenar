@@ -4,15 +4,16 @@
 //   EventList     — rows of events, filtered by region chips
 //   EventStand    — an event's hero under the copy (Hero `card`): the stand, StatsRow over its foot, the event's site
 //   StatsRow      — 3, 4, 6 or 8 facts in one glass row: a large value and a line under it
-//   FloorPlan     — section head with a link over the hall's plan
+//   FloorPlan     — section head with a link over the hall's plan, flat or in 3D (floor-plan-3d.ts) by a switch
 //   TeamGrid      — people as cards: region, name, role, languages, a button and the arrow to their page; optional filters
 //                   and a closing request card
 //   VideoCover    — a picture with a play button that opens the film
 // The tag of the featured card is the case card's (shared/cases.css, which the page imports with the other shared styles).
-import React,{useState,type ReactNode} from 'react';
+import React,{useEffect,useRef,useState,type ReactNode} from 'react';
 import {CtaButton,SectionHead,SplitFace,type Cta,type Head} from './blocks';
 import {ArrowSlant,Chips,Flag,FlagToggle,QuietButton,Select,TextLink,linkTo,type Option} from './controls';
 import {AlivePhoto} from './alive-photo';
+import type {FloorPlan3D} from './floor-plan-3d';
 import {t} from './lang';
 import './events.css';
 
@@ -65,32 +66,50 @@ export const StatsRow=({items}:{items:[value:string,label:string][]})=><ul class
   {items.map(([value,label])=><li key={value}><strong className="premium-gradient" data-gradient-filled="true">{value}</strong><span>{label}</span></li>)}
 </ul>;
 
-export const EventStand=({stand,stats,site}:{stand:string;stats:[string,string][];site:{label:string;href:string}})=><div className="pp-stand">
-  <img className="pp-stand__art" src={stand} width="1280" height="815" alt=""/>
+/** wide: a larger render, 800 × 608 (About). */
+export const EventStand=({stand,stats,site,wide}:{stand:string;stats:[string,string][];site?:{label:string;href:string};wide?:boolean})=><div className="pp-stand" data-wide={wide?'':undefined}>
+  <img className="pp-stand__art" src={stand} width={wide?1600:1280} height={wide?1216:815} alt=""/>
   <StatsRow items={stats}/>
-  <TextLink href={site.href}>{site.label}</TextLink>
+  {site&&<TextLink href={site.href}>{site.label}</TextLink>}
 </div>;
 
-export const FloorPlan=({id,plan,alt,link,...head}:Head&{id?:string;body?:string;plan:string;alt:string;link:{label:string;href:string}})=><section id={id} className="tp-section pp-plan">
-  <SectionHead inline {...head}/>
-  <div className="pp-plan__link"><TextLink href={link.href}>{link.label}</TextLink></div>
-  <div className="pp-plan__map"><img src={plan} width="1120" height="454" loading="lazy" alt={alt}/></div>
-</section>;
+/** Opens in 3D: the hall rises from the flat plan when it comes on screen. The SVG marks its parts for that, see floor-plan-3d.ts. */
+export function FloorPlan({id,plan,alt,link,...head}:Head&{id?:string;body?:string;plan:string;alt:string;link:{label:string;href:string}}){
+  const views:Option[]=[{value:'3d',label:t('3D','3D')},{value:'flat',label:t('Flat','Плоская')}];
+  const canvas=useRef<HTMLCanvasElement>(null),scene=useRef<FloorPlan3D|null>(null),[view,setView]=useState('3d'),[ready,setReady]=useState(false);
+  useEffect(()=>{
+    let gone=false;
+    const near=new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting)return;near.disconnect();
+      import('./floor-plan-3d').then(m=>m.mountFloorPlan3D(canvas.current!,plan)).then(made=>{if(gone)return made.dispose();scene.current=made;setReady(true);}).catch(()=>setView('flat'));
+    },{rootMargin:'600px'});
+    near.observe(canvas.current!);
+    return ()=>{gone=true;near.disconnect();scene.current?.dispose();scene.current=null;};
+  },[plan]);
+  useEffect(()=>{scene.current?.show(view==='3d');},[view,ready]);
+  return <section id={id} className="tp-section pp-plan">
+    <SectionHead inline {...head}/>
+    <div className="pp-plan__link"><TextLink href={link.href}>{link.label}</TextLink></div>
+    <div className="pp-plan__views"><Chips label={t('View of the map','Вид карты')} options={views} value={view} onChange={setView}/></div>
+    <div className="pp-plan__map" data-view={ready?view:'flat'}><img src={plan} width="1120" height="454" loading="lazy" alt={alt}/><canvas ref={canvas} aria-hidden="true"/></div>
+  </section>;
+}
 
 /** A language a person speaks: a country flag (public/shared/flags), its full name for the tooltip and screen readers, the
  *  short one for the line on the card. */
 export type Language={flag:string;name:string;short:string};
-/** size: the photo's own proportions, drawn 220 high on the portrait's bottom edge. tag: the region on the card; regions:
+/** title: the role in English, for the form, which has no translation.
+ *  size: the photo's own proportions, drawn 220 high on the portrait's bottom edge. tag: the region on the card; regions:
  *  every region the person covers, for the filter. film: the photo coming alive under the pointer, see alive-photo.tsx;
  *  filmSize: its size on the same scale as `size` when it is larger than the photo. */
-export type Member={film?:string;filmSize?:[number,number];name:string;role:string;tag:string;zone:string;languages:Language[];regions:string[];call:string;href:string;photo:string;size:[number,number]};
+export type Member={film?:string;filmSize?:[number,number];name:string;role:string;title?:string;tag:string;zone:string;languages:Language[];regions:string[];call:string;href:string;photo:string;size:[number,number]};
 export type TeamFilters={regions:Option[];zones:Option[];regionLabel:string;zoneLabel:string;clear:string;empty:Empty};
 const PHOTO=220;
 
 const TeamCard=({member,callLabel,profileLabel,onCall}:{member:Member;callLabel:string;profileLabel:string;onCall?:(name:string)=>void})=>{
   const k=PHOTO/member.size[1],fit=([w,h]:[number,number]):[number,number]=>[Math.round(w*k),Math.round(h*k)];
   return <>
-    <svg className="pp-team__notch" viewBox="0 0 84 80" width="84" height="80" fill="none" aria-hidden="true"><path d="M83.5 0V16C83.5 22.35 78.35 27.5 72 27.5H45.26C40.42 27.5 36.2 30.81 35.06 35.52L26.14 72.24C25.11 76.5 21.29 79.5 16.91 79.5H0"/></svg>
+    <svg className="pp-notch" viewBox="0 0 84 80" width="84" height="80" fill="none" aria-hidden="true"><path d="M83.5 0V16C83.5 22.35 78.35 27.5 72 27.5H45.26C40.42 27.5 36.2 30.81 35.06 35.52L26.14 72.24C25.11 76.5 21.29 79.5 16.91 79.5H0"/></svg>
     <div className="pp-team__portrait">
       {member.film?<AlivePhoto photo={member.photo} film={member.film} size={fit(member.size)} filmSize={member.filmSize&&fit(member.filmSize)}/>:<img src={member.photo} width={fit(member.size)[0]} height={PHOTO} loading="lazy" alt=""/>}
       <span className="pp-team__tag">{member.tag}</span>

@@ -9,7 +9,8 @@
 import React,{useEffect,useId,useRef,useState,type KeyboardEvent,type ReactNode} from 'react';
 import './controls.css';
 
-export type Option={value:string;label:string};
+/** photo and note: a portrait and a quiet line after the label (Select only); photo '' draws a person's outline instead. */
+export type Option={value:string;label:string;photo?:string;note?:string};
 
 /** A link out of the site opens in a new tab; a page of the site and a place on the page open here ([data-scroll-to]:
  *  page.ts scrolls to it smoothly). */
@@ -27,6 +28,11 @@ export function Chips({label,options,value,onChange}:{label:string;options:Optio
     </label>)}
   </div>;
 }
+
+const Choice=({option}:{option:Option})=><span className="pp-select__choice">
+  {option.photo!==undefined&&<span className="pp-select__face">{option.photo?<img src={option.photo} width="28" height="28" alt=""/>:<svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><circle cx="14" cy="11" r="3.6"/><path d="M7.5 21.5c.9-3.3 3.4-5 6.5-5s5.600 1.700 6.500 5"/></svg>}</span>}
+  <span>{option.label}</span>{option.note&&<span className="pp-select__note">{option.note}</span>}
+</span>;
 
 /** Arrows, Home, End, Enter and Escape work as in a native select. `name` puts the choice into the form around it. */
 export function Select({label,options,value,onChange,name}:{label:string;options:Option[];value:string;onChange:(value:string)=>void;name?:string}){
@@ -50,13 +56,13 @@ export function Select({label,options,value,onChange,name}:{label:string;options
     {name&&<input type="hidden" name={name} value={options[current].value}/>}
     <button type="button" className="pp-select__trigger" role="combobox" aria-haspopup="listbox" aria-expanded={open} aria-controls={`${id}-list`} aria-label={label}
       aria-activedescendant={open?`${id}-${active}`:undefined} onClick={()=>open?setOpen(false):show()} onKeyDown={onKeyDown} onBlur={()=>setOpen(false)}>
-      <span>{options[current].label}</span>
+      <Choice option={options[current]}/>
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>
     </button>
     <ul className="pp-select__menu" id={`${id}-list`} role="listbox" aria-label={label} hidden={!open}>
       {options.map((option,i)=><li key={option.value} id={`${id}-${i}`} role="option" aria-selected={i===current} data-active={i===active?'':undefined}
         onPointerDown={e=>e.preventDefault()} onPointerMove={()=>setActive(i)} onClick={()=>pick(i)}>
-        <span>{option.label}</span>
+        <Choice option={option}/>
         {i===current&&<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5"/></svg>}
       </li>)}
     </ul>

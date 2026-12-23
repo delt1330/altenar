@@ -39,7 +39,9 @@ html[data-premium][data-altenar-glow] [data-shared-contact] [data-shared-split] 
 /* Text fields: the chips' size, radius and type; a thin light outline, blue on focus, red when a required field is empty.
    The glow theme paints every input dark with !important (glow/theme.css), hence :not(#_) and !important here. */
 [data-shared-contact] .contact__fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
-[data-shared-contact] .contact-field{display:block;width:100%;min-width:0;margin:0}
+[data-shared-contact] .contact__fields[data-single]{grid-template-columns:minmax(0,1fr)}
+[data-shared-contact] .contact-field[hidden]{display:none}
+[data-shared-contact] .contact-field:not([hidden]){display:block;width:100%;min-width:0;margin:0}
 [data-shared-contact] .contact-field :is(input,textarea):not(#_){display:block;box-sizing:border-box;width:100%;height:48px;margin:0;padding:0 16px;border:1px solid rgba(255,255,255,.12)!important;border-radius:8px;background:rgba(255,255,255,.06)!important;color:#fff!important;font:var(--ui-type-form-choice);letter-spacing:-.02em;outline:0;appearance:none;transition:border-color .2s ease,background-color .2s ease}
 [data-shared-contact] .contact-field textarea:not(#_){height:72px;padding:13px 16px;resize:none}
 [data-shared-contact] .contact-field :is(input,textarea)::placeholder{color:rgba(255,255,255,.5);opacity:1}

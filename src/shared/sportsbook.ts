@@ -14,10 +14,9 @@ import './responsive.css';
 import {mountMonoType} from './mono-type';
 import {mountHeadingPeriods} from './heading-periods';
 import {mountCornerSmoothing} from './corner-smoothing';
-import {mountReview} from '../review';
 import {mountContactDock} from './contact-dock';
 import {softHeading,softDelays,mountSoftTitles} from './soft-heading';
-mountMonoType();mountCornerSmoothing();mountReview();mountHeadingPeriods();
+mountMonoType();mountCornerSmoothing();mountHeadingPeriods();
 // The nav, Contact and Footer are mounted by the Turnkey bundle; the dock waits for them.
 if(!mountContactDock()){const dockWait=new MutationObserver(()=>{if(mountContactDock())dockWait.disconnect();});dockWait.observe(document.body,{childList:true,subtree:true});}
 

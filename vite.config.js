@@ -1,7 +1,14 @@
 import {defineConfig} from 'vite';
 import {fileURLToPath} from 'node:url';
 
+// Режим комментариев есть на каждой странице: скрипт добавляется в любой HTML сайта сам, в коде страниц его не подключаю.
+const reviewOnEveryPage = {
+  name: 'review-on-every-page',
+  transformIndexHtml: {order: 'pre', handler: () => [{tag: 'script', attrs: {type: 'module', src: '/src/review/index.ts'}, injectTo: 'body'}]},
+};
+
 export default defineConfig({
+  plugins: [reviewOnEveryPage],
   appType: 'mpa',
   // Для GitHub Pages сайт живёт в подпапке: BASE_PATH=/altenar/ (см. scripts/rebase-dist.mjs)
   base: process.env.BASE_PATH || '/',
@@ -16,6 +23,7 @@ export default defineConfig({
       fileURLToPath(new URL('./Widgets-library/index.html', import.meta.url)),
       fileURLToPath(new URL('./SSBT-monitoring/index.html', import.meta.url)),
       fileURLToPath(new URL('./Retail/index.html', import.meta.url)),
+      fileURLToPath(new URL('./About/index.html', import.meta.url)),
       fileURLToPath(new URL('./Exhibitions/index.html', import.meta.url)),
       fileURLToPath(new URL('./Exhibitions/ICE-Barcelona/index.html', import.meta.url)),
     ]},

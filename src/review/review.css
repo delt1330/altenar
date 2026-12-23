@@ -32,6 +32,8 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
 .pin{position:absolute;left:0;top:0;display:grid;place-items:center;width:32px;height:32px;border-radius:16px 16px 16px 4px;background:var(--surface);color:var(--ink);
   font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;box-shadow:0 0 0 1.5px #ffffff40,0 6px 18px #00000080;transition:background .15s ease,box-shadow .15s ease}
 .pins.is-on .pin{pointer-events:auto}
+@keyframes pin-in{from{opacity:0;scale:.4}}
+.pins.is-on .pin{animation:pin-in .3s var(--ease) backwards;transform-origin:0 100%}
 .pin:hover{background:#333335}
 .pin.is-new,.pin.is-active{background:var(--blue);color:#06131f;box-shadow:0 0 0 1.5px #ffffffb3,0 6px 18px #00000080}
 .pin__mark{position:absolute;right:-6px;top:-6px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;color:#0c0c0c;box-shadow:0 0 0 2px var(--surface)}
@@ -63,6 +65,9 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
 /* ---------- comment card ---------- */
 .card{position:fixed;left:0;top:0;display:none;width:348px;max-width:calc(100vw - 32px);background:var(--surface);border-radius:18px;box-shadow:var(--shadow);pointer-events:auto;overflow:hidden}
 .card.is-on{display:block;transform-origin:0 0;animation:card-in .28s var(--ease)}
+/* A copy of a closed surface on its way out (app.ts, fadeOut). */
+.is-leaving,.pins.is-on .pin.is-leaving{pointer-events:none}
+.card.is-leaving{animation:none}
 @keyframes card-in{from{opacity:0;scale:.96;translate:0 6px}}
 .card--preview{width:288px;padding:14px;pointer-events:none}
 .card__head{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 4px 16px}
@@ -139,11 +144,14 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
 .tab:hover{color:var(--ink)}
 .tab.is-active{background:#ffffff1f;color:var(--ink)}
 .tab__n{font-size:12px;font-variant-numeric:tabular-nums;opacity:.6}
-.panel__list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:4px 8px 12px}
+.panel__list{position:relative;flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:4px 8px 12px}
 .panel__group{padding:16px 12px 6px;color:var(--muted);font-size:12px;font-weight:500}
 .panel__empty{padding:28px 12px;color:var(--muted);text-align:center}
 .panel__group+.panel__empty{padding:4px 12px 8px;text-align:left}
 .entry{position:relative;border-radius:14px;transition:background .12s ease}
+.entry.is-leaving{position:absolute;z-index:1;background:var(--raised)}
+.entry.is-landed{animation:entry-landed 1.8s ease}
+@keyframes entry-landed{0%,45%{background:#339cff33}}
 .entry:hover{background:var(--hover)}
 .entry:has(.item.is-active){background:var(--press)}
 .entry .tools{padding:0 12px 8px 40px}

@@ -1,7 +1,7 @@
 import {byName as $} from './dom';
 import './footer.css';
 import './code-glow.css';
-import {gamingPlatformUrl,mobileAppUrl,turnkeyProductUrl,frontEndApiUrl,widgetsLibraryUrl,ssbtMonitoringUrl,retailUrl} from './routes';
+import {gamingPlatformUrl,mobileAppUrl,turnkeyProductUrl,frontEndApiUrl,widgetsLibraryUrl,ssbtMonitoringUrl,retailUrl,aboutUrl} from './routes';
 import wordmarkSvg from './footer-wordmark.svg?raw';
 
 // Sitemap shared by Home and Turnkey (Figma footer--sitemap-bleed). Pages keep their own markup slot;
@@ -14,7 +14,7 @@ const SITEMAP:[string,string[]][]=[
   ['Company',['About Us','Territories of Expertise','Gambling Licences','Press & Media','Careers']],
 ];
 const LINKS:Record<string,string>={'Turnkey Sportsbook':turnkeyProductUrl,'Retail / Landbased':retailUrl,'Sportsbook Front-End API':frontEndApiUrl,
-  'Sportsbook Front-End Widgets Library':widgetsLibraryUrl,'Native Mobile App':mobileAppUrl,'SSBT Monitoring Software':ssbtMonitoringUrl,'iGaming Platform (AGP)':gamingPlatformUrl};
+  'Sportsbook Front-End Widgets Library':widgetsLibraryUrl,'Native Mobile App':mobileAppUrl,'SSBT Monitoring Software':ssbtMonitoringUrl,'iGaming Platform (AGP)':gamingPlatformUrl,'About Us':aboutUrl};
 const SOCIALS:[string,string][]=[['LinkedIn','linkedin'],['X','x'],['Facebook','facebook'],['Telegram','telegram'],['Reddit','reddit'],['Instagram','instagram'],['YouTube','youtube']];
 const el=<K extends keyof HTMLElementTagNameMap>(tag:K,cls?:string,text?:string)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text)node.textContent=text;return node;};
 

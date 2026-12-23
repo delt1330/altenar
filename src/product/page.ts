@@ -14,7 +14,6 @@ import {mountMonoType} from '../shared/mono-type';
 import {mountHeadingPeriods} from '../shared/heading-periods';
 import {mountCornerSmoothing} from '../shared/corner-smoothing';
 import {mountContactDock} from '../shared/contact-dock';
-import {mountReview} from '../review';
 import {fitToolsStage} from '../shared/tools-stage';
 import {mountSectionGlows} from '../shared/sportsbook-glows';
 import {mountEcosystemGlow} from '../shared/ecosystem-glow';
@@ -116,6 +115,6 @@ export function mountProductPage({cases:caseOptions,ecosystemGlow,languages}:Pro
   mountBlockReveal([...main.children,...main.parentElement!.children].filter((el):el is HTMLElement=>el instanceof HTMLElement&&el!==main&&el!==hero&&!own.includes(el)&&el.offsetHeight>0));
   // Test: Liquid Glass with ?glisse; the library loads only then.
   if(new URLSearchParams(location.search).has('glisse'))import('../shared/glisse').then(m=>m.whenGlassReady());
-  mountMonoType();mountHeadingPeriods();mountCornerSmoothing();softenBorders();mountReview();
+  mountMonoType();mountHeadingPeriods();mountCornerSmoothing();softenBorders();
   document.fonts.ready.then(()=>{mountContactDock();mountSplitButtons();document.documentElement.classList.add('ready');if(languages)restoreScroll();});
 }

@@ -1,4 +1,4 @@
-import {gamingPlatformUrl,mobileAppUrl,turnkeyProductUrl,frontEndApiUrl,widgetsLibraryUrl,ssbtMonitoringUrl,retailUrl,exhibitionsUrl,iceBarcelonaUrl} from './routes';
+import {gamingPlatformUrl,mobileAppUrl,turnkeyProductUrl,frontEndApiUrl,widgetsLibraryUrl,ssbtMonitoringUrl,retailUrl,aboutUrl,exhibitionsUrl,iceBarcelonaUrl} from './routes';
 export function mountNavigation(){
   const nav=document.querySelector<HTMLElement>('[data-name="navbar--sketch-a"]');
   const links=Array.from(nav?.querySelectorAll<HTMLElement>('[data-name="navbar__link"]')||[]);
@@ -64,9 +64,9 @@ export function mountNavigation(){
     menus.push(mountDropdown(nav,events,burger,stage,{order:order(events),id:'glow-events',variant:'events',menu:`<div class="glow-mega-nav"><div class="glow-mega-groups">${expos}${own}</div></div>${next}`,sub:`${expos}${own}`,onButton:()=>{},closeOthers}));
   }
 
-  // Company panel (prototype, variant B): the company pages, then the awards card. No pages yet: items only close the menu.
+  // Company panel (prototype, variant B): the company pages, then the awards card. About Us has its page (23.12); the rest have none yet and only close the menu.
   if(company){
-    const pages=`<div class="glow-mega-links">${['About Us','Gambling Licences','Territories of Expertise','Press &amp; Media'].map(label=>item(label)).join('')}</div>`;
+    const pages=`<div class="glow-mega-links"><a href="${aboutUrl}"><span class="glow-mega-item">About Us</span></a>${['Gambling Licences','Territories of Expertise','Press &amp; Media'].map(label=>item(label)).join('')}</div>`;
     const awards=`<button type="button" class="glow-mega-promo"><img src="/shared/mega-menu/awards.webp" alt="" width="640" height="857" loading="lazy"><span class="glow-mega-promo__tag">Awards 2026</span><span class="glow-mega-promo__body"><span class="glow-mega-promo__text"><span class="glow-mega-promo__title">5 industry awards this year</span><span class="glow-mega-promo__sub">Including Sportsbook Platform Provider of the Year at BEGE Awards 2026</span></span><span class="glow-mega-promo__link">See all awards${longArrow}</span></span></button>`;
     menus.push(mountDropdown(nav,company,burger,stage,{order:order(company),id:'glow-company',variant:'company',align:'right',menu:`${pages}${awards}`,sub:`<div class="glow-mega-group">${pages}</div>`,onButton:()=>{},closeOthers}));
   }

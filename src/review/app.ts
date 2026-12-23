@@ -6,6 +6,10 @@
 // - Anyone with the link reads, comments and replies inside a comment's thread.
 // - Signed-in admins give a comment a status (accepted or rejected: a mark on its pin), move
 //   worked-out comments to the backlog (the `resolved` flag) and delete comments or single replies.
+// - A status set in the card closes it: the comment goes to its section of the list, which opens on it.
+//   Set in the list, the comment leaves its section and the rest close the gap.
+// - Comment mode, the open list and its section carry over to the next page of the same tab (VIEW_KEY).
+// - Motion is transform and opacity only, one short run each (Web Animations or review.css), none with reduced motion.
 // - Comments of every page are loaded: the island's badge and a notice above it
 //   show what this browser has not opened yet, the list groups them by page.
 // The UI lives in a shadow root so the site's global styles and observers
@@ -17,6 +21,7 @@ const SUPABASE_URL='https://xraxhrxqaoueebvhfvcb.supabase.co';
 const SUPABASE_KEY='sb_publishable_8O71wnlUeqq8y6vG4dH-EA_jsOgQNo_'; // public key; access is limited by RLS
 const NAME_KEY='altenar-review-name';
 const SEEN_KEY='altenar-review-seen';
+const VIEW_KEY='altenar-review-view';
 const ADMIN_NAME='Boris';
 const SETUP_SQL="alter table public.review_comments add column if not exists decision text check (decision in ('accepted','rejected'));";
 const SQL_EDITOR='https://supabase.com/dashboard/project/xraxhrxqaoueebvhfvcb/sql/new';
@@ -60,6 +65,13 @@ function ago(iso:string){
 }
 const initials=(name:string)=>name.trim().split(/\s+/).slice(0,2).map(p=>p[0]?.toUpperCase()??'').join('')||'?';
 const hue=(name:string)=>[...name].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
+const EASE='cubic-bezier(.22,1,.36,1)';
+/** Plays once and leaves nothing behind; with reduced motion `done` runs at once. */
+function play(el:Element,frames:Keyframe[]|PropertyIndexedKeyframes,duration:number,done?:()=>void,delay=0){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){done?.();return;}
+  const run=el.animate(frames,{duration,delay,easing:EASE,fill:'backwards'});
+  if(done)run.onfinish=run.oncancel=done;
+}
 function avatar(name:string,size='md'){const el=h('span',`avatar avatar--${size}`,initials(name));el.style.setProperty('--hue',String(hue(name)));return el;}
 const editable=(el:Element|null)=>!!el&&(el instanceof HTMLInputElement||el instanceof HTMLTextAreaElement||(el as HTMLElement).isContentEditable);
 
@@ -87,6 +99,9 @@ export function startReview(){
 
   // ---------- state ----------
   let comments:Comment[]=[];let mode=false,panelOpen=false,tab:Tab='open';
+  // The view of the page before, in this browser tab.
+  const view:{mode?:boolean;panel?:boolean;tab?:Tab}=(()=>{try{return JSON.parse(sessionStorage.getItem(VIEW_KEY)||'{}');}catch{return {};}})();
+  function keepView(){try{sessionStorage.setItem(VIEW_KEY,JSON.stringify({mode,panel:panelOpen,tab}));}catch{/* private mode */}}
   let admin=false,email:string|null=null;let openId:string|null=null,hoverId:string|null=null;
   let draft:Draft|null=null;let drag:{x:number;y:number}|null=null;let signingIn=false;
   const anchors=new Map<string,Element|null>();
@@ -161,7 +176,7 @@ export function startReview(){
   toolbar.append(toolBtn,hint,listBtn,grip,badge);
   const listIcon=h('span','tool__icon');listIcon.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   toolBtn.addEventListener('click',()=>setMode(!mode));
-  listBtn.addEventListener('click',()=>{if(panelOpen)closePanel();else{hideNotice();panelOpen=true;renderPanel();sync();}});
+  listBtn.addEventListener('click',()=>{if(panelOpen)closePanel();else{hideNotice();panelOpen=true;keepView();renderPanel();sync();}});
   const HIDE_AFTER=3000;let hovered=false,hideTimer=0,tucked=false,leftSinceTuck=false;
   const busy=()=>mode||panelOpen||!!openId||!!draft;
   function reveal(){clearTimeout(hideTimer);hideTimer=0;if(!tucked)toolbar.classList.add('is-out');grip.title='Hide';}
@@ -177,9 +192,10 @@ export function startReview(){
   toolbar.addEventListener('focusin',reveal);
   toolbar.addEventListener('focusout',()=>{if(!hovered&&!busy())scheduleHide();});
   let wasBusy=false;
+  let listed='';
   function renderToolbar(){
     toolBtn.classList.toggle('is-active',mode);toolbar.classList.toggle('is-mode',mode);
-    listBtn.replaceChildren(listIcon.cloneNode(true),h('span','',String(visibleRoots().length)));listBtn.classList.toggle('is-active',panelOpen);
+    const count=String(visibleRoots().length);if(count!==listed){listed=count;listBtn.replaceChildren(listIcon.cloneNode(true),h('span','',count));}listBtn.classList.toggle('is-active',panelOpen);
     const now=busy();
     if(now)reveal();else if(wasBusy&&!hovered)scheduleHide();
     wasBusy=now;
@@ -187,7 +203,7 @@ export function startReview(){
 
   function setMode(on:boolean){
     mode=on;if(on){tucked=false;reveal();}if(!on){draft=null;drag=null;if(card.dataset.kind==='draft')closeCard();}
-    overlay.classList.toggle('is-on',on);host.classList.toggle('is-mode',on);sync();
+    overlay.classList.toggle('is-on',on);host.classList.toggle('is-mode',on);keepView();sync();
   }
 
   // ---------- drawing ----------
@@ -263,14 +279,14 @@ export function startReview(){
     row.append(yes,no);return row;
   }
   // Admin's icons for a thread, the same in its card and in the list: accept, reject, backlog, delete.
-  function fillActions(box:HTMLElement,c:Comment){
+  function fillActions(box:HTMLElement,c:Comment,fromList=false){
     box.replaceChildren();if(!admin)return;
     if(confirmId===c.id){box.append(confirmRow(c));return;}
     (['accepted','rejected'] as const).forEach(d=>{
-      const on=c.decision===d;const b=iconBtn(`mark mark--${d}`,on?`${LABEL[d]} — click to clear`:d==='accepted'?'Accept':'Reject',MARK[d],()=>setDecision(c,on?null:d));
+      const on=c.decision===d;const b=iconBtn(`mark mark--${d}`,on?`${LABEL[d]} — click to clear`:d==='accepted'?'Accept':'Reject',MARK[d],()=>setDecision(c,on?null:d,fromList));
       b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));box.append(b);
     });
-    box.append(iconBtn('',c.resolved?'Restore from backlog':'Move to backlog',c.resolved?RESTORE:BACKLOG,()=>setResolved(c,!c.resolved)),iconBtn('','Delete comment',TRASH,()=>ask(c.id)));
+    box.append(iconBtn('',c.resolved?'Restore from backlog':'Move to backlog',c.resolved?RESTORE:BACKLOG,()=>setResolved(c,!c.resolved,fromList)),iconBtn('','Delete comment',TRASH,()=>ask(c.id)));
   }
   // The row under a thread's title: the status for those who can't change it, and the database hint.
   function fillStatus(row:HTMLElement,c:Comment){
@@ -297,7 +313,16 @@ export function startReview(){
   });
   card.addEventListener('pointermove',e=>{if(grab){moved={x:e.clientX-grab.x,y:e.clientY-grab.y};sync();}});
   ['pointerup','pointercancel'].forEach(type=>card.addEventListener(type,()=>{grab=null;card.classList.remove('is-dragging');}));
-  function closeCard(){card.className='card';card.replaceChildren();delete card.dataset.kind;delete card.dataset.id;moved=grab=null;openId=null;draft=null;sync();}
+  // What closes is a still copy that fades where the card stood (`filed`: towards the list), so the card itself is free at once.
+  function fadeOut(el:HTMLElement,filed=false){
+    const box=el.getBoundingClientRect(),copy=el.cloneNode(true) as HTMLElement;
+    copy.classList.add('is-leaving');copy.inert=true;copy.style.height=`${box.height}px`;root.insertBefore(copy,el);
+    play(copy,filed?{opacity:[1,0],translate:['0 0',`${Math.round(Math.max(40,Math.min(160,(innerWidth-box.right)*.35)))}px 0`],scale:[1,.9]}:{opacity:[1,0],translate:['0 0','0 6px'],scale:[1,.97]},filed?320:180,()=>copy.remove());
+  }
+  function closeCard(filed=false){
+    if(card.classList.contains('is-on'))fadeOut(card,filed);
+    card.className='card';card.replaceChildren();delete card.dataset.kind;delete card.dataset.id;moved=grab=null;openId=null;draft=null;sync();
+  }
 
   function composer(placeholder:string,onSend:(text:string,name:string)=>Promise<boolean>){
     const form=h('form','composer');const needName=!storage.get(NAME_KEY);
@@ -365,7 +390,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     const tools=h('div','tools');fillActions(tools,c);actions.append(tools);
     const close=h('button','icon-btn');close.type='button';close.title='Close';
     close.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-    close.addEventListener('click',closeCard);actions.append(close);head.append(actions);
+    close.addEventListener('click',()=>closeCard());actions.append(close);head.append(actions);
     const status=h('div','status');fillStatus(status,c);
     const list=h('div','thread');fillThread(list,c);
     card.append(head,status,list);
@@ -379,16 +404,27 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     sync();
   }
 
-  async function setResolved(c:Comment,resolved:boolean){
+  // A comment whose status changed goes to its section. From the card: the card closes and the list opens on that section
+  // with the comment lit. From the list: it leaves the section, the list stays where it was.
+  const sectionOf=(c:Comment):Tab=>c.resolved?'backlog':c.decision??'open';
+  function file(c:Comment,fromList:boolean){
+    if(openId===c.id)closeCard(true);
+    if(!fromList){hideNotice();panelOpen=true;tab=sectionOf(c);landed=c.id;}
+    upsert(c);keepView();
+    if(!fromList)panel.querySelector(`.entry[data-id="${c.id}"]`)?.scrollIntoView({block:'nearest'});
+    landed=null;
+    flash(`Comment #${number(c)}: ${{open:'back in New',accepted:'accepted',rejected:'rejected',backlog:'moved to the backlog'}[sectionOf(c)]}`);
+  }
+  async function setResolved(c:Comment,resolved:boolean,fromList:boolean){
     const {data,error}=await sb.from('review_comments').update({resolved,resolved_at:resolved?new Date().toISOString():null}).eq('id',c.id).select().single();
     if(error||!data){flash(error?`Couldn't update: ${error.message}`:'Only admins can move comments');return;}
-    if(resolved&&openId===c.id)closeCard();upsert(data as Comment);flash(`Comment #${number(comments.find(x=>x.id===c.id)!)} ${resolved?'moved to the backlog':'restored'}`);
+    file(data as Comment,fromList);
   }
-  async function setDecision(c:Comment,decision:Decision|null){
+  async function setDecision(c:Comment,decision:Decision|null,fromList:boolean){
     const {data,error}=await sb.from('review_comments').update({decision}).eq('id',c.id).select().single();
     if(error&&/decision/.test(error.message)){needsSetup=true;const row=card.querySelector<HTMLElement>('.status');if(row)fillStatus(row,c);else flash('Statuses need the database update: open the comment');return;}
     if(error||!data){flash(error?`Couldn't update: ${error.message}`:'Only admins can set a status');return;}
-    needsSetup=false;upsert(data as Comment);
+    needsSetup=false;file(data as Comment,fromList);
   }
   async function remove(c:Comment){
     const {data,error}=await sb.from('review_comments').delete().eq('id',c.id).select('id');
@@ -401,12 +437,12 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   function renderPins(){
     const list=mode||panelOpen||openId?visibleRoots():[];
     const keep=new Set(list.map(c=>c.id));
-    [...pins.children,...areas.children].forEach(p=>{if(!keep.has((p as HTMLElement).dataset.id!))p.remove();});
+    [...pins.children,...areas.children].forEach(p=>{if(!keep.has((p as HTMLElement).dataset.id!)&&!p.classList.contains('is-leaving')){p.classList.add('is-leaving');play(p,{opacity:[1,0],...(p.classList.contains('pin')&&{scale:[1,.4]})},180,()=>p.remove());}});
     list.forEach(c=>{
-      let area=areas.querySelector<HTMLElement>(`[data-id="${c.id}"]`);
+      let area=areas.querySelector<HTMLElement>(`[data-id="${c.id}"]:not(.is-leaving)`);
       if(!area){area=h('div','area');area.dataset.id=c.id;areas.append(area);}
       area.className=c.decision?`area area--${c.decision}`:'area';
-      let pin=pins.querySelector<HTMLElement>(`[data-id="${c.id}"]`);
+      let pin=pins.querySelector<HTMLElement>(`[data-id="${c.id}"]:not(.is-leaving)`);
       if(!pin){
         pin=Object.assign(h('button','pin'),{type:'button' as const});pin.dataset.id=c.id;
         pin.addEventListener('click',e=>{e.stopPropagation();if(openId===c.id)closeCard();else openThread(c.id);});
@@ -421,6 +457,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   }
   function renderPreview(){
     const c=hoverId&&hoverId!==openId?comments.find(x=>x.id===hoverId):null;
+    if(!c&&preview.classList.contains('is-on')&&hoverId===null)fadeOut(preview);
     preview.classList.toggle('is-on',!!c);preview.replaceChildren();if(!c)return;
     preview.append(message(c));if(c.decision)preview.append(chip(c.decision));const n=replies(c.id).length;if(n)preview.append(h('p','card__note',`${n} ${n===1?'reply':'replies'}`));
     sync();
@@ -450,14 +487,17 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
       const top=h('div','item__top');top.append(avatar(c.author,'sm'),h('span','item__meta',`${c.author}${c.parent_id?' replied':''} · ${pageLabel(r.page)} · ${ago(c.created_at)}`));
       item.append(top,h('p','item__body',c.body));item.addEventListener('click',()=>go(c));notice.append(item);
     });
-    if(list.length>3){const more=h('button','notice__more',`${list.length-3} more in the list`);more.type='button';more.addEventListener('click',()=>{hideNotice();panelOpen=true;renderPanel();sync();});notice.append(more);}
+    if(list.length>3){const more=h('button','notice__more',`${list.length-3} more in the list`);more.type='button';more.addEventListener('click',()=>{hideNotice();panelOpen=true;keepView();renderPanel();sync();});notice.append(more);}
     if(popup)showNotice();
   }
 
   // ---------- panel ----------
-  function closePanel(){panelOpen=false;renderPanel();markSeen(unread());sync();}
+  function closePanel(){panelOpen=false;keepView();renderPanel();markSeen(unread());sync();}
+  let landed:string|null=null,drawn:Tab|null=null; // the comment that has just come to its section; the section on screen
   function renderPanel(){
-    const scrolled=panel.querySelector('.panel__list')?.scrollTop??0;panel.classList.toggle('is-on',panelOpen);panel.inert=!panelOpen;if(!panelOpen)return;
+    const before=panel.querySelector<HTMLElement>('.panel__list'),scrolled=before?.scrollTop??0,at:Tab=admin?tab:'open',same=panelOpen&&drawn===at; // guests see one list
+    const was=new Map([...before?.querySelectorAll<HTMLElement>('.entry')??[]].map(el=>[el.dataset.id!,{el,box:el.getBoundingClientRect()}]));
+    drawn=panelOpen?at:null;panel.classList.toggle('is-on',panelOpen);panel.inert=!panelOpen;if(!panelOpen)return;
     panel.replaceChildren();
     const head=h('div','panel__head');head.append(h('span','panel__title','Comments'));
     const close=h('button','icon-btn');close.type='button';close.title='Close';
@@ -472,19 +512,19 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     if(admin){
       const tabs=h('div','tabs');
       ([['open','New'],['accepted','Accepted'],['rejected','Rejected'],['backlog','Backlog']] as const).forEach(([key,label])=>{
-        const b=h('button','tab',label);b.append(h('span','tab__n',String(sets[key].length)));b.type='button';b.classList.toggle('is-active',tab===key);
-        b.addEventListener('click',()=>{tab=key;renderPanel();});tabs.append(b);
+        const b=h('button','tab',label);b.append(h('span','tab__n',String(sets[key].length)));b.type='button';b.classList.toggle('is-active',at===key);
+        b.addEventListener('click',()=>{tab=key;keepView();renderPanel();});tabs.append(b);
       });panel.append(tabs);
-    }else tab='open';
-    const items=sets[tab].slice().reverse();
+    }
+    const items=sets[at].slice().reverse();
     const list=h('div','panel__list');
     // This page first, then the other pages that have comments.
     const groups=[page,...new Set(items.map(c=>c.page).filter(p=>p!==page))];
-    if(tab!=='open'&&!items.length)list.append(h('p','panel__empty','Nothing here yet.'));
+    if(at!=='open'&&!items.length)list.append(h('p','panel__empty','Nothing here yet.'));
     else groups.forEach(p=>{
      const group=items.filter(c=>c.page===p);
      if(groups.length>1)list.append(h('p','panel__group',p===page?`${pageLabel(p)} · this page`:pageLabel(p)));
-     if(!group.length)list.append(h('p','panel__empty',tab==='open'?'No open comments on this page. Press C to add one.':'Nothing here on this page.'));
+     if(!group.length)list.append(h('p','panel__empty',at==='open'?'No open comments on this page. Press C to add one.':'Nothing here on this page.'));
      group.forEach(c=>{
       const item=h('button','item');item.type='button';item.classList.toggle('is-active',openId===c.id);
       item.classList.toggle('is-new',[c,...replies(c.id)].some(isUnread));
@@ -493,12 +533,29 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
       const n=replies(c.id).length;if(n)item.append(h('span','item__replies',`${n} ${n===1?'reply':'replies'}`));
       if(c.decision&&!admin)item.append(chip(c.decision));
       item.addEventListener('click',()=>go(c));
-      const row=h('div','entry');row.append(item);
-      if(admin){const tools=h('div','tools');fillActions(tools,c);row.append(tools);}
+      const row=h('div',landed===c.id?'entry is-landed':'entry');row.dataset.id=c.id;row.append(item);
+      if(admin){const tools=h('div','tools');fillActions(tools,c,true);row.append(tools);}
       list.append(row);
      });
     });
-    panel.append(list,renderAccount());list.scrollTop=scrolled;
+    panel.append(list,renderAccount());list.scrollTop=same?scrolled:0;
+    if(same)settle(list,was);
+    else if(before)play(list,{opacity:[0,1],translate:['0 8px','0 0']},260);
+  }
+  // The section changed on screen: who left slides out, the rest glide to their new places.
+  function settle(list:HTMLElement,was:Map<string,{el:HTMLElement;box:DOMRect}>){
+    const now=new Map([...list.querySelectorAll<HTMLElement>('.entry')].map(el=>[el.dataset.id!,el]));
+    const frame=list.getBoundingClientRect();
+    was.forEach(({el,box},id)=>{
+      if(now.has(id)||box.bottom<frame.top||box.top>frame.bottom)return;
+      el.classList.add('is-leaving');el.inert=true;
+      Object.assign(el.style,{top:`${box.top-frame.top+list.scrollTop}px`,left:`${box.left-frame.left}px`,width:`${box.width}px`});
+      list.append(el);play(el,{opacity:[1,0],translate:['0 0','56px 0']},260,()=>el.remove());
+    });
+    now.forEach((el,id)=>{
+      const old=was.get(id);if(!old){play(el,{opacity:[0,1]},260);return;}
+      const shift=old.box.top-el.getBoundingClientRect().top;if(Math.abs(shift)>1)play(el,{translate:[`0 ${shift}px`,'0 0']},380);
+    });
   }
   function focusComment(c:Comment){
     const b=areaOf(c);const top=b.y+scrollY-innerHeight/2+b.h/2;
@@ -631,7 +688,9 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   const channel:RealtimeChannel=sb.channel('review:all')
     .on('postgres_changes',{event:'*',schema:'public',table:'review_comments'},payload=>{
       if(payload.eventType==='DELETE'){const id=(payload.old as {id:string}).id;comments=comments.filter(x=>x.id!==id&&x.parent_id!==id);render();return;}
-      const c=payload.new as Comment,fresh=!comments.some(x=>x.id===c.id);
+      const c=payload.new as Comment,known=comments.find(x=>x.id===c.id),fresh=!known;
+      // The echo of this browser's own change: nothing new to draw.
+      if(known&&known.body===c.body&&known.resolved===c.resolved&&(known.decision??null)===(c.decision??null))return;
       upsert(c);if(fresh&&isUnread(c))showNotice();
     }).subscribe();
   window.addEventListener('pagehide',()=>{sb.removeChannel(channel);});
@@ -652,5 +711,6 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   window.addEventListener('resize',()=>{anchors.clear();sync();},{passive:true});
   window.addEventListener('scroll',sync,{passive:true});
 
-  renderToolbar();load();refreshAdmin();
+  panelOpen=!!view.panel;tab=view.tab??'open';
+  renderToolbar();if(view.mode)setMode(true);renderPanel();sync();load();refreshAdmin();
 }

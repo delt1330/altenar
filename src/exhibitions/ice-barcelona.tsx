@@ -29,7 +29,7 @@ import '../shared/card-pattern.css';
 const AWAY=['Vagelis Bairlis','Charlie Williams'];
 const GOING=TEAM.filter(member=>!AWAY.includes(member.name)).map(member=>({...member,call:CONTACT}));
 const ANYONE='Anyone available';
-const PEOPLE=[ANYONE,...GOING.map(member=>member.name)].map(name=>({value:name,label:name}));
+const PEOPLE=[{value:ANYONE,label:ANYONE,photo:''},...GOING.map(member=>({value:member.name,label:member.name,photo:member.photo,note:member.title}))];
 
 function Page(){
   const [who,setWho]=useState(ANYONE);

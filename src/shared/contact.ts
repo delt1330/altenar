@@ -40,16 +40,17 @@ const person = [
   {name: 'company', placeholder: 'Company', required: true, autoComplete: 'organization'},
   {name: 'title', placeholder: 'Job title (optional)', required: false, autoComplete: 'organization-title'},
 ];
-// The preferred channel decides the second contact field (altenar.com: communication method, ID, phone).
+// One channel, one field: the form asks only for the contact of the chosen channel (Boris, 23.12). All four fields stay in
+// the form, so what is typed survives a change of mind; the hidden ones are disabled and are neither checked nor sent.
+const PHONE = /^(?=(?:\D*\d){7})[\d\s()+.-]+$/;
 const channels = {
-  Email: {placeholder: 'Phone (optional)', type: 'tel', required: false, autoComplete: 'tel'},
-  Phone: {placeholder: 'Phone number', type: 'tel', required: true, autoComplete: 'tel'},
-  WhatsApp: {placeholder: 'WhatsApp number', type: 'tel', required: true, autoComplete: 'tel'},
-  Telegram: {placeholder: 'Telegram username', type: 'text', required: true, autoComplete: 'off'},
+  Email: {name: 'email', placeholder: 'Work email', type: 'email', autoComplete: 'email', valid: /^[^\s@]+@[^\s@]+\.[^\s@]+$/},
+  Phone: {name: 'phone', placeholder: 'Phone number', type: 'tel', autoComplete: 'tel', valid: PHONE},
+  WhatsApp: {name: 'whatsapp', placeholder: 'WhatsApp number', type: 'tel', autoComplete: 'tel', valid: PHONE},
+  Telegram: {name: 'telegram', placeholder: 'Telegram username', type: 'text', autoComplete: 'off', valid: /\S/},
 };
 type Channel = keyof typeof channels;
 const sources = ['Search', 'Recommendation', 'Event', 'Social media', 'Press', 'AI tools', 'Other'];
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // The exported Turnkey page supplies its own React runtime, as it does for FAQ.
 export function createContactSection({createElement: h, useId, useState}: {
@@ -118,10 +119,10 @@ export function createContactSection({createElement: h, useId, useState}: {
           : node));
     };
     const clear = (name: string) => () => invalid.includes(name) && setInvalid(invalid.filter(item => item !== name));
-    const field = (f: {name: string, placeholder: string, required: boolean, autoComplete: string, type?: string}) => h('label', {
-      key: f.name, className: 'contact-field', 'data-invalid': invalid.includes(f.name) ? '' : undefined,
+    const field = (f: {name: string, placeholder: string, required: boolean, autoComplete: string, type?: string, off?: boolean}) => h('label', {
+      key: f.name, className: 'contact-field', 'data-invalid': invalid.includes(f.name) ? '' : undefined, hidden: f.off,
     }, h('input', {
-      name: f.name, type: f.type ?? 'text', placeholder: f.placeholder, 'aria-label': f.placeholder, required: f.required,
+      name: f.name, type: f.type ?? 'text', placeholder: f.placeholder, 'aria-label': f.placeholder, required: f.required, disabled: f.off,
       autoComplete: f.autoComplete, 'aria-invalid': invalid.includes(f.name) || undefined, onInput: clear(f.name),
     }));
     const back = (to: number) => h('button', {
@@ -158,10 +159,10 @@ export function createContactSection({createElement: h, useId, useState}: {
           if (step === 1) return go(form, 2);
           if (step === 2) {
             const data = new FormData(form);
-            const required = [...person.filter(f => f.required).map(f => f.name), 'email', ...(contact.required ? ['contact'] : [])];
+            const required = [...person.filter(f => f.required).map(f => f.name), contact.name];
             const wrong = required.filter(name => {
               const value = String(data.get(name) ?? '').trim();
-              return name === 'email' ? !EMAIL.test(value) : !value;
+              return name === contact.name ? !contact.valid.test(value) : !value;
             });
             setInvalid(wrong);
             if (wrong.length) return form.querySelector<HTMLInputElement>(`[name="${wrong[0]}"]`)?.focus();
@@ -191,10 +192,9 @@ export function createContactSection({createElement: h, useId, useState}: {
           h('div', part('d0 d1 d66 d111 d67 d6 d13 d73', 'contact__groups'),
             group('person', 'About you', h('div', {key: 'fields', className: 'contact__fields'}, ...person.map(field))),
             group('channel', 'How should we reach you?',
-              Object.keys(channels).map(value => chip(`${id}-channel`, value, value === 'Email', picked => setChannel(picked as Channel))),
-              h('div', {key: 'fields', className: 'contact__fields'},
-                field({name: 'email', placeholder: 'Work email', required: true, autoComplete: 'email', type: 'email'}),
-                field({name: 'contact', ...contact})))),
+              Object.keys(channels).map(value => chip(`${id}-channel`, value, value === 'Email', picked => {setChannel(picked as Channel); setInvalid([]);})),
+              h('div', {key: 'fields', className: 'contact__fields', 'data-single': ''},
+                ...Object.values(channels).map(({valid, ...item}) => field({...item, required: true, off: item.name !== contact.name}))))),
           actions(back(1), nextButton('Next step'))),
         box(3,
           label('Step 3 of 3'),
