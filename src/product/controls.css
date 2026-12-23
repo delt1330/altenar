@@ -60,3 +60,19 @@ html[data-product-page] .pp-quiet:disabled>span:not(#_){color:rgba(255,255,255,.
 html[data-product-page] .pp-text-link:not(#_){display:inline-block;padding:5px 4px;border:0;border-radius:4px;background:none;cursor:pointer;white-space:nowrap;text-decoration:none;text-transform:uppercase;outline:none;-webkit-text-fill-color:currentColor!important;transition:color var(--ui-hover-time) ease}
 html[data-product-page] .pp-text-link:not(#_):hover{color:var(--ui-focus)!important}
 html[data-product-page] .pp-text-link:not(#_):focus-visible{outline:1px solid var(--ui-focus)}
+
+/* Carousel arrow outside Home: only the box, the look is in shared/controls.css. */
+html[data-product-page] button.nav-arrow:not(#_){position:relative;flex:none;width:51px;height:44px;padding:0;border:0;background:none;outline:none;cursor:pointer}
+html[data-product-page] button.nav-arrow[aria-disabled='true']:not(#_){cursor:default}
+html[data-product-page] button.nav-arrow:focus-visible:not(#_){outline:2px solid var(--ui-focus);outline-offset:2px;border-radius:10px}
+
+/* Switcher: 44px, equal sides, the accent plate under the chosen one. */
+html[data-product-page] .pp-switcher{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:max-content;margin:0 auto;padding:4px;border-radius:12px;background:var(--ui-glass)}
+html[data-product-page] .pp-switcher::before{content:'';position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/var(--count));border-radius:8px;background:var(--ui-accent-gradient);transform:translateX(calc(var(--at)*100%));transition:transform .35s cubic-bezier(.22,1,.36,1)}
+html[data-product-page] .pp-switcher>label{position:relative;display:grid;place-items:center;min-width:88px;height:36px;padding:0 16px;border-radius:8px;cursor:pointer}
+html[data-product-page] .pp-switcher input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+html[data-product-page] .tp-main .pp-switcher span:not(#_){font:400 14px/20px var(--ui-sans-heading);letter-spacing:-.02em;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:currentColor!important;transition:color var(--ui-hover-time) ease}
+html[data-product-page] .tp-main .pp-switcher>label:hover span:not(#_){color:#fff!important}
+html[data-product-page] .tp-main .pp-switcher input:checked+span:not(#_){color:var(--ui-on-accent)!important}
+html[data-product-page] .pp-switcher>label:has(input:focus-visible){outline:2px solid var(--ui-focus);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html[data-product-page] .pp-switcher::before{transition:none}}

@@ -1,12 +1,15 @@
 // Small controls of the product and event pages; every state is in controls.css and docs/DESIGN-SYSTEM.md, «Контролы».
 //   ArrowSlant   — core/arrow-slant: the slanted arrow of a card or row that is one link
+//   NavArrow     — the site's back/next arrow of a carousel (shared/arrows.ts), the same as on Home
 //   Chips        — one choice out of a few, the Contact form's chips
+//   Switcher     — two or three views of the same thing: one track, the plate slides to the chosen side
 //   Select       — core/select: dropdown with one choice
 //   FlagToggle   — core/language-chip: a flag that is on or off
 //   QuietButton  — core/button-quiet: the glass button inside a card
 //   TextLink     — core/text-link: a mono caps link without a plate
 // Styles of the chips are shared with the Contact form (shared/contact.css, shared/controls.css, [data-shared-chips]).
-import React,{useEffect,useId,useRef,useState,type KeyboardEvent,type ReactNode} from 'react';
+import React,{useEffect,useId,useRef,useState,type CSSProperties,type KeyboardEvent,type ReactNode} from 'react';
+import {mountArrow,mountArrowRollover} from '../shared/arrows';
 import './controls.css';
 
 /** photo and note: a portrait and a quiet line after the label (Select only); photo '' draws a person's outline instead. */
@@ -18,6 +21,30 @@ export const linkTo=(href:string)=>/^https?:/.test(href)?{href,target:'_blank',r
 
 /** The plate and the glyph answer to the link the arrow stands in (its [data-arrow-host]; wired in page.ts). */
 export const ArrowSlant=()=><span className="arrow-slant" aria-hidden="true"><span data-name="button__icon"><img src="/assets/imgButtonIcon.svg" alt=""/></span></span>;
+
+/** Back and Next side by side move as a pair: their slants stay parallel. Arrows that stand apart get a parent each. */
+export function NavArrow({direction,label,disabled=false,onClick}:{direction:'prev'|'next';label:string;disabled?:boolean;onClick:()=>void}){
+  const ref=useRef<HTMLButtonElement>(null),paint=useRef<()=>void>(undefined);
+  useEffect(()=>{
+    const el=ref.current!;
+    paint.current=mountArrow(el,direction,`/assets/arrow${direction==='prev'?'Prev':'Next'}Default.svg`);
+    return mountArrowRollover(el,el,direction,el.querySelector<HTMLElement>('[data-name="button__icon"]')!);
+  },[direction]);
+  useEffect(()=>paint.current?.(),[disabled]);
+  return <button ref={ref} type="button" className="nav-arrow" aria-label={label} aria-disabled={disabled} onClick={()=>{if(!disabled)onClick();}}>
+    <span data-name="button__icon"><img src={`/assets/imgButtonIcon${direction==='prev'?'1':''}.svg`} alt=""/></span>
+  </button>;
+}
+
+export function Switcher({label,options,value,onChange}:{label:string;options:Option[];value:string;onChange:(value:string)=>void}){
+  const name=useId(),at=Math.max(0,options.findIndex(option=>option.value===value));
+  return <div className="pp-switcher" role="radiogroup" aria-label={label} style={{'--count':options.length,'--at':at} as CSSProperties}>
+    {options.map(option=><label key={option.value}>
+      <input type="radio" name={name} value={option.value} checked={option.value===value} onChange={()=>onChange(option.value)}/>
+      <span>{option.label}</span>
+    </label>)}
+  </div>;
+}
 
 export function Chips({label,options,value,onChange}:{label:string;options:Option[];value:string;onChange:(value:string)=>void}){
   const name=useId();

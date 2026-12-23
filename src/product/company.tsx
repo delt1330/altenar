@@ -7,14 +7,13 @@
 //   Involvement  — an accordion of topics beside a photo gallery
 import React,{useEffect,useRef,useState,type KeyboardEvent,type PointerEvent,type ReactNode} from 'react';
 import {Gradient,Icon,type Head} from './blocks';
-import {ArrowSlant,linkTo} from './controls';
+import {ArrowSlant,NavArrow,linkTo} from './controls';
 import {t} from './lang';
 import './company.css';
 
-/** Two slanted arrows (ArrowSlant), Back mirrored; they lighten under the pointer as the arrows of cards do. */
 const Arrows=({onStep,atStart,atEnd,label}:{onStep:(by:1|-1)=>void;atStart?:boolean;atEnd?:boolean;label:string})=><div className="pp-arrows" role="group" aria-label={label}>
-  <button type="button" data-arrow-host="" aria-label={t('Back','Назад')} disabled={atStart} onClick={()=>onStep(-1)}><ArrowSlant/></button>
-  <button type="button" data-arrow-host="" aria-label={t('Next','Вперёд')} disabled={atEnd} onClick={()=>onStep(1)}><ArrowSlant/></button>
+  <NavArrow direction="prev" label={t('Back','Назад')} disabled={atStart} onClick={()=>onStep(-1)}/>
+  <NavArrow direction="next" label={t('Next','Вперёд')} disabled={atEnd} onClick={()=>onStep(1)}/>
 </div>;
 
 type RowHead=Omit<Head,'eyebrow'>&{eyebrow?:string;tail?:string};
@@ -81,14 +80,14 @@ export function Timeline({id,eyebrow,chapters}:{id?:string;eyebrow:string;chapte
       </div>)}
     </div>
     <div className="pp-timeline__bar">
-      <button type="button" data-arrow-host="" aria-label={t('Earlier','Раньше')} disabled={!at} onClick={()=>step(-1)}><ArrowSlant/></button>
+      <div><NavArrow direction="prev" label={t('Earlier','Раньше')} disabled={!at} onClick={()=>step(-1)}/></div>
       <div className="pp-timeline__ruler" ref={ruler} role="slider" tabIndex={0} aria-label={eyebrow} aria-valuemin={first} aria-valuemax={first+marks/PER_YEAR} aria-valuenow={chapters[at].year} aria-valuetext={`${chapters[at].year}, ${chapters[at].title}`}
         data-held={held?'':undefined} onKeyDown={onKeyDown}
         onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);setHeld(true);nearest(e);}} onPointerMove={e=>{if(held)nearest(e);}} onPointerUp={()=>setHeld(false)} onPointerCancel={()=>setHeld(false)}>
         <span className="pp-timeline__marks">{Array.from({length:marks+7},(_,i)=><i key={i} data-chapter={chapters.some(({year})=>(year-first)*PER_YEAR===i)?'':undefined} style={{left:`${i/marks*100}%`}}/>)}</span>
         <span className="pp-timeline__at" style={{transform:`translateX(${share(chapters[at].year)*100}%)`}}><b>{chapters[at].year}</b></span>
       </div>
-      <button type="button" data-arrow-host="" aria-label={t('Later','Позже')} disabled={at===chapters.length-1} onClick={()=>step(1)}><ArrowSlant/></button>
+      <div><NavArrow direction="next" label={t('Later','Позже')} disabled={at===chapters.length-1} onClick={()=>step(1)}/></div>
     </div>
   </section>;
 }

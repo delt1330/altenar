@@ -11,7 +11,7 @@
 // The tag of the featured card is the case card's (shared/cases.css, which the page imports with the other shared styles).
 import React,{useEffect,useRef,useState,type ReactNode} from 'react';
 import {CtaButton,SectionHead,SplitFace,type Cta,type Head} from './blocks';
-import {ArrowSlant,Chips,Flag,FlagToggle,QuietButton,Select,TextLink,linkTo,type Option} from './controls';
+import {Switcher,ArrowSlant,Chips,Flag,FlagToggle,QuietButton,Select,TextLink,linkTo,type Option} from './controls';
 import {AlivePhoto} from './alive-photo';
 import type {FloorPlan3D} from './floor-plan-3d';
 import {t} from './lang';
@@ -90,7 +90,7 @@ export function FloorPlan({id,plan,alt,link,...head}:Head&{id?:string;body?:stri
   return <section id={id} className="tp-section pp-plan">
     <SectionHead inline {...head}/>
     <div className="pp-plan__link"><TextLink href={link.href}>{link.label}</TextLink></div>
-    <div className="pp-plan__views"><Chips label={t('View of the map','Вид карты')} options={views} value={view} onChange={setView}/></div>
+    <div className="pp-plan__views"><Switcher label={t('View of the map','Вид карты')} options={views} value={view} onChange={setView}/></div>
     <div className="pp-plan__map" data-view={ready?view:'flat'}><img src={plan} width="1120" height="454" loading="lazy" alt={alt}/><canvas ref={canvas} aria-hidden="true"/></div>
   </section>;
 }

@@ -68,6 +68,8 @@ export async function mountFloorPlan3D(canvas:HTMLCanvasElement,plan:string):Pro
     const k=ease(raise),a=mix(0,turn,k),t=mix(FLAT,tilt,k);
     cos=Math.cos(a);sin=Math.sin(a);sinT=Math.sin(t);cosT=Math.cos(t);lift=k;
     scale=mix(FLAT_FIT,RAISED_FIT,k)*w/1200*(1120/scene.width);ox=oy=0;
+    // Halfway up, or turned by hand, the hall stands taller than the canvas: it steps back just enough to stay whole.
+    const ys=corners.map(([x,y])=>at(x,y)[1]);scale*=Math.min(1,(h-16)/(Math.max(...ys)-Math.min(...ys)));
     const c=corners.map(([x,y])=>at(x,y)),mid=(i:0|1)=>(Math.min(...c.map(p=>p[i]))+Math.max(...c.map(p=>p[i])))/2;
     const dx=w/2-mid(0),dy=h/2-mid(1);ox=dx;oy=dy;
   }

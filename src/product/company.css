@@ -1,13 +1,8 @@
 /* Blocks about the company (company.tsx; Figma page-about--1440 9826:12938). Field, section padding, headings and eyebrows are
    the shared ones. The glow theme paints p/span/h3 white with !important: another colour needs :not(#_) and !important. */
 
-/* Slanted arrows in a pair: Back is the mirrored Next, the slants 5px apart. */
+/* Back and Next (NavArrow, controls.css) touch, as on Home. */
 html[data-product-page] .pp-arrows{display:flex;flex:none}
-html[data-product-page] :is(.pp-arrows,.pp-timeline__bar)>button:not(#_){display:block;padding:0;border:0;border-radius:10px;background:none;cursor:pointer;outline:none;transition:opacity var(--ui-hover-time) ease}
-html[data-product-page] .pp-arrows>button+button:not(#_){margin-left:-5px}
-html[data-product-page] :is(.pp-arrows,.pp-timeline__bar)>button:first-child .arrow-slant{scale:-1 1}
-html[data-product-page] :is(.pp-arrows,.pp-timeline__bar)>button:disabled:not(#_){opacity:.4;cursor:default;pointer-events:none}
-html[data-product-page] :is(.pp-arrows,.pp-timeline__bar)>button:focus-visible:not(#_){outline:2px solid var(--ui-focus);outline-offset:2px}
 
 /* Carousel: the first card stands on the field's line, the row runs to both edges of the window. */
 html[data-product-page] .pp-carousel__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px}
