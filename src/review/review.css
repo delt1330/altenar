@@ -172,3 +172,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 .msg__head .confirm{margin-left:auto;min-height:24px}
 .confirm__yes{height:28px;padding:0 10px;border-radius:8px;background:#d93025;color:#fff;font-weight:600}
 .confirm__yes:disabled{opacity:.6}
+/* Drag the card by its header (a draft: by its edge). */
+.card__head,.card--draft{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+.card.is-dragging,.card.is-dragging *{cursor:grabbing}
+.card.is-dragging{box-shadow:0 16px 44px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.04)}

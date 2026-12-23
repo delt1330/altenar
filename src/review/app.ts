@@ -278,7 +278,17 @@ export function startReview(){
   }
 
   // ---------- cards ----------
-  function closeCard(){card.className='card';card.replaceChildren();delete card.dataset.kind;delete card.dataset.id;openId=null;draft=null;sync();}
+  // The card can be dragged out of the way by its header (a new comment: by its edge). It stays where it was
+  // dropped, on the screen, until it closes or another comment opens.
+  let moved:{x:number;y:number}|null=null,grab:{x:number;y:number}|null=null;
+  card.addEventListener('pointerdown',e=>{
+    if(e.button!==0||e.composedPath().some(n=>n instanceof HTMLElement&&n.matches('button,.composer__row,.field,.thread,.setup')))return;
+    e.preventDefault();const r=card.getBoundingClientRect();grab={x:e.clientX-r.left,y:e.clientY-r.top};
+    card.classList.add('is-dragging');try{card.setPointerCapture(e.pointerId);}catch{/* synthetic pointer */}
+  });
+  card.addEventListener('pointermove',e=>{if(grab){moved={x:e.clientX-grab.x,y:e.clientY-grab.y};sync();}});
+  ['pointerup','pointercancel'].forEach(type=>card.addEventListener(type,()=>{grab=null;card.classList.remove('is-dragging');}));
+  function closeCard(){card.className='card';card.replaceChildren();delete card.dataset.kind;delete card.dataset.id;moved=grab=null;openId=null;draft=null;sync();}
 
   function composer(placeholder:string,onSend:(text:string,name:string)=>Promise<boolean>){
     const form=h('form','composer');const needName=!storage.get(NAME_KEY);
@@ -329,7 +339,8 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
 
   function openThread(id:string){
     const c=comments.find(x=>x.id===id);if(!c){closeCard();return;}
-    openId=id;card.className='card card--thread is-on';card.dataset.kind='thread';card.dataset.id=id;card.replaceChildren();
+    if(card.dataset.id&&card.dataset.id!==id)moved=grab=null;
+    openId=id;card.className=`card card--thread is-on${grab?' is-dragging':''}`;card.dataset.kind='thread';card.dataset.id=id;card.replaceChildren();
     const head=h('div','card__head');head.append(h('span','card__title',`Comment #${number(c)}`));
     const actions=h('div','card__actions');
     const tools=h('div','tools');fillActions(tools,c);actions.append(tools);
@@ -545,6 +556,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
       let x=t.x+PIN+12,y=t.y-PIN;
       const right=innerWidth-(panelOpen?panel.offsetWidth:0)-16; // keep cards clear of the side panel
       if(x+w>right)x=Math.max(16,Math.min(t.x-w-16,right-w));
+      if(node===card&&moved){x=Math.min(Math.max(8,moved.x),innerWidth-w-8);y=moved.y;}
       y=Math.min(Math.max(16,y),innerHeight-hh-16);
       node.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
     });
