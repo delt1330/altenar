@@ -8,7 +8,8 @@
 //   worked-out comments to the backlog (the `resolved` flag) and delete comments or single replies.
 // - A status set in the card closes it: the comment goes to its section of the list, which opens on it.
 //   Set in the list, the comment leaves its section and the rest close the gap.
-// - Comment mode, the open list and its section carry over to the next page of the same tab (VIEW_KEY).
+// - Once a section has threads of two people, the list gets a row of names: a filter by who started the thread.
+// - Comment mode, the open list, its section and person carry over to the next page of the same tab (VIEW_KEY).
 // - Motion is transform and opacity only, one short run each (Web Animations or review.css), none with reduced motion.
 // - Comments of every page are loaded: the island's badge and a notice above it
 //   show what this browser has not opened yet, the list groups them by page.
@@ -98,10 +99,10 @@ export function startReview(){
   document.documentElement.append(host);
 
   // ---------- state ----------
-  let comments:Comment[]=[];let mode=false,panelOpen=false,tab:Tab='open';
+  let comments:Comment[]=[];let mode=false,panelOpen=false,tab:Tab='open',who:string|null=null; // who — the person the list is narrowed to
   // The view of the page before, in this browser tab.
-  const view:{mode?:boolean;panel?:boolean;tab?:Tab}=(()=>{try{return JSON.parse(sessionStorage.getItem(VIEW_KEY)||'{}');}catch{return {};}})();
-  function keepView(){try{sessionStorage.setItem(VIEW_KEY,JSON.stringify({mode,panel:panelOpen,tab}));}catch{/* private mode */}}
+  const view:{mode?:boolean;panel?:boolean;tab?:Tab;who?:string|null}=(()=>{try{return JSON.parse(sessionStorage.getItem(VIEW_KEY)||'{}');}catch{return {};}})();
+  function keepView(){try{sessionStorage.setItem(VIEW_KEY,JSON.stringify({mode,panel:panelOpen,tab,who}));}catch{/* private mode */}}
   let admin=false,email:string|null=null;let openId:string|null=null,hoverId:string|null=null;
   let draft:Draft|null=null;let drag:{x:number;y:number}|null=null;let signingIn=false;
   const anchors=new Map<string,Element|null>();
@@ -128,6 +129,8 @@ export function startReview(){
   const visibleRoots=()=>roots().filter(c=>!c.resolved);
   const replies=(id:string)=>comments.filter(c=>c.parent_id===id);
   const number=(c:Comment)=>allRoots().filter(x=>x.page===c.page).indexOf(c)+1;
+  // One person however the name was typed: "Boris" and "boris " are the same.
+  const personOf=(c:Comment)=>c.author.trim().toLowerCase();
   const rootOf=(c:Comment)=>c.parent_id?comments.find(x=>x.id===c.parent_id)??null:c;
 
   // ---------- unread ----------
@@ -409,7 +412,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   const sectionOf=(c:Comment):Tab=>c.resolved?'backlog':c.decision??'open';
   function file(c:Comment,fromList:boolean){
     if(openId===c.id)closeCard(true);
-    if(!fromList){hideNotice();panelOpen=true;tab=sectionOf(c);landed=c.id;}
+    if(!fromList){hideNotice();panelOpen=true;tab=sectionOf(c);landed=c.id;if(who!==personOf(c))who=null;}
     upsert(c);keepView();
     if(!fromList)panel.querySelector(`.entry[data-id="${c.id}"]`)?.scrollIntoView({block:'nearest'});
     landed=null;
@@ -493,11 +496,20 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
 
   // ---------- panel ----------
   function closePanel(){panelOpen=false;keepView();renderPanel();markSeen(unread());sync();}
-  let landed:string|null=null,drawn:Tab|null=null; // the comment that has just come to its section; the section on screen
+  let landed:string|null=null,drawn:string|null=null; // the comment that has just come to its section; the section and person on screen
   function renderPanel(){
-    const before=panel.querySelector<HTMLElement>('.panel__list'),scrolled=before?.scrollTop??0,at:Tab=admin?tab:'open',same=panelOpen&&drawn===at; // guests see one list
+    const at:Tab=admin?tab:'open'; // guests see one list
+    // Admins sort the open comments by status; everyone else sees them in one list with the status on each.
+    // Counts agree with what a click shows: sections count the chosen person, people count the section on screen.
+    const live=allRoots().filter(c=>!c.resolved),by=(set:Comment[],p:string|null)=>p===null?set:set.filter(c=>personOf(c)===p);
+    const sets:Record<Tab,Comment[]>={open:admin?live.filter(c=>!c.decision):live,accepted:live.filter(c=>c.decision==='accepted'),
+      rejected:live.filter(c=>c.decision==='rejected'),backlog:allRoots().filter(c=>c.resolved)};
+    const person=who!==null&&allRoots().some(c=>personOf(c)===who)?who:null;
+    // The names of this section, plus the chosen one even when the section has nothing of theirs.
+    const people=new Map<string,string>();allRoots().forEach(c=>{const p=personOf(c);if(!people.has(p)&&(p===person||sets[at].includes(c)))people.set(p,c.author.trim());});
+    const before=panel.querySelector<HTMLElement>('.panel__list'),scrolled=before?.scrollTop??0,shown=`${at}/${person??''}`,same=panelOpen&&drawn===shown;
     const was=new Map([...before?.querySelectorAll<HTMLElement>('.entry')??[]].map(el=>[el.dataset.id!,{el,box:el.getBoundingClientRect()}]));
-    drawn=panelOpen?at:null;panel.classList.toggle('is-on',panelOpen);panel.inert=!panelOpen;if(!panelOpen)return;
+    drawn=panelOpen?shown:null;panel.classList.toggle('is-on',panelOpen);panel.inert=!panelOpen;if(!panelOpen)return;
     panel.replaceChildren();
     const head=h('div','panel__head');head.append(h('span','panel__title','Comments'));
     const close=h('button','icon-btn');close.type='button';close.title='Close';
@@ -505,25 +517,30 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     close.addEventListener('click',closePanel);
     const actions=h('div','notice__actions');
     actions.append(close);head.append(actions);panel.append(head);
-    // Admins sort the open comments by status; everyone else sees them in one list with the status on each.
-    const live=allRoots().filter(c=>!c.resolved);
-    const sets:Record<Tab,Comment[]>={open:admin?live.filter(c=>!c.decision):live,accepted:live.filter(c=>c.decision==='accepted'),
-      rejected:live.filter(c=>c.decision==='rejected'),backlog:allRoots().filter(c=>c.resolved)};
     if(admin){
       const tabs=h('div','tabs');
       ([['open','New'],['accepted','Accepted'],['rejected','Rejected'],['backlog','Backlog']] as const).forEach(([key,label])=>{
-        const b=h('button','tab',label);b.append(h('span','tab__n',String(sets[key].length)));b.type='button';b.classList.toggle('is-active',at===key);
+        const b=h('button','tab',label);b.append(h('span','tab__n',String(by(sets[key],person).length)));b.type='button';b.classList.toggle('is-active',at===key);
         b.addEventListener('click',()=>{tab=key;keepView();renderPanel();});tabs.append(b);
       });panel.append(tabs);
     }
-    const items=sets[at].slice().reverse();
+    if(people.size>1||person!==null){
+      const row=h('div','people');row.setAttribute('role','group');row.setAttribute('aria-label','Comments by');
+      ([[null,'Everyone'],...people] as [string|null,string][]).forEach(([key,name])=>{
+        const b=h('button','person');b.type='button';b.title=name;b.classList.toggle('is-active',person===key);b.setAttribute('aria-pressed',String(person===key));
+        if(key!==null)b.append(avatar(name,'sm'));
+        b.append(h('span','person__name',name),h('span','tab__n',String(by(sets[at],key).length)));
+        b.addEventListener('click',()=>{who=key;keepView();renderPanel();});row.append(b);
+      });panel.append(row);
+    }
+    const items=by(sets[at],person).slice().reverse();
     const list=h('div','panel__list');
     // This page first, then the other pages that have comments.
-    const groups=[page,...new Set(items.map(c=>c.page).filter(p=>p!==page))];
-    if(at!=='open'&&!items.length)list.append(h('p','panel__empty','Nothing here yet.'));
+    const groups=[page,...new Set(items.map(c=>c.page).filter(p=>p!==page))].filter(p=>person===null||items.some(c=>c.page===p));
+    if((at!=='open'||person!==null)&&!items.length)list.append(h('p','panel__empty','Nothing here yet.'));
     else groups.forEach(p=>{
      const group=items.filter(c=>c.page===p);
-     if(groups.length>1)list.append(h('p','panel__group',p===page?`${pageLabel(p)} · this page`:pageLabel(p)));
+     if(groups.length>1||person!==null)list.append(h('p','panel__group',p===page?`${pageLabel(p)} · this page`:pageLabel(p)));
      if(!group.length)list.append(h('p','panel__empty',at==='open'?'No open comments on this page. Press C to add one.':'Nothing here on this page.'));
      group.forEach(c=>{
       const item=h('button','item');item.type='button';item.classList.toggle('is-active',openId===c.id);
@@ -711,6 +728,6 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   window.addEventListener('resize',()=>{anchors.clear();sync();},{passive:true});
   window.addEventListener('scroll',sync,{passive:true});
 
-  panelOpen=!!view.panel;tab=view.tab??'open';
+  panelOpen=!!view.panel;tab=view.tab??'open';who=view.who??null;
   renderToolbar();if(view.mode)setMode(true);renderPanel();sync();load();refreshAdmin();
 }
