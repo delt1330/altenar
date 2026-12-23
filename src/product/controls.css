@@ -66,13 +66,13 @@ html[data-product-page] button.nav-arrow:not(#_){position:relative;flex:none;wid
 html[data-product-page] button.nav-arrow[aria-disabled='true']:not(#_){cursor:default}
 html[data-product-page] button.nav-arrow:focus-visible:not(#_){outline:2px solid var(--ui-focus);outline-offset:2px;border-radius:10px}
 
-/* Switcher: the chosen side is the accent button of the site (44px, radius 12, mono caps) in a glass track. The plate is an
+/* Switcher: as tall as a chip (36px), a small accent plate with the mono caps of the buttons in a glass track. The plate is an
    element, not ::before, so shared/corner-smoothing.ts rounds it like the buttons. */
-html[data-product-page] .pp-switcher{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:max-content;margin:0 auto;padding:4px;border-radius:16px;background:var(--ui-glass)}
-html[data-product-page] .pp-switcher>i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/var(--count));border-radius:12px;background:var(--ui-accent-gradient);transform:translateX(calc(var(--at)*100%));transition:transform .35s cubic-bezier(.22,1,.36,1)}
-html[data-product-page] .pp-switcher>label{position:relative;display:grid;place-items:center;min-width:96px;height:44px;padding:0 20px;border-radius:12px;cursor:pointer}
+html[data-product-page] .pp-switcher{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:max-content;margin:0 auto;padding:3px;border-radius:8px;background:var(--ui-glass)}
+html[data-product-page] .pp-switcher>i{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/var(--count));border-radius:6px;background:var(--ui-accent-gradient);transform:translateX(calc(var(--at)*100%));transition:transform .35s cubic-bezier(.22,1,.36,1)}
+html[data-product-page] .pp-switcher>label{position:relative;display:grid;place-items:center;min-width:56px;height:30px;padding:0 12px;border-radius:6px;cursor:pointer}
 html[data-product-page] .pp-switcher input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-html[data-product-page] .tp-main .pp-switcher span:not(#_){font:300 14px/20px var(--ui-mono)!important;letter-spacing:.02em!important;text-transform:uppercase;color:#fff!important;-webkit-text-fill-color:currentColor!important;transition:color var(--ui-hover-time) ease}
+html[data-product-page] .tp-main .pp-switcher span:not(#_){font:300 12px/16px var(--ui-mono)!important;letter-spacing:.02em!important;text-transform:uppercase;color:#fff!important;-webkit-text-fill-color:currentColor!important;transition:color var(--ui-hover-time) ease}
 html[data-product-page] .tp-main .pp-switcher input:checked+span:not(#_){color:var(--ui-on-accent)!important}
 html[data-product-page] .pp-switcher>label:has(input:not(:checked)):hover{background:var(--ui-glass)}
 html[data-product-page] .pp-switcher>label:has(input:focus-visible){outline:2px solid var(--ui-focus);outline-offset:2px}
