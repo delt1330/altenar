@@ -88,6 +88,16 @@ export function startReview(){
   const card=h('div','card');const preview=h('div','card card--preview');
   const toolbar=h('div','toolbar');const panel=h('aside','panel');const toast=h('div','toast');const notice=h('div','notice');
   root.append(overlay,areas,outline,pins,preview,card,notice,toolbar,panel,toast);
+  // The wheel over the tool's own surfaces scrolls them, never the page: Home's smooth scroll (Lenis) skips
+  // data-lenis-prevent, and a surface with nothing left to scroll swallows the wheel instead of passing it on.
+  [panel,card,notice].forEach(surface=>{
+    surface.setAttribute('data-lenis-prevent','');
+    surface.addEventListener('wheel',e=>{
+      const box=e.composedPath().find((n):n is HTMLElement=>n instanceof HTMLElement&&n.matches('.panel__list,.thread,.field--text')&&n.scrollHeight>n.clientHeight);
+      const up=e.deltaY<0;
+      if(!box||(up?box.scrollTop<=0:box.scrollTop+box.clientHeight>=box.scrollHeight-1))e.preventDefault();
+    },{passive:false});
+  });
 
   // `comments` holds every page; pins and numbers use this page's threads only.
   const allRoots=()=>comments.filter(c=>!c.parent_id);
