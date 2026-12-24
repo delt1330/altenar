@@ -6,6 +6,7 @@
 // - Anyone with the link reads, comments and replies inside a comment's thread.
 // - Signed-in admins give a comment a status (accepted or rejected: a mark on its pin), move
 //   worked-out comments to the backlog (the `resolved` flag) and delete comments or single replies.
+// - A comment with a status leaves the page: pins and areas are only for those still waiting for one.
 // - A status set in the card closes it: the comment goes to its section of the list, which opens on it.
 //   Set in the list, the comment leaves its section and the rest close the gap.
 // - The list has two tabs: this page (only when it has comments) and all pages. It opens on this page.
@@ -207,7 +208,8 @@ export function startReview(){
   // `comments` holds every page; pins use this page's threads only.
   const allRoots=()=>comments.filter(c=>!c.parent_id);
   const roots=()=>allRoots().filter(c=>c.page===page);
-  const visibleRoots=()=>roots().filter(c=>!c.resolved);
+  // On the page: only what waits for a decision. A comment with a status or in the backlog lives in the list.
+  const visibleRoots=()=>roots().filter(c=>!c.resolved&&!c.decision);
   const replies=(id:string)=>comments.filter(c=>c.parent_id===id);
   // One person however the name was typed: "Boris" and "boris " are the same.
   const personOf=(c:Comment)=>c.author.trim().toLowerCase();
@@ -522,6 +524,8 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   // ---------- pins ----------
   function renderPins(){
     const list=mode||panelOpen||openId?visibleRoots():[];
+    // Opened from the list, a settled comment gets its pin back until its card closes.
+    const open=openId?roots().find(c=>c.id===openId):null;if(open&&!list.includes(open))list.push(open);
     const keep=new Set(list.map(c=>c.id));
     [...pins.children,...areas.children].forEach(p=>{if(!keep.has((p as HTMLElement).dataset.id!)&&!p.classList.contains('is-leaving')){p.classList.add('is-leaving');play(p,{opacity:[1,0],...(p.classList.contains('pin')&&{scale:[1,.4]})},180,()=>p.remove());}});
     list.forEach(c=>{
@@ -765,12 +769,12 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   }
 
   // ---------- frame sync: pins, outline and cards follow the page ----------
-  let frame=0,shown=false;
+  let frame=0,shown=false,pinned:string|null=null;
   function sync(){if(!frame)frame=requestAnimationFrame(place);}
   function place(){
     frame=0;renderToolbar();
     const show=mode||panelOpen||!!openId,free=listEdge(); // free — where the list begins
-    if(show!==shown){shown=show;renderPins();} // pins are built when comment work starts, not only when data changes
+    if(show!==shown||pinned!==openId){shown=show;pinned=openId;renderPins();} // pins are built when comment work starts, not only when data changes
     pins.classList.toggle('is-on',show);areas.classList.toggle('is-on',show);
     areas.querySelectorAll<HTMLElement>('.area').forEach(area=>{
       const c=comments.find(x=>x.id===area.dataset.id);if(!c)return;const b=objectOf(c);
