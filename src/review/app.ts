@@ -11,7 +11,7 @@
 // - The list has two tabs: this page (only when it has comments) and all pages. It opens on this page.
 //   Status and person (once two people have threads there) are in the filter menu; what is chosen shows as chips.
 // - Pointing at a comment in the list lights its object on the page; one off screen gets a marker at that edge.
-//   Pointing at a pin lights its row in the list.
+//   Pointing at a pin lights its row in the list. Comments have no numbers: a pin is its author's avatar, a row has the exact time.
 // - Comment mode, the open list, its status and person carry over to the next page of the same tab (VIEW_KEY).
 // - Motion is transform and opacity only, one short run each (Web Animations or review.css), none with reduced motion.
 // - Comments of every page are loaded: the island's badge and a notice above it
@@ -59,14 +59,10 @@ const pageUrl=(p:string,id:string)=>`${(import.meta.env.BASE_URL||'/').replace(/
 // ---------- helpers ----------
 const h=<K extends keyof HTMLElementTagNameMap>(tag:K,cls?:string,text?:string)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
 const storage={get:(k:string)=>{try{return localStorage.getItem(k)}catch{return null}},set:(k:string,v:string)=>{try{localStorage.setItem(k,v)}catch{/* ignore */}}};
-const rtf=new Intl.RelativeTimeFormat('en',{numeric:'auto'});
-function ago(iso:string){
-  const s=(Date.parse(iso)-Date.now())/1000,a=Math.abs(s);
-  if(a<45)return 'just now';
-  if(a<3600)return rtf.format(Math.round(s/60),'minute');
-  if(a<86400)return rtf.format(Math.round(s/3600),'hour');
-  if(a<2592000)return rtf.format(Math.round(s/86400),'day');
-  return new Date(iso).toLocaleDateString('en',{day:'numeric',month:'short'});
+/** Exact local date and time: "23 Dec, 14:05"; the year only when it is another one. */
+function when(iso:string){
+  const d=new Date(iso),year=d.getFullYear()===new Date().getFullYear()?undefined:'numeric' as const;
+  return d.toLocaleString('en-GB',{day:'numeric',month:'short',year,hour:'2-digit',minute:'2-digit'});
 }
 const initials=(name:string)=>name.trim().split(/\s+/).slice(0,2).map(p=>p[0]?.toUpperCase()??'').join('')||'?';
 const hue=(name:string)=>[...name].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
@@ -78,6 +74,8 @@ function play(el:Element,frames:Keyframe[]|PropertyIndexedKeyframes,duration:num
   if(done)run.onfinish=run.oncancel=done;
 }
 function avatar(name:string,size='md'){const el=h('span',`avatar avatar--${size}`,initials(name));el.style.setProperty('--hue',String(hue(name)));return el;}
+/** "Who · when" of a row: a long name is cut, the date never is. */
+function meta(who:string,iso:string){const el=h('span','item__meta');el.append(h('span','item__who',who),h('span','item__when',when(iso)));return el;}
 const editable=(el:Element|null)=>!!el&&(el instanceof HTMLInputElement||el instanceof HTMLTextAreaElement||(el as HTMLElement).isContentEditable);
 
 // CSS path from body to the element: ids stop the walk, data-name keeps it readable.
@@ -130,12 +128,11 @@ export function startReview(){
     },{passive:false});
   });
 
-  // `comments` holds every page; pins and numbers use this page's threads only.
+  // `comments` holds every page; pins use this page's threads only.
   const allRoots=()=>comments.filter(c=>!c.parent_id);
   const roots=()=>allRoots().filter(c=>c.page===page);
   const visibleRoots=()=>roots().filter(c=>!c.resolved);
   const replies=(id:string)=>comments.filter(c=>c.parent_id===id);
-  const number=(c:Comment)=>allRoots().filter(x=>x.page===c.page).indexOf(c)+1;
   // One person however the name was typed: "Boris" and "boris " are the same.
   const personOf=(c:Comment)=>c.author.trim().toLowerCase();
   const rootOf=(c:Comment)=>c.parent_id?comments.find(x=>x.id===c.parent_id)??null:c;
@@ -202,10 +199,11 @@ export function startReview(){
   toolbar.addEventListener('focusin',reveal);
   toolbar.addEventListener('focusout',()=>{if(!hovered&&!busy())scheduleHide();});
   let wasBusy=false;
-  let listed='';
+  let listed='',active:string|null=null;
   function renderToolbar(){
     toolBtn.classList.toggle('is-active',mode);toolbar.classList.toggle('is-mode',mode);
     const count=String(visibleRoots().length);if(count!==listed){listed=count;listBtn.replaceChildren(listIcon.cloneNode(true),h('span','',count));}listBtn.classList.toggle('is-active',panelOpen);
+    if(active!==openId){active=openId;panel.querySelectorAll<HTMLElement>('.entry').forEach(el=>el.querySelector('.item')?.classList.toggle('is-active',el.dataset.id===openId));}
     const now=busy();
     if(now)reveal();else if(wasBusy&&!hovered)scheduleHide();
     wasBusy=now;
@@ -383,7 +381,7 @@ export function startReview(){
   }
   function message(c:Comment){
     const item=h('div','msg');const head=h('div','msg__head');
-    head.append(avatar(c.author,'sm'),h('span','msg__author',c.author),h('span','msg__time',ago(c.created_at)));
+    head.append(avatar(c.author,'sm'),h('span','msg__author',c.author),h('span','msg__time',when(c.created_at)));
     // A single reply can be deleted by an admin; the first message goes with the whole thread (the card's bin).
 if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__del','Delete reply',TRASH,()=>ask(c.id)));
     item.append(head,linked(h('p','msg__body'),c.body));return item;
@@ -395,7 +393,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     const c=comments.find(x=>x.id===id);if(!c){closeCard();return;}
     if(card.dataset.id&&card.dataset.id!==id)moved=grab=null;
     openId=id;card.className=`card card--thread is-on${grab?' is-dragging':''}`;card.dataset.kind='thread';card.dataset.id=id;card.replaceChildren();
-    const head=h('div','card__head');head.append(h('span','card__title',`Comment #${number(c)}`));
+    const head=h('div','card__head');head.append(h('span','card__title','Comment'));
     const actions=h('div','card__actions');
     const tools=h('div','tools');fillActions(tools,c);actions.append(tools);
     const close=h('button','icon-btn');close.type='button';close.title='Close';
@@ -423,7 +421,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     upsert(c);keepView();
     if(!fromList)panel.querySelector(`.entry[data-id="${c.id}"]`)?.scrollIntoView({block:'nearest'});
     landed=null;
-    flash(`Comment #${number(c)}: ${{open:'back in New',accepted:'accepted',rejected:'rejected',backlog:'moved to the backlog'}[sectionOf(c)]}`);
+    flash(`Comment ${{open:'is back in New',accepted:'accepted',rejected:'rejected',backlog:'moved to the backlog'}[sectionOf(c)]}`);
   }
   async function setResolved(c:Comment,resolved:boolean,fromList:boolean){
     const {data,error}=await sb.from('review_comments').update({resolved,resolved_at:resolved?new Date().toISOString():null}).eq('id',c.id).select().single();
@@ -460,9 +458,9 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
         pin.addEventListener('pointerleave',()=>{if(hoverId===c.id){hoverId=null;renderPreview();lightRow(null);}});
         pins.append(pin);
       }
-      pin.replaceChildren(h('span','pin__n',String(number(c))));pin.classList.toggle('is-new',[c,...replies(c.id)].some(isUnread));
+      pin.replaceChildren(avatar(c.author,'sm'));pin.classList.toggle('is-new',[c,...replies(c.id)].some(isUnread));
             if(c.decision){const mark=h('span',`pin__mark pin__mark--${c.decision}`);mark.innerHTML=MARK[c.decision];pin.append(mark);}
-      pin.title=`#${number(c)} · ${c.author}${c.decision?` · ${LABEL[c.decision]}`:''}`;
+      pin.title=`${c.author} · ${when(c.created_at)}${c.decision?` · ${LABEL[c.decision]}`:''}`;
     });
   }
   function renderPreview(){
@@ -494,7 +492,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     const actions=h('div','notice__actions');actions.append(close);head.append(actions);notice.append(head);
     list.slice(0,3).forEach(c=>{
       const r=rootOf(c)!;const item=h('button','item');item.type='button';
-      const top=h('div','item__top');top.append(avatar(c.author,'sm'),h('span','item__meta',`${c.author}${c.parent_id?' replied':''} · ${pageLabel(r.page)} · ${ago(c.created_at)}`));
+      const top=h('div','item__top');top.append(avatar(c.author,'sm'),meta(`${c.author}${c.parent_id?' replied':''} · ${pageLabel(r.page)}`,c.created_at));
       item.append(top,h('p','item__body',c.body));item.addEventListener('click',()=>go(c));notice.append(item);
     });
     if(list.length>3){const more=h('button','notice__more',`${list.length-3} more in the list`);more.type='button';more.addEventListener('click',()=>openPanel('all'));notice.append(more);}
@@ -597,7 +595,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
      group.forEach(c=>{
       const item=h('button','item');item.type='button';item.classList.toggle('is-active',openId===c.id);
       item.classList.toggle('is-new',[c,...replies(c.id)].some(isUnread));
-      const top=h('div','item__top');top.append(avatar(c.author,'sm'),h('span','item__meta',`#${number(c)} · ${c.author} · ${ago(c.created_at)}`));
+      const top=h('div','item__top');top.append(avatar(c.author,'sm'),meta(c.author,c.created_at));
       item.append(top,h('p','item__body',c.body));
       const n=replies(c.id).length;if(n)item.append(h('span','item__replies',`${n} ${n===1?'reply':'replies'}`));
       if(c.decision&&!admin)item.append(chip(c.decision));
@@ -626,11 +624,22 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
       const shift=old.box.top-el.getBoundingClientRect().top;if(Math.abs(shift)>1)play(el,{translate:[`0 ${shift}px`,'0 0']},380);
     });
   }
+  // Home's scroll animations can cut a long smooth scroll short or move the block on the way: once the page rests,
+  // aim again until the comment is there. The user's own scroll, key or press ends it.
+  let stopTravel:(()=>void)|null=null;
   function focusComment(c:Comment){
-    const b=areaOf(c);const top=b.y+scrollY-innerHeight/2+b.h/2;
-    window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
-    if(c.resolved){openThread(c.id);return;}
-    openThread(c.id);
+    stopTravel?.();
+    let tries=0,last=-1,still=0,timer=0;
+    const aim=()=>{const b=areaOf(c),max=document.documentElement.scrollHeight-innerHeight;return Math.min(max,Math.max(0,b.y+scrollY-innerHeight/2+b.h/2));};
+    const ways=['wheel','touchstart','keydown','pointerdown'];
+    const stop=()=>{clearInterval(timer);ways.forEach(w=>removeEventListener(w,stop,true));stopTravel=null;};
+    const run=()=>{tries++;window.scrollTo({top:aim(),behavior:'smooth'});};
+    ways.forEach(w=>addEventListener(w,stop,{capture:true,passive:true}));stopTravel=stop;
+    timer=window.setInterval(()=>{
+      still=Math.abs(scrollY-last)<1?still+1:0;last=scrollY;if(still<2)return;
+      if(Math.abs(aim()-scrollY)<24||tries>5)stop();else{still=0;run();}
+    },80);
+    run();openThread(c.id);
   }
   // The sign-in form is built once and re-attached on every panel render, so
   // live updates never wipe what is being typed. Errors stay visible in the form.
@@ -711,7 +720,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   }
 
   // The object of the comment pointed at in the list: lit while the rest of the page dims. When it is off screen
-  // or behind the list, a marker with the comment's number stands at that edge instead.
+  // or behind the list, a marker with the author's avatar stands at that edge instead.
   function placeSpot(){
     const c=peekId&&panelOpen&&peekId!==openId&&!drag&&!draft?comments.find(x=>x.id===peekId&&x.page===page):null;
     let b=c?objectOf(c):null;
@@ -726,7 +735,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     }
     spot.classList.toggle('is-on',!!lit);edge.classList.toggle('is-on',!!side);
     if(b&&side){
-      if(edge.dataset.at!==`${c!.id}${side}`){edge.dataset.at=`${c!.id}${side}`;edge.dataset.side=side;edge.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';edge.prepend(h('span','',`#${number(c!)}`));}
+      if(edge.dataset.at!==`${c!.id}${side}`){edge.dataset.at=`${c!.id}${side}`;edge.dataset.side=side;edge.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';edge.prepend(avatar(c!.author,'sm'));}
       const w=edge.offsetWidth,hh=edge.offsetHeight,clamp=(v:number,max:number)=>Math.round(Math.min(Math.max(16,v),max));
       const x=side==='right'?free-w-12:clamp(b.x+b.w/2-w/2,free-w-12),y=side==='up'?16:side==='down'?innerHeight-hh-16:clamp(b.y+b.h/2-hh/2,innerHeight-hh-16);
       edge.style.transform=`translate(${x}px,${y}px)`;

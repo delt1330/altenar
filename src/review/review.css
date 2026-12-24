@@ -24,7 +24,7 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
 /* A comment pointed at in the list: its object stays lit, the page around it dims (app.ts, placeSpot). */
 .spot{position:fixed;opacity:0;border-radius:10px;pointer-events:none;box-shadow:0 0 0 2px var(--blue),0 0 0 4px #ffffffb3,0 0 0 200vmax #0000008c;transition:opacity .2s ease}
 .spot.is-on{opacity:1;transition:opacity .2s ease,left .28s var(--ease),top .28s var(--ease),width .28s var(--ease),height .28s var(--ease)}
-.edge{position:fixed;left:0;top:0;display:flex;align-items:center;gap:4px;height:34px;padding:0 10px 0 12px;border-radius:11px;background:var(--blue);color:#06131f;font-weight:600;font-variant-numeric:tabular-nums;
+.edge{position:fixed;left:0;top:0;display:flex;align-items:center;gap:4px;height:34px;padding:0 9px 0 5px;border-radius:11px;background:var(--blue);color:#06131f;font-weight:600;font-variant-numeric:tabular-nums;
   box-shadow:0 0 0 1.5px #ffffffb3,0 6px 18px #00000080;opacity:0;pointer-events:none;transition:opacity .15s ease}
 .edge.is-on{opacity:1}
 .edge[data-side=up] svg{rotate:180deg}
@@ -39,7 +39,7 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
 .area--accepted{border-color:#3fb96f8c;background:#3fb96f12}
 .area--rejected{border-color:#f0645a80;background:#f0645a0f}
 .pin{position:absolute;left:0;top:0;display:grid;place-items:center;width:32px;height:32px;border-radius:16px 16px 16px 4px;background:var(--surface);color:var(--ink);
-  font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;box-shadow:0 0 0 1.5px #ffffff40,0 6px 18px #00000080;transition:background .15s ease,box-shadow .15s ease}
+  box-shadow:0 0 0 1.5px #ffffff40,0 6px 18px #00000080;transition:background .15s ease,box-shadow .15s ease}
 .pins.is-on .pin{pointer-events:auto}
 @keyframes pin-in{from{opacity:0;scale:.4}}
 .pins.is-on .pin{animation:pin-in .3s var(--ease) backwards;transform-origin:0 100%}
@@ -94,8 +94,8 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
 .thread .msg:not(:last-child)::before{content:'';position:absolute;left:27.5px;top:38px;bottom:-4px;width:1px;background:var(--line)}
 .card--preview .msg{padding:0}
 .msg__head{display:flex;align-items:center;gap:10px;min-height:24px}
-.msg__author{color:var(--ink);font-weight:600}
-.msg__time{color:var(--muted);font-size:12px}
+.msg__author{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:600}
+.msg__time{flex:0 0 auto;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .msg__body{margin:2px 0 0 34px;white-space:pre-wrap;overflow-wrap:anywhere}
 .msg__link{color:#7dbfff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#7dbfff66}
 .msg__link:hover{text-decoration-color:currentColor}
@@ -188,7 +188,10 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
 .item{display:block;width:100%;text-align:left;padding:12px;border-radius:14px}
 .entry .tools+*,.entry .item:has(+.tools){padding-bottom:6px}
 .item__top{display:flex;align-items:center;gap:10px}
-.item__meta{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item__meta{display:flex;min-width:0;color:var(--muted);font-size:12px;white-space:nowrap}
+.item__who{overflow:hidden;text-overflow:ellipsis}
+.item__when{flex:0 0 auto;font-variant-numeric:tabular-nums}
+.item__when::before{content:'·';margin:0 5px}
 .item__body{margin:4px 0 0 34px;color:var(--text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .item__replies{display:block;margin:4px 0 0 34px;color:var(--muted);font-size:12px}
 .item .chip{margin:8px 0 0 34px}
