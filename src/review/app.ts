@@ -6,9 +6,9 @@
 // - Anyone with the link reads, comments and replies inside a comment's thread.
 // - Signed-in admins give a comment a status (accepted or rejected: a mark on its pin), move
 //   worked-out comments to the backlog (the `resolved` flag) and delete comments or single replies.
-// - Accepted comments stay on the page as grey see-through pins without areas; rejected ones and the backlog live only in the list.
-// - A status set in the card closes it: the comment goes to its section of the list, which opens on it.
-//   Set in the list, the comment leaves its section and the rest close the gap.
+// - A comment with a status stays, grey and with its status: on the page a see-through pin without an area, in the list under those waiting.
+// - Да / Нет / Подумать in the card reply and set the status in one click (admins).
+// - A status set in the card closes it and opens the list.
 // - The list has two tabs: this page (only when it has comments) and all pages. It opens on this page.
 //   Status and person (once two people have threads there) are in the filter menu; what is chosen shows as chips.
 // - Pointing at a comment in the list lights its object on the page; one off screen gets a marker at that edge.
@@ -43,7 +43,8 @@ type Comment={
   decision?:Decision|null;
 };
 type Decision='accepted'|'rejected';
-type Tab='open'|Decision|'backlog';
+type Status=Decision|'backlog';
+type Tab='all'|'new'|Status;
 type Scope='page'|'all';
 type Place={path:string;at:number}; // an element and the share of it that stood in the middle of the screen
 type Box={x:number;y:number;w:number;h:number};
@@ -135,7 +136,7 @@ export function startReview(){
   if(outer)joinShell(outer);
 
   // ---------- state ----------
-  let comments:Comment[]=[];let mode=false,panelOpen=false,tab:Tab='open',who:string|null=null; // who — the person the list is narrowed to
+  let comments:Comment[]=[];let mode=false,panelOpen=false,tab:Tab='all',who:string|null=null; // who — the person the list is narrowed to
   // Which tab the list is on; null — not chosen yet: this page when it has something to show, else all.
   let scope:Scope|null=null,loaded=false,menuOpen=false;
   let peekId:string|null=null; // the comment pointed at in the list
@@ -208,17 +209,18 @@ export function startReview(){
   // `comments` holds every page; pins use this page's threads only.
   const allRoots=()=>comments.filter(c=>!c.parent_id);
   const roots=()=>allRoots().filter(c=>c.page===page);
-  // Waiting for a decision: these are counted and stand out on the page.
-  const visibleRoots=()=>roots().filter(c=>!c.resolved&&!c.decision);
+  // A thread's one status; the backlog covers a decision made before. Without one it waits: these are counted and stand out.
+  const statusOf=(c:Comment):Status|null=>c.resolved?'backlog':c.decision??null;
+  const waiting=(list:Comment[])=>list.filter(c=>!statusOf(c));
   const replies=(id:string)=>comments.filter(c=>c.parent_id===id);
   // One person however the name was typed: "Boris" and "boris " are the same.
   const personOf=(c:Comment)=>c.author.trim().toLowerCase();
   const rootOf=(c:Comment)=>c.parent_id?comments.find(x=>x.id===c.parent_id)??null:c;
 
   // ---------- unread ----------
-  // Seen ids live in this browser. Unread = someone else's comment or reply in an open thread that was never opened here.
+  // Seen ids live in this browser. Unread = someone else's comment or reply that was never opened here; in the backlog only what was written after the thread went there.
   const seen=new Set<string>((()=>{try{return JSON.parse(storage.get(SEEN_KEY)||'[]') as string[];}catch{return [];}})());
-  const isUnread=(c:Comment)=>{if(seen.has(c.id)||c.author===storage.get(NAME_KEY))return false;const r=rootOf(c);return !!r&&!r.resolved;};
+  const isUnread=(c:Comment)=>{if(seen.has(c.id)||c.author===storage.get(NAME_KEY))return false;const r=rootOf(c);return !!r&&(!r.resolved||(!!c.parent_id&&!!r.resolved_at&&c.created_at>r.resolved_at));};
   const unread=()=>comments.filter(isUnread);
   function markSeen(list:Comment[]){
     let changed=false;list.forEach(c=>{if(!seen.has(c.id)){seen.add(c.id);changed=true;}});
@@ -282,7 +284,7 @@ export function startReview(){
   let listed='',active:string|null=null;
   function renderToolbar(){
     toolBtn.classList.toggle('is-active',mode);toolbar.classList.toggle('is-mode',mode);
-    const count=String(visibleRoots().length);if(count!==listed){listed=count;listBtn.replaceChildren(listIcon.cloneNode(true),h('span','',count));}listBtn.classList.toggle('is-active',panelOpen);
+    const count=String(waiting(roots()).length);if(count!==listed){listed=count;listBtn.replaceChildren(listIcon.cloneNode(true),h('span','',count));}listBtn.classList.toggle('is-active',panelOpen);
     if(active!==openId){active=openId;panel.querySelectorAll<HTMLElement>('.entry').forEach(el=>el.querySelector('.item')?.classList.toggle('is-active',el.dataset.id===openId));}
     const now=busy();
     if(now)reveal();else if(wasBusy&&!hovered)scheduleHide();
@@ -343,13 +345,14 @@ export function startReview(){
 
   // ---------- status ----------
   let needsSetup=false;
-  const MARK:Record<Decision,string>={
+  const MARK:Record<Status,string>={
+    backlog:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 5h16v5H4zM6 10v9h12v-9M10 14h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     accepted:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     rejected:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
   };
-  const LABEL:Record<Decision,string>={accepted:'Accepted',rejected:'Rejected'};
+  const LABEL:Record<Status,string>={accepted:'Accepted',rejected:'Rejected',backlog:'Backlog'};
   const TRASH='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2m-7 0 1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  function chip(d:Decision){const el=h('span',`chip chip--${d}`);el.innerHTML=MARK[d];el.append(h('span','',LABEL[d]));return el;}
+  function chip(d:Status){const el=h('span',`chip chip--${d}`);el.innerHTML=MARK[d];el.append(h('span','',LABEL[d]));return el;}
   const BACKLOG='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v4H4zM5.5 9v10h13V9M10 13h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const RESTORE='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function iconBtn(cls:string,title:string,icon:string,run:()=>void){
@@ -371,15 +374,15 @@ export function startReview(){
     box.replaceChildren();if(!admin)return;
     if(confirmId===c.id){box.append(confirmRow(c));return;}
     (['accepted','rejected'] as const).forEach(d=>{
-      const on=c.decision===d;const b=iconBtn(`mark mark--${d}`,on?`${LABEL[d]} — click to clear`:d==='accepted'?'Accept':'Reject',MARK[d],()=>setDecision(c,on?null:d,fromList));
+      const on=statusOf(c)===d;const b=iconBtn(`mark mark--${d}`,on?`${LABEL[d]} — click to clear`:d==='accepted'?'Accept':'Reject',MARK[d],()=>setDecision(c,on?null:d,fromList));
       b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));box.append(b);
     });
     box.append(iconBtn('',c.resolved?'Restore from backlog':'Move to backlog',c.resolved?RESTORE:BACKLOG,()=>setResolved(c,!c.resolved,fromList)),iconBtn('','Delete comment',TRASH,()=>ask(c.id)));
   }
   // The row under a thread's title: the status for those who can't change it, and the database hint.
   function fillStatus(row:HTMLElement,c:Comment){
-    row.replaceChildren();row.hidden=admin?!needsSetup:!c.decision;
-    if(!admin){if(c.decision)row.append(chip(c.decision));return;}
+    row.replaceChildren();const st=statusOf(c);row.hidden=admin?!needsSetup&&st!=='backlog':!st;
+    if(st&&(!admin||st==='backlog'))row.append(chip(st));if(!admin)return;
     // The database has no status column yet: say so in the card and hand over the SQL.
     if(needsSetup){
       const note=h('div','setup');note.append(h('p','',"The status isn't saved: the database needs one update. Run this SQL in Supabase, then press the button again."));
@@ -469,6 +472,27 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
 
   function fillThread(list:HTMLElement,c:Comment){const all=[c,...replies(c.id)];list.replaceChildren(...all.map(message));markSeen(all);}
 
+  // One click answers and decides: the word goes to the thread as a reply, the thread gets its status.
+  // What is already typed in the field is sent instead of the word.
+  const QUICK:[string,Status][]=[['Да','accepted'],['Нет','rejected'],['Подумать','backlog']];
+  function quickReplies(c:Comment){
+    const row=h('div','quick');
+    QUICK.forEach(([word,status])=>{
+      const b=h('button',`quick__btn quick__btn--${status}`);b.type='button';b.innerHTML=MARK[status];b.append(h('span','',word));b.title=`Reply and ${{accepted:'accept',rejected:'reject',backlog:'move to the backlog'}[status]}`;
+      b.addEventListener('click',async()=>{
+        const typed=card.querySelector<HTMLTextAreaElement>('.field--text'),all=[...row.querySelectorAll('button')];all.forEach(x=>{x.disabled=true;});
+        const {data,error}=await sb.from('review_comments').insert({page:c.page,parent_id:c.id,px:c.px,py:c.py,pw:0,ph:0,author:storage.get(NAME_KEY)||ADMIN_NAME,body:typed?.value.trim()||word}).select().single();
+        if(error||!data){flash(`Couldn't send: ${error?.message??''}`);all.forEach(x=>{x.disabled=false;});return;}
+        if(typed)typed.value='';if(!comments.some(x=>x.id===(data as Comment).id))comments.push(data as Comment);
+        const now=comments.find(x=>x.id===c.id)??c;
+        await (status==='backlog'?setResolved(now,true,false):setDecision(now,status,false));
+        card.querySelectorAll<HTMLButtonElement>('.quick button').forEach(x=>{x.disabled=false;});
+      });
+      row.append(b);
+    });
+    return row;
+  }
+
   function openThread(id:string){
     const c=comments.find(x=>x.id===id);if(!c){closeCard();return;}
     if(card.dataset.id&&card.dataset.id!==id)moved=grab=null;
@@ -482,8 +506,8 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     const status=h('div','status');fillStatus(status,c);
     const list=h('div','thread');fillThread(list,c);
     card.append(head,status,list);
-    if(c.resolved)card.append(h('p','card__note','In the backlog'));
-    else card.append(composer('Reply',async(body,author)=>{
+    if(admin)card.append(quickReplies(c));
+    card.append(composer('Reply',async(body,author)=>{
       const {data,error}=await sb.from('review_comments').insert({page,parent_id:c.id,px:c.px,py:c.py,pw:0,ph:0,author,body}).select().single();
       if(error){flash(`Couldn't send: ${error.message}`);return false;}
       upsert(data as Comment);return true;
@@ -492,16 +516,14 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     sync();
   }
 
-  // A comment whose status changed goes to its section. From the card: the card closes and the list opens on that section
-  // with the comment lit. From the list: it leaves the section, the list stays where it was.
-  const sectionOf=(c:Comment):Tab=>c.resolved?'backlog':c.decision??'open';
+  // A comment whose status changed turns grey where it is and goes under those still waiting. From the card: the card
+  // closes and the list opens. The filter and the place in the list stay the reader's own.
   function file(c:Comment,fromList:boolean){
     if(openId===c.id)closeCard(true);
-    if(!fromList){hideNotice();panelOpen=true;menuOpen=false;scope='page';tab=sectionOf(c);landed=c.id;if(who!==personOf(c))who=null;}
+    if(!fromList){hideNotice();panelOpen=true;menuOpen=false;scope='page';landed=c.id;}
     upsert(c);keepView();
-    if(!fromList)panel.querySelector(`.entry[data-id="${c.id}"]`)?.scrollIntoView({block:'nearest'});
     landed=null;
-    flash(`Comment ${{open:'is back in New',accepted:'accepted',rejected:'rejected',backlog:'moved to the backlog'}[sectionOf(c)]}`);
+    flash(`Comment ${{new:'is back in New',accepted:'accepted',rejected:'rejected',backlog:'moved to the backlog'}[statusOf(c)??'new']}`);
   }
   async function setResolved(c:Comment,resolved:boolean,fromList:boolean){
     const {data,error}=await sb.from('review_comments').update({resolved,resolved_at:resolved?new Date().toISOString():null}).eq('id',c.id).select().single();
@@ -509,7 +531,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     file(data as Comment,fromList);
   }
   async function setDecision(c:Comment,decision:Decision|null,fromList:boolean){
-    const {data,error}=await sb.from('review_comments').update({decision}).eq('id',c.id).select().single();
+    const {data,error}=await sb.from('review_comments').update(decision?{decision,resolved:false,resolved_at:null}:{decision}).eq('id',c.id).select().single();
     if(error&&/decision/.test(error.message)){needsSetup=true;const row=card.querySelector<HTMLElement>('.status');if(row)fillStatus(row,c);else flash('Statuses need the database update: open the comment');return;}
     if(error||!data){flash(error?`Couldn't update: ${error.message}`:'Only admins can set a status');return;}
     needsSetup=false;file(data as Comment,fromList);
@@ -523,15 +545,13 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
 
   // ---------- pins ----------
   function renderPins(){
-    const list=mode||panelOpen||openId?[...roots().filter(c=>!c.resolved&&c.decision==='accepted'),...visibleRoots()]:[];
-    // Opened from the list, a rejected or backlog comment gets its pin back until its card closes.
-    const open=openId?roots().find(c=>c.id===openId):null;if(open&&!list.includes(open))list.push(open);
+    const list=mode||panelOpen||openId?[...roots().filter(statusOf),...waiting(roots())]:[];
     const keep=new Set(list.map(c=>c.id));
     [...pins.children,...areas.children].forEach(p=>{if(!keep.has((p as HTMLElement).dataset.id!)&&!p.classList.contains('is-leaving')){p.classList.add('is-leaving');play(p,{opacity:[1,0],...(p.classList.contains('pin')&&{scale:[1,.4]})},180,()=>p.remove());}});
     list.forEach(c=>{
       let area=areas.querySelector<HTMLElement>(`[data-id="${c.id}"]:not(.is-leaving)`);
       if(!area){area=h('div','area');area.dataset.id=c.id;areas.append(area);}
-      area.className=c.decision?`area area--${c.decision}`:'area';
+      area.className='area';
       let pin=pins.querySelector<HTMLElement>(`[data-id="${c.id}"]:not(.is-leaving)`);
       if(!pin){
         pin=Object.assign(h('button','pin'),{type:'button' as const});pin.dataset.id=c.id;
@@ -540,16 +560,16 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
         pin.addEventListener('pointerleave',()=>{if(hoverId===c.id){hoverId=null;renderPreview();lightRow(null);}});
         pins.append(pin);
       }
-      pin.replaceChildren(avatar(c.author,'sm'));pin.classList.toggle('is-accepted',c.decision==='accepted');pin.classList.toggle('is-new',!c.decision&&[c,...replies(c.id)].some(isUnread));
-            if(c.decision){const mark=h('span',`pin__mark pin__mark--${c.decision}`);mark.innerHTML=MARK[c.decision];pin.append(mark);}
-      pin.title=`${c.author} · ${when(c.created_at)}${c.decision?` · ${LABEL[c.decision]}`:''}`;
+      pin.replaceChildren(avatar(c.author,'sm'));const st=statusOf(c);pin.classList.toggle('is-settled',!!st);pin.classList.toggle('is-new',!st&&[c,...replies(c.id)].some(isUnread));
+            if(st){const mark=h('span',`pin__mark pin__mark--${st}`);mark.innerHTML=MARK[st];pin.append(mark);}
+      pin.title=`${c.author} · ${when(c.created_at)}${st?` · ${LABEL[st]}`:''}`;
     });
   }
   function renderPreview(){
     const c=hoverId&&hoverId!==openId?comments.find(x=>x.id===hoverId):null;
     if(!c&&preview.classList.contains('is-on')&&hoverId===null)fadeOut(preview);
     preview.classList.toggle('is-on',!!c);preview.replaceChildren();if(!c)return;
-    preview.append(message(c));if(c.decision)preview.append(chip(c.decision));const n=replies(c.id).length;if(n)preview.append(h('p','card__note',`${n} ${n===1?'reply':'replies'}`));
+    preview.append(message(c));const st=statusOf(c);if(st)preview.append(chip(st));const n=replies(c.id).length;if(n)preview.append(h('p','card__note',`${n} ${n===1?'reply':'replies'}`));
     sync();
   }
 
@@ -602,17 +622,15 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   function closePanel(){panelOpen=false;menuOpen=false;peekId=null;keepView();renderPanel();markSeen(unread());sync();}
   let landed:string|null=null,drawn:string|null=null; // the comment that has just come to its section; the section and person on screen
   function renderPanel(){
-    // Admins sort the open comments by status and see the backlog; for guests the default is every open comment.
-    fit();
-    const at:Tab=!admin&&tab==='backlog'?'open':tab;
-    const live=allRoots().filter(c=>!c.resolved),by=(set:Comment[],p:string|null)=>p===null?set:set.filter(c=>personOf(c)===p);
+    // Everything by default: those waiting on top, settled ones grey under them. A status in the filter narrows it.
+    const at=tab,by=(set:Comment[],p:string|null)=>p===null?set:set.filter(c=>personOf(c)===p);
     const here=(set:Comment[])=>set.filter(c=>c.page===page);
-    const sets:Record<Tab,Comment[]>={open:admin?live.filter(c=>!c.decision):live,accepted:live.filter(c=>c.decision==='accepted'),
-      rejected:live.filter(c=>c.decision==='rejected'),backlog:allRoots().filter(c=>c.resolved)};
+    const having=(st:Status)=>allRoots().filter(c=>statusOf(c)===st);
+    const sets:Record<Tab,Comment[]>={all:allRoots(),new:waiting(allRoots()),accepted:having('accepted'),rejected:having('rejected'),backlog:having('backlog')};
     const person=who!==null&&allRoots().some(c=>personOf(c)===who)?who:null;
     const found=by(sets[at],person);
     if(panelOpen&&loaded&&scope===null)scope=here(found).length?'page':'all';
-    const hasPage=scope==='page'||here(live).length>0||here(found).length>0;
+    const hasPage=scope==='page'||roots().length>0;
     // Every count agrees with what a click shows: it takes the other choices as they are.
     const scoped=(set:Comment[])=>scope==='page'?here(set):set;
     // The names on screen, plus the chosen one even when nothing of theirs is left.
@@ -625,8 +643,8 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     const close=h('button','icon-btn');close.type='button';close.title='Close';
     close.innerHTML=CLOSE_ICON;
     close.addEventListener('click',closePanel);
-    const statuses:[Tab,string][]=[['open',admin?'New':'All open'],['accepted','Accepted'],['rejected','Rejected'],...(admin?[['backlog','Backlog'] as [Tab,string]]:[])];
-    const filtered=at!=='open'||person!==null;
+    const statuses:[Tab,string][]=[['all','All'],['new','New'],['accepted','Accepted'],['rejected','Rejected'],['backlog','Backlog']];
+    const filtered=at!=='all'||person!==null;
     const filter=iconBtn(`filter${filtered?' is-on':''}${menuOpen?' is-open':''}`,'Filter',FILTER_ICON,()=>setMenu(!menuOpen));
     filter.setAttribute('aria-expanded',String(menuOpen));
     const actions=h('div','notice__actions');
@@ -635,9 +653,10 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
       b.setAttribute('aria-pressed',String(docked()));actions.append(filter,b,close);
     }else actions.append(filter,close);head.append(actions);panel.append(head);
 
+    // A tab counts what waits; with a status chosen, what has it.
     const tabs=h('div','tabs');
     ([...(hasPage?[['page','This page']]:[]),['all','All comments']] as [Scope,string][]).forEach(([key,label])=>{
-      const b=h('button','tab',label);b.type='button';b.append(h('span','tab__n',String((key==='page'?here(found):found).length)));
+      const b=h('button','tab',label);b.type='button';b.append(h('span','tab__n',String((at==='all'?waiting(key==='page'?here(found):found):key==='page'?here(found):found).length)));
       b.classList.toggle('is-active',scope===key);b.setAttribute('aria-pressed',String(scope===key));
       b.addEventListener('click',()=>{scope=key;renderPanel();});tabs.append(b);
     });panel.append(tabs);
@@ -646,7 +665,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     if(filtered){
       const row=h('div','filters');
       const add=(name:string,clear:()=>void,face?:HTMLElement)=>{const b=h('button','filters__chip');b.type='button';b.title=`Clear: ${name}`;if(face)b.append(face);b.append(h('span','filters__name',name));b.insertAdjacentHTML('beforeend',SMALL_CLOSE);b.addEventListener('click',clear);row.append(b);};
-      if(at!=='open')add(statuses.find(([key])=>key===at)![1],()=>setStatus('open'));
+      if(at!=='all')add(statuses.find(([key])=>key===at)![1],()=>setStatus('all'));
       if(person!==null)add(people.get(person)!,()=>setPerson(null),avatar(people.get(person)!,'sm'));
       panel.append(row);
     }
@@ -666,12 +685,12 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
       panel.append(menu);
     }
 
-    const items=scoped(found).slice().reverse();
+    const newest=scoped(found).slice().reverse(),items=[...waiting(newest),...newest.filter(statusOf)];
     const list=h('div','panel__list');
     // This page first, then the other pages that have comments.
     const groups=[page,...new Set(items.map(c=>c.page).filter(p=>p!==page))].filter(p=>items.some(c=>c.page===p));
     if(!items.length&&loaded){
-      const what=at==='open'?(admin?'No new comments':'No open comments'):at==='backlog'?'Nothing in the backlog':`Nothing ${at}`;
+      const what=at==='all'?'No comments':at==='new'?'No new comments':at==='backlog'?'Nothing in the backlog':`Nothing ${at}`;
       const empty=h('div','panel__empty');empty.append(h('p','',`${what}${scope==='page'?' on this page':''}${person!==null?` from ${people.get(person)}`:''}.`));
       if(scope==='page'&&found.length){const all=h('button','link',`Show all ${found.length}`);all.type='button';all.addEventListener('click',()=>{scope='all';renderPanel();});empty.append(all);}
       else if(!filtered)empty.append(h('p','','Press C to add one.'));
@@ -686,9 +705,9 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
       const top=h('div','item__top');top.append(avatar(c.author,'sm'),meta(c.author,c.created_at));
       item.append(top,h('p','item__body',c.body));
       const n=replies(c.id).length;if(n)item.append(h('span','item__replies',`${n} ${n===1?'reply':'replies'}`));
-      if(c.decision&&!admin)item.append(chip(c.decision));
+      const st=statusOf(c);if(st)item.append(chip(st));
       item.addEventListener('click',()=>go(c));
-      const row=h('div',landed===c.id?'entry is-landed':'entry');row.dataset.id=c.id;row.classList.toggle('is-lit',hoverId===c.id);row.append(item);
+      const row=h('div',landed===c.id?'entry is-landed':'entry');row.dataset.id=c.id;row.classList.toggle('is-lit',hoverId===c.id);row.classList.toggle('is-settled',!!st);row.append(item);
       if(admin){const tools=h('div','tools');fillActions(tools,c,true);row.append(tools);}
       list.append(row);
      });
@@ -779,7 +798,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     areas.querySelectorAll<HTMLElement>('.area').forEach(area=>{
       const c=comments.find(x=>x.id===area.dataset.id);if(!c)return;const b=objectOf(c);
       // The open or hovered one is drawn by the outline.
-      area.hidden=!(b.w||b.h)||!!c.decision||openId===c.id||hoverId===c.id;
+      area.hidden=!(b.w||b.h)||!!statusOf(c)||openId===c.id||hoverId===c.id;
       Object.assign(area.style,{transform:`translate(${Math.round(b.x)}px,${Math.round(b.y)}px)`,width:`${Math.round(b.w)}px`,height:`${Math.round(b.h)}px`});
     });
     pins.querySelectorAll<HTMLElement>('.pin').forEach(pin=>{
@@ -836,7 +855,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     renderPins();renderPanel();renderPreview();renderNotice();
     if(card.dataset.kind==='thread'&&openId){
       const c=comments.find(x=>x.id===openId);
-      if(!c||(c.resolved&&!admin))closeCard();
+      if(!c)closeCard();
       // While someone types a reply only the message list refreshes, so the draft and focus stay.
       else if(card.contains(root.activeElement)&&editable(root.activeElement)){
         const list=card.querySelector<HTMLElement>('.thread'),status=card.querySelector<HTMLElement>('.status');
@@ -871,7 +890,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     }
     if(!session){admin=false;render();return;}
     const {data}=await sb.from('review_admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
-    if(admin!==!!data){admin=!!data;if(!menuOpen)scope=null;} // the default list is another one now: choose the tab again
+    admin=!!data;
     // The admin never types a name: it comes from the account (user metadata `name`), by default Boris.
     if(admin&&!storage.get(NAME_KEY))storage.set(NAME_KEY,String(session.user.user_metadata?.name||ADMIN_NAME).slice(0,60));
     if(justSignedIn){justSignedIn=false;panelOpen=true;if(admin)flash('Signed in as admin');}render();
@@ -907,7 +926,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   ui.addEventListener('resize',()=>{anchors.clear();if(panelOpen)renderPanel();else fit();sync();},{passive:true,signal:life.signal});
   window.addEventListener('scroll',sync,{passive:true});
 
-  dock=!!view.dock;panelOpen=!!view.panel;tab=view.tab??'open';who=view.who??null;
+  dock=!!view.dock;panelOpen=!!view.panel;tab=(['all','new','accepted','rejected','backlog'] as Tab[]).find(t=>t===view.tab)??'all';who=view.who??null;
   // Coming from the floating list: back to the place on the page, once its sections are laid out.
   if(view.resume)[300,1200].forEach(t=>setTimeout(()=>returnTo(view.resume!),t));
   keepView();fit();renderToolbar();if(view.mode)setMode(true);renderPanel();sync();load();refreshAdmin();

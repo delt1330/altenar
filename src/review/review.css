@@ -42,18 +42,19 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
   box-shadow:0 0 0 1.5px #ffffff40,0 6px 18px #00000080;transition:background .15s ease,box-shadow .15s ease}
 .pins.is-on .pin{pointer-events:auto}
 @keyframes pin-in{from{opacity:0;scale:.4}}
-.pin:not(.is-accepted){z-index:1}
+.pin:not(.is-settled){z-index:1}
 .pins.is-on .pin{animation:pin-in .3s var(--ease) backwards;transform-origin:0 100%}
 .pin:hover{background:#333335}
 .pin.is-new,.pin.is-active{background:var(--blue);color:#06131f;box-shadow:0 0 0 1.5px #ffffffb3,0 6px 18px #00000080}
-/* Accepted: settled, so it steps back, under the pins still waiting; pointed at or open, it is itself again. */
-.pin.is-accepted:not(:hover,:focus-visible,.is-active){background:#a3a7ae}
-.pin.is-accepted{opacity:.55;filter:grayscale(1);transition:opacity .15s ease,filter .15s ease,background .15s ease,box-shadow .15s ease}
-.pin.is-accepted:is(:hover,:focus-visible,.is-active){opacity:1;filter:none;z-index:1}
+/* With a status it is settled and steps back, under the pins still waiting; pointed at or open, it is itself again. */
+.pin.is-settled:not(:hover,:focus-visible,.is-active){background:#a3a7ae}
+.pin.is-settled{opacity:.55;filter:grayscale(1);transition:opacity .15s ease,filter .15s ease,background .15s ease,box-shadow .15s ease}
+.pin.is-settled:is(:hover,:focus-visible,.is-active){opacity:1;filter:none;z-index:1}
 .pin__mark{position:absolute;right:-6px;top:-6px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;color:#0c0c0c;box-shadow:0 0 0 2px var(--surface)}
 .pin__mark svg{width:11px;height:11px}
 .pin__mark--accepted{background:var(--ok)}
 .pin__mark--rejected{background:var(--no)}
+.pin__mark--backlog{background:#c4c7cc}
 
 /* ---------- shared parts ---------- */
 .avatar{display:inline-grid;place-items:center;flex:0 0 auto;border-radius:50%;background:hsl(var(--hue) 38% 38%);color:#fff;font-weight:600}
@@ -67,6 +68,7 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
 .chip{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px 0 6px;border-radius:6px;font-size:12px;font-weight:500}
 .chip--accepted{background:#3fb96f24;color:#6fd397}
 .chip--rejected{background:#f0645a24;color:#ff8d84}
+.chip--backlog{background:#ffffff17;color:#c9ccd1}
 .tools{display:flex;align-items:center;gap:2px}
 .mark svg{width:18px;height:18px}
 .mark--accepted:hover,.mark--accepted.is-active{background:#3fb96f2b;color:#6fd397}
@@ -109,6 +111,14 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
 .msg:hover .msg__del,.msg__del:focus-visible{opacity:1}
 .msg__head .confirm{margin-left:auto;min-height:24px}
 
+.quick{display:flex;gap:6px;padding:0 10px 8px}
+.quick__btn{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 10px;border-radius:9px;background:#ffffff12;color:var(--text);font-size:13px;font-weight:500;transition:background .12s ease,color .12s ease}
+.quick__btn svg{color:var(--muted);transition:color .12s ease}
+.quick__btn:hover{background:#ffffff24;color:var(--ink)}
+.quick__btn--accepted:hover{background:#3fb96f2b;color:#6fd397}
+.quick__btn--rejected:hover{background:#f0645a2b;color:#ff8d84}
+.quick__btn:hover svg{color:inherit}
+.quick__btn:disabled{opacity:.5;cursor:default}
 .composer{display:grid;gap:8px;padding:0 10px 10px}
 .card--draft .composer{padding:10px}
 .composer.is-busy{opacity:.6}
@@ -196,6 +206,9 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
 .entry .tools{padding:0 12px 8px 40px}
 .item{display:block;width:100%;text-align:left;padding:12px;border-radius:14px}
 .entry .tools+*,.entry .item:has(+.tools){padding-bottom:6px}
+.entry.is-settled :is(.item__top,.item__body,.item__replies){opacity:.5;transition:opacity .15s ease}
+.entry.is-settled .avatar{filter:grayscale(1)}
+.entry.is-settled:is(:hover,.is-lit,:has(.item.is-active)) :is(.item__top,.item__body,.item__replies){opacity:1}
 .item__top{display:flex;align-items:center;gap:10px}
 .item__meta{display:flex;min-width:0;color:var(--muted);font-size:12px;white-space:nowrap}
 .item__who{overflow:hidden;text-overflow:ellipsis}
