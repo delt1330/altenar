@@ -14,7 +14,8 @@ type Group=[group:string,items:string];
 export const FOOTER_GROUP:Group=['[data-shared-footer]','.premium-footer-wordmark,[data-name="footer__column"],[data-name="footer__logos-row"],[data-name="footer__logos-row"]~*'];
 const GROUPS:Group[]=[
   ['[data-name="section-partners"]','[data-name="partners / scroll viewport"],.partner-details'],
-  ['[data-name="section-solutions"]','.section-heading,.solutions-content'],
+  // On desktop the Solutions stack, heading and list enter by scroll (turnkey-stack.ts).
+  ...(matchMedia('(max-width:1023px)').matches?[['[data-name="section-solutions"]','.section-heading,.solutions-content'] as Group]:[]),
   ['[data-name="section-benefits"]','[data-name="benefits__arrows"],[data-name="benefit-card"]'],
   ['[data-name="markets__body"]','[data-name="markets/map"],[data-name="markets__sidebar"],[data-name="markets/country-card"]'],
   ['[data-name="cases__header"]','[data-name="cases__controls"]'],

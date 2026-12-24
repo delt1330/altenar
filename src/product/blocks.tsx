@@ -158,20 +158,16 @@ export function PlatformSlots({slots,...head}:Head&{body?:string;slots:[string,s
 /** screen: an app screen built in HTML (demo data) shown inside the phone frame instead of a picture (Mobile App:
  *  phone-player.webp carries generated text). */
 export type ToolStep={nav:string;title:string;body:string;art?:string;screen?:ReactNode};
-/** screenSwitch 'inner' (Mobile App): the phone stays and only the interface inside it changes. .rd-art gets
- *  data-screen-switch="inner": kit.css keeps the step screens opaque and without a frame of their own, and the screens
- *  animate their own content on .active (the page's styles draw the frame and the background under the active screen:
- *  src/mobile-app/screens.css). Without it the screens crossfade, as before. */
 /** pin (Mobile App, Boris 21.12): on desktop the row is pinned while the page scrolls through the items one by one
  *  (kit.ts, mountScrollSteps and fitPhoneStage); without it the block scrolls by and the items switch on click. */
-export function Tools({id,eyebrow,lead,accent,body,draft,items,artFit,screenSwitch,pin}:Head&{id?:string;body?:string;items:ToolStep[];artFit?:'phone';screenSwitch?:'inner';pin?:boolean}){
+export function Tools({id,eyebrow,lead,accent,body,draft,items,artFit,pin}:Head&{id?:string;body?:string;items:ToolStep[];artFit?:'phone';pin?:boolean}){
   return <section id={id} className="rd-tools" data-glow-weights="0.08,0.18" data-art-fit={artFit} data-pin={pin?'':undefined}>
     <div className="rd-sticky">
       <header data-copy-draft={draftMark(draft)}><p className="tp-eyebrow">{eyebrow}</p><h2>{lead}{accent&&<><br/><span>{accent}</span></>}</h2>{body&&<p className="tp-body">{body}</p>}</header>
       <div className="rd-grid">
         <nav aria-label={eyebrow}>{items.map(item=><button key={item.nav} type="button">{item.nav}</button>)}</nav>
         {items.some(item=>item.screen)
-          ?<div className="rd-art" data-screens="" data-screen-switch={screenSwitch} aria-hidden="true">{items.map(item=><div key={item.nav} className="pp-screen"><div className="pp-screen__ui">{item.screen}</div></div>)}</div>
+          ?<div className="rd-art" data-screens="" aria-hidden="true">{items.map(item=><div key={item.nav} className="pp-screen"><div className="pp-screen__ui">{item.screen}</div></div>)}</div>
           :<div className="rd-art">{items.map(item=><img key={item.nav} src={artSrc(item.art??item.title,1000,1000)} alt=""/>)}</div>}
         <div className="rd-copy">{items.map(item=><div key={item.nav}><h3>{item.title}</h3><p className="tp-body">{item.body}</p></div>)}</div>
       </div>
@@ -263,17 +259,17 @@ export const UiObject=({src}:{src:string})=><img className="pp-ui__object" src={
 const unbroken=(text:string)=>text.replace(/(\p{L})-(?=\p{L})/gu,'$1-\u2060').replace(/ —/g,'\u00a0—');
 /** href: the whole tile leads to a page of the site (from the root).
  *  globe: the interactive globe stands behind the cards (public/shared/globe.js, loaded by the page's HTML), a haze through
- *  their glass, which is the hero strip's (Boris 22.12). It shares the first card's cell (.pp-leads__back), so it stands and leaves with
- *  the stack: on desktop the cards layer over one another by scroll (kit.css, mountLeadStack). */
+ *  their glass, which is every card's. On desktop the block is a scroll scene: the screen is pinned, the globe rises and the
+ *  cards take turns over it (lead-scene.ts, Boris 24.12). */
 export type LeadCard={title:string;body:string;items:{icon:string;title:string;body:string;href?:string}[]};
 export function LeadCards({id,cards,globe,...head}:Head&{id?:string;body?:string;globe?:boolean;cards:LeadCard[]}){
-  return <section id={id} className="tp-section pp-leads" data-globe={globe?'':undefined} data-glow-weights={globe?'0.1,0.22':'0.06,0.16'}>
+  return <section id={id} className="tp-section pp-leads" data-globe={globe?'':undefined} data-glow-weights={globe?'0.1,0.22':'0.06,0.16'}><div className="pp-leads__scene"><div className="pp-leads__pin">
     <SectionHead {...head}/>
-    <div className="pp-leads__list" style={{'--cards':cards.length} as CSSProperties}>{globe&&<div className="pp-leads__back"><div className="pp-leads__globe" data-ui-globe=""/></div>}{cards.map((card,i)=><div key={card.title} data-entrance="" style={{'--card':i} as CSSProperties}><article className="pp-lead">
+    <div className="pp-leads__list">{globe&&<div className="pp-leads__back"><div className="pp-leads__globe" data-ui-globe=""/></div>}{cards.map(card=><div key={card.title} data-entrance=""><article className="pp-lead">
       <div className="pp-lead__intro"><h3>{card.title}</h3><p>{unbroken(card.body)}</p></div>
       <ul className="pp-lead__tiles">{card.items.map(item=><li key={item.title}><Icon src={item.icon}/><h4>{item.href?<a href={item.href}>{unbroken(item.title)}</a>:unbroken(item.title)}</h4><p>{unbroken(item.body)}</p></li>)}</ul>
     </article></div>)}</div>
-  </section>;
+  </div></div></section>;
 }
 
 /* UI panel parts for the steps (demo data). */
@@ -367,7 +363,7 @@ export function Cards({id,rows,note,...head}:Head&{id?:string;body?:string;note?
  *  - default, «Bento blocks», Dark: Sportsbook «More ways to grow», Retail «More than a terminal», SSBT «Network control» and
  *    Integration on the products. Clear glass; the title, the text (the summary of an integration block has only a title) and, at
  *    the foot, a live panel (visual; kind names it for the page's styles) or an object render (art).
- *  - object, Figma Bento 10350:29174: the products' Benefits. A graphite card with one large object over the title and the text. */
+ *  - object, Figma Bento 10350:29174: the products' Benefits. Denser glass, one compact object in a panel under the text (24.12). */
 export type BentoTile={title:string;body?:string;wide?:boolean;kind?:string;visual?:ReactNode;art?:string;link?:{label:string;href:string}};
 export function Bento({id,tiles,look,...head}:Head&{id?:string;body?:string;look?:'object';tiles:BentoTile[]}){
   return <section id={id} className="tp-section pp-bento" data-look={look} data-glow-weights={look?'0.06,0.16':'0.10,0.22'}>

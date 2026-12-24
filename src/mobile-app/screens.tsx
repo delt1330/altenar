@@ -1,292 +1,222 @@
-// Mobile App · Player experience (#player-experience, Tools with screenSwitch="inner"): three app screens for the one static
-// phone (Boris 18.12: «телефон статичен, при прокрутке внутри меняется плавно с эффектами интерфейсы»). Style of the Figma
-// phone 10112:64217 (a two-column dashboard of tiles of different sizes, a match video, a tab bar) in the UI illustration
-// theme of Figma 9914:13592 (Boris 20.12; tokens --ui-* in kit.css): a near-black app surface, tiles and rows in white at
-// .05–.10, no outlines, glow or gradients; colour only in the one blue accent (the active tab, live minutes, the chosen
-// price, the featured sport, the bar and line that matter, the primary action's text); up/down as small toned-down text.
-// The match video is footage: its pitch and players keep their colours. Demo data inside the mock-ups, not product figures. Class prefix pv-. The glow theme paints p, span, li, label, a and
-// button white with !important, so the screens use div, b, i, em, small and strong only.
-// Motion, CSS only (screens.css: transform, opacity, stroke-dashoffset, one easing). When a screen's .pp-screen gets .active
-// (kit.ts, mountScrollSteps) its tiles come in one after another (--i) and the details play: lines draw, bars grow, the video
-// plays, odds move, notifications arrive. When it loses .active its tiles leave upwards one after another, quickly, before
-// the next screen's come in from below. Status bar, tab bar and the background do not move, so the phone reads as one device
-// whose interface changes. The first screen waits until the phone is on screen (data-in on .rd-art, set in main.tsx).
-// Reduced motion: nothing moves, the screens switch.
+// Mobile App · Player experience (#player-experience, Tools with a phone): three app screens from the prototype «Player experience ·
+// блок Mobile app» (Boris 24.12: replace the block with it). A plain dark betting app at real iOS sizes: Browse finds a match, picks
+// a price and places the bet; Live turns the same match from pre-match to live, and the bet is cashed out; Push stacks notifications
+// on the lock screen. Each screen plays its own short loop while it is the active step and in view (useLoop); with reduced motion it
+// shows the settled state. Demo teams and prices, not product figures. Class prefix ph-; the glow theme paints p, span, li, label, a
+// and button white with !important, so the screens use div, b, i, em and small only. Sizes in cqw of the screen: screens.css.
 import './screens.css';
-import React from 'react';
+import {useEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
 import {t} from '../product/lang';
 
-type Style=React.CSSProperties&Record<`--${string}`,string|number>;
-const S=(i:number,extra:Record<string,string|number>={})=>({'--i':i,...extra} as Style);
-const f=(n:number)=>Number(n.toFixed(2));
-// The entrance classes; a still copy (the app behind the notifications on Push) has none, so it shows as it is.
-const inn=(still?:boolean,mod='')=>still?'':` pv-in${mod}`;
+const on=(value:boolean|undefined)=>value?'':undefined;
 
-// Icons: 24 × 24, drawn with a 1.6 stroke unless filled.
-const RING='M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0';
-const BALL=(()=>{
-  const v=[...Array(5)].map((_,k)=>{const a=-Math.PI/2+k*2*Math.PI/5;return[12+3.7*Math.cos(a),12+3.7*Math.sin(a),12+9*Math.cos(a),12+9*Math.sin(a)];});
-  return `${RING}M${v.map(p=>`${f(p[0])} ${f(p[1])}`).join('L')}Z${v.map(p=>`M${f(p[0])} ${f(p[1])}L${f(p[2])} ${f(p[3])}`).join('')}`;
-})();
-const GEAR=(()=>{
-  const pts:string[]=[];
-  for(let k=0;k<8;k++){const a=k*Math.PI/4;[[a-.27,6.9],[a-.15,9.2],[a+.15,9.2],[a+.27,6.9]].forEach(([b,r])=>pts.push(`${f(12+r*Math.cos(b))} ${f(12+r*Math.sin(b))}`));}
-  return `M${pts.join('L')}ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0`;
-})();
-const I={
-  menu:'M4 7h16M4 12h16M4 17h11',
-  back:'M14.5 5.5L8 12l6.5 6.5',
-  star:'M12 3.8l2.5 5.2 5.6.7-4.1 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4.1-3.9 5.6-.7z',
-  plus:'M12 6.5v11M6.5 12h11',
-  home:'M3.8 10.6L12 4l8.2 6.6V20h-5.6v-5.4H9.4V20H3.8z',
-  search:'M10.5 17a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13zM15.4 15.4L20 20',
-  slip:'M6 3.8h12a1.2 1.2 0 0 1 1.2 1.2v15.2l-2.4-1.5-2.4 1.5-2.4-1.5-2.4 1.5-2.4-1.5-2.4 1.5V5A1.2 1.2 0 0 1 6 3.8zM8.6 9h6.8M8.6 12.6h4.4',
-  bell:'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0',
-  chevron:'M10 7l5 5-5 5',
-  play:'M9 6.6v10.8l8.6-5.4z',
-  pause:'M8.5 6.5v11M15.5 6.5v11',
-  full:'M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15',
-  clock:'M12 7.5V12l3 2',
-  bolt:'M13 3L5.5 13.5H11L10 21l8-11h-5.6z',
-  gift:'M4.5 10.5h15v3h-15zM6 13.5h12V20H6zM12 10.5V20M12 10.5c-1-3.4-5.4-4.4-5.4-1.6 0 1.6 2.6 1.6 5.4 1.6zM12 10.5c1-3.4 5.4-4.4 5.4-1.6 0 1.6-2.6 1.6-5.4 1.6z',
-  // the padlock open: the phone is unlocked and the notifications are pulled down over the app
-  unlock:'M7.6 10.8V7.9a4.4 4.4 0 0 1 8.5-1.6M6.2 10.8h11.6v9H6.2z',
-  torch:'M8 3.5h8v3.2l-2 3V20.5h-4V9.7l-2-3zM8 6.7h8M12 13.2v2.6',
-  camera:'M3.8 8.3h3.6l1.6-2.3h6l1.6 2.3h3.6v11H3.8zM15.4 13.5a3.4 3.4 0 1 1-6.8 0 3.4 3.4 0 0 1 6.8 0',
-  basketball:`${RING}M3 12h18M12 3v18M5.7 5.6c3.1 3.3 3.1 9.5 0 12.8M18.3 5.6c-3.1 3.3-3.1 9.5 0 12.8`,
-  tennis:`${RING}M5.2 6.2c3.9 2.6 3.9 9 0 11.6M18.8 6.2c-3.9 2.6-3.9 9 0 11.6`,
-  // one stick (shaft, heel, blade) and a puck beside it
-  hockey:'M15.6 3.2L8.9 16.9a1.9 1.9 0 0 1-1.7 1.1H3.4M14.4 18.3a3 1.3 0 1 0 6 0a3 1.3 0 1 0-6 0M14.4 18.3v1.3a3 1.3 0 0 0 6 0v-1.3',
-  esports:'M7.4 7.5h9.2a4 4 0 0 1 3.9 3.1l1.1 5a2.5 2.5 0 0 1-4.3 2.2l-2.1-2.5H8.8l-2.1 2.5a2.5 2.5 0 0 1-4.3-2.2l1.1-5a4 4 0 0 1 3.9-3.1zM8 10.2v3.6M6.2 12h3.6M15.6 11h.01M17.6 13h.01',
+/** Steps through `times` (ms each) while the screen's .pp-screen is active and its section in view, from the first step each time. */
+function useLoop(times:number[],still:number){
+  const ref=useRef<HTMLDivElement>(null),[step,setStep]=useState(still);
+  useEffect(()=>{
+    const el=ref.current,screen=el?.closest('.pp-screen'),section=el?.closest('section');
+    if(!el||!screen||!section||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    let timer=0,seen=false,playing=false;
+    const run=(index:number)=>{setStep(index);timer=window.setTimeout(run,times[index],(index+1)%times.length);};
+    const sync=()=>{
+      const next=seen&&screen.classList.contains('active');
+      if(next===playing)return;
+      playing=next;clearTimeout(timer);if(next)run(0);
+    };
+    const active=new MutationObserver(sync);active.observe(screen,{attributes:true,attributeFilter:['class']});
+    const view=new IntersectionObserver(([entry])=>{seen=entry.isIntersecting;sync();},{threshold:.15});view.observe(section);
+    return()=>{active.disconnect();view.disconnect();clearTimeout(timer);};
+  },[]);
+  return [ref,step] as const;
+}
+
+/* ── Parts ── */
+const ICONS={
+  search:'M10.8 17.3a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.6 15.6l4.6 4.6',
+  back:'M14.8 5.2L8 12l6.8 6.8',
+  star:'M12 4l2.4 5 5.5.7-4 3.8 1 5.5-4.9-2.7L7.1 19l1-5.5-4-3.8 5.5-.7z',
+  home:'M4 11l8-6.8 8 6.8v8.5h-5.5v-5.3h-5v5.3H4z',
+  live:'M8.3 15.7a5.2 5.2 0 0 1 0-7.4M15.7 8.3a5.2 5.2 0 0 1 0 7.4M5.5 18.5a9.2 9.2 0 0 1 0-13M18.5 5.5a9.2 9.2 0 0 1 0 13M12 13.3a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6',
+  ticket:'M4 7.5h16v3a1.8 1.8 0 0 0 0 3.4v3H4v-3a1.8 1.8 0 0 0 0-3.4zM14 8v1.5M14 11.3v1.5M14 14.7v1.5',
+  user:'M12 11.5a3.7 3.7 0 1 0 0-7.4 3.7 3.7 0 0 0 0 7.4zM4.8 20c.6-3.7 3.5-5.7 7.2-5.7s6.6 2 7.2 5.7',
+  check:'M6 12.5l4 4 8.2-9',
+  close:'M7 7l10 10M17 7L7 17',
+  shift:'M12 5l6.5 7h-3.6v6H9.1v-6H5.5z',
+  del:'M9 6h10.5v12H9l-5-6zM12 9.7l4.6 4.6M16.6 9.7L12 14.3',
+  torch:'M8.5 4h7v3l-1.8 2.7V20h-3.4V9.7L8.5 7zM8.5 7h7',
+  camera:'M4 8.2h3.5L9 6h6l1.5 2.2H20V18.5H4zM12 16a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2',
+  lock:'M7 11h10v8H7zM9 11V8.3a3 3 0 0 1 6 0V11',
 };
-const Ico=({d,fill}:{d:string;fill?:boolean})=><svg viewBox="0 0 24 24" aria-hidden="true" className={fill?'pv-fill':undefined}><path d={d}/></svg>;
+const Ico=({d,fill}:{d:keyof typeof ICONS;fill?:boolean})=><svg className={fill?'ph-ico ph-ico--fill':'ph-ico'} viewBox="0 0 24 24"><path d={ICONS[d]}/></svg>;
 
-const Root=({kind,children}:{kind:string;children:React.ReactNode})=><div className={`pv pv--${kind}`}>{children}</div>;
+type Team={name:string;a:string;b:string;cut:keyof typeof CUTS};
+const CUTS={half:'M12 0h12v24H12z',band:'M9 0h6v24H9z',sash:'M-2 17L17-2l5 5L3 22z'};
+const SHIELD='M12 2.5l8 2.3v6.7c0 5-3.3 8.3-8 10.3-4.7-2-8-5.3-8-10.3V4.8z';
+const TEAMS={
+  madrid:{name:t('Madrid','Мадрид'),a:'#f4f5f7',b:'#5b6cd9',cut:'sash'},
+  milan:{name:t('Milan','Милан'),a:'#c8343d',b:'#16181d',cut:'band'},
+  lisbon:{name:t('Lisbon','Лиссабон'),a:'#1f9d61',b:'#f4f5f7',cut:'half'},
+  paris:{name:t('Paris','Париж'),a:'#27407f',b:'#d4454f',cut:'band'},
+  munich:{name:t('Munich','Мюнхен'),a:'#d23b45',b:'#f4f5f7',cut:'half'},
+  turin:{name:t('Turin','Турин'),a:'#f4f5f7',b:'#1b1d22',cut:'band'},
+  madridB:{name:t('Madrid Women','Мадрид (ж)'),a:'#f4f5f7',b:'#5b6cd9',cut:'sash'},
+  seville:{name:t('Seville','Севилья'),a:'#f4f5f7',b:'#d23b45',cut:'half'},
+  vienna:{name:t('Vienna','Вена'),a:'#5a3b8c',b:'#f4f5f7',cut:'band'},
+  prague:{name:t('Prague','Прага'),a:'#c8343d',b:'#f0c24b',cut:'sash'},
+} satisfies Record<string,Team>;
+let crests=0;
+function Crest({team}:{team:Team}){
+  const [id]=useState(()=>`ph-c${crests++}`);
+  return <svg className="ph-crest" viewBox="0 0 24 24"><clipPath id={id}><path d={SHIELD}/></clipPath><g clipPath={`url(#${id})`}><path d="M0 0h24v24H0z" fill={team.a}/><path d={CUTS[team.cut]} fill={team.b}/></g></svg>;
+}
 
-// Status bar, tab bar and home indicator are the same on every screen: they switch without being seen (screens.css).
-const Status=({lock}:{lock?:boolean})=><div className="pv-status pv-fixed">
-  <b>{lock?'':'9:41'}</b>
-  <i className="pv-status__icons"><i className="pv-signal"><i/><i/><i/><i/></i><svg className="pv-wifi" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.6 4.6a9.2 9.2 0 0 1 12.8 0M3.9 7a5.9 5.9 0 0 1 8.2 0M6.3 9.4a2.5 2.5 0 0 1 3.4 0"/></svg><i className="pv-battery"><i/></i></i>
-</div>;
-const Tabbar=({still}:{still?:boolean})=><div className={`pv-tabbar${still?'':' pv-fixed'}`}>
-  <i data-on=""><Ico d={I.home} fill/></i><i><Ico d={I.search}/></i><i><Ico d={I.slip}/></i><i><Ico d={I.bell}/></i><i><Ico d={GEAR}/></i>
-</div>;
+const Status=({time='9:41'}:{time?:string})=><div className="ph-status"><b>{time}</b><i className="ph-status__r">
+  <svg viewBox="0 0 18 12"><path d="M0 8h3v4H0zM5 5.5h3V12H5zM10 3h3v9h-3zM15 0h3v12h-3z"/></svg>
+  <svg viewBox="0 0 17 12"><path d="M8.5 2.4c2.3 0 4.4.9 6 2.4l1.2-1.2A10.3 10.3 0 0 0 8.5.7 10.3 10.3 0 0 0 1.3 3.6l1.2 1.2a8.6 8.6 0 0 1 6-2.4zm0 4c1.2 0 2.3.5 3.2 1.3l1.2-1.3a6.4 6.4 0 0 0-8.8 0l1.2 1.3c.9-.8 2-1.3 3.2-1.3zm2 2.6a3 3 0 0 0-4 0l2 2.2z"/></svg>
+  <svg viewBox="0 0 27 13"><path d="M4 .5h16A3.5 3.5 0 0 1 23.5 4v5A3.5 3.5 0 0 1 20 12.5H4A3.5 3.5 0 0 1 .5 9V4A3.5 3.5 0 0 1 4 .5z" fill="none" stroke="currentColor" opacity=".4"/><path d="M4 2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z"/></svg>
+</i></div>;
 
-// Live video: a broadcast view drawn in CSS (stands under floodlights, LED boards, a striped pitch in perspective, players).
-const PLAYERS:[number,number,string][]=[
-  [30,63,'#e2342c'],[41,71,'#2f62e6'],[47,59,'#2f62e6'],[53,79,'#e2342c'],[58,66,'#e2342c'],
-  [64,57,'#2f62e6'],[70,73,'#2f62e6'],[77,62,'#e2342c'],[21,76,'#2f62e6'],[87,68,'#e2342c'],[11,61,'#e2342c'],
-];
-const Scene=()=><div className="pv-video__scene">
-  <i className="pv-video__stands"/>
-  <div className="pv-video__pan">
-    <i className="pv-video__pitch"/>
-    <i className="pv-video__boards"/>
-    <div className="pv-video__players">{PLAYERS.map(([x,y,c],k)=><i key={k} style={{left:`${x}%`,top:`${y}%`,'--c':c,'--s':f(.72+(y-50)/50*1.1)} as Style}/>)}<b className="pv-video__ball"/></div>
-  </div>
-  <i className="pv-video__lights"/>
-</div>;
-const ScoreTag=()=><div className="pv-video__top">
-  <b className="pv-live">LIVE</b><small>67′</small>
-  <b className="pv-video__score"><i/>ARS 2–1 CHE<i/></b>
-</div>;
-// The play button shows for a moment as the screen comes in and fades as playback starts (the controls show pause).
-const Video=({i,still}:{i:number;still?:boolean})=><div className={`pv-video${inn(still)}`} style={S(i)}>
-  <Scene/>
-  <ScoreTag/>
-  <b className="pv-play"><Ico d={I.play} fill/></b>
-  <div className="pv-video__controls">
-    <Ico d={I.pause}/>
-    <div className="pv-progress" style={{'--from':.6,'--to':.7} as Style}><i/><b><i/></b></div>
-    <small>67:12</small>
-    <Ico d={I.full}/>
-  </div>
+const TABS=[['home',t('Home','Главная')],['live',t('Live','Лайв')],['ticket',t('My bets','Ставки')],['user',t('Account','Профиль')]] as const;
+const Tabs=()=><div className="ph-tabs">{TABS.map(([icon,label],i)=><div key={icon} data-on={on(i===0)}><Ico d={icon}/><small>{label}</small></div>)}</div>;
+const HomeBar=()=><i className="ph-homebar"/>;
+
+/** A price; a new value remounts, so a moved one (up or down) plays its entrance. */
+const Price=({k,v,sel,move}:{k:string;v:string;sel?:boolean;move?:'up'|'down'})=><div className="ph-price" data-on={on(sel)} data-move={move}><small>{k}</small><b key={v}>{v}</b></div>;
+const Fixture=({a,b,time,odds,sel}:{a:Team;b:Team;time:string;odds:string[];sel?:number})=><div className="ph-fix">
+  <div className="ph-fix__teams"><small>{time}</small><div><Crest team={a}/><b>{a.name}</b></div><div><Crest team={b}/><b>{b.name}</b></div></div>
+  <div className="ph-fix__odds">{odds.map((odd,i)=><Price key={i} k={['1','X','2'][i]} v={odd} sel={sel===i}/>)}</div>
 </div>;
 
-// Momentum of the live match (minute 0–67 of 90). Demo data.
-const smooth=(pts:[number,number][])=>{
-  let d=`M${pts[0][0]} ${pts[0][1]}`;
-  for(let k=0;k<pts.length-1;k++){
-    const p0=pts[k-1]??pts[k],p1=pts[k],p2=pts[k+1],p3=pts[k+2]??p2;
-    d+=`C${f(p1[0]+(p2[0]-p0[0])/6)} ${f(p1[1]+(p2[1]-p0[1])/6)} ${f(p2[0]-(p3[0]-p1[0])/6)} ${f(p2[1]-(p3[1]-p1[1])/6)} ${p2[0]} ${p2[1]}`;
-  }
-  return d;
-};
-const MOMENTUM:[number,number][]=[[0,.3],[6,.4],[12,.32],[18,.52],[23,.74],[28,.48],[34,.38],[40,.6],[45,.44],[50,.54],[56,.76],[62,.62],[67,.84]];
-const chart=(w:number,h:number,span:number)=>{
-  const pts=MOMENTUM.map(([m,v])=>[f(m*w/span),f(h-2-v*(h-6))] as [number,number]),line=smooth(pts),end=pts[pts.length-1];
-  return {line,area:`${line}L${end[0]} ${h}L0 ${h}Z`,end};
-};
-const BIG=chart(80,40,90),MINI=chart(60,22,67);
-
-const SPORTS:{[k:string]:string}={football:BALL,tennis:I.tennis,basketball:I.basketball,hockey:I.hockey,esports:I.esports};
-// Live now by sport: 18 events in all (the count tile).
-const LIVE:[string,number][]=[['football',7],['tennis',5],['basketball',3],['hockey',2],['esports',1]];
-
-const MATCHES:[string,string,string,[string,string,string],number?][]=[
-  [t('LaLiga · 21:00','Ла Лига · 21:00'),t('Real Madrid','Реал Мадрид'),t('Sevilla','Севилья'),['1.55','4.20','5.75'],0],
-  [t('Serie A · 20:45','Серия А · 20:45'),t('Inter','Интер'),t('Milan','Милан'),['2.05','3.40','3.60']],
-  [t('Ligue 1 · 21:00','Лига 1 · 21:00'),t('PSG','ПСЖ'),t('Marseille','Марсель'),['1.38','5.00','7.50']],
-];
-const Matches=({i,still}:{i:number;still?:boolean})=><div className={`pv-card pv-matches${inn(still)}`} style={S(i)}>
-  <div className="pv-cardhead"><b>{t('Top matches','Топ-матчи')}</b><small>{t('See all','Все')}</small><Ico d={I.chevron}/></div>
-  {MATCHES.map(([meta,home,away,odds,on],k)=><div key={meta} className={`pv-match${inn(still)}`} style={S(i+.8+k*.7)}>
-    <div className="pv-match__teams"><small>{meta}</small><div><b>{home}</b></div><div><b>{away}</b></div></div>
-    <div className="pv-odds">{odds.map((odd,n)=><div key={n} className="pv-odd" data-on={on===n?'':undefined}><small>{['1','X','2'][n]}</small><b>{odd}</b></div>)}</div>
+const Keyboard=({show,hit}:{show:boolean;hit?:string})=><div className="ph-kb" data-on={on(show)}>
+  {['qwertyuiop','asdfghjkl','zxcvbnm'].map((row,i)=><div key={row} className="ph-kb__row">
+    {i===2&&<i className="ph-key ph-key--fn"><Ico d="shift" fill/></i>}
+    {[...row].map(key=><b key={key} className="ph-key" data-hit={on(hit===key)}>{key}</b>)}
+    {i===2&&<i className="ph-key ph-key--fn"><Ico d="del"/></i>}
   </div>)}
+  <div className="ph-kb__row"><b className="ph-key ph-key--fn ph-key--123">123</b><b className="ph-key ph-key--space">{t('space','пробел')}</b><b className="ph-key ph-key--go">{t('search','найти')}</b></div>
 </div>;
 
-// Odds that moved in the last minutes: down in a toned-down red, up in a toned-down green, small.
-const MOVES:[string,string,string,'up'|'down'][]=[
-  [t('Arsenal','Арсенал'),'1.44','0.06','down'],[t('Sevilla','Севилья'),'5.75','0.25','up'],[t('Milan','Милан'),'3.60','0.15','up'],[t('Marseille','Марсель'),'7.50','0.30','up'],
+/* ── Screens ── */
+const {madrid,milan,lisbon,paris,munich,turin,madridB,seville,vienna,prague}=TEAMS;
+
+/** Mobile optimised: home → search «mad» → a price → the bet slip → the bet placed. */
+export function ScreenBrowse(){
+  const [ref,step]=useLoop([2600,650,320,320,700,1300,800,2000,350,3000],7);
+  const search=step>=1,typed=['','m','ma','mad'][Math.min(Math.max(step-1,0),3)],slip=step>=7;
+  const hint=t('Teams, leagues, players','Команды, лиги, игроки');
+  return <div ref={ref} className="ph">
+    <Status/>
+    <div className="ph-home" data-off={on(search)}>
+      <div className="ph-top"><b className="ph-brand"><i/>{t('Your brand','Ваш бренд')}</b><b className="ph-balance">€250.00</b></div>
+      <div className="ph-search"><Ico d="search"/><small>{hint}</small></div>
+      <div className="ph-chips"><b data-on="">{t('Football','Футбол')}</b><b>{t('Tennis','Теннис')}</b><b>{t('Basketball','Баскетбол')}</b><b>{t('Hockey','Хоккей')}</b></div>
+      <div className="ph-live">
+        <div className="ph-live__top"><b className="ph-badge"><i/>{t('Live','Лайв')} 38′</b><small>{t('Premier division','Высший дивизион')}</small></div>
+        <div className="ph-live__row"><div><Crest team={lisbon}/><b>{lisbon.name}</b></div><b className="ph-live__score">1 – 1</b><div><Crest team={paris}/><b>{paris.name}</b></div></div>
+        <div className="ph-row3"><Price k="1" v="2.60"/><Price k="X" v="2.90"/><Price k="2" v="3.10"/></div>
+      </div>
+      <div className="ph-h"><b>{t('Tonight','Сегодня вечером')}</b><small>{t('See all','Все')}</small></div>
+      <div className="ph-group">
+        <Fixture a={munich} b={turin} time="20:00" odds={['1.70','3.90','4.80']}/>
+        <Fixture a={madrid} b={milan} time="20:45" odds={['1.85','3.60','4.20']}/>
+        <Fixture a={seville} b={lisbon} time="21:00" odds={['2.40','3.30','2.95']}/>
+        <Fixture a={vienna} b={prague} time="21:00" odds={['2.25','3.20','3.30']}/>
+      </div>
+      <Tabs/>
+    </div>
+    <div className="ph-find" data-on={on(search)}>
+      <div className="ph-find__bar">
+        <div className="ph-search ph-search--on"><Ico d="search"/>{typed?<b>{typed}<i className="ph-caret"/></b>:<small><i className="ph-caret"/>{hint}</small>}</div>
+        <b className="ph-link">{t('Cancel','Отмена')}</b>
+      </div>
+      <div className="ph-find__res" data-on={on(step>=4)}>
+        <div className="ph-h ph-h--s"><b>{t('Matches','Матчи')}</b></div>
+        <div className="ph-group">
+          <Fixture a={madrid} b={milan} time={t('Today, 20:45','Сегодня, 20:45')} odds={['1.85','3.60','4.20']} sel={step>=6?0:undefined}/>
+          <Fixture a={seville} b={madrid} time={t('Sunday, 18:30','Воскресенье, 18:30')} odds={['3.70','3.50','1.95']}/>
+          <Fixture a={madridB} b={paris} time={t('Sunday, 21:00','Воскресенье, 21:00')} odds={['2.10','3.40','3.05']}/>
+        </div>
+      </div>
+      {step===6&&<i className="ph-tap ph-tap--price"/>}
+      <Keyboard show={search&&step<5} hit={({2:'m',3:'a',4:'d'} as Record<number,string>)[step]}/>
+    </div>
+    <div className="ph-dim" data-on={on(slip)}/>
+    <div className="ph-sheet" data-on={on(slip)}>
+      <i className="ph-grab"/>
+      {step===9
+        ?<div className="ph-done"><i><Ico d="check"/></i><b>{t('Bet placed','Ставка принята')}</b><small>{t('Madrid to win · €10.00 at 1.85','Победа Мадрида · €10.00 на 1.85')}</small></div>
+        :<>
+          <div className="ph-sheet__head"><b>{t('Bet slip','Купон')}</b><i className="ph-x"><Ico d="close"/></i></div>
+          <div className="ph-sel"><Crest team={madrid}/><div><b>{t('Madrid to win','Победа Мадрида')}</b><small>{t('Madrid – Milan · Today, 20:45','Мадрид – Милан · Сегодня, 20:45')}</small></div><b>1.85</b></div>
+          <div className="ph-stake"><small>{t('Stake','Сумма')}</small><div><b>€5</b><b data-on="">€10</b><b>€20</b><b>€50</b></div></div>
+          <div className="ph-cta" data-hit={on(step===8)}><b>{t('Place bet €10.00','Поставить €10.00')}</b><small>{t('Potential win €18.50','Возможный выигрыш €18.50')}</small></div>
+        </>}
+    </div>
+    <HomeBar/>
+  </div>;
+}
+
+const Market=({title,children}:{title:string;children:ReactNode})=><div className="ph-market"><div><b>{title}</b></div><div className="ph-row3">{children}</div></div>;
+
+/** Pre-match and live: the same match goes live, scores, the prices move; the bet is cashed out. */
+export function ScreenLive(){
+  const [ref,step]=useLoop([2600,2200,2200,2600,400,2800],3);
+  const live=step>0,goal=step>=2,late=step>=3,paid=step===5;
+  // The value at each stage of the match: before it, live, after the goal, late in the game.
+  const at=<T,>(before:T,start:T,scored:T,end:T)=>late?end:goal?scored:live?start:before;
+  return <div ref={ref} className="ph ph--match">
+    <Status/>
+    <div className="ph-nav"><b className="ph-link"><Ico d="back"/>{t('Football','Футбол')}</b><b>{t('Madrid – Milan','Мадрид – Милан')}</b><Ico d="star"/></div>
+    <div className="ph-seg" data-at={live?1:0}><b data-on={on(!live)}>{t('Pre-match','До матча')}</b><b data-on={on(live)}>{t('Live','Лайв')}</b></div>
+    <div className="ph-score">
+      <div><Crest team={madrid}/><b>{madrid.name}</b></div>
+      <div className="ph-score__mid">{live
+        ?<><b className="ph-score__n">{goal?1:0} – 0</b><b className="ph-badge"><i/>{at('','12','34','67')}′</b></>
+        :<><b className="ph-score__n">20:45</b><small>{t('Today','Сегодня')}</small></>}</div>
+      <div><Crest team={milan}/><b>{milan.name}</b></div>
+      <div className="ph-time" data-on={on(live)}><i style={{width:`${at(13,13,38,74)}%`}}/>{goal&&<em style={{left:'36%'}}/>}</div>
+      <small className="ph-score__ev">{live?goal?t('Goal, Madrid, 33′','Гол, Мадрид, 33′'):t('Kick-off, all markets open','Матч начался, ставки открыты'):t('Premier division · Round 17','Высший дивизион · 17-й тур')}</small>
+    </div>
+    <div className="ph-markets">
+      <Market title={t('Match result','Исход матча')}>
+        <Price k={madrid.name} v={at('1.85','1.90','1.38','1.22')} sel move={goal?'down':undefined}/>
+        <Price k={t('Draw','Ничья')} v={at('3.60','3.40','4.40','5.50')} move={goal?'up':undefined}/>
+        <Price k={milan.name} v={at('4.20','4.10','7.80','11.00')} move={goal?'up':undefined}/>
+      </Market>
+      {live
+        ?<Market key="next" title={t('Next goal','Следующий гол')}>
+          <Price k={madrid.name} v={late?'2.60':'1.95'} move={late?'up':undefined}/>
+          <Price k={t('No goal','Не будет')} v={late?'2.20':'6.50'} move={late?'down':undefined}/>
+          <Price k={milan.name} v={late?'3.75':'2.55'} move={late?'up':undefined}/>
+        </Market>
+        :<Market key="both" title={t('Both teams to score','Обе забьют')}><Price k={t('Yes','Да')} v="1.80"/><Price k={t('No','Нет')} v="1.95"/></Market>}
+      <Market title={t('Total goals','Тотал голов')}><Price k={t('Over 2.5','Больше 2.5')} v={late?'2.85':'1.90'}/><Price k={t('Under 2.5','Меньше 2.5')} v={late?'1.40':'1.90'}/></Market>
+    </div>
+    <div className="ph-bet">
+      <div><small>{t('Your bet','Ваша ставка')}</small><b>{t('Madrid to win · €10.00','Победа Мадрида · €10.00')}</b></div>
+      <b className="ph-bet__go" data-live={on(live)} data-hit={on(step===4)} data-done={on(paid)}>{paid?t('€15.20 in balance','€15.20 на балансе'):live?`${t('Cash out','Кэшаут')} ${at('','€9.70','€13.40','€15.20')}`:t('Accepted','Принята')}</b>
+    </div>
+    <Tabs/>
+    <HomeBar/>
+  </div>;
+}
+
+const NOTES=[
+  {title:t('Kick-off in 15 minutes','Начало через 15 минут'),text:t('Madrid – Milan, 20:45','Мадрид – Милан, 20:45'),ago:t('1h ago','1 ч назад')},
+  {title:t('Goal! Madrid 1 – 0 Milan','Гол! Мадрид 1 – 0 Милан'),text:t('Bet on the next goal','Ставьте на следующий гол'),ago:t('23m ago','23 мин назад')},
+  {title:t('Lisbon play tomorrow','Завтра играет Лиссабон'),text:t('Your team, prices are open','Ставки уже открыты'),ago:t('4m ago','4 мин назад')},
+  {title:t('Your weekend boost','Повышенный коэффициент'),text:t('+15% on your next accumulator','+15% к следующему экспрессу'),ago:t('now','сейчас')},
 ];
-
-const Slip=({i,pick,odd,still}:{i:number;pick:string;odd:string;still?:boolean})=><div className={`pv-slip${inn(still,' pv-in--rise')}`} style={S(i)}>
-  <b className="pv-slip__n">1</b>
-  <div className="pv-slip__txt"><b>{t('Bet slip','Купон')}</b><small>{pick} · {odd}</small></div>
-  <b className="pv-slip__go">{t('Place bet','Поставить')}</b>
-</div>;
-
-/** The app's home as a two-column dashboard: the live match, sports, top matches with a pick, live events by sport, odds
- *  moves, the bet slip. Browse shows it; Push keeps a still, blurred copy behind the notifications. */
-const Dash=({still}:{still?:boolean})=><>
-  <div className={`pv-head${inn(still)}`} style={S(0)}>
-    <i className="pv-btn"><Ico d={I.menu}/></i>
-    <b className="pv-brand"><i className="pv-logo"/>Brand</b>
-    <b className="pv-balance"><em>€250.00</em><i><Ico d={I.plus}/></i></b>
-  </div>
-  <div className="pv-top">
-    <div className="pv-stack">
-      <div className={`pv-card pv-tile pv-mini${inn(still)}`} style={S(1)} data-c="">
-        <div className="pv-mini__head"><small>{t('Momentum','Давление')}</small><small>67′</small></div>
-        <svg viewBox="0 0 60 22" preserveAspectRatio="none" aria-hidden="true">
-          <path className="pv-area" d={MINI.area}/>
-          <path className="pv-line" d={MINI.line} pathLength={1}/>
-        </svg>
-      </div>
-      <div className={`pv-card pv-tile pv-count${inn(still)}`} style={S(1.5)}>
-        <small><i className="pv-dot"/>{t('Live now','В лайве')}</small>
-        <div className="pv-count__n"><b className="pv-roll"><i><em>17</em><em>18</em></i></b><small>{t('events','матчей')}</small></div>
-      </div>
-    </div>
-    <Video i={1.2} still={still}/>
-  </div>
-  <div className="pv-mid">
-    <div className="pv-sportcol">
-      <div className={`pv-card pv-sportbig${inn(still)}`} style={S(2.2)} data-c="">
-        <i className="pv-sportbig__icon"><Ico d={BALL}/></i>
-        <b>{t('Football','Футбол')}</b><small>{t('7 live','7 в лайве')}</small>
-      </div>
-      <div className="pv-sportgrid">{(['basketball','tennis','hockey','esports'] as const).map((key,k)=><i key={key} className={`pv-sportsm${inn(still)}`} style={S(2.8+k*.4)}><Ico d={SPORTS[key]}/></i>)}</div>
-    </div>
-    <Matches i={2.5} still={still}/>
-  </div>
-  <div className="pv-low">
-    <div className={`pv-card pv-bysport${inn(still)}`} style={S(5.2)} data-c="">
-      <div className="pv-cardhead"><b>{t('Live by sport','Лайв по видам')}</b></div>
-      <div className="pv-bars pv-bars--sport">{LIVE.map(([key,v],k)=><div key={key} style={{'--h':v/7,'--b':k} as Style} data-on={k?undefined:''}><em><b>{v}</b><i/></em><i className="pv-bars__ico"><Ico d={SPORTS[key]}/></i></div>)}</div>
-    </div>
-    <div className={`pv-card pv-moves${inn(still)}`} style={S(5.8)} data-c="">
-      <div className="pv-cardhead"><b>{t('Odds moves','Коэффициенты')}</b></div>
-      <div className="pv-moves__list">{MOVES.map(([name,odd,delta,dir],k)=><div key={name} className={`pv-move${inn(still)}`} style={S(6.3+k*.5)} data-move={dir}><small>{name}</small><b>{odd}</b><em><i className="pv-arrow"/>{delta}</em></div>)}</div>
-    </div>
-  </div>
-  <Slip i={8.4} pick={t('Real Madrid','Реал Мадрид')} odd="1.55" still={still}/>
-</>;
-
-/** Mobile optimised — «Quick to find. Quick to bet.»: the app's home. */
-export const ScreenBrowse=()=><Root kind="browse">
-  <Status/>
-  <Dash/>
-  <Tabbar/>
-</Root>;
-
-// Attacks per 15 minutes; the last bar is the current period, 60–67′, still running (the accent). Demo data.
-const ATTACKS:[string,number,boolean?][]=[['15′',9],['30′',12],['45′',7],['60′',14],['67′',4,true]];
-
-const Pick=({name,odd,from,move,on}:{name:string;odd:string;from?:string;move?:'up'|'down';on?:boolean})=><div className="pv-pick" data-on={on?'':undefined} data-move={move}>
-  <small>{name}</small>
-  {from?<b className="pv-tick"><i className="pv-arrow"/><i className="pv-tick__col"><em>{from}</em><em>{odd}</em></i></b>:<b>{odd}</b>}
-</div>;
-
-/** Pre-match and live — «Pre-match to live. One app.»: the switch slides to Live, the match comes alive. */
-export const ScreenLive=()=><Root kind="live">
-  <Status/>
-  <div className="pv-head pv-in" style={S(0)}>
-    <i className="pv-btn"><Ico d={I.back}/></i>
-    <div className="pv-title"><b>{t('Premier League','Премьер-лига')}</b><small>{t('Matchday 17','17-й тур')}</small></div>
-    <i className="pv-btn"><Ico d={I.star}/></i>
-  </div>
-  <div className="pv-seg pv-in" style={S(1)}><b>{t('Pre-match','До матча')}</b><b><i className="pv-dot"/>{t('Live','Лайв')}</b></div>
-  <div className="pv-card pv-score pv-in" style={S(2)} data-c="">
-    <div className="pv-score__row">
-      <div className="pv-team"><b className="pv-crest">ARS</b><b>{t('Arsenal','Арсенал')}</b></div>
-      <div className="pv-score__mid"><b className="pv-score__num">2<em>:</em>1</b><small className="pv-score__min"><i className="pv-dot"/>{t('Live','Лайв')} · 67′</small></div>
-      <div className="pv-team"><b className="pv-crest">CHE</b><b>{t('Chelsea','Челси')}</b></div>
-    </div>
-    <div className="pv-score__events"><small>{t('Saka','Сака')} 23′ · {t('Havertz','Хаверц')} 58′</small><small>{t('Palmer','Палмер')} 41′</small></div>
-  </div>
-  <div className="pv-duo">
-    <div className="pv-card pv-chart pv-in" style={S(3)} data-c="">
-      <div className="pv-cardhead"><b>{t('Momentum','Давление')}</b></div>
-      <svg viewBox="0 0 80 40" preserveAspectRatio="none" aria-hidden="true">
-        <path className="pv-grid" d="M0 10.5H80M0 20.5H80M0 30.5H80"/>
-        <path className="pv-area" d={BIG.area}/>
-        <path className="pv-now" d={`M${BIG.end[0]} 2V40`}/>
-        <path className="pv-line" d={BIG.line} pathLength={1}/>
-        <circle className="pv-end" cx={BIG.end[0]} cy={BIG.end[1]} r="2.2"/>
-      </svg>
-      <div className="pv-axis"><small>0′</small><small>45′</small><small>90′</small></div>
-    </div>
-    <div className="pv-card pv-attacks pv-in" style={S(3.6)} data-c="">
-      <div className="pv-cardhead"><b>{t('Attacks','Атаки')}</b></div>
-      <div className="pv-bars">{ATTACKS.map(([label,v,now],k)=><div key={label} style={{'--h':v/14,'--b':k} as Style} data-now={now?'':undefined}><em><b>{v}</b><i/></em><small>{now&&<i className="pv-dot"/>}{label}</small></div>)}</div>
-    </div>
-  </div>
-  <div className="pv-card pv-markets pv-in" style={S(4.6)} data-c="">
-    <div className="pv-cardhead"><b>{t('Live markets','Ставки в лайве')}</b><small>{t('Updated now','Только что')}</small></div>
-    <div className="pv-market"><small>{t('Match result','Исход матча')}</small><div className="pv-row3">
-      <Pick name={t('Arsenal','Арсенал')} from="1.50" odd="1.44" move="down"/><Pick name={t('Draw','Ничья')} from="4.20" odd="4.50" move="up"/><Pick name={t('Chelsea','Челси')} odd="7.00"/>
-    </div></div>
-    <div className="pv-market"><small>{t('Next goal','Следующий гол')}</small><div className="pv-row3">
-      <Pick name={t('Arsenal','Арсенал')} odd="2.10" on/><Pick name={t('No goal','Нет гола')} odd="3.25"/><Pick name={t('Chelsea','Челси')} odd="2.60"/>
-    </div></div>
-    <div className="pv-market"><small>{t('Total goals','Тотал голов')}</small><div className="pv-row3 pv-row3--two">
-      <Pick name={t('Over 3.5','Больше 3.5')} odd="1.95"/><Pick name={t('Under 3.5','Меньше 3.5')} odd="1.85"/>
-    </div></div>
-  </div>
-  <Slip i={7} pick={t('Next goal: Arsenal','Следующий гол: Арсенал')} odd="2.10"/>
-  <Tabbar/>
-</Root>;
-
-// Push: the notifications pulled down over the app (iOS style: the app blurred behind, the date and a large clock, torch and
-// camera). A bell heads them and rings as the newest arrives; they come one by one, the newest on top with a picture of the
-// live match, the oldest on a stack of earlier ones.
-const NOTES:[string,string,string,string,boolean?][]=[
-  [I.bolt,t('Next goal market is open','Можно поставить на следующий гол'),t('Arsenal 2–1 Chelsea, 67′. Who scores next?','«Арсенал» — «Челси» 2:1, 67′. Кто забьёт следующим?'),t('now','сейчас'),true],
-  [I.clock,t('Kick-off in 15 minutes','Начало через 15 минут'),t('Real Madrid v Sevilla. Markets are open.','«Реал Мадрид» — «Севилья». Ставки открыты.'),t('5m ago','5 мин назад')],
-  [I.gift,t('Your weekend offer','Предложение на выходные'),t('A boosted Premier League accumulator is waiting.','Вас ждёт экспресс на АПЛ с повышенным коэффициентом.'),t('1h ago','1 ч назад')],
-];
-
-/** Push notifications — «Bring players back»: the notifications come down over the app one by one. */
-export const ScreenPush=()=><Root kind="push">
-  <div className="pv-wall pv-in pv-in--fade" style={S(0)} aria-hidden="true"><div className="pv-wall__app"><Dash still/><Tabbar still/></div></div>
-  <Status lock/>
-  <div className="pv-lock pv-in pv-in--drop" style={S(1)}>
-    <i className="pv-lock__glyph"><Ico d={I.unlock}/></i>
-    <b className="pv-lock__date">{t('Saturday 19 December','Суббота, 19 декабря')}</b>
-    <b className="pv-lock__time">9:41</b>
-  </div>
-  <div className="pv-notes">
-    <div className="pv-notes__head pv-in" style={S(1.6)}><i className="pv-bell"><Ico d={I.bell}/></i><b>{t('Notifications','Уведомления')}</b><small>{NOTES.length}</small></div>
-    {NOTES.map(([icon,title,text,time,media],k)=><div key={title} className={`pv-note pv-drop${k===NOTES.length-1?' pv-note--stack':''}`} style={S(NOTES.length-1-k)}>
-      <i className="pv-note__logo"><i className="pv-logo"/><i className="pv-note__icon"><Ico d={icon}/></i></i>
-      <div className="pv-note__top"><small>BRAND</small><small>{time}</small></div>
-      <b>{title}</b>
-      <div className="pv-note__text">{text}</div>
-      {media&&<div className="pv-note__media"><Scene/><ScoreTag/></div>}
-    </div>)}
-  </div>
-  <div className="pv-lockbar pv-in pv-in--fade" style={S(2)}><i><Ico d={I.torch}/></i><i><Ico d={I.camera}/></i></div>
-  <i className="pv-home pv-fixed"/>
-</Root>;
+/** Push notifications: they arrive on the lock screen one by one, the newest on top. */
+export function ScreenPush(){
+  const [ref,step]=useLoop([1100,1500,1500,1500,4200],4);
+  return <div ref={ref} className="ph ph--lock">
+    <Status time=""/>
+    <div className="ph-lock"><Ico d="lock" fill/><b>{t('Saturday 19 December','Суббота, 19 декабря')}</b><b className="ph-clock">9:41</b></div>
+    <div className="ph-notes">{NOTES.map((note,i)=><div key={note.title} className="ph-note" data-on={on(i<step)} style={{'--y':Math.max(step-1-i,0)} as CSSProperties}>
+      <i className="ph-app"/><div><b>{note.title}</b><small>{note.text}</small></div><em>{note.ago}</em>
+    </div>)}</div>
+    <div className="ph-quick"><i><Ico d="torch"/></i><i><Ico d="camera"/></i></div>
+    <HomeBar/>
+  </div>;
+}

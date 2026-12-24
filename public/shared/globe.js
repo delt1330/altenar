@@ -3,6 +3,8 @@ import { Mappo, GlobeRenderer, registerRenderer } from '../_turnkey/vendor/mappo
 // Keep Mappo's projection, interaction, momentum, and lifecycle intact.
 // Only its land paint changes: one cached canvas gradient across the sphere.
 class AltenarGlobeRenderer extends GlobeRenderer {
+  // Scroll scenes turn the live globe through its angle (src/product/lead-scene.ts).
+  constructor(...args) { super(...args); window.altenarGlobe = this; }
   _c(color) {
     if (color !== '#018dff' || !this.ctx || !this.side) return super._c(color);
     if (this.brandSide !== this.side) {

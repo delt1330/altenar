@@ -1,8 +1,8 @@
-/* Awards list (awards.tsx), Home and the event page. A row is 80px: year, title, event; its line and its hover run the full
-   width of the window while the text stays where it was. The glow theme paints p with !important, hence :not(#_). */
+/* Awards list (awards.tsx), Home and the event page. A row is 80px: year, title, event; its line and its hover keep
+   to the page's content width, as the calendar on Exhibitions does (Boris 24.12). The glow theme paints p with !important, hence :not(#_). */
 html[data-altenar-glow] [data-name='awards__list']{position:relative;width:100%}
 html[data-altenar-glow] [data-name='awards__row']{position:relative;isolation:isolate;display:flex;align-items:baseline;gap:32px;box-sizing:border-box;width:100%;min-height:80px;padding:21.5px 24px}
-html[data-altenar-glow] :is([data-name='awards__list'],[data-name='awards__row'])::before,html[data-altenar-glow] [data-name='awards__row']::after{content:'';position:absolute;left:calc((100% - 100vw)/2);right:calc((100% - 100vw)/2);pointer-events:none}
+html[data-altenar-glow] :is([data-name='awards__list'],[data-name='awards__row'])::before,html[data-altenar-glow] [data-name='awards__row']::after{content:'';position:absolute;left:0;right:0;pointer-events:none}
 html[data-altenar-glow] [data-name='awards__list']::before{top:0;height:.7px;background:rgba(255,255,255,.2)}
 html[data-altenar-glow] [data-name='awards__row']::after{bottom:0;height:.7px;background:rgba(255,255,255,.2)}
 html[data-altenar-glow] [data-name='awards__row']::before{top:0;bottom:0;z-index:-1;background:rgba(255,255,255,.08);opacity:0;transition:opacity var(--ui-hover-time) ease}

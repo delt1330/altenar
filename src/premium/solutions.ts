@@ -30,13 +30,14 @@ export function replaceSolutions(){
     $('button-split__label',cta)!.querySelector('p')!.textContent='SEE SOLUTION';placeholder.remove();copy.append(description,cta);body.append(copy);h2.after(body);panel.id=`solution-panel-${index}`;
     panel.removeAttribute('inert');panel.removeAttribute('aria-hidden');
   });
+  const bar=document.createElement('span');bar.className='solution-progress';bar.setAttribute('aria-hidden','true');section.querySelector('.solution-panel')!.before(bar);
   previous.replaceWith(section);
   // Move the existing benefits carousel, preserving its nodes and handlers.
   section.after($('section-benefits')!);
 }
 
-// Product selection is click-only. Page scrolling never changes the active
-// solution or seeks the independent Turnkey assembly timeline.
+// A product opens on click or when the mouse rests on its name (Boris 24.12, as Platform on Sportsbook). Scrolling the
+// page never changes the open product. The bar beside the list shows how far down it the open one is.
 export function setupSolutions(){
   const container=$('section-solutions')!,stage=container.querySelector<HTMLElement>('.solutions-sticky')!;
   const disposeStack=setupTurnkeyStack(container,stage),disposeRetail=setupRetail(container),disposeWhiteLabel=setupWhiteLabel(container);
@@ -51,7 +52,11 @@ export function setupSolutions(){
   }
   const clicks=nav.map((button,index)=>{
     const choose=()=>activate(index);
-    button.addEventListener('click',choose);return()=>button.removeEventListener('click',choose);
+    // A short rest, so a pointer only crossing the list opens nothing.
+    let rest=0;
+    const enter=(event:PointerEvent)=>{if(event.pointerType==='mouse')rest=window.setTimeout(choose,90);},leave=()=>window.clearTimeout(rest);
+    button.addEventListener('click',choose);button.addEventListener('pointerenter',enter);button.addEventListener('pointerleave',leave);
+    return()=>{leave();button.removeEventListener('click',choose);button.removeEventListener('pointerenter',enter);button.removeEventListener('pointerleave',leave);};
   });
   const gradient=container.querySelector<HTMLElement>('.premium-gradient')!;
   const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;gradient.dataset.gradientFilled='true';gradient.dispatchEvent(new Event('premium:gradient-state',{bubbles:true}));observer.disconnect();},{threshold:.12});observer.observe(stage);

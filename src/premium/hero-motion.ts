@@ -6,6 +6,9 @@ import './hero-motion.css';
 
 gsap.registerPlugin(ScrollTrigger,SplitText);
 
+// The whole load sequence plays this much faster than the timings below (comment on Home, 23.12: the wait was long).
+const PACE=1.6;
+
 // Home hero motion.
 // First load (reference: roomandpillar.com): the page is covered, the menu bar
 // appears in the middle of the screen collapsed to the logo, opens out to its
@@ -38,7 +41,8 @@ export function setupHeroMotion(){
   const intro=gsap.timeline({paused:true,defaults:{ease:'power2.out'},onComplete:show})
     .to(chars,{opacity:1,filter:'blur(0px)',y:0,duration:1.2,stagger:.03},0)
     .to(rise[0],{opacity:1,y:0,duration:1},.3)
-    .to(rise.slice(1),{opacity:1,y:0,duration:1,stagger:.25},.8);
+    .to(rise.slice(1),{opacity:1,y:0,duration:1,stagger:.25},.8)
+    .timeScale(PACE);
 
   const logo=$('logo_main',nav);
   const navItems=[...all('navbar__link',nav),$('language-trigger--slant',nav),$('navbar__cta',nav),nav.querySelector<HTMLElement>('.glow-nav-burger')].filter((el):el is HTMLElement=>!!el);
@@ -95,6 +99,7 @@ export function setupHeroMotion(){
       .to(nav,{'--intro-y':'0px',duration:.9},'+=.1')
       .fromTo(cover,{autoAlpha:1},{autoAlpha:0,duration:.8,ease:'power1.out'},'-=.25')
       .add(()=>{intro.play();},'<.1');
+    entrance.timeScale(PACE);
     if(at)entrance.time(at);
   };
   let fit=0;

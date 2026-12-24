@@ -71,8 +71,14 @@ export function mountScrollSteps(section:HTMLElement){
   const count=buttons.length;if(!count)return;
   art.forEach((el,i)=>el.style.setProperty('--index',String(i)));
   let last=-1;
-  // Where the active nav item sits, for an indicator that follows it (Tools with a phone).
-  const mark=()=>{if(last>=0)section.style.setProperty('--rd-active-top',`${buttons[last].offsetTop}px`);};
+  // How far the bar beside the nav is filled (Tools with a phone): through the active item; pinned, it runs from the item to the
+  // next one with the scroll (within: 0–1 inside the item).
+  let within=1;
+  const mark=()=>{
+    if(last<0)return;
+    const item=buttons[last],from=item.offsetTop,to=pinned()&&buttons[last+1]?buttons[last+1].offsetTop:from+item.offsetHeight;
+    section.style.setProperty('--rd-fill',`${Math.max(12,from+(pinned()?within:1)*(to-from)).toFixed(1)}px`);
+  };
   const show=(index:number)=>{
     if(index===last)return;last=index;
     buttons.forEach((el,i)=>{el.classList.toggle('active',i===index);el.setAttribute('aria-current',String(i===index));});
@@ -90,7 +96,8 @@ export function mountScrollSteps(section:HTMLElement){
   const update=()=>{
     if(!pinned())return;
     const progress=(pinTop()-section.getBoundingClientRect().top)/(count*per());
-    show(Math.floor(Math.max(0,Math.min(.999,progress))*count));
+    const at=Math.max(0,Math.min(.9999,progress))*count;
+    within=at%1;show(Math.floor(at));mark();
   };
   buttons.forEach((button,i)=>button.addEventListener('click',()=>{
     if(!pinned()){show(i);return;}
@@ -323,26 +330,33 @@ export function mountPlatformSteps(section:HTMLElement){
 }
 
 /**
- * Lead cards layering by scroll (LeadCards; the sticky stack is CSS, kit.css): how many cards lie over each one, in --covered on
- * the card, a fraction while the next one is still sliding over it. The card shrinks by it. In the stack the cards stand --peek
- * apart, which counts as covered in full.
+ * The entrance of an accordion stack in the manner of Home's Turnkey stack (src/premium/turnkey-stack.ts, its curves): the renders
+ * come in spread out and close, the middle ones first, while the block scrolls up to the middle of the screen; each flashes a
+ * little as it docks. Both ways, with the scroll; nothing is pinned here. Uses transform: the resting place is translate and scale.
  */
-export function mountLeadStack(list:HTMLElement){
-  const cards=[...list.querySelectorAll<HTMLElement>('.pp-lead')];
-  if(cards.length<2)return;
-  let frame=0;
-  const update=()=>{
+function assembleStack(art:HTMLElement,pics:HTMLImageElement[],calm:()=>boolean){
+  if(reducedMotion())return;
+  const desktop=matchMedia('(min-width: 1024px)'),clamp=(x:number)=>Math.max(0,Math.min(1,x)),smooth=(x:number)=>{x=clamp(x);return x*x*(3-2*x);};
+  const count=pics.length,mid=(count-1)/2,AIR=.13,RISE=24; // the widest gap between two renders, of their width; how far the top one may rise, px
+  let frame=0,shown=-1;
+  const draw=()=>{
     frame=0;
-    const box=list.getBoundingClientRect();if(box.bottom<-innerHeight||box.top>innerHeight*2)return;
-    const tops=cards.map(card=>card.getBoundingClientRect().top),height=cards[0].offsetHeight,first=cards[0].parentElement!.getBoundingClientRect().top;
-    // How far below its slot each next card hangs: --peek, 0 where the stack is off.
-    const last=cards.length-1,peek=(tops[last]-cards[last].parentElement!.getBoundingClientRect().top-(tops[0]-first))/last;
-    let over=0;
-    for(let i=last-1;i>=0;i--){over+=Math.max(0,Math.min(1,1-(tops[i+1]-tops[i]-peek)/(height-peek)));cards[i].style.setProperty('--covered',over.toFixed(4));}
+    const box=art.getBoundingClientRect(),centre=(box.top+box.height/2)/innerHeight,progress=desktop.matches?clamp((1.15-centre)/.6):1;
+    if(progress===shown&&progress===1)return;
+    shown=progress;
+    const gaps=[0];
+    for(let i=1;i<count;i++)gaps.push(gaps[i-1]+AIR*pics[0].offsetWidth*(1-smooth((progress-Math.abs(i-count/2)/mid*.41)/.64)));
+    // The top render rises only into the gap under the lead: the rest of the spread goes down, never over the copy.
+    const lift=Math.min(gaps[count-1]/2,RISE);
+    pics.forEach((pic,i)=>{
+      const light=calm()?Math.sin(Math.PI*clamp((progress-.54-Math.abs(i-mid)*.091)/.18)):0;
+      pic.style.transform=progress<1?`translateY(${(gaps[i]-lift).toFixed(1)}px)`:'';
+      pic.style.filter=light>.01?`brightness(${(1+.15*light).toFixed(3)})`:'';
+    });
   };
-  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
-  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);
-  update();
+  const schedule=()=>{frame||=requestAnimationFrame(draw);};
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);desktop.addEventListener('change',schedule);
+  draw();
 }
 
 /**
@@ -353,7 +367,7 @@ export function mountLeadStack(list:HTMLElement){
  * block collapses the stack and closes the list (Boris 21.12). Renders with a tray outline (data-tray) dock flush, side on side,
  * the edges in line (Boris 21.12). A render counts where its picture is opaque (alpha masks), at its spread place, so
  * spreading never moves the target from under the pointer. Mouse and keyboard, desktop only (the stack is a desktop
- * layout, kit.css).
+ * layout, kit.css). The stack enters spread out and closes by scroll, as on Home (assembleStack; comment 5a9ffc9a, Boris 24.12).
  */
 export function mountAccordionStack(section:HTMLElement){
   const grid=section.querySelector<HTMLElement>('.pp-accordion__grid'),art=section.querySelector<HTMLElement>('.pp-accordion__art');
@@ -393,6 +407,7 @@ export function mountAccordionStack(section:HTMLElement){
     masks[i]=context.getImageData(0,0,SIDE,SIDE).data;
   }).catch(()=>{}))).then(dock);
   let hot=-1,spread=false,timer=0,pointer:{x:number;y:number}|null=null;
+  assembleStack(art,pics,()=>hot<0);
   const show=(index:number,open:boolean)=>{
     if(open!==spread){spread=open;art.toggleAttribute('data-spread',open);}
     if(index===hot)return;

@@ -14,48 +14,80 @@ import './card-visuals.css';
 const [FOOTBALL,HOCKEY,RUGBY,BASKETBALL]=[0,1,2,3];
 
 /* ── Sportsbook, «More ways to grow» ── */
-/** Every player gets an offer of their own: three players and the offer each of them sees. */
+// Lera's illustrations (the prototype «Bento blocks», Sportsbook; comment a1c21d8c, Boris 24.12): unlike the other panels, the active
+// field and route have a thin blue outline there.
+/** A rule fills in line by line (for whom, for what, what they get) and becomes the offer the player sees. */
 export function Offer({turn}:{turn?:number}){
-  const {ref,step,pick}=usePlay(3,()=>2400,turn);
-  const players=[
-    {who:t('New player','Новичок'),value:'€10',what:t('Risk-free bet','Безрисковая ставка')},
-    {who:t('Regular','Постоянный игрок'),value:'2.40',was:'2.10',what:t('Boosted odds','Повышенный коэффициент')},
-    {who:'VIP',value:'+15%',what:t('Accumulator bonus','Бонус на экспресс')},
-  ];
-  return <div ref={ref} className="cv-trio">{players.map((player,i)=><div key={player.who} className="cv cv-player" data-on={on(i===step)} data-pick="" onPointerEnter={()=>pick(i)}>
-    <div><Glyph icon={symbol('person.crop.circle.fill')}/><b>{player.who}</b></div>
-    <div><em className="cv-value">{player.value}</em>{player.was&&<s>{player.was}</s>}</div>
-    <b>{player.what}</b>
-  </div>)}</div>;
-}
-/** What the players follow goes to the top: the last row is carried over the others to the first place, as Boris picked
- *  it (Boris 22.12). */
-export function Priority({turn}:{turn?:number}){
-  const {ref,step}=usePlay(1e6,()=>3200,turn);
-  return <div ref={ref} className="cv cv-priority"><div>{[FOOTBALL,BASKETBALL,HOCKEY,RUGBY].map((sport,i)=>{const at=(i+step)%4;return <div key={sport} data-on={on(!at)} style={css({'--at':at})}><Ball sport={sport}/><b>{BALLS[sport][0]}</b><i/></div>;})}</div></div>;
-}
-/** The site changes under the hand: the cursor picks another match and the banner is that match at once. */
-export function LiveEdit({turn}:{turn?:number}){
-  const {ref,step,pick}=usePlay(3,()=>2200,turn);
-  const banners:[string,number][]=[[t('Cup final','Финал кубка'),FOOTBALL],[t('Local derby','Местное дерби'),BASKETBALL],[t('Playoffs','Плей-офф'),HOCKEY]],[title,sport]=banners[step];
-  return <div ref={ref} className="cv cv-edit" style={css({'--at':step})}>
-    <Url>your-site.com</Url>
-    <div className="cv-edit__banner"><b key={title}>{title}</b><Ball key={sport} sport={sport}/></div>
-    <div className="cv-edit__pick">{banners.map(([name,ball],i)=><div key={name} data-on={on(i===step)} data-pick="" onPointerEnter={()=>pick(i)}><Ball sport={ball}/></div>)}<svg viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.2 1.6L9.6 18.8z"/></svg></div>
+  const {ref,step}=usePlay(12,()=>1100,turn,3),at=step%4;
+  const rules:{who:string;when:string;give:string;value:string;was?:string;text:string}[]=[
+    {who:t('New players','Новички'),when:t('first bet','первую ставку'),give:t('Free bet','Фрибет'),value:'€10',text:t('Your first bet is on us','Первая ставка за наш счёт')},
+    {who:t('Football regulars','Любители футбола'),when:t('3 bets a week','3 ставки в неделю'),give:t('Boosted odds','Повышенный коэффициент'),value:'2.40',was:'2.10',text:t('Boosted for tonight’s derby','Больше на сегодняшнее дерби')},
+    {who:t('Accumulator fans','Любители экспрессов'),when:t('5+ selections','5+ событий'),give:t('Winnings boost','Бонус к выигрышу'),value:'+15%',text:t('More on your next accumulator','Больше за следующий экспресс')},
+  ],rule=rules[Math.floor(step/4)];
+  const fields=[[t('For','Кому'),rule.who],[t('When they place','За что'),rule.when],[t('Give','Что получат'),rule.give]];
+  return <div ref={ref} className="cv cv-promo">
+    <div className="cv-promo__rule">{fields.map(([label,value],i)=><div key={label} data-on={on(at===i)}><small>{label}</small><b key={value}>{value}</b></div>)}</div>
+    <i className="cv-promo__link" data-on={on(at>=2)}/>
+    <div className="cv-offer" data-on={on(at>=2)}>
+      <small>{t('Just for you','Только для вас')}</small>
+      <div key={rule.value} className="cv-offer__value"><b>{rule.value}</b>{rule.was&&<s>{rule.was}</s>}</div>
+      <b className="cv-offer__text">{rule.text}</b>
+      <b className="cv-offer__cta">{t('Claim','Забрать')}</b>
+    </div>
   </div>;
 }
-/** Whatever you already have, the new part joins it: three ways to grow, each two things in place and one added. */
+/** The same leagues in the order each country follows them: what is dear to its players stands on top. at: the place in each country, -1 — not shown. */
+const LEAGUES:{name:string;sport:string;global?:boolean;at:[number,number,number]}[]=[
+  {name:'Champions League',sport:t('Football','Футбол'),global:true,at:[2,1,0]},
+  {name:'Brasileirão',sport:t('Football','Футбол'),at:[0,-1,-1]},
+  {name:'Superliga',sport:t('Volleyball','Волейбол'),at:[1,-1,-1]},
+  {name:'NBA',sport:t('Basketball','Баскетбол'),global:true,at:[3,3,2]},
+  {name:'Liga 1',sport:t('Football','Футбол'),at:[-1,0,-1]},
+  {name:'Liga Peruana',sport:t('Volleyball','Волейбол'),at:[-1,2,-1]},
+  {name:'Allsvenskan',sport:t('Football','Футбол'),at:[-1,-1,3]},
+  {name:'SHL',sport:t('Ice hockey','Хоккей'),at:[-1,-1,1]},
+];
+export function Priority({turn}:{turn?:number}){
+  const {ref,step,pick}=usePlay(3,()=>2600,turn);
+  return <div ref={ref} className="cv cv-leagues">
+    <Segments items={[t('Brazil','Бразилия'),t('Peru','Перу'),t('Sweden','Швеция')]} active={step} pick={pick}/>
+    <div>{LEAGUES.map(({name,sport,global,at})=>{
+      // A league that is not shown waits where it will stand next.
+      const place=[at[step],at[(step+1)%3],at[(step+2)%3]].find(n=>n>=0)!;
+      return <div key={name} data-off={on(at[step]<0)} data-top={on(at[step]===0)} style={css({'--at':place})}><span><b>{name}</b><small>{sport}</small></span><em>{global?t('Global','Мировой'):t('Local','Местный')}</em></div>;
+    })}</div>
+  </div>;
+}
+/** Bets on a match go up, it is pinned, and a minute later it stands on the site. */
+const RISE='M0 60 C30 58 44 62 70 57 S118 58 144 53 S186 50 204 34 S240 10 280 6';
+export function LiveEdit({turn}:{turn?:number}){
+  const {ref,step}=usePlay(5,()=>1400,turn,3);
+  return <div ref={ref} className="cv cv-act">
+    <div className="cv-act__top"><div><small>{t('Bets on the derby','Ставки на дерби')}</small><b>19:02</b></div>
+      <svg viewBox="0 0 280 72" preserveAspectRatio="none"><path d={`${RISE} V72 H0Z`}/><path key={step?'rest':'draw'} data-draw={on(!step)} pathLength={1} d={RISE}/></svg></div>
+    <div className="cv-act__pin"><b>{t('Pin to the front page','Закрепить на главной')}</b><Switch value={step>=1}/></div>
+    <div className="cv-act__site" data-on={on(step>=2)}>
+      <small>your-site.com</small>
+      <div data-new=""><b>{t('City derby','Городское дерби')}</b><em>{t('Live at 19:03','На сайте в 19:03')}</em></div>
+      <div><b>{t('Evening matches','Вечерние матчи')}</b></div>
+    </div>
+  </div>;
+}
+/** One platform, three routes: to what an operator already has, each adds its own part. */
+const ROUTES=['M0 120 C70 120 70 36 160 36','M0 120 H160','M0 120 C70 120 70 204 160 204'];
 export function Grow({turn}:{turn?:number}){
-  const {ref,step,pick}=usePlay(3,()=>3000,turn),flag=symbol('flag.fill');
-  const ways:[string,[string,string][]][]=[
-    [t('New market','Новая страна'),[[t('Peru','Перу'),flag],[t('Brazil','Бразилия'),flag],[t('Colombia','Колумбия'),flag]]],
-    [t('Existing operation','Действующий бизнес'),[[t('Website','Сайт'),WEB_ICON],[t('Mobile app','Приложение'),PHONE_ICON],[t('Retail','Точки'),symbol('building.2.fill')]]],
-    [t('Casino','Казино'),[[t('Slots','Слоты'),symbol('gamecontroller.fill')],[t('Live casino','Лайв-казино'),symbol('person.2.fill')],[t('Sportsbook','Спортсбук'),symbol('sportscourt.fill')]]],
+  const {ref,step,pick}=usePlay(3,()=>2400,turn,2);
+  const ways=[
+    {name:t('New market','Новая страна'),have:t('Brazil','Бразилия'),add:t('Peru','Перу'),icon:symbol('flag.fill')},
+    {name:t('Existing operation','Действующий бизнес'),have:t('Website','Сайт'),add:t('Retail','Точки'),icon:symbol('building.2.fill')},
+    {name:t('Casino','Казино'),have:t('Slots','Слоты'),add:t('Sportsbook','Спортсбук'),icon:symbol('sportscourt.fill')},
   ];
-  return <div ref={ref} className="cv cv-grow">
-    <Segments items={ways.map(([name])=>name)} active={step} pick={pick}/>
-    {/* Two things in place, the third joins them. */}
-    <div className="cv-grow__parts">{ways[step][1].map(([name,icon],i)=><div key={i} data-new={on(i===2)}><div key={name}><Glyph icon={icon}/><b>{name}</b>{i===2&&<Mark value/>}</div></div>)}</div>
+  return <div ref={ref} className="cv cv-routes">
+    <div className="cv-routes__core"><b>{t('One sportsbook platform','Одна платформа')}</b></div>
+    <svg viewBox="0 0 160 240" preserveAspectRatio="none">{ROUTES.map(d=><path key={d} d={d}/>)}<path key={step} data-on="" pathLength={1} d={ROUTES[step]}/></svg>
+    <div className="cv-routes__list">{ways.map(({name,have,add,icon},i)=><div key={name} data-on={on(i===step)} data-pick="" onPointerEnter={()=>pick(i)}>
+      <small>{name}</small><div><b>{have}</b><i>+</i><b data-add=""><Glyph icon={icon}/>{add}</b></div>
+    </div>)}</div>
   </div>;
 }
 

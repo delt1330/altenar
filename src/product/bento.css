@@ -2,11 +2,11 @@
    Integration and Benefits on the products. Tiles on three columns, wide + normal, normal + wide (five: wide + normal, three
    normal); no frame around the block, the tiles span the side field. By default the tile is clear glass, the page's glow shows
    through it: title, text, then its visual filling the rest: a live panel (panel.css) or an object render. data-look="object"
-   (Benefits, Figma Bento 10350:29174): a graphite card, a large object first, the title and the text under it. The glow theme
+   (Benefits, Figma Bento 10350:29174): a denser glass, one compact object in a panel under the text. The glow theme
    paints p/span white with !important: muted text uses :not(#_) and !important. */
 html[data-product-page] .pp-bento{position:relative;z-index:1}
 html[data-product-page] .pp-bento__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-html[data-product-page] .pp-bento__tile{display:flex;flex-direction:column;min-height:440px;padding:32px;overflow:hidden;border:1px solid var(--pp-glass-line);border-radius:24px;background:var(--pp-glass-bg)}
+html[data-product-page] .pp-bento__tile{display:flex;flex-direction:column;min-height:440px;padding:32px;overflow:hidden;border:1px solid var(--pp-glass-line);border-radius:24px;background:var(--pp-glass-bg);-webkit-backdrop-filter:var(--pp-glass-blur);backdrop-filter:var(--pp-glass-blur)}
 /* Nested corners: the panel inside a tile is rounded less than the tile itself (24), Boris 22.12. */
 html[data-product-page] .pp-bento__tile .cv{--ui-radius-panel:12px}
 html[data-product-page] .pp-bento__tile[data-wide]{grid-column:span 2}
@@ -18,9 +18,9 @@ html[data-product-page] .pp-bento__visual:has(.cv){align-items:flex-end}
 /* An object render (art): one size in every tile, centred in the space under the text. */
 html[data-product-page] .pp-bento__art{display:block;width:min(100%,264px);height:auto;aspect-ratio:1}
 /* The object look: the same glass and outline as the other tiles, a touch stronger — 5% white instead of 3.5% (Boris, 22.12).
-   The objects of a row stand on one line and so do the titles under them. */
-html[data-product-page] [data-look="object"] .pp-bento__tile{min-height:0;padding:36px 32px 32px;background:#ffffff0d}
-html[data-product-page] [data-look="object"] .pp-bento__visual{order:-1;flex:none;margin:0 0 40px}
+   The object stands in a panel at the foot of the tile, as the live panels do (benefit-visuals.css; Boris, 24.12). */
+html[data-product-page] [data-look="object"] .pp-bento__tile{min-height:0}
+html[data-product-page] [data-look="object"] .pp-bento__visual{align-items:flex-end}
 html[data-product-page] .tp-main .pp-bento__link:not(#_){align-self:flex-start;margin-top:16px;font:500 16px/22px Inter,system-ui,sans-serif;color:var(--pp-accent)!important;-webkit-text-fill-color:currentColor;text-decoration:none}
 html[data-product-page] .tp-main .pp-bento__link:not(#_):hover{color:#fff!important}
 @media (max-width:1023px){

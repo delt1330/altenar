@@ -5,10 +5,10 @@
 //                        right after the hero, as the platform block of every product (Boris 22.12)
 //   brand              → Accordion stack, as Flexible platform on the solutions (Boris 22.12): four of Home's Turnkey tiles, one per item
 //   integration        → Bento (Boris 22.12: his «Bento blocks», Dark): three tiles and the summary, each with a live panel (integration.tsx)
-//   launch             → Benefits: five cards with one large object each (benefit-visuals.tsx; Boris 22.12, Figma Bento 10350:29174)
+//   launch             → Benefits: five cards with one compact object each (benefit-visuals.tsx; Boris 22.12, Figma Bento 10350:29174)
 //   features           → Features in light glass, four tabs (2052977568, 2052961705)
 // Experience: the phone fades up and stays; only the interface inside it changes with the scroll (screens.tsx and screens.css,
-// Tools with screenSwitch="inner"; experience.css fades the phone up; Boris 18.12 cancelled the flight).
+// from the prototype of 24.12; experience.css fades the phone up; Boris 18.12 cancelled the flight).
 // Client cases (two, the carousel as on AGP: 2052962089), FAQ («Questions? Answers.»), Contact with Mobile App chosen;
 // menu and footer are shared. English and Russian (?lang=ru). Items that wait for product data stay off the page.
 import '../shared/font-trial';
@@ -82,7 +82,7 @@ function Page(){
         />
 
         <Tools
-          pin id="player-experience" eyebrow={t('Player experience','Для игрока')} lead={t('Every market.','Все ставки.')} accent={t('One tap away.','В одно касание.')} artFit="phone" screenSwitch="inner"
+          pin id="player-experience" eyebrow={t('Player experience','Для игрока')} lead={t('Every market.','Все ставки.')} accent={t('One tap away.','В одно касание.')} artFit="phone"
           items={[
             {nav:t('Mobile optimised','Сделано для смартфона'),title:t('Quick to find, quick to bet','Быстро нашёл, быстро поставил'),body:t('The app is fast and responsive, so players discover events, explore markets and place their selections with ease.','Приложение работает быстро: игрок легко находит матч, смотрит, на что можно поставить, и делает ставку.'),screen:<ScreenBrowse/>},
             {nav:t('Pre-match and live','До матча и в лайве'),title:t('Pre-match to live, one app','До матча и в лайве, всё в одном приложении'),body:t('Pre-match markets, live betting, bet placement and account management sit in one app, so players never switch channels.','Ставки до матча и по ходу игры, баланс и настройки собраны в одном приложении. Переключаться никуда не нужно.'),screen:<ScreenLive/>},

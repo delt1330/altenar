@@ -1,46 +1,68 @@
 /* Card visuals (card-visuals.tsx; Boris 22.12): each card's own layout. The panel and its parts: panel.css. */
 
-/* Offer: who the player is over what they get; the active offer is in blue. */
-html[data-product-page] .cv-player{display:flex;flex-direction:column;padding:16px}
-html[data-product-page] .cv-player>div:first-child{display:flex;align-items:center;gap:8px;min-width:0}
-html[data-product-page] .cv-player .cv-glyph{width:20px;height:20px;color:var(--ui-text-2)}
-html[data-product-page] .cv-player>div:nth-child(2){display:flex;align-items:baseline;gap:8px;margin:56px 0 10px}
-html[data-product-page] .tp-main .cv-player .cv-value:not(#_){transition:color .5s ease}
-html[data-product-page] .tp-main .cv-player[data-on] .cv-value:not(#_){color:var(--ui-accent)}
-html[data-product-page] .tp-main .cv-player s:not(#_){font:400 14px/1 var(--ui-font);color:var(--ui-text-3)}
-html[data-product-page] .tp-main .cv-player>b:not(#_){white-space:normal;color:var(--ui-text-2)}
+/* Sportsbook, «More ways to grow»: Lera's «Bento blocks» (comment a1c21d8c, Boris 24.12), her sizes on our panel. The active field
+   and route have a thin blue outline (--cv-edge), the only one inside the panels. */
+html[data-product-page] :is(.cv-promo,.cv-leagues,.cv-act){padding:16px}
+html[data-product-page] :is(.cv-promo,.cv-routes){--cv-edge:inset 0 0 0 1px #08b4ff66}
 
-/* Priority: the last row takes the light at once and is carried over the others to the
-   first place, the rest move down by one. The rows are opaque. */
-html[data-product-page] .cv-priority>div{--row:40px;--gap:6px;position:relative;height:calc(var(--row)*4 + var(--gap)*3)}
-html[data-product-page] .cv-priority>div>div{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:12px;box-sizing:border-box;height:var(--row);padding:0 14px;border-radius:var(--ui-radius-row);background:#0f1318;color:var(--ui-text-3);translate:0 calc(var(--at)*(var(--row) + var(--gap)));transition:translate .9s cubic-bezier(.22,1,.36,1),background-color .18s ease,color .18s ease}
-html[data-product-page] .cv-priority>div>div[data-on]{z-index:1;background:var(--cv-hot);color:var(--ui-accent);transition:translate .9s cubic-bezier(.22,1,.36,1)}
-html[data-product-page] .tp-main .cv-priority b:not(#_){margin-right:auto;font-size:13px;line-height:16px;color:var(--ui-text-2)}
-html[data-product-page] .tp-main .cv-priority [data-on] b:not(#_){color:#fff}
-html[data-product-page] .cv-priority>div>div>i{width:14px;height:6px;background:linear-gradient(#fff 1.5px,transparent 1.5px calc(100% - 1.5px),#fff calc(100% - 1.5px));opacity:.35}
+/* Offer: the rule on the left, field by field, and the offer it gives. */
+html[data-product-page] .cv-promo{display:grid;grid-template-columns:minmax(0,1fr) 40px 280px;align-items:stretch}
+html[data-product-page] .cv-promo__rule{display:flex;flex-direction:column;gap:8px}
+html[data-product-page] .cv-promo__rule>div{display:flex;flex:1;flex-direction:column;justify-content:center;gap:5px;min-height:64px;padding:0 16px;border-radius:var(--ui-radius-row);background:var(--ui-row);transition:background-color .35s ease,box-shadow .35s ease}
+html[data-product-page] .cv-promo__rule>[data-on]{background:#08b4ff1a;box-shadow:var(--cv-edge)}
+html[data-product-page] .tp-main .cv-promo__rule b:not(#_){font-size:16px;line-height:20px;animation:cv-in .5s ease backwards}
+html[data-product-page] .cv-promo__link{align-self:center;height:1px;background:linear-gradient(90deg,var(--ui-accent) 50%,#ffffff2e 50%) 100% 0/200% 100%;transition:background-position .5s ease}
+html[data-product-page] .cv-promo__link[data-on]{background-position:0 0}
+html[data-product-page] .cv-offer{display:flex;flex-direction:column;box-sizing:border-box;padding:18px;border-radius:var(--ui-radius-row);background:radial-gradient(120% 90% at 100% 0,#08b4ff40,#0000 70%),#ffffff12;opacity:.45;transition:opacity .4s ease}
+html[data-product-page] .cv-offer[data-on]{opacity:1}
+html[data-product-page] .cv-offer__value{display:flex;align-items:baseline;gap:10px;margin:auto 0 8px;animation:cv-in .5s ease backwards}
+html[data-product-page] .tp-main .cv .cv-offer__value>b:not(#_){font:400 56px/1 var(--ui-font);letter-spacing:-.035em}
+html[data-product-page] .tp-main .cv-offer__value>s:not(#_){font:400 18px/1 var(--ui-font);color:var(--ui-text-3)}
+html[data-product-page] .tp-main .cv b.cv-offer__text:not(#_){min-height:32px;font-size:13px;line-height:16px;white-space:normal;color:var(--ui-text-2)}
+html[data-product-page] .tp-main .cv b.cv-offer__cta:not(#_){display:grid;place-items:center;height:36px;margin-top:12px;border-radius:6px;background:var(--ui-accent);font-size:13px;color:var(--ui-on-accent)!important;-webkit-text-fill-color:currentColor}
 
-/* LiveEdit: a site in a browser window, its banner; under it the matches to choose from, the cursor on one of them. */
-html[data-product-page] .cv-edit>.cv-url{padding:4px 4px 12px}
-html[data-product-page] .cv-edit__banner{position:relative;box-sizing:border-box;height:128px;padding:16px;overflow:hidden;border-radius:var(--ui-radius-row);background:var(--cv-hot)}
-html[data-product-page] .tp-main .cv-edit__banner>b:not(#_){display:block;font:400 26px/30px var(--ui-font);letter-spacing:-.02em;animation:cv-in .45s ease backwards}
-html[data-product-page] .cv-edit__banner .cv-ball{position:absolute;right:-14px;bottom:-26px;width:118px;height:118px;stroke-width:1.1;color:var(--ui-accent);animation:cv-roll-in .6s cubic-bezier(.22,1,.36,1) backwards}
-@keyframes cv-roll-in{from{opacity:0;translate:34px 0;rotate:50deg}}
-html[data-product-page] .cv-edit__pick{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
-html[data-product-page] .cv-edit__pick>div{display:grid;place-items:center;height:52px;border-radius:var(--ui-radius-row);background:var(--ui-row);color:var(--ui-text-3);transition:background-color .35s ease,color .35s ease}
-html[data-product-page] .cv-edit__pick>[data-on]{background:var(--ui-row-on);color:#fff}
-html[data-product-page] .cv-edit__pick .cv-ball{width:20px;height:20px;stroke-width:3}
-html[data-product-page] .cv-edit__pick>svg{position:absolute;top:28px;left:calc((100% + 6px)/3*var(--at) + (100% - 12px)/6 + 6px);width:22px;height:22px;fill:#fff;stroke:#05080d;stroke-width:1.5;stroke-linejoin:round;transition:left .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
+/* Priority: the leagues of a country, its first one tinted; the rows travel to their places in the next country. */
+html[data-product-page] .cv-leagues>div:last-child{position:relative;height:202px;margin-top:12px;overflow:hidden}
+html[data-product-page] .cv-leagues>div:last-child>div{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;height:46px;padding:0 12px;border-radius:var(--ui-radius-row);background:#0f1318;transform:translateY(calc(var(--at)*52px));transition:transform .7s cubic-bezier(.3,.8,.2,1) .15s,opacity .35s ease .55s,background-color .5s ease}
+html[data-product-page] .cv-leagues>div:last-child>[data-top]{z-index:1;background:#0c2734}
+html[data-product-page] .cv-leagues>div:last-child>[data-off]{opacity:0;transition:opacity .2s ease,transform 0s .3s}
+html[data-product-page] .cv-leagues span{display:flex;flex-direction:column;gap:2px;min-width:0}
+html[data-product-page] .tp-main .cv-leagues>div:last-child b:not(#_){font-size:13px;line-height:16px}
+html[data-product-page] .tp-main .cv-leagues em:not(#_){font-size:11px;color:var(--ui-text-3)}
+html[data-product-page] .tp-main .cv-leagues [data-top] em:not(#_){color:var(--ui-accent)}
 
-/* Grow: what is there already and, tinted, what joins it. */
-html[data-product-page] .cv-grow__parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
-html[data-product-page] .cv-grow__parts>div{height:108px;border-radius:var(--ui-radius-row);background:var(--ui-row)}
-html[data-product-page] .cv-grow__parts>div>div{position:relative;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;height:100%;padding:14px;animation:cv-in .5s ease backwards}
-html[data-product-page] .tp-main .cv-grow__parts b:not(#_){font-size:14px;line-height:18px}
-html[data-product-page] .cv-grow__parts .cv-glyph{width:20px;height:20px;color:var(--ui-text-2)}
-html[data-product-page] .cv-grow__parts>[data-new]{background:var(--cv-hot)}
-html[data-product-page] .cv-grow__parts .cv-mark{position:absolute;top:14px;right:14px}
-html[data-product-page] .cv-grow__parts>[data-new]>div{animation-delay:.35s}
-html[data-product-page] .cv-grow__parts>[data-new] .cv-glyph{color:var(--ui-accent)}
+/* LiveEdit: the bets on a match grow, it is pinned and appears on the site. */
+html[data-product-page] .cv-act{display:flex;flex-direction:column;gap:8px}
+html[data-product-page] .tp-main .cv-act b:not(#_){font-size:13px;line-height:16px}
+html[data-product-page] .cv-act__top>div{display:flex;justify-content:space-between}
+html[data-product-page] .cv-act__top>svg{display:block;width:100%;height:64px;margin-top:4px;overflow:visible}
+html[data-product-page] .cv-act__top path{fill:#08b4ff1a}
+html[data-product-page] .cv-act__top path[pathLength]{fill:none;stroke:var(--ui-accent);stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+html[data-product-page] .cv-act__top path[data-draw]{stroke-dasharray:1;animation:cv-draw 1.3s both}
+@keyframes cv-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+html[data-product-page] .cv-act__pin{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 12px;border-radius:var(--ui-radius-row);background:var(--ui-row)}
+html[data-product-page] .cv-act__site{box-sizing:border-box;min-height:120px;padding:10px 12px 12px;border-radius:var(--ui-radius-row);background:var(--ui-row)}
+html[data-product-page] .cv-act__site>div{display:flex;align-items:center;justify-content:space-between;gap:8px;height:34px;margin-top:6px;padding:0 10px;overflow:hidden;border-radius:6px;background:var(--ui-row)}
+html[data-product-page] .cv-act__site>[data-new]{height:0;margin-top:0;background:#08b4ff26;opacity:0;transition:height .5s cubic-bezier(.3,.8,.2,1),margin .5s ease,opacity .4s ease}
+html[data-product-page] .cv-act__site[data-on]>[data-new]{height:42px;margin-top:6px;opacity:1}
+html[data-product-page] .tp-main .cv-act__site em:not(#_){font-size:11px;color:var(--ui-accent)}
+
+/* Grow: from one platform a line to each of the three routes, the active one in blue. */
+html[data-product-page] .cv-routes{display:grid;grid-template-columns:180px minmax(60px,1fr) minmax(0,342px);align-items:stretch;height:288px;padding:20px}
+html[data-product-page] .cv-routes__core{display:grid;place-items:center;align-self:center;box-sizing:border-box;height:98px;padding:0 20px;border-radius:var(--ui-radius-row);background:radial-gradient(120% 120% at 100%,#08b4ff33,#0000 70%),var(--ui-row);text-align:center}
+html[data-product-page] .tp-main .cv-routes__core>b:not(#_){font-size:16px;line-height:21px;white-space:normal}
+html[data-product-page] .cv-routes>svg{width:100%;height:100%}
+html[data-product-page] .cv-routes path{fill:none;stroke:#ffffff2e;stroke-width:1.5;vector-effect:non-scaling-stroke}
+html[data-product-page] .cv-routes path[data-on]{stroke:var(--ui-accent);stroke-width:2;stroke-dasharray:1;animation:cv-draw .8s both}
+html[data-product-page] .cv-routes__list{display:grid;grid-template-rows:repeat(3,1fr);gap:12px}
+html[data-product-page] .cv-routes__list>div{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 18px;border-radius:var(--ui-radius-row);background:var(--ui-row);transition:background-color .5s ease,box-shadow .5s ease}
+html[data-product-page] .cv-routes__list>[data-on]{background:#08b4ff14;box-shadow:var(--cv-edge)}
+html[data-product-page] .cv-routes__list>div>div{display:flex;align-items:center;gap:10px}
+html[data-product-page] .cv-routes__list>div>div>i{font:300 20px/1 var(--ui-font);color:var(--ui-text-3)}
+html[data-product-page] .tp-main .cv-routes__list b:not(#_){font:400 20px/24px var(--ui-font);letter-spacing:-.01em}
+html[data-product-page] .tp-main .cv-routes__list b[data-add]:not(#_){display:flex;align-items:center;gap:8px;opacity:.5;transition:opacity .5s ease,color .5s ease}
+html[data-product-page] .tp-main .cv-routes__list>[data-on] b[data-add]:not(#_){opacity:1;color:var(--ui-accent)!important}
+html[data-product-page] .cv-routes__list .cv-glyph{width:16px;height:16px}
 
 /* Feed: the match, how many bets it has and a rolling list of them. */
 html[data-product-page] .cv-feed{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px}
@@ -144,9 +166,9 @@ html[data-product-page] .cv-term__list>[data-tone="alert"][data-hot]{background:
 html[data-product-page] .tp-main .cv-term__list>[data-tone="off"] b:not(#_){color:var(--ui-text-3)}
 
 @media (max-width:1199px){
-  html[data-product-page] .cv-player,html[data-product-page] .cv-venue{padding:12px}
-  html[data-product-page] .cv-player>div:nth-child(2){margin-top:48px}
-  html[data-product-page] .cv-player .cv-glyph{display:none}
+  html[data-product-page] .cv-promo{grid-template-columns:minmax(0,1fr) 28px 220px}
+  html[data-product-page] .cv-routes{grid-template-columns:140px minmax(40px,1fr) minmax(0,300px);padding:16px}
+  html[data-product-page] .cv-venue{padding:12px}
   html[data-product-page] .cv-feed{grid-template-columns:156px minmax(0,1fr);gap:14px}
   html[data-product-page] .tp-main .cv-feed__markets em:not(#_){width:42px}
   html[data-product-page] .cv-limit{padding:14px}
@@ -159,7 +181,6 @@ html[data-product-page] .tp-main .cv-term__list>[data-tone="off"] b:not(#_){colo
   html[data-product-page] .cv-term__list>div{padding:0 10px}
 }
 @media (max-width:1100px){
-  html[data-product-page] .tp-main .cv-edit__banner>b:not(#_){font-size:23px}
   html[data-product-page] .cv-support__log>div{gap:8px;padding:0 8px}
   html[data-product-page] .tp-main .cv .cv-support__log :is(b,em):not(#_){font-size:11px;letter-spacing:-.01em}
 }

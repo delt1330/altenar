@@ -1,4 +1,4 @@
-// Benefit visuals: one large object per card for the products' Benefits (Benefits in blocks.tsx, a Bento with look="object"; Boris
+// Benefit visuals: one compact object per card, in a panel like the live ones (Boris 24.12) for the products' Benefits (Benefits in blocks.tsx, a Bento with look="object"; Boris
 // 22.12, in the style of Figma ALTENAR.COM · Redesign › Bento 10350:29174). An object is simple enough to read at a glance next to
 // the card's title, has almost no captions and no outlines, and answers the pointer; until then it plays on its own. The board's
 // green and orange are the site's blue here; red marks a fault only. Demo states: no product figures.
@@ -41,7 +41,7 @@ export function Consolidate({turn}:Turn){
   const {ref,step,pick}=usePlay(2,s=>s?3200:2000,turn,1),one=step===1;
   return <div ref={ref} className="bo bo-merge" data-on={on(one)}>
     <div className="bo-top"><Figure value={one?1:6} unit={one?t('system','система'):t('systems','систем')}/><Choice items={[t('Separate systems','Разные системы'),t('One platform','Одна платформа')]} active={step} pick={pick}/></div>
-    <div className="bo-merge__row">{range(6).map(i=><i key={i} style={{borderRadius:!one?16:i===0?'16px 0 0 16px':i===5?'0 16px 16px 0':0}}/>)}</div>
+    <div className="bo-merge__row">{range(6).map(i=><i key={i} style={{borderRadius:!one?8:i===0?'8px 0 0 8px':i===5?'0 8px 8px 0':0}}/>)}</div>
   </div>;
 }
 /** The switch goes from by hand to automatic. */
@@ -54,8 +54,8 @@ export function Automatic({turn}:Turn){
 }
 /** Sports and casino meet, and in what they share stands the player. */
 export function OnePlayer({turn}:Turn){
-  const {ref,value,set,free}=useDial([78,44,44],1700,turn,1);
-  return <div ref={ref} className="bo bo-venn" data-on={on(value<62)} style={css({'--apart':`${value}px`})} data-pick="" onPointerMove={e=>set(44+Math.round(Math.abs(spot(e)[0]-.5)*68))} onPointerLeave={free}>
+  const {ref,value,set,free}=useDial([53,30,30],1700,turn,1);
+  return <div ref={ref} className="bo bo-venn" data-on={on(value<42)} style={css({'--apart':`${value}px`})} data-pick="" onPointerMove={e=>set(30+Math.round(Math.abs(spot(e)[0]-.5)*46))} onPointerLeave={free}>
     <i><i/></i><i/><b>{t('Sports','Ставки')}</b><b>{t('Casino','Казино')}</b><Glyph icon={PERSON}/>
   </div>;
 }
@@ -122,7 +122,7 @@ export function Brands({turn}:Turn){
 export function Styling({turn}:Turn){
   const {ref,value,set,free}=useDial([.08,.5,.94],1900,turn,1),look=value<.34?'white':value<.67?'blue':'dark';
   return <div ref={ref} className="bo bo-style" style={css({'--at':value})}>
-    <div className="bo-mini" data-look={look} style={{borderRadius:4+value*32}}><Ball sport={FOOTBALL}/><div>{range(3).map(i=><i key={i} style={{borderRadius:2+value*14}}/>)}</div></div>
+    <div className="bo-mini" data-look={look} style={{borderRadius:3+value*20}}><Ball sport={FOOTBALL}/><div>{range(3).map(i=><i key={i} style={{borderRadius:1+value*8}}/>)}</div></div>
     <div className="bo-slide" data-pick="" onPointerMove={e=>set(spot(e)[0])} onPointerLeave={free}><i/><s/></div>
   </div>;
 }
@@ -234,6 +234,6 @@ export function Levels({turn}:Turn){
 }
 /** Terminals, the counter, reports and the app come together in one system. */
 export function OneSystem({turn}:Turn){
-  const {ref,step,pick}=usePlay(2,s=>s?3000:1500,turn,1),one=step===1,corners=['24px 0 0 0','0 24px 0 0','0 0 0 24px','0 0 24px 0'];
-  return <div ref={ref} className="bo bo-join" data-on={on(one)} data-pick="" onPointerEnter={()=>pick(1)}><div>{[symbol('rectangle.3.group.fill'),symbol('banknote.fill'),symbol('chart.bar.xaxis'),PHONE_ICON].map((icon,i)=><i key={i} style={{borderRadius:one?corners[i]:18}}><Glyph icon={icon}/></i>)}</div></div>;
+  const {ref,step,pick}=usePlay(2,s=>s?3000:1500,turn,1),one=step===1,corners=['8px 0 0 0','0 8px 0 0','0 0 0 8px','0 0 8px 0'];
+  return <div ref={ref} className="bo bo-join" data-on={on(one)} data-pick="" onPointerEnter={()=>pick(1)}><div>{[symbol('rectangle.3.group.fill'),symbol('banknote.fill'),symbol('chart.bar.xaxis'),PHONE_ICON].map((icon,i)=><i key={i} style={{borderRadius:one?corners[i]:8}}><Glyph icon={icon}/></i>)}</div></div>;
 }

@@ -50,9 +50,8 @@
 .partner-details>[data-name^='partner detail']{position:relative;inset:auto;width:100%;height:auto;grid-area:1/1;transition:opacity 60ms linear;min-width:0}
 .partner-details [data-name='section-clients__partner-desc'] p{width:100%}
 .partner-detail-name{grid-area:1/1;font-size:32px;line-height:1.2;letter-spacing:-.64px;color:#141a22}
-/* The whole statement stays within its own tall section, then leaves upwards. */
-[data-name='section-statement']{display:block;position:relative;height:calc(220svh - 76px);padding:0;overflow:visible;background:#fbfcfe;isolation:isolate}
-[data-name='statement__plate']{position:sticky;top:76px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:32px;width:100%;height:calc(100svh - 76px);padding:64px var(--page-gutter);background:#fbfcfe;border-radius:0}
+[data-name='section-statement']{display:block;position:relative;padding:0;overflow:visible;background:#fbfcfe;isolation:isolate}
+[data-name='statement__plate']{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:32px;width:100%;padding:160px var(--page-gutter);background:#fbfcfe;border-radius:0}
 [data-node-id='I4011:36550;3933:58740']{width:min(900px,85%)}
 [data-node-id='I4011:36550;3933:58740']>span{font-size:var(--h3)}
 /* Solutions */
@@ -113,4 +112,4 @@
 [data-name='footer__logos-row']{flex-wrap:wrap;gap:24px 32px;justify-content:space-between}
 [data-node-id='I4011:36550;4001:112219']{width:100%;height:auto;aspect-ratio:1360/209}
 @media(max-width:1280px){[data-name='navbar__bar']{grid-template-columns:135px minmax(0,1fr) auto;gap:12px}[data-name='logo_main']{width:135px;height:27.17px}[data-name='navbar__link']{padding-left:9px;padding-right:9px}[data-name='navbar__link'] p{font-size:14px}[data-name='navbar-actions__pair']{gap:8px}[data-name='navbar__cta']{padding-left:14px;padding-right:14px}[data-name='navbar__cta'] p{font-size:14px}[data-name='section-clients__intro']>p:nth-child(2)>span{font-size:52px}[data-name='contact__form']{padding-left:56px;padding-right:32px;gap:32px}[data-name='contact__lead']{padding:40px}[data-name='section-faq']{gap:56px}}
-@media(prefers-reduced-motion:reduce){[data-hero-state]{display:none}[data-name='section-statement']{height:auto;min-height:535px}[data-name='statement__plate']{position:relative;top:0;height:auto;min-height:535px}.cases-track{transition:none}}
+@media(prefers-reduced-motion:reduce){[data-hero-state]{display:none}.cases-track{transition:none}}

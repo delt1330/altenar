@@ -109,6 +109,10 @@ html[data-altenar-glow] [data-name='cases__slide'] .case-card__media::after{disp
 html[data-altenar-glow] [data-name='cases__slide'] .case-card__image{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#03080e;-webkit-mask:var(--case-notch);mask:var(--case-notch)}
 html[data-altenar-glow] [data-name='cases__slide'] .case-card__image>picture{display:block;width:100%;height:100%}
 html[data-altenar-glow] [data-name='cases__slide'].case-card .case-card__media img{transform:none;transition:none}
+/* The picture leans in under the pointer; the logo and the notch stay (Boris 24.12). */
+html[data-altenar-glow] [data-name='cases__slide'].case-card .case-card__media .case-card__picture{transition:transform .8s cubic-bezier(.22,1,.36,1)}
+html[data-altenar-glow] [data-name='cases__slide'].case-card:is(:hover,:focus-within) .case-card__media .case-card__picture{transform:scale(1.06)}
+@media(prefers-reduced-motion:reduce){html[data-altenar-glow] [data-name='cases__slide'].case-card .case-card__media .case-card__picture{transform:none!important}}
 html[data-altenar-glow] [data-name='cases__slide'] .case-card__media .case-card__picture{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
 html[data-altenar-glow] [data-name='cases__slide'] .case-card__media .case-card__logo{position:relative!important;inset:auto!important;z-index:1;width:min(295px,100%);height:49px;display:grid;place-items:center;translate:none}
 html[data-altenar-glow] [data-name='cases__slide'] .case-card__media .case-card__logo>img{display:block;width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1)}
@@ -155,3 +159,5 @@ html[data-altenar-glow] [data-cases-layout='single'] .cases-viewport{width:100%;
 html[data-altenar-glow] [data-cases-layout='single'] .cases-track{justify-content:center}
 /* One card on tablet and mobile: the vertical card takes the full width. */
 @media(max-width:1024px){html[data-altenar-glow] [data-cases-layout='single'] [data-name='cases__slide']{flex-basis:100%;width:100%}}
+/* Room under the cards inside the scrolling row: while they rise into place (block-reveal.ts) their bottom edge is not cut. */
+html[data-altenar-glow] .cases-viewport{padding-bottom:40px;margin-bottom:-40px}

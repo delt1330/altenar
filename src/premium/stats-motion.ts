@@ -41,8 +41,8 @@ export function setupStatsMotion(){
     observer.disconnect();
     // The first-load cover (hero-motion.ts) is still up: start once it is gone, after the hero text.
     const cover=document.querySelector('.hero-load-cover');
-    if(!cover){play(inView?1.3:.3);return;}
-    wait=new MutationObserver(()=>{if(!cover.isConnected){wait!.disconnect();play(1);}});
+    if(!cover){play(inView?.8:.3);return;}
+    wait=new MutationObserver(()=>{if(!cover.isConnected){wait!.disconnect();play(.5);}});
     wait.observe(cover.parentElement!,{childList:true});
   },{rootMargin:'0px 0px -20% 0px'});
   observer.observe(panel);

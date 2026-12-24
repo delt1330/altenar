@@ -16,7 +16,6 @@ html[data-product-page] .tp-main .tp-hero[data-art-fit="scene"]+.tp-section{posi
 html[data-product-page] .tp-main .tp-hero[data-art-fit="scene"]:has([data-scene="mobile"]){margin-bottom:110px}
 
 html[data-product-page] .tp-main .tp-hero .tp-hero-art.pp-scene-float{animation:7s ease-in-out infinite pp-scene-float}
-@keyframes pp-scene-float{0%,to{transform:translateY(0)}50%{transform:translateY(-14px)}}
 @media (prefers-reduced-motion:reduce){html[data-product-page] .tp-main .tp-hero .tp-hero-art.pp-scene-float{animation:none}}
 
 /* Tablet stage (SSBT and AGP): the render 1512 × 1299 scaled to 660 wide, the screen clipped by its mask. */

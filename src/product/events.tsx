@@ -109,7 +109,7 @@ const PHOTO=220;
 const TeamCard=({member,callLabel,profileLabel,onCall}:{member:Member;callLabel:string;profileLabel:string;onCall?:(name:string)=>void})=>{
   const k=PHOTO/member.size[1],fit=([w,h]:[number,number]):[number,number]=>[Math.round(w*k),Math.round(h*k)];
   return <>
-    <svg className="pp-notch" viewBox="0 0 84 80" width="84" height="80" fill="none" aria-hidden="true"><path d="M83.5 0V16C83.5 22.35 78.35 27.5 72 27.5H45.26C40.42 27.5 36.2 30.81 35.06 35.52L26.14 72.24C25.11 76.5 21.29 79.5 16.91 79.5H0"/></svg>
+    <svg className="pp-notch" viewBox="0 0 84 80" width="84" height="80" fill="none" aria-hidden="true"><path data-fill="" d="M83.5 0V16C83.5 22.35 78.35 27.5 72 27.5H45.26C40.42 27.5 36.2 30.81 35.06 35.52L26.14 72.24C25.11 76.5 21.29 79.5 16.91 79.5H0V0Z"/><path d="M83.5 0V16C83.5 22.35 78.35 27.5 72 27.5H45.26C40.42 27.5 36.2 30.81 35.06 35.52L26.14 72.24C25.11 76.5 21.29 79.5 16.91 79.5H0"/></svg>
     <div className="pp-team__portrait">
       {member.film?<AlivePhoto photo={member.photo} film={member.film} size={fit(member.size)} filmSize={member.filmSize&&fit(member.filmSize)}/>:<img src={member.photo} width={fit(member.size)[0]} height={PHOTO} loading="lazy" alt=""/>}
       <span className="pp-team__tag">{member.tag}</span>

@@ -15,14 +15,16 @@ export function softHeading(el:HTMLElement,delay=0,done?:()=>void){
     // a clipped gradient for its accent word while its own text is filled solid.
     const clear=(value:string)=>value==='transparent'||/,\s*0\)$/.test(value);
     return css.backgroundImage!=='none'&&(css.webkitBackgroundClip==='text'||css.backgroundClip==='text')&&clear(css.webkitTextFillColor||css.color);
-  }).map(node=>({node,image:getComputedStyle(node).backgroundImage,box:node.getBoundingClientRect(),inline:node.style.backgroundImage,priority:node.style.getPropertyPriority('background-image')}));
+  }).map(node=>({node,image:getComputedStyle(node).backgroundImage,box:node.getBoundingClientRect(),lines:getComputedStyle(node).getPropertyValue('-webkit-box-decoration-break')==='clone'?[...node.getClientRects()]:[],inline:node.style.backgroundImage,priority:node.style.getPropertyPriority('background-image')}));
   // Letters are wrapped in <div>, not <span>: stylesheets paint a heading's accent with rules like `h2 span`, which
   // would catch every letter.
   const split=SplitText.create(el,{type:'words,chars',tag:'div'});
   const chars=split.chars as HTMLElement[];
-  holders.forEach(({node,image,box})=>{
+  holders.forEach(({node,image,box:whole,lines})=>{
     chars.filter(char=>node.contains(char)).forEach(char=>{
-      const at=char.getBoundingClientRect();
+      const at=char.getBoundingClientRect(),middle=at.top+at.height/2;
+      // box-decoration-break:clone gives every line the whole gradient.
+      const box=lines.find(line=>middle>=line.top&&middle<=line.bottom)??whole;
       const own:Record<string,string>={'background-image':image,'background-repeat':'no-repeat','background-size':`${box.width}px ${box.height}px`,
         'background-position':`${box.left-at.left}px ${box.top-at.top}px`,'-webkit-background-clip':'text','background-clip':'text','-webkit-text-fill-color':'transparent'};
       Object.entries(own).forEach(([name,value])=>char.style.setProperty(name,value,'important'));
@@ -34,6 +36,24 @@ export function softHeading(el:HTMLElement,delay=0,done?:()=>void){
   gsap.set(chars,{opacity:0,filter:'blur(20px)',y:20});
   const tween=gsap.to(chars,{opacity:1,filter:'blur(0px)',y:0,duration:1.2,stagger:.03,delay,ease:'power2.out',onComplete:restore});
   return()=>{tween.kill();restore();};
+}
+/**
+ * Holds a long text to the line breaks it has now, for the length of its entrance: split into letters it wraps in other
+ * places, so the lines would jump when the markup is put back. Returns the release.
+ */
+export function lockLines(el:HTMLElement){
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),range=document.createRange(),breaks:[Text,number][]=[];
+  let bottom=-Infinity;
+  for(let text=walker.nextNode() as Text|null;text;text=walker.nextNode() as Text|null)for(let i=0;i<text.length;i++){
+    if(/\s/.test(text.data[i]))continue;
+    range.setStart(text,i);range.setEnd(text,i+1);
+    const box=range.getBoundingClientRect();
+    if(bottom!==-Infinity&&box.top+box.height/2>bottom)breaks.push([text,i]);
+    bottom=box.bottom;
+  }
+  breaks.reverse().forEach(([text,i])=>{const br=document.createElement('br');br.dataset.lineLock='';text.splitText(i).before(br);});
+  const space=el.style.whiteSpace;el.style.whiteSpace='nowrap';
+  return()=>{el.style.whiteSpace=space;el.querySelectorAll('br[data-line-lock]').forEach(br=>br.remove());el.normalize();};
 }
 /** What counts as a heading here: h1/h2 and the titles marked by markTitles. */
 export const TITLE='h1,h2,[data-soft-heading]';

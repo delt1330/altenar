@@ -1,368 +1,173 @@
-/* Mobile App · Player experience: the three app screens in the phone (ScreenBrowse, ScreenLive, ScreenPush in screens.tsx).
-   Layout of the Figma phone 10112:64217 in the UI illustration theme of Figma 9914:13592 (Boris 20.12), on the shared --ui-*
-   tokens (kit.css): a near-black app surface; tiles, rows and odds in white at .05–.10 with no outline, glow or gradient;
-   text white, .6 and #6b7280; colour only in the one accent (the active tab, live minutes and dots, the chosen price, the
-   featured sport, the bar or line that matters, the primary action's text); up/down only as small toned-down text. Borders
-   that used to be coloured stay as transparent borders of the same width, so nothing moves. Sized from the screen width: .pp-screen__ui is the container (100cqw wide, 212.75cqw
-   high). Everything scales with it, text included, so the layout is the same at any size and nothing gets cut; the smallest
-   text (--pv-xs, 3cqw) is 9px once the screen is 300px wide (at 1440 × 900 it is about 302px).
-   "On" is .rd-art[data-in]>.pp-screen.active: the screen is the current step and the phone is on screen (data-in, main.tsx).
-   Motion only on transform, opacity and stroke-dashoffset, one easing (--pv-e); the playing video's progress runs linear.
-   Leaving, the tiles go up and fade one after another (0.18s, 10ms apart); coming in, they rise from below one after another
-   from 0.22s, so two screens never show at once. Movement, delays and the details' start states sit under
-   prefers-reduced-motion:no-preference; with reduced motion the screens just switch (a short fade). */
-
-/* Tools with screenSwitch="inner" (blocks.tsx: data-screen-switch="inner" on .rd-art, the step screens opaque and without
-   their own frame). The active screen lies under the others, whose content fades out over it; only the active screen paints
-   the graphite background and, below 1024px, the phone frame (on desktop the frame is .rd-art's own background, kit.css). */
-html[data-product-page] .rd-art[data-screen-switch="inner"]>.pp-screen{z-index:2}
-html[data-product-page] .rd-art[data-screen-switch="inner"]>.pp-screen.active{z-index:1}
-html[data-product-page] .rd-art[data-screen-switch="inner"]>.pp-screen>.pp-screen__ui{background:transparent}
-html[data-product-page] .rd-art[data-screen-switch="inner"]>.pp-screen.active>.pp-screen__ui{background:
-#05080d}
-@media (max-width:1023px){
-  html[data-product-page] .rd-art[data-screen-switch="inner"]>.pp-screen.active::before{content:'';position:absolute;inset:0;background:url(/mobile-app/phone-frame.webp) center/contain no-repeat}
-}
-
-html[data-product-page] .pv{--pv-e:cubic-bezier(.2,.7,.2,1);--pv-xs:3cqw;--pv-s:3.1cqw;position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;gap:2.6cqw;box-sizing:border-box;padding:13.8cqw 4.5cqw 24.5cqw;overflow:hidden;color:var(--ui-text);font:500 var(--pv-s)/1.25 var(--ui-font);letter-spacing:0;text-align:left;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
-html[data-product-page] .pv *{box-sizing:border-box}
-html[data-product-page] .pv i{display:block;font-style:normal}
-html[data-product-page] .pv b,html[data-product-page] .pv strong{font-weight:500}
-html[data-product-page] .pv em{font-style:normal}
-html[data-product-page] .pv small{font-size:var(--pv-xs);line-height:1.25;font-weight:400;color:var(--ui-text-2)}
-html[data-product-page] .pv svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
-html[data-product-page] .pv svg.pv-fill{fill:currentColor;stroke:none}
-/* A screen that is not the current step paints nothing once its content has faded out. */
-html[data-product-page] .pp-screen:not(.active) .pv{visibility:hidden;transition:visibility 0s .5s}
-
-/* Status bar, tab bar, home indicator: the same on every screen. The new screen's copy appears under the old one, which
-   fades only after that, so they look still; on Push the tab bar and the small clock go away softly. */
-html[data-product-page] .pv-fixed{opacity:0;transition:opacity .2s var(--pv-e) .2s}
-html[data-product-page] .pp-screen.active .pv-fixed{opacity:1;transition:opacity .2s var(--pv-e)}
-html[data-product-page] .pv-status{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:center;justify-content:space-between;height:13.6cqw;padding:0 7.4cqw 0 10.4cqw;font-size:3.7cqw}
-html[data-product-page] .pv-status>b{letter-spacing:-.01em}
-html[data-product-page] .pv .pv-status__icons{display:flex;align-items:center;gap:1.3cqw}
-html[data-product-page] .pv .pv-signal{display:flex;align-items:flex-end;gap:.45cqw;height:2.5cqw}
-html[data-product-page] .pv-signal i{width:.75cqw;border-radius:.25cqw;background:#fff}
-html[data-product-page] .pv-signal i:nth-child(1){height:35%}html[data-product-page] .pv-signal i:nth-child(2){height:58%}html[data-product-page] .pv-signal i:nth-child(3){height:80%}html[data-product-page] .pv-signal i:nth-child(4){height:100%}
-html[data-product-page] .pv .pv-wifi{width:3.8cqw;height:2.8cqw;stroke-width:1.9}
-html[data-product-page] .pv-battery{position:relative;width:6.2cqw;height:2.9cqw;padding:.4cqw;border:1px solid rgb(255 255 255/.45);border-radius:.95cqw}
-html[data-product-page] .pv-battery::after{content:'';position:absolute;right:-.85cqw;top:.85cqw;width:.45cqw;height:1cqw;border-radius:0 .3cqw .3cqw 0;background:rgb(255 255 255/.45)}
-html[data-product-page] .pv-battery>i{width:78%;height:100%;border-radius:.5cqw;background:#fff}
-html[data-product-page] .pv-tabbar{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:space-around;align-items:flex-start;height:21.5cqw;padding:3.8cqw 5cqw 0;border-top:1px solid rgb(255 255 255/.08);background:rgb(5 8 13/.92)}
-html[data-product-page] .pv-tabbar::after,html[data-product-page] .pv .pv-home{content:'';position:absolute;left:50%;bottom:2.3cqw;width:35cqw;height:1.3cqw;margin-left:-17.5cqw;border-radius:1cqw;background:rgb(255 255 255/.82)}
-html[data-product-page] .pv .pv-home{z-index:4}
-html[data-product-page] .pv-tabbar>i{position:relative;width:6.6cqw;height:6.6cqw;color:var(--ui-text-muted)}
-html[data-product-page] .pv-tabbar>i[data-on]{color:var(--ui-accent)}
-
-/* Header. The brand mark is a white ring on a white .10 tile (the notifications' app icon too): the accent stays for the
-   details. */
-html[data-product-page] .pv-head{flex:none;display:flex;align-items:center;gap:2.4cqw;height:9.6cqw}
-html[data-product-page] .pv .pv-btn{flex:none;display:grid;place-items:center;width:9.6cqw;height:9.6cqw;border:1px solid transparent;border-radius:3cqw;background:var(--ui-row);color:var(--ui-text)}
-html[data-product-page] .pv-btn svg{width:4.8cqw;height:4.8cqw}
-html[data-product-page] .pv-brand{display:flex;align-items:center;gap:1.8cqw;margin-right:auto;font-size:4.2cqw;letter-spacing:-.01em}
-html[data-product-page] .pv-logo{position:relative;flex:none;width:6.8cqw;height:6.8cqw;border-radius:2cqw;background:var(--ui-row-on)}
-html[data-product-page] .pv-logo::after{content:'';position:absolute;left:27%;top:27%;width:46%;height:46%;border:.65cqw solid #fff;border-radius:50%;border-right-color:transparent;transform:rotate(-45deg)}
-html[data-product-page] .pv-balance{display:flex;align-items:center;gap:1.6cqw;height:8.6cqw;padding:0 .9cqw 0 3cqw;border:1px solid transparent;border-radius:2.8cqw;background:var(--ui-row);font-size:3.4cqw}
-html[data-product-page] .pv .pv-balance>i{display:grid;place-items:center;width:6.6cqw;height:6.6cqw;border-radius:50%;background:var(--ui-row-on);color:var(--ui-accent)}
-html[data-product-page] .pv-balance svg{width:3.8cqw;height:3.8cqw;stroke-width:2.4}
-html[data-product-page] .pv .pv-title{flex:1;display:grid;justify-items:center;gap:.4cqw;min-width:0}
-html[data-product-page] .pv-title>b{font-size:3.8cqw}
-
-/* Cards: the theme's event card, white at .07, no outline. data-c marks the cards that had a coloured 1.5px outline: the
-   border keeps that width, transparent, so their content stays where it was. */
-html[data-product-page] .pv-card{position:relative;flex:none;min-width:0;padding:3cqw;border:1px solid transparent;border-radius:4.2cqw;background:var(--ui-event)}
-html[data-product-page] .pv-card[data-c]{border-width:1.5px}
-html[data-product-page] .pv-cardhead{flex:none;display:flex;align-items:center;gap:1cqw;margin-bottom:2cqw}
-html[data-product-page] .pv-cardhead>b{margin-right:auto;font-size:3.8cqw;white-space:nowrap}
-html[data-product-page] .pv-cardhead>svg{flex:none;width:3.4cqw;height:3.4cqw;margin-right:-.6cqw;color:var(--ui-text-3);stroke-width:2.2}
-html[data-product-page] .pv-dot{flex:none;width:1.6cqw;height:1.6cqw;border-radius:50%;background:var(--ui-accent)}
-html[data-product-page] .pv .pv-arrow{flex:none;width:0;height:0;border:.85cqw solid transparent}
-html[data-product-page] .pv [data-move=up] .pv-arrow{border-bottom:1.2cqw solid var(--ui-up);border-top-width:0;margin-top:-.2cqw}
-html[data-product-page] .pv [data-move=down] .pv-arrow{border-top:1.2cqw solid var(--ui-down);border-bottom-width:0;margin-top:.2cqw}
-html[data-product-page] .pv [data-move=up]{--m:var(--ui-up)}html[data-product-page] .pv [data-move=down]{--m:var(--ui-down)}
-
-/* Live video (Browse, and the picture in the newest notification). The footage (stands, pitch, players) keeps its colours;
-   the chrome over it is in the theme: dark scrims, white controls, LIVE in the accent, no glow. */
-html[data-product-page] .pv-video{position:relative;min-width:0;border:1px solid transparent;border-radius:4.2cqw;overflow:hidden;background:#0c1712;isolation:isolate}
-html[data-product-page] .pv-video__scene,html[data-product-page] .pv-video__pan,html[data-product-page] .pv-video__players,html[data-product-page] .pv-video__lights{position:absolute;inset:0}
-html[data-product-page] .pv-video__scene{overflow:hidden}
-html[data-product-page] .pv-video__stands{position:absolute;left:-2%;right:-2%;top:0;height:47%;filter:blur(.12cqw);background:
-  linear-gradient(180deg,#030405 0 18%,rgb(3 4 5/0) 18%),
-  radial-gradient(38% 70% at 18% 80%,rgb(0 0 0/.4),rgb(0 0 0/0) 70%),
-  radial-gradient(30% 60% at 72% 70%,rgb(255 255 255/.07),rgb(255 255 255/0) 70%),
-  radial-gradient(circle,rgb(255 255 255/.24) 0 .17cqw,rgb(255 255 255/0) .27cqw) 0 0/1.1cqw .9cqw,
-  radial-gradient(circle,rgb(255 168 140/.2) 0 .17cqw,rgb(255 168 140/0) .27cqw) .5cqw .4cqw/1.37cqw 1.13cqw,
-  radial-gradient(circle,rgb(150 196 255/.17) 0 .19cqw,rgb(150 196 255/0) .29cqw) .3cqw .7cqw/1.73cqw 1.31cqw,
-  repeating-linear-gradient(180deg,rgb(0 0 0/0) 0 2.8cqw,rgb(0 0 0/.45) 2.8cqw 3.2cqw),
-  linear-gradient(180deg,#0a0d12 0%,#18202b 45%,#29323f 100%)}
-html[data-product-page] .pv-video__pan{left:-8%;right:-8%}
-html[data-product-page] .pv-video__pitch{position:absolute;left:-70%;right:-70%;top:47%;height:170%;transform-origin:50% 0;transform:perspective(50cqw) rotateX(70deg);background:
-  linear-gradient(180deg,rgb(255 255 255/.85) 0 .32cqw,rgb(255 255 255/0) .32cqw),
-  linear-gradient(90deg,rgb(255 255 255/0) calc(53% - .2cqw),rgb(255 255 255/.72) calc(53% - .2cqw) calc(53% + .2cqw),rgb(255 255 255/0) calc(53% + .2cqw)),
-  linear-gradient(180deg,rgb(0 0 0/0) 20%,rgb(0 0 0/.28) 60%),
-  repeating-linear-gradient(90deg,#2f8e46 0 1.3%,#287f3d 1.3% 2.6%)}
-html[data-product-page] .pv-video__pitch::before{content:'';position:absolute;left:53%;top:19%;width:.7%;aspect-ratio:1;border-radius:50%;background:rgb(255 255 255/.8);transform:translate(-50%,-50%)}
-html[data-product-page] .pv-video__pitch::after{content:'';position:absolute;left:53%;top:19%;width:3.6%;aspect-ratio:1;border:.32cqw solid rgb(255 255 255/.72);border-radius:50%;transform:translate(-50%,-50%)}
-/* LED boards: dim and neutral, no glow. */
-html[data-product-page] .pv-video__boards{position:absolute;left:0;right:0;top:43.6%;height:3.6%;background:linear-gradient(90deg,#1a212b,#5d6774 16%,#1a212b 32%,#46505c 33% 47%,#1a212b 48%,#5d6774 66%,#1a212b 82%,#46505c);opacity:.85}
-html[data-product-page] .pv-video__players i{position:absolute;width:calc(1.05cqw*var(--s));height:calc(2.7cqw*var(--s));border-radius:.6cqw .6cqw .3cqw .3cqw;background:linear-gradient(180deg,#e9c6a6 0 22%,var(--c) 22% 68%,#f2f4f6 68%);box-shadow:0 calc(1.1cqw*var(--s)) .5cqw -.35cqw rgb(0 0 0/.6);transform:translate(-50%,-100%)}
-html[data-product-page] .pv .pv-video__ball{position:absolute;left:55%;top:73%;width:.95cqw;height:.95cqw;border-radius:50%;background:#fff;box-shadow:0 0 1cqw #fff,0 .9cqw .4cqw -.2cqw rgb(0 0 0/.5)}
-html[data-product-page] .pv-video__lights{background:
-  radial-gradient(22% 26% at 16% 4%,rgb(255 255 255/.42),rgb(255 255 255/0) 70%),
-  radial-gradient(22% 26% at 84% 4%,rgb(255 255 255/.38),rgb(255 255 255/0) 70%),
-  radial-gradient(90% 60% at 50% 42%,rgb(190 230 255/.12),rgb(190 230 255/0) 70%),
-  linear-gradient(180deg,rgb(0 0 0/0) 52%,rgb(0 0 0/.6) 100%)}
-html[data-product-page] .pv-video__top{position:absolute;left:2.4cqw;right:2.4cqw;top:2.4cqw;display:flex;align-items:center;gap:1.4cqw}
-html[data-product-page] .pv-live{padding:.6cqw 1.3cqw;border-radius:1.2cqw;background:rgb(2 5 10/.6);-webkit-backdrop-filter:blur(2cqw);backdrop-filter:blur(2cqw);font-size:var(--pv-xs);line-height:1.2;font-weight:600;letter-spacing:.06em;color:var(--ui-accent)}
-html[data-product-page] .pv .pv-video__top small{color:#fff;font-weight:600}
-html[data-product-page] .pv-video__score{display:flex;align-items:center;gap:1.2cqw;margin-left:auto;padding:.9cqw 1.6cqw;border:1px solid transparent;border-radius:1.6cqw;background:rgb(2 5 10/.6);-webkit-backdrop-filter:blur(2cqw);backdrop-filter:blur(2cqw);font-size:var(--pv-xs);letter-spacing:.02em;white-space:nowrap}
-html[data-product-page] .pv-video__score>i{width:.8cqw;height:2.4cqw;border-radius:.4cqw;background:var(--ui-text-3)}
-html[data-product-page] .pv-play{position:absolute;left:50%;top:46%;display:grid;place-items:center;width:11cqw;height:11cqw;margin:-5.5cqw 0 0 -5.5cqw;border:1px solid rgb(255 255 255/.55);border-radius:50%;background:rgb(255 255 255/.16);-webkit-backdrop-filter:blur(1.6cqw);backdrop-filter:blur(1.6cqw);box-shadow:0 0 5cqw rgb(0 0 0/.35);color:#fff;opacity:0}
-html[data-product-page] .pv-play svg{width:5.2cqw;height:5.2cqw;margin-left:.6cqw}
-html[data-product-page] .pv-video__controls{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:1.8cqw;padding:3.4cqw 2.6cqw 2.3cqw;background:linear-gradient(180deg,rgb(4 6 9/0),rgb(4 6 9/.72))}
-html[data-product-page] .pv-video__controls>svg{flex:none;width:3.4cqw;height:3.4cqw;color:#fff;stroke-width:2.2}
-html[data-product-page] .pv .pv-video__controls small{color:#fff;opacity:.88}
-html[data-product-page] .pv-progress{position:relative;flex:1;height:.9cqw;border-radius:1cqw;background:rgb(255 255 255/.22)}
-html[data-product-page] .pv-progress>i{position:absolute;inset:0;border-radius:inherit;background:#fff;transform-origin:0 50%;transform:scaleX(var(--to))}
-html[data-product-page] .pv-progress>b{position:absolute;inset:0;transform:translateX(calc(var(--to)*100%))}
-html[data-product-page] .pv-progress>b>i{position:absolute;left:0;top:50%;width:2.4cqw;height:2.4cqw;margin:-1.2cqw 0 0 -1.2cqw;border-radius:50%;background:#fff}
-
-/* Browse: a two-column dashboard (rows 1 and 2 share the left column's width). Row 1: two small tiles beside the video;
-   row 2: the sports beside top matches;
-   row 3 (takes the rest, so the gap above the bet slip is the same as between the tiles): live by sport, odds moves. */
-html[data-product-page] .pv-top{flex:none;display:grid;grid-template-columns:27cqw minmax(0,1fr);gap:2.4cqw;height:40cqw}
-html[data-product-page] .pv-stack{display:grid;grid-template-rows:1fr 1fr;gap:2.4cqw;min-height:0}
-html[data-product-page] .pv-tile{padding:2.2cqw 2.4cqw;border-radius:3.6cqw;min-height:0;overflow:hidden}
-html[data-product-page] .pv-mini{display:flex;flex-direction:column}
-html[data-product-page] .pv-mini__head{display:flex;justify-content:space-between;align-items:center;gap:1cqw}
-html[data-product-page] .pv .pv-mini__head>small:last-child{color:var(--ui-accent);font-weight:500}
-html[data-product-page] .pv .pv-mini svg{flex:1;min-height:0;height:auto;margin-top:1.2cqw;overflow:hidden}
-html[data-product-page] .pv-mini .pv-line{stroke-width:1.5}
-html[data-product-page] .pv-count{display:flex;flex-direction:column;justify-content:space-between}
-html[data-product-page] .pv .pv-count>small{display:flex;align-items:center;gap:1.2cqw;white-space:nowrap}
-html[data-product-page] .pv-count__n{display:flex;align-items:baseline;gap:1cqw}
-html[data-product-page] .pv .pv-roll{flex:none;display:block;height:1em;overflow:hidden;font-size:7.4cqw;line-height:1;letter-spacing:-.02em}
-html[data-product-page] .pv .pv-roll>i{transform:translateY(-1em)}
-html[data-product-page] .pv-roll em{display:block;height:1em}
-html[data-product-page] .pv-mid{flex:none;display:grid;grid-template-columns:27cqw minmax(0,1fr);gap:2.4cqw}
-html[data-product-page] .pv-sportcol{display:grid;grid-template-rows:auto 1fr;gap:1.6cqw;min-height:0}
-html[data-product-page] .pv-sportbig{display:grid;justify-items:center;align-content:center;aspect-ratio:1;padding:2cqw;border-radius:4cqw}
-html[data-product-page] .pv .pv-sportbig__icon{width:12.4cqw;height:12.4cqw;margin-bottom:1.6cqw;color:var(--ui-accent)}
-html[data-product-page] .pv-sportbig__icon svg{stroke-width:1.35}
-html[data-product-page] .pv-sportbig>b{font-size:3.4cqw}
-html[data-product-page] .pv .pv-sportbig>small{color:var(--ui-text-2)}
-html[data-product-page] .pv-sportgrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:1.6cqw;min-height:0}
-html[data-product-page] .pv .pv-sportsm{display:grid;place-items:center;min-height:0;border:1px solid transparent;border-radius:3cqw;background:var(--ui-event);color:var(--ui-text-2)}
-html[data-product-page] .pv .pv-sportsm svg{width:6.4cqw;height:6.4cqw;stroke-width:1.45}
-html[data-product-page] .pv-matches{padding:2.6cqw 2.6cqw 1.2cqw}
-html[data-product-page] .pv-matches .pv-cardhead{margin-bottom:1.2cqw}
-html[data-product-page] .pv-match{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1.6cqw;padding:1.4cqw 0;border-top:1px solid rgb(255 255 255/.07)}
-html[data-product-page] .pv-match__teams{display:grid;gap:.5cqw;min-width:0}
-html[data-product-page] .pv .pv-match__teams>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ui-text-muted)}
-html[data-product-page] .pv-match__teams>div{display:flex;align-items:center;gap:1.3cqw;min-width:0}
-html[data-product-page] .pv-match__teams>div::before{content:'';flex:none;width:2cqw;height:2cqw;border-radius:50%;background:#f8fafc}
-html[data-product-page] .pv-match__teams>div>b{min-width:0;overflow:hidden;font-size:var(--pv-s);font-weight:500;white-space:nowrap;text-overflow:ellipsis}
-html[data-product-page] .pv-odds{display:flex;gap:1cqw}
-html[data-product-page] .pv-odd{position:relative;display:grid;justify-items:center;align-content:center;gap:.2cqw;width:8.8cqw;height:10cqw;border:1px solid transparent;border-radius:1.8cqw;background:var(--ui-odds)}
-html[data-product-page] .pv-odd>b{position:relative;z-index:1;font-size:var(--pv-s)}
-html[data-product-page] .pv .pv-odd>small{position:relative;z-index:1;line-height:1.1}
-/* The chosen price: white .10 in all (the odds' .05 and this), its price in the accent. */
-html[data-product-page] .pv-odd::after{content:'';position:absolute;inset:-1px;border-radius:inherit;background:rgb(255 255 255/.05);opacity:0}
-html[data-product-page] .pv-odd[data-on]::after{opacity:1}
-html[data-product-page] .pv .pv-odd[data-on]>b{color:var(--ui-accent)}
-html[data-product-page] .pv-low{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.4cqw}
-html[data-product-page] .pv-low>.pv-card{display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:2.6cqw}
-html[data-product-page] .pv-low .pv-cardhead{margin-bottom:1.8cqw}
-html[data-product-page] .pv .pv-bars--sport{flex:1;height:auto;min-height:0;gap:1.6cqw}
-html[data-product-page] .pv-bars__ico{width:4.2cqw;height:4.2cqw;color:var(--ui-text-3)}
-html[data-product-page] .pv-bars>[data-on] .pv-bars__ico{color:var(--ui-accent)}
-html[data-product-page] .pv-bars__ico svg{stroke-width:1.7}
-html[data-product-page] .pv-moves__list{flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:1.2cqw}
-html[data-product-page] .pv-move{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(7.4cqw,auto);align-items:center;gap:1.4cqw;min-height:0;padding:0 1.8cqw;border:1px solid transparent;border-radius:2.2cqw;background:var(--ui-row)}
-html[data-product-page] .pv .pv-move>small{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ui-text-2)}
-html[data-product-page] .pv-move>b{font-size:var(--pv-s)}
-html[data-product-page] .pv-move>em{display:flex;align-items:center;justify-content:flex-end;gap:.6cqw;font-size:var(--pv-xs);font-weight:500;color:var(--m)}
-
-/* Bet slip: in the flow, the same gap above it as between the tiles (the row above takes the free space). As Figma's
-   «Купон» row: a quiet card, the action's text in the accent. */
-html[data-product-page] .pv-slip{flex:none;display:flex;align-items:center;gap:2.4cqw;height:12.6cqw;padding:0 1.6cqw 0 2.4cqw;border:1px solid transparent;border-radius:4cqw;background:var(--ui-event)}
-html[data-product-page] .pv-slip__n{display:grid;place-items:center;flex:none;width:6.6cqw;height:6.6cqw;border-radius:50%;background:var(--ui-row-on);color:var(--ui-text);font-size:var(--pv-s);font-weight:500}
-html[data-product-page] .pv-slip__txt{display:grid;gap:.3cqw;min-width:0}
-html[data-product-page] .pv-slip__txt>b{font-size:3.3cqw}
-html[data-product-page] .pv .pv-slip__txt>small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ui-text-2)}
-html[data-product-page] .pv-slip__go{flex:none;display:grid;place-items:center;height:9.2cqw;margin-left:auto;padding:0 3.6cqw;border-radius:2.8cqw;background:var(--ui-row-on);color:var(--ui-accent);font-size:3.2cqw;font-weight:500}
-
-/* Live: the switch, the scoreboard, the charts, the markets (the markets card takes the free space). */
-html[data-product-page] .pv-seg{position:relative;flex:none;display:grid;grid-template-columns:1fr 1fr;height:9.4cqw;padding:.8cqw;border:1px solid transparent;border-radius:3cqw;background:var(--ui-row)}
-html[data-product-page] .pv-seg::before{content:'';position:absolute;top:.8cqw;bottom:.8cqw;left:.8cqw;width:calc(50% - .8cqw);border:1px solid transparent;border-radius:2.3cqw;background:var(--ui-row-on);transform:translateX(100%)}
-html[data-product-page] .pv-seg>b{position:relative;display:flex;align-items:center;justify-content:center;gap:1.4cqw;font-size:var(--pv-s)}
-html[data-product-page] .pv-seg>b:first-child{opacity:.5}
-html[data-product-page] .pv-score{padding-top:3.4cqw}
-html[data-product-page] .pv-score__row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:2cqw}
-html[data-product-page] .pv-team{display:grid;justify-items:center;gap:1.4cqw;min-width:0}
-html[data-product-page] .pv-team>b:last-child{font-size:3.3cqw}
-html[data-product-page] .pv-crest{display:grid;place-items:center;width:10.5cqw;height:10.5cqw;border-radius:50%;background:var(--ui-row-on);color:var(--ui-text);font-size:var(--pv-xs);font-weight:500;letter-spacing:.02em}
-html[data-product-page] .pv-score__mid{display:grid;justify-items:center;gap:1.2cqw}
-html[data-product-page] .pv-score__num{font-size:9cqw;line-height:1;font-weight:700;letter-spacing:-.02em}
-html[data-product-page] .pv-score__num>em{margin:0 1.2cqw;opacity:.45}
-html[data-product-page] .pv .pv-score__min{display:flex;align-items:center;gap:1.2cqw;color:var(--ui-accent);font-weight:500}
-html[data-product-page] .pv-score__events{display:flex;justify-content:space-between;gap:2cqw;margin-top:2.6cqw;padding-top:2.2cqw;border-top:1px solid rgb(255 255 255/.07)}
-html[data-product-page] .pv-duo{flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.4cqw}
-html[data-product-page] .pv-duo>.pv-card{padding:2.6cqw 2.6cqw 2.2cqw}
-html[data-product-page] .pv-duo .pv-cardhead{margin-bottom:1.6cqw}
-html[data-product-page] .pv .pv-chart svg{height:19cqw;overflow:hidden}
-html[data-product-page] .pv-grid{stroke:rgb(255 255 255/.08);stroke-width:.5;stroke-dasharray:1.2 1.6}
-/* Momentum: one series, so the line is the accent over a flat, faint neutral area; the minute now is a white dashed line. */
-html[data-product-page] .pv-now{stroke:rgb(255 255 255/.24);stroke-width:.5;stroke-dasharray:1 1.2}
-html[data-product-page] .pv .pv-line{fill:none;stroke:var(--ui-accent);stroke-width:1.6}
-html[data-product-page] .pv .pv-area{stroke:none;fill:var(--ui-row)}
-html[data-product-page] .pv .pv-end{fill:var(--ui-accent);stroke:#fff;stroke-width:.6}
-html[data-product-page] .pv-axis{display:flex;justify-content:space-between;margin-top:1.2cqw}
-/* Bars: one neutral white (--ui-chart-2); the bar that matters ([data-on] by sport, the running period of attacks) in the
-   accent. Flat, no glow. */
-html[data-product-page] .pv-bars{--c:var(--ui-chart-2);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.7cqw;height:23.4cqw}
-html[data-product-page] .pv-bars>div{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:1.2cqw;min-width:0;min-height:0}
-html[data-product-page] .pv-bars em{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.7cqw;width:100%;min-height:0}
-html[data-product-page] .pv-bars b{font-size:var(--pv-xs);line-height:1}
-html[data-product-page] .pv .pv-bars em>i{width:100%;height:calc(var(--h)*(100% - 3.5cqw));border-radius:1cqw 1cqw .4cqw .4cqw;background:var(--c);transform-origin:50% 100%}
-html[data-product-page] .pv-bars>[data-on],html[data-product-page] .pv-bars>[data-now]{--c:var(--ui-accent)}
-/* The current period (60–67′) is still running: a hatched bar (its 1px border stays, transparent) and a live dot by its label. */
-html[data-product-page] .pv .pv-bars>[data-now] em>i{border:1px solid transparent;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 55%,transparent) 0 .7cqw,color-mix(in srgb,var(--c) 14%,transparent) .7cqw 1.4cqw)}
-html[data-product-page] .pv .pv-bars>div>small{display:flex;align-items:center;gap:.4cqw;white-space:nowrap}
-html[data-product-page] .pv .pv-bars>[data-now]>small{color:var(--ui-accent)}
-html[data-product-page] .pv-bars>[data-now] .pv-dot{width:1.2cqw;height:1.2cqw}
-html[data-product-page] .pv-markets{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:3cqw}
-html[data-product-page] .pv-markets .pv-cardhead{margin-bottom:0}
-html[data-product-page] .pv .pv-market>small{display:block;margin-bottom:1.2cqw}
-html[data-product-page] .pv-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4cqw}
-html[data-product-page] .pv-row3--two{grid-template-columns:repeat(2,minmax(0,1fr))}
-html[data-product-page] .pv-pick{position:relative;display:flex;align-items:center;justify-content:space-between;gap:.6cqw;min-width:0;height:8.8cqw;padding:0 1.6cqw;border:1px solid transparent;border-radius:1.8cqw;background:var(--ui-odds)}
-html[data-product-page] .pv .pv-pick>small{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ui-text-2)}
-html[data-product-page] .pv-pick>b{flex:none;display:flex;align-items:center;gap:.8cqw;font-size:3.2cqw}
-/* The chosen price: white .10, the name white, the price in the accent. */
-html[data-product-page] .pv-pick[data-on]{background:var(--ui-row-on)}
-html[data-product-page] .pv .pv-pick[data-on]>small{color:var(--ui-text)}
-html[data-product-page] .pv .pv-pick[data-on]>b{color:var(--ui-accent)}
-html[data-product-page] .pv .pv-tick{align-items:flex-start;overflow:hidden;height:1.25em;line-height:1.25em}
-html[data-product-page] .pv .pv-tick>.pv-arrow{align-self:center}
-html[data-product-page] .pv .pv-tick__col{display:block;transform:translateY(-1.25em)}
-html[data-product-page] .pv-tick__col>em{display:block;height:1.25em}
-html[data-product-page] .pv-pick[data-move] .pv-tick__col>em:last-child{color:var(--m)}
-/* A price that moves lights its row for a moment: neutral white, the direction stays in the small coloured text. */
-html[data-product-page] .pv-pick[data-move]::after,html[data-product-page] .pv-move::after{content:'';position:absolute;inset:-1px;border-radius:inherit;background:rgb(255 255 255/.07);opacity:0;pointer-events:none}
-html[data-product-page] .pv-move{position:relative}
-
-/* Push: the notifications pulled down over the app. Each notification is a theme panel (near-black glass, a white .12
-   border); the badge on the app icon is neutral, not a type colour. Behind, a still copy of the app's home (Dash in screens.tsx), blurred
-   and dimmed; the date and a large clock in the top third; the notifications under a bell; torch and camera; no tab bar. */
-html[data-product-page] .pv--push{gap:0;padding:13.8cqw 4.5cqw 22.5cqw}
-html[data-product-page] .pv-wall{position:absolute;inset:0;overflow:hidden}
-html[data-product-page] .pv-wall__app{position:absolute;inset:0;display:flex;flex-direction:column;gap:2.6cqw;padding:13.8cqw 4.5cqw 24.5cqw;filter:blur(1.8cqw) brightness(.62) saturate(1.1)}
-html[data-product-page] .pv-wall::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgb(8 10 14/.4) 0%,rgb(8 10 14/0) 32%,rgb(8 10 14/0) 62%,rgb(8 10 14/.45) 100%)}
-html[data-product-page] .pv-lock{position:relative;z-index:1;display:grid;justify-items:center;margin-top:.4cqw;text-shadow:0 .4cqw 3cqw rgb(0 0 0/.35)}
-html[data-product-page] .pv .pv-lock__glyph{width:4.6cqw;height:4.6cqw;color:#fff}
-html[data-product-page] .pv-lock__glyph svg{stroke-width:2}
-html[data-product-page] .pv-lock__date{margin-top:2cqw;font-size:4.2cqw;font-weight:500;color:rgb(255 255 255/.9)}
-html[data-product-page] .pv-lock__time{margin-top:.4cqw;font-size:25cqw;line-height:1;font-weight:500;letter-spacing:-.035em;color:var(--ui-text)}
-html[data-product-page] .pv-notes{position:relative;z-index:1;display:grid;gap:2cqw;margin-top:auto;padding-bottom:3.4cqw}
-/* The bell heads the notifications and rings once as the newest one arrives. */
-html[data-product-page] .pv-notes__head{display:flex;align-items:center;gap:1.8cqw;padding:0 1.2cqw 0 1.4cqw}
-html[data-product-page] .pv .pv-bell{flex:none;width:5.4cqw;height:5.4cqw;color:var(--ui-text);transform-origin:50% 14%}
-html[data-product-page] .pv-bell svg{stroke-width:1.8}
-html[data-product-page] .pv-notes__head>b{margin-right:auto;font-size:3.8cqw;text-shadow:0 .4cqw 3cqw rgb(0 0 0/.4)}
-html[data-product-page] .pv .pv-notes__head>small{display:grid;place-items:center;min-width:5.8cqw;height:5.8cqw;padding:0 1.6cqw;border:1px solid transparent;border-radius:99px;background:var(--ui-row-on);color:var(--ui-text);font-weight:500}
-html[data-product-page] .pv-note{position:relative;display:grid;grid-template-columns:8.6cqw minmax(0,1fr);column-gap:2.6cqw;row-gap:.3cqw;padding:2.8cqw 3cqw 3cqw 2.8cqw;border:1.5px solid var(--ui-panel-border);border-radius:4.8cqw;background:rgb(2 5 10/.72);box-shadow:0 2.4cqw 6cqw rgb(3 8 14/.46),inset .4cqw .4cqw .4cqw rgb(255 255 255/.08);-webkit-backdrop-filter:blur(4cqw);backdrop-filter:blur(4cqw)}
-html[data-product-page] .pv .pv-note__logo{position:relative;grid-row:span 3;align-self:start;width:8.6cqw;height:8.6cqw}
-html[data-product-page] .pv-note__logo>.pv-logo{width:100%;height:100%;border-radius:2.4cqw}
-html[data-product-page] .pv .pv-note__icon{position:absolute;right:-1.2cqw;bottom:-1.2cqw;display:grid;place-items:center;width:4.8cqw;height:4.8cqw;border-radius:50%;background:#2a2e35;color:var(--ui-text);box-shadow:0 0 0 .6cqw #090c11}
-html[data-product-page] .pv-note__icon svg{width:2.9cqw;height:2.9cqw;stroke-width:2.4}
-html[data-product-page] .pv-note__top{display:flex;justify-content:space-between;gap:2cqw}
-html[data-product-page] .pv .pv-note__top>small{color:var(--ui-text-2)}
-html[data-product-page] .pv .pv-note__top>small:first-child{letter-spacing:.08em;font-weight:500}
-html[data-product-page] .pv-note>b{font-size:3.5cqw}
-html[data-product-page] .pv-note__text{font-size:var(--pv-s);line-height:1.3;color:var(--ui-text-2)}
-html[data-product-page] .pv-note__media{position:relative;grid-column:1/-1;height:28cqw;margin-top:2cqw;overflow:hidden;border:1px solid rgb(255 255 255/.1);border-radius:3cqw;background:#0c1712}
-html[data-product-page] .pv-note__media .pv-video__top{left:2cqw;right:2cqw;top:2cqw}
-/* The oldest notification sits on a stack of earlier ones. */
-html[data-product-page] .pv-note--stack::before,html[data-product-page] .pv-note--stack::after{content:'';position:absolute;left:3.6cqw;right:3.6cqw;top:100%;height:1.8cqw;border:1px solid rgb(255 255 255/.08);border-top:0;border-radius:0 0 3.6cqw 3.6cqw;background:rgb(2 5 10/.6);-webkit-backdrop-filter:blur(3cqw);backdrop-filter:blur(3cqw)}
-html[data-product-page] .pv-note--stack::after{left:7.6cqw;right:7.6cqw;top:calc(100% + 1.8cqw);height:1.5cqw;background:rgb(2 5 10/.4)}
-html[data-product-page] .pv-lockbar{position:absolute;left:7.4cqw;right:7.4cqw;bottom:7.2cqw;z-index:1;display:flex;justify-content:space-between}
-html[data-product-page] .pv .pv-lockbar>i{display:grid;place-items:center;width:11.6cqw;height:11.6cqw;border:1px solid transparent;border-radius:50%;background:var(--ui-row-on);-webkit-backdrop-filter:blur(3cqw);backdrop-filter:blur(3cqw);color:#fff}
-html[data-product-page] .pv-lockbar svg{width:5cqw;height:5cqw}
-/* Below 1024px the stage shows only the top of the phone: a smaller clock, and the notifications right under it. */
-@media (max-width:1023px){
-  html[data-product-page] .pv-lock__date{margin-top:1.2cqw}
-  html[data-product-page] .pv-lock__time{font-size:17cqw}
-  html[data-product-page] .pv-notes{margin-top:4cqw}
-}
-
-/* Motion, any preference: leaving, content fades out quickly; on, it shows. With reduced motion this is all. */
-html[data-product-page] .pv :is(.pv-in,.pv-drop){opacity:0;transition:opacity .14s var(--pv-e)}
-html[data-product-page] .rd-art[data-in]>.pp-screen.active :is(.pv-in,.pv-drop){opacity:1;transition:opacity .3s var(--pv-e)}
-
-/* Movement and the details, only without reduced motion. */
-@media (prefers-reduced-motion:no-preference){
-  /* Tiles. Opacity is a transition, so it always starts from where it is; movement is keyframes, so it has a direction: leaving,
-     the tiles go up (--pv-to) and fade one after another, 10ms apart, in 0.18s; coming in, they rise from below (--pv-from)
-     one after another from 0.22s (--i). A tile that had not shown yet leaves unseen; a screen left halfway does not flash. */
-  html[data-product-page] .pv .pv-in{--pv-from:translate3d(0,4cqw,0) scale(.98);--pv-to:translate3d(0,-2.4cqw,0)}
-  html[data-product-page] .pv .pv-in--rise{--pv-from:translate3d(0,7cqw,0)}
-  html[data-product-page] .pv .pv-in--drop{--pv-from:translate3d(0,-4cqw,0)}
-  html[data-product-page] .pv .pv-in--fade{--pv-from:none;--pv-to:none}
-  html[data-product-page] .pv .pv-drop{--pv-from:translate3d(0,-7cqw,0) scale(.95);--pv-to:translate3d(0,-2.4cqw,0)}
-  html[data-product-page] .pv :is(.pv-in,.pv-drop){--pv-d:calc(var(--i,0)*10ms);transition:opacity .18s var(--pv-e) var(--pv-d);animation:pv-out .18s var(--pv-e) var(--pv-d) both}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active :is(.pv-in,.pv-drop){--pv-d:calc(.22s + var(--i,0)*55ms);transition:opacity .45s var(--pv-e) var(--pv-d);animation:pv-enter .7s var(--pv-e) var(--pv-d) both}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-drop{--pv-d:calc(.6s + var(--i)*280ms)}
-
-  /* The details' start states; leaving, they go back unseen once the tiles are out. */
-  html[data-product-page] .pv .pv-wall__app{transform:scale(1.05);transition:transform 0s .3s}
-  html[data-product-page] .pv-video__pan,html[data-product-page] .pv-video__ball{transition:transform 0s .3s}
-  html[data-product-page] .pv-progress>i{transform:scaleX(var(--from));transition:transform 0s .3s}
-  html[data-product-page] .pv-progress>b{transform:translateX(calc(var(--from)*100%));transition:transform 0s .3s}
-  html[data-product-page] .pv .pv-line{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 0s .3s}
-  html[data-product-page] .pv :is(.pv-area,.pv-end,.pv-bars b,.pv-arrow){opacity:0;transition:opacity .14s var(--pv-e)}
-  html[data-product-page] .pv .pv-bars em>i{transform:scaleY(0);transition:transform 0s .3s}
-  html[data-product-page] .pv .pv-roll>i,html[data-product-page] .pv .pv-tick__col{transform:none;transition:transform 0s .3s}
-  html[data-product-page] .pv-seg::before{transform:translateX(0);transition:transform 0s .3s}
-  html[data-product-page] .pv-seg>b:first-child{opacity:1}
-  html[data-product-page] .pv-seg>b:last-child{opacity:.5}
-  html[data-product-page] .pv-odd[data-on]::after{opacity:0;transition:opacity .14s var(--pv-e)}
-  html[data-product-page] .pv .pv-odd[data-on]>b{color:var(--ui-text);transition:color .14s var(--pv-e)}
-  html[data-product-page] .pv .pv-sportbig__icon{transform:scale(.7);transition:transform 0s .3s}
-
-  /* On: the details play. */
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-wall__app{transform:none;transition:transform 1.4s var(--pv-e) .24s}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-play{animation:pv-play 1.2s var(--pv-e) .5s both}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-video__pan{transform:translateX(-4%);transition:transform 10s linear .9s}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-video__ball{transform:translate(5cqw,-1.6cqw);transition:transform 3.2s var(--pv-e) 1s}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-progress>i{transform:scaleX(var(--to));transition:transform 10s linear .9s}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-progress>b{transform:translateX(calc(var(--to)*100%));transition:transform 10s linear .9s}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-line{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s var(--pv-e) .6s}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-area{opacity:1;transition:opacity .9s var(--pv-e) 1s}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-end{opacity:1;transition:opacity .35s var(--pv-e) 1.65s}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-bars em>i{transform:none;transition:transform .9s var(--pv-e) calc(.7s + var(--b)*80ms)}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-bars b{opacity:1;transition:opacity .4s var(--pv-e) calc(1.05s + var(--b)*80ms)}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-roll>i{transform:translateY(-1em);transition:transform .6s var(--pv-e) 1.2s}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-sportbig__icon{transform:none;transition:transform .8s var(--pv-e) .5s}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-odd[data-on]::after{opacity:1;transition:opacity .35s var(--pv-e) 1.1s}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-odd[data-on]>b{color:var(--ui-accent);transition:color .35s var(--pv-e) 1.1s}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-seg::before{transform:translateX(100%);transition:transform .6s var(--pv-e) .6s}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-seg>b:first-child{opacity:.5;transition:opacity .4s var(--pv-e) .65s}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-seg>b:last-child{opacity:1;transition:opacity .4s var(--pv-e) .65s}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-tick__col{transform:translateY(-1.25em);transition:transform .55s var(--pv-e) 1.9s}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-arrow{opacity:1;transition:opacity .3s var(--pv-e) 1.4s}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-pick[data-move] .pv-arrow{transition-delay:1.95s}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active :is(.pv-pick[data-move],.pv-move)::after{animation:pv-flash 1.6s var(--pv-e) 1.9s both}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-move::after{animation-delay:calc(1.3s + var(--i,0)*60ms)}
-  /* The bell rings as the newest notification (--i 2, from 1.16s) arrives. */
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-bell{animation:pv-ring 1.1s var(--pv-e) 1.12s both}
-  /* The app behind the notifications is a still picture: its details show as they end, without playing. */
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-wall :is(.pv-video__pan,.pv-video__ball,.pv-progress>i,.pv-progress>b,.pv-line,.pv-area,.pv-bars em>i,.pv-bars b,.pv-roll>i,.pv-sportbig__icon,.pv-arrow,.pv-play,.pv-odd[data-on]>b){transition:none;animation:none}
-  html[data-product-page] .rd-art[data-in]>.pp-screen.active .pv-wall :is(.pv-odd[data-on],.pv-move)::after{transition:none;animation:none}
-}
-@keyframes pv-enter{from{transform:var(--pv-from)}to{transform:none}}
-@keyframes pv-out{from{transform:none}to{transform:var(--pv-to)}}
-@keyframes pv-flash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
-@keyframes pv-play{0%{opacity:0;transform:scale(.85)}25%{opacity:1;transform:scale(1)}65%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
-@keyframes pv-ring{0%,100%{transform:none}12%{transform:rotate(16deg)}26%{transform:rotate(-13deg)}40%{transform:rotate(9deg)}54%{transform:rotate(-6deg)}68%{transform:rotate(3deg)}82%{transform:rotate(-1deg)}}
+/* Mobile App · Player experience: the three app screens in the phone (screens.tsx), from the prototype of 24.12 as it is. Sized from
+   the screen's width: .pp-screen__ui is the container (kit.css), so everything scales with it, text included. Greys --g*, text
+   --t*, one accent --acc; green and red only for a moved price, a placed bet and the live badge. The phone itself is in kit.css. */
+@font-face{font-family:'Inter UI';src:url(/fonts/inter-ui.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2032}
+@font-face{font-family:'Inter UI';src:url(/fonts/inter-ui-cyr.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+html[data-product-page] .ph{color:#fff;letter-spacing:-.012em;text-align:left;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;--g1:#17191e;--g2:#23262d;--g3:#31353e;--t2:#9aa0ab;--t3:#6d737e;--acc:#1e9bff;--e:cubic-bezier(.32,.72,0,1);background:#0b0c0f;font:400 3.817cqw/5.089cqw Inter UI,-apple-system,system-ui,sans-serif;position:absolute;inset:0;overflow:hidden}
+html[data-product-page] .ph *{box-sizing:border-box}
+html[data-product-page] .ph :is(i,em){font-style:normal}
+html[data-product-page] .tp-main .ph :is(b,small,em):not(#_){font-family:inherit;letter-spacing:inherit!important}
+html[data-product-page] .tp-main .ph b:not(#_){font-weight:600}
+html[data-product-page] .tp-main .ph small:not(#_){color:var(--t2);font-size:3.308cqw;font-weight:400;line-height:4.58cqw}
+html[data-product-page] .ph-ico{fill:none;stroke:currentColor;stroke-width:1.7px;stroke-linecap:round;stroke-linejoin:round;flex:none;width:6.107cqw;height:6.107cqw;display:block}
+html[data-product-page] .ph-ico--fill{fill:currentColor}
+html[data-product-page] .ph-crest{flex:none;width:5.089cqw;height:5.089cqw;display:block}
+html[data-product-page] .ph-status{z-index:8;justify-content:space-between;align-items:center;height:13.74cqw;padding:1.272cqw 7.634cqw 0 13.232cqw;display:flex;position:absolute;top:0;left:0;right:0}
+html[data-product-page] .tp-main .ph-status b:not(#_){font-size:4.326cqw;line-height:5.598cqw}
+html[data-product-page] .ph-status__r{align-items:center;gap:1.527cqw;display:flex}
+html[data-product-page] .ph-status__r svg{fill:currentColor;width:auto;height:3.053cqw;display:block}
+html[data-product-page] .ph-homebar{z-index:8;background:#fff;border-radius:.763cqw;width:35.369cqw;height:1.272cqw;margin-left:-17.684cqw;position:absolute;bottom:2.036cqw;left:50%}
+html[data-product-page] .tp-main .ph .ph-link:not(#_){color:var(--acc);white-space:nowrap;align-items:center;font-size:4.326cqw;font-weight:400;line-height:5.598cqw;display:flex}
+html[data-product-page] .ph-price{background:var(--g2);border-radius:2.545cqw;flex-direction:column;flex:1;justify-content:center;align-items:center;gap:.254cqw;min-width:0;height:11.196cqw;transition:background-color .25s,color .25s;display:flex}
+html[data-product-page] .tp-main .ph .ph-price small:not(#_){max-width:100%;color:var(--t2);white-space:nowrap;font-size:2.799cqw;line-height:3.308cqw;transition:color .25s}
+html[data-product-page] .tp-main .ph .ph-price b:not(#_){font-size:3.817cqw;line-height:4.58cqw}
+html[data-product-page] .ph-price[data-on]{background:var(--acc)}
+html[data-product-page] .tp-main .ph .ph-price[data-on] :is(b,small):not(#_){color:#fff}
+html[data-product-page] .ph-price[data-move] b{align-items:center;gap:1.018cqw;animation:.4s ph-in;display:flex}
+html[data-product-page] .ph-price[data-move] b:before{content:"";border:.891cqw solid #0000;border-top:0;border-bottom:1.272cqw solid #41c777}
+html[data-product-page] .ph-price[data-move=down] b:before{border:.891cqw solid #0000;border-top:1.272cqw solid #f0626a;border-bottom:0}
+html[data-product-page] .ph-price[data-on][data-move] b:before{border-top-color:#fff}
+html[data-product-page] .ph-row3{gap:1.527cqw;display:flex}
+html[data-product-page] .ph-badge{align-items:center;gap:1.272cqw;display:inline-flex}
+html[data-product-page] .tp-main .ph b.ph-badge:not(#_){color:#ff5a5f;font-size:3.308cqw;line-height:4.58cqw}
+html[data-product-page] .ph-badge>i{background:currentColor;border-radius:50%;width:1.527cqw;height:1.527cqw;animation:1.6s ease-in-out infinite ph-pulse}
+html[data-product-page] .ph-tabs{z-index:4;background:#101115;border-top:.127cqw solid #ffffff1f;height:21.12cqw;padding:2.036cqw 3.053cqw 0;display:flex;position:absolute;bottom:0;left:0;right:0}
+html[data-product-page] .ph-tabs>div{color:var(--t3);flex-direction:column;flex:1;align-items:center;gap:.763cqw;display:flex}
+html[data-product-page] .tp-main .ph .ph-tabs small:not(#_){color:inherit;font-size:2.545cqw;font-weight:500;line-height:3.053cqw}
+html[data-product-page] .ph-tabs>div[data-on]{color:var(--acc)}
+html[data-product-page] .ph-group{background:var(--g1);border-radius:4.071cqw;overflow:hidden}
+html[data-product-page] .ph-fix{align-items:center;gap:2.545cqw;padding:2.545cqw 3.053cqw 2.799cqw 3.562cqw;display:flex;position:relative}
+html[data-product-page] .ph-fix+.ph-fix:before{content:"";background:#ffffff17;height:.178cqw;position:absolute;top:0;left:3.562cqw;right:0}
+html[data-product-page] .ph-fix__teams{flex-direction:column;flex:1;gap:1.018cqw;min-width:0;display:flex}
+html[data-product-page] .tp-main .ph .ph-fix__teams small:not(#_){font-size:3.053cqw;line-height:3.817cqw}
+html[data-product-page] .ph-fix__teams>div{align-items:center;gap:2.036cqw;display:flex}
+html[data-product-page] .tp-main .ph .ph-fix__teams b:not(#_){white-space:nowrap;text-overflow:ellipsis;font-size:3.817cqw;font-weight:500;line-height:5.089cqw;overflow:hidden}
+html[data-product-page] .ph-fix__odds{flex:none;gap:1.272cqw;width:42.748cqw;display:flex}
+html[data-product-page] .ph-h{justify-content:space-between;align-items:baseline;margin:5.089cqw .509cqw 2.545cqw;display:flex}
+html[data-product-page] .tp-main .ph .ph-h b:not(#_){font-size:5.089cqw;line-height:6.361cqw}
+html[data-product-page] .tp-main .ph .ph-h small:not(#_){color:var(--acc);font-size:3.817cqw;line-height:5.089cqw}
+html[data-product-page] .tp-main .ph .ph-h--s b:not(#_){color:var(--t2);font-size:3.308cqw;font-weight:500;line-height:4.58cqw}
+html[data-product-page] .ph-h--s{margin:4.58cqw 1.018cqw 2.036cqw}
+html[data-product-page] .ph-home{transition:opacity .3s,transform .4s var(--e);padding:15.267cqw 4.071cqw 0;position:absolute;inset:0}
+html[data-product-page] .ph-home[data-off]{opacity:0;transform:translateY(-3.562cqw)}
+html[data-product-page] .ph-top{justify-content:space-between;align-items:center;height:10.178cqw;display:flex}
+html[data-product-page] .tp-main .ph .ph-brand:not(#_){align-items:center;gap:2.29cqw;font-size:5.089cqw;line-height:6.361cqw;display:flex}
+html[data-product-page] .ph-brand>i,html[data-product-page] .ph-app{background:linear-gradient(160deg,#3fb4ff,#0a6df0);border-radius:1.781cqw;flex:none;width:6.616cqw;height:6.616cqw;display:block;position:relative}
+html[data-product-page] .ph-brand>i:after,html[data-product-page] .ph-app:after{content:"";border-radius:50%;position:absolute;inset:27%;box-shadow:inset 0 0 0 .662cqw #fff}
+html[data-product-page] .tp-main .ph .ph-balance:not(#_){background:var(--g2);border-radius:4.071cqw;height:8.142cqw;padding:0 3.308cqw;font-size:3.817cqw;line-height:8.142cqw}
+html[data-product-page] .ph-search{background:var(--g2);height:9.669cqw;color:var(--t2);border-radius:2.799cqw;align-items:center;gap:1.527cqw;margin-top:2.545cqw;padding:0 2.545cqw;display:flex}
+html[data-product-page] .ph-search .ph-ico{stroke-width:2px;width:4.835cqw;height:4.835cqw}
+html[data-product-page] .tp-main .ph .ph-search :is(small,b):not(#_){align-items:center;font-size:4.326cqw;font-weight:400;line-height:5.598cqw;display:flex}
+html[data-product-page] .ph-caret{background:var(--acc);width:.509cqw;height:5.344cqw;margin:0 .254cqw;animation:1s step-end infinite ph-blink;display:block}
+html[data-product-page] .ph-chips{gap:2.036cqw;margin:3.562cqw -4.071cqw 0 0;display:flex;overflow:hidden}
+html[data-product-page] .tp-main .ph .ph-chips b:not(#_){background:var(--g1);height:8.651cqw;color:var(--t2);border-radius:4.326cqw;flex:none;padding:0 3.562cqw;font-size:3.817cqw;font-weight:500;line-height:8.651cqw}
+html[data-product-page] .tp-main .ph .ph-chips b[data-on]:not(#_){color:#0b0c0f;-webkit-text-fill-color:currentColor;background:#fff}
+html[data-product-page] .ph-live{background:var(--g1);border-radius:4.071cqw;margin-top:3.562cqw;padding:3.053cqw 3.562cqw 3.562cqw}
+html[data-product-page] .ph-live__top{justify-content:space-between;display:flex}
+html[data-product-page] .ph-live__row{grid-template-columns:1fr auto 1fr;align-items:center;margin:2.545cqw 0 3.053cqw;display:grid}
+html[data-product-page] .ph-live__row>div{align-items:center;gap:2.036cqw;display:flex}
+html[data-product-page] .ph-live__row>div:last-child{flex-direction:row-reverse}
+html[data-product-page] .ph-live__row .ph-crest{width:7.125cqw;height:7.125cqw}
+html[data-product-page] .tp-main .ph .ph-live__row b:not(#_){font-size:4.071cqw;line-height:5.344cqw}
+html[data-product-page] .tp-main .ph b.ph-live__score:not(#_){font-size:6.616cqw;font-weight:700;line-height:7.634cqw}
+html[data-product-page] .ph-home .ph-group .ph-fix{padding-top:2.29cqw;padding-bottom:2.29cqw}
+html[data-product-page] .ph-find{opacity:0;padding:15.267cqw 4.071cqw 0;transition:opacity .25s;position:absolute;inset:0}
+html[data-product-page] .ph-find[data-on]{opacity:1}
+html[data-product-page] .ph-find__bar{align-items:center;gap:3.053cqw;display:flex}
+html[data-product-page] .ph-find__bar .ph-search{flex:1;margin-top:0}
+html[data-product-page] .ph-find__res{opacity:0;transition:opacity .3s,transform .4s var(--e);transform:translateY(2.036cqw)}
+html[data-product-page] .ph-find__res[data-on]{opacity:1;transform:none}
+html[data-product-page] .ph-tap{z-index:5;background:#ffffff59;border-radius:50%;width:11.705cqw;height:11.705cqw;margin:-5.852cqw 0 0 -5.852cqw;animation:.6s both ph-tap;position:absolute}
+html[data-product-page] .ph-tap--price{top:43.766cqw;left:56.743cqw}
+html[data-product-page] .ph-kb{z-index:5;height:74.046cqw;transition:transform .45s var(--e);background:#1d1f24;padding:2.29cqw .763cqw 0;position:absolute;bottom:0;left:0;right:0;transform:translateY(102%)}
+html[data-product-page] .ph-kb[data-on]{transform:none}
+html[data-product-page] .ph-kb__row{justify-content:center;gap:1.527cqw;margin-bottom:3.053cqw;padding:0 .254cqw;display:flex}
+html[data-product-page] .tp-main .ph .ph-key:not(#_){background:#5a5d66;border-radius:1.399cqw;flex:none;place-items:center;width:8.321cqw;height:10.687cqw;font-size:5.852cqw;font-weight:400;line-height:1;transition:background-color .15s;display:grid;box-shadow:0 .254cqw #0006}
+html[data-product-page] .tp-main .ph .ph-key[data-hit]:not(#_){background:#a6a9b3}
+html[data-product-page] .tp-main .ph .ph-key--fn:not(#_){background:#3a3d45;width:10.941cqw;margin:0 1.527cqw}
+html[data-product-page] .tp-main .ph .ph-key--123:not(#_){width:23.155cqw;margin:0;font-size:4.071cqw}
+html[data-product-page] .tp-main .ph .ph-key--space:not(#_){flex:1;font-size:4.071cqw}
+html[data-product-page] .tp-main .ph .ph-key--go:not(#_){background:var(--acc);width:23.155cqw;font-size:4.071cqw}
+html[data-product-page] .ph-dim{z-index:6;opacity:0;background:#000000a6;transition:opacity .4s;position:absolute;inset:0}
+html[data-product-page] .ph-dim[data-on]{opacity:1}
+html[data-product-page] .ph-sheet{z-index:7;height:90.585cqw;transition:transform .55s var(--e);background:#1c1e24;border-radius:5.598cqw 5.598cqw 0 0;padding:2.036cqw 4.071cqw 0;position:absolute;bottom:0;left:0;right:0;transform:translateY(104%)}
+html[data-product-page] .ph-sheet[data-on]{transform:none}
+html[data-product-page] .ph-grab{background:#ffffff3d;border-radius:.763cqw;width:9.16cqw;height:1.272cqw;margin:0 auto;display:block}
+html[data-product-page] .ph-sheet__head{justify-content:space-between;align-items:center;margin:3.053cqw 0 3.562cqw;display:flex}
+html[data-product-page] .tp-main .ph .ph-sheet__head b:not(#_){font-size:5.598cqw;font-weight:700;line-height:7.125cqw}
+html[data-product-page] .ph-x{width:7.634cqw;height:7.634cqw;color:var(--t2);background:#ffffff1a;border-radius:50%;place-items:center;display:grid}
+html[data-product-page] .ph-x .ph-ico{stroke-width:2.4px;width:4.58cqw;height:4.58cqw}
+html[data-product-page] .ph-sel{background:#2a2d35;border-radius:3.562cqw;align-items:center;gap:3.053cqw;padding:3.308cqw 3.562cqw;display:flex}
+html[data-product-page] .ph-sel .ph-crest{width:7.634cqw;height:7.634cqw}
+html[data-product-page] .ph-sel>div{flex-direction:column;flex:1;min-width:0;display:flex}
+html[data-product-page] .tp-main .ph .ph-sel b:not(#_){font-size:4.326cqw;line-height:5.598cqw}
+html[data-product-page] .ph-stake{justify-content:space-between;align-items:center;margin:4.071cqw 0;display:flex}
+html[data-product-page] .tp-main .ph .ph-stake small:not(#_){font-size:3.817cqw}
+html[data-product-page] .ph-stake>div{gap:1.527cqw;display:flex}
+html[data-product-page] .tp-main .ph .ph-stake b:not(#_){text-align:center;background:#2a2d35;border-radius:2.545cqw;width:14.758cqw;height:9.16cqw;font-size:3.817cqw;font-weight:500;line-height:9.16cqw}
+html[data-product-page] .tp-main .ph .ph-stake b[data-on]:not(#_){box-shadow:inset 0 0 0 .382cqw var(--acc);color:var(--acc)}
+html[data-product-page] .ph-cta{background:var(--acc);border-radius:3.817cqw;flex-direction:column;justify-content:center;align-items:center;height:14.758cqw;transition:transform .2s,filter .2s;display:flex}
+html[data-product-page] .ph-cta[data-hit]{filter:brightness(.82);transform:scale(.97)}
+html[data-product-page] .tp-main .ph .ph-cta b:not(#_){font-size:4.326cqw;line-height:5.344cqw}
+html[data-product-page] .tp-main .ph .ph-cta small:not(#_){color:#ffffffd9;font-size:3.053cqw;line-height:3.817cqw}
+html[data-product-page] .ph-done{flex-direction:column;align-items:center;padding-top:15.776cqw;animation:.4s ph-in;display:flex}
+html[data-product-page] .ph-done>i{width:18.321cqw;height:18.321cqw;animation:ph-pop .5s var(--e);background:#30c466;border-radius:50%;place-items:center;margin-bottom:4.58cqw;display:grid}
+html[data-product-page] .ph-done .ph-ico{stroke-width:2.2px;width:10.687cqw;height:10.687cqw}
+html[data-product-page] .tp-main .ph .ph-done b:not(#_){font-size:5.598cqw;font-weight:700;line-height:7.125cqw}
+html[data-product-page] .tp-main .ph .ph-done small:not(#_){margin-top:1.018cqw;font-size:3.817cqw;line-height:5.089cqw}
+html[data-product-page] .tp-main .ph .ph-search--on b:not(#_){color:#fff}
+html[data-product-page] .ph--match{padding:13.74cqw 4.071cqw 0}
+html[data-product-page] .ph-nav{grid-template-columns:1fr auto 1fr;align-items:center;height:11.196cqw;margin:0 -2.036cqw;display:grid}
+html[data-product-page] .ph-nav>.ph-ico{color:var(--acc);justify-self:end;margin-right:2.036cqw}
+html[data-product-page] .tp-main .ph .ph-nav b:not(#_){font-size:4.326cqw;line-height:5.598cqw}
+html[data-product-page] .ph-seg{background:var(--g2);border-radius:2.545cqw;grid-template-columns:1fr 1fr;height:8.651cqw;margin-top:1.527cqw;padding:.509cqw;display:grid;position:relative}
+html[data-product-page] .ph-seg:before{content:"";width:calc(50% - .509cqw);transition:transform .45s var(--e);background:#5c616c;border-radius:2.036cqw;position:absolute;top:.509cqw;bottom:.509cqw;left:.509cqw}
+html[data-product-page] .ph-seg[data-at="1"]:before{transform:translate(100%)}
+html[data-product-page] .tp-main .ph .ph-seg b:not(#_){text-align:center;color:var(--t2);font-size:3.562cqw;font-weight:500;line-height:7.634cqw;transition:color .3s;position:relative}
+html[data-product-page] .tp-main .ph .ph-seg b[data-on]:not(#_){color:#fff}
+html[data-product-page] .ph-score{grid-template-columns:1fr auto 1fr;align-items:center;margin-top:5.598cqw;display:grid}
+html[data-product-page] .ph-score>div:not(.ph-time){flex-direction:column;align-items:center;gap:2.036cqw;display:flex}
+html[data-product-page] .ph-score .ph-crest{width:14.249cqw;height:14.249cqw}
+html[data-product-page] .tp-main .ph .ph-score b:not(#_){font-size:4.071cqw;line-height:5.089cqw}
+html[data-product-page] .ph-score .ph-score__mid{min-width:33.079cqw;gap:1.018cqw!important}
+html[data-product-page] .tp-main .ph b.ph-score__n:not(#_){font-size:10.687cqw;font-weight:700;line-height:11.705cqw;letter-spacing:-.03em!important}
+html[data-product-page] .ph-time{background:var(--g2);border-radius:.509cqw;grid-column:1/-1;height:1.018cqw;margin:5.089cqw 1.018cqw 0;position:relative}
+html[data-product-page] .ph-time>i{height:100%;transition:width .9s var(--e);background:#fff;border-radius:.509cqw;display:block}
+html[data-product-page] .ph-time:not([data-on])>i{width:0!important}
+html[data-product-page] .ph-time>em{background:var(--acc);width:3.053cqw;height:3.053cqw;animation:ph-pop .5s var(--e);border-radius:50%;margin:-1.527cqw;position:absolute;top:50%;box-shadow:0 0 0 .763cqw #0b0c0f}
+html[data-product-page] .tp-main .ph .ph-score__ev:not(#_){text-align:center;grid-column:1/-1;margin-top:2.545cqw}
+html[data-product-page] .ph-markets{flex-direction:column;gap:2.545cqw;margin-top:4.58cqw;display:flex}
+html[data-product-page] .ph-market{background:var(--g1);border-radius:4.071cqw;padding:2.799cqw 3.053cqw 3.053cqw;animation:.45s ph-in}
+html[data-product-page] .ph-market>div:first-child{justify-content:space-between;margin:0 .509cqw 2.29cqw;display:flex}
+html[data-product-page] .tp-main .ph .ph-market>div:first-child b:not(#_){font-size:3.817cqw;line-height:5.089cqw}
+html[data-product-page] .ph-market .ph-price{height:12.214cqw}
+html[data-product-page] .ph-bet{z-index:4;background:#17191e;border-top:.127cqw solid #ffffff1f;justify-content:space-between;align-items:center;gap:2.545cqw;height:16.794cqw;padding:0 4.071cqw;display:flex;position:absolute;bottom:21.12cqw;left:0;right:0}
+html[data-product-page] .ph-bet>div{flex-direction:column;min-width:0;display:flex}
+html[data-product-page] .tp-main .ph .ph-bet small:not(#_){font-size:3.053cqw;line-height:4.071cqw}
+html[data-product-page] .tp-main .ph .ph-bet b:not(#_){white-space:nowrap;font-size:3.817cqw;line-height:5.089cqw}
+html[data-product-page] .tp-main .ph b.ph-bet__go:not(#_){background:var(--g2);height:9.669cqw;color:var(--t2);border-radius:4.835cqw;padding:0 3.817cqw;line-height:9.669cqw;transition:background-color .3s,transform .2s,color .3s}
+html[data-product-page] .tp-main .ph b.ph-bet__go[data-live]:not(#_){background:var(--acc);color:#fff}
+html[data-product-page] .tp-main .ph b.ph-bet__go[data-hit]:not(#_){filter:brightness(.82);transform:scale(.95)}
+html[data-product-page] .tp-main .ph b.ph-bet__go[data-done]:not(#_){color:#4fd683;background:#30c46626}
+html[data-product-page] .ph--lock{background:radial-gradient(120% 60% at 85% 100%,#1c6fe0 0,#0000 70%),radial-gradient(110% 55% at 5% 72%,#0c3f9c 0,#0000 72%),linear-gradient(#050a18 0,#081a3d 60%,#0a2a66 100%)}
+html[data-product-page] .ph-lock{flex-direction:column;align-items:center;display:flex;position:absolute;top:15.776cqw;left:0;right:0}
+html[data-product-page] .ph-lock .ph-ico{width:6.107cqw;height:6.107cqw}
+html[data-product-page] .tp-main .ph .ph-lock b:not(#_){margin-top:2.545cqw;font-size:5.344cqw;line-height:6.616cqw}
+html[data-product-page] .tp-main .ph .ph-lock b.ph-clock:not(#_){margin-top:0;font-size:24.427cqw;font-weight:600;line-height:25.445cqw;letter-spacing:-.035em!important}
+html[data-product-page] .ph-notes{height:83.461cqw;position:absolute;bottom:31.043cqw;left:2.545cqw;right:2.545cqw}
+html[data-product-page] .ph-note{-webkit-backdrop-filter:blur(24px)saturate(1.4);backdrop-filter:blur(24px)saturate(1.4);opacity:0;height:19.338cqw;transition:transform .65s var(--e),opacity .35s;background:#ffffff2b;border-radius:6.107cqw;grid-template-columns:9.669cqw minmax(0,1fr) auto;align-items:center;gap:2.799cqw;padding:0 3.562cqw 0 3.308cqw;display:grid;position:absolute;top:0;left:0;right:0;transform:translateY(-10.178cqw)scale(.92)}
+html[data-product-page] .ph-note[data-on]{opacity:1;transform:translateY(calc(var(--y)*21.374cqw))}
+html[data-product-page] .ph-app{border-radius:2.417cqw;width:9.669cqw;height:9.669cqw}
+html[data-product-page] .ph-app:after{box-shadow:inset 0 0 0 .916cqw #fff}
+html[data-product-page] .ph-note>div{flex-direction:column;min-width:0;display:flex}
+html[data-product-page] .tp-main .ph .ph-note b:not(#_){white-space:nowrap;font-size:3.817cqw;line-height:5.089cqw}
+html[data-product-page] .tp-main .ph .ph-note small:not(#_){color:#ffffffe6;white-space:nowrap;text-overflow:ellipsis;font-size:3.817cqw;line-height:5.089cqw;overflow:hidden}
+html[data-product-page] .tp-main .ph .ph-note em:not(#_){color:#ffffffa6;white-space:nowrap;align-self:start;margin-top:4.58cqw;font-size:3.308cqw;line-height:4.58cqw}
+html[data-product-page] .ph-quick{justify-content:space-between;display:flex;position:absolute;bottom:12.723cqw;left:11.705cqw;right:11.705cqw}
+html[data-product-page] .ph-quick>i{background:#00000059;border-radius:50%;place-items:center;width:12.723cqw;height:12.723cqw;display:grid}
+@keyframes ph-in{0%{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes ph-pop{0%{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes ph-tap{0%{opacity:0;transform:scale(1.5)}45%{opacity:1;transform:scale(.85)}to{opacity:0;transform:scale(1.15)}}
+@keyframes ph-blink{50%{opacity:0}}
+@keyframes ph-pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){html[data-product-page] .ph *{transition:none!important;animation:none!important}}

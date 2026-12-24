@@ -2,7 +2,7 @@
 //   Carousel     — a row of cards that scrolls past the page's field: heading and arrows on top, progress under it
 //   ValueCards   — Carousel of glass cards: icon, title, text
 //   MediaCards   — Carousel of press cards with a cut corner: the outlet's logo, title, reading time, date; the card is one link
-//   Timeline     — the company's years: a large year, what happened, a ruler to drag or click
+//   Timeline     — the company's years: a large year, what happened, a ruler to drag or click; the years go by themselves
 //   Leaders      — portraits with a name and a role, four in a row
 //   Involvement  — an accordion of topics beside a photo gallery
 import React,{useEffect,useRef,useState,type KeyboardEvent,type PointerEvent,type ReactNode} from 'react';
@@ -50,7 +50,7 @@ export const ValueCards=({items,...rest}:RowHead&{id?:string;name:string;items:V
 export type Mention={logo:string;outlet:string;title:string;minutes:number;date:string;href:string};
 export const MediaCards=({items,tag,...rest}:RowHead&{id?:string;name:string;tag:string;items:Mention[]})=><Carousel {...rest}>
   {items.map(({logo,outlet,title,minutes,date,href},i)=><li key={href} className="pp-media" data-glow={i%3}>
-    <svg className="pp-notch" viewBox="0 0 84 80" width="84" height="80" fill="none" aria-hidden="true"><path d="M83.5 0V16C83.5 22.35 78.35 27.5 72 27.5H45.26C40.42 27.5 36.2 30.81 35.06 35.52L26.14 72.24C25.11 76.5 21.29 79.5 16.91 79.5H0"/></svg>
+    <svg className="pp-notch" viewBox="0 0 84 80" width="84" height="80" fill="none" aria-hidden="true"><path data-fill="" d="M83.5 0V16C83.5 22.35 78.35 27.5 72 27.5H45.26C40.42 27.5 36.2 30.81 35.06 35.52L26.14 72.24C25.11 76.5 21.29 79.5 16.91 79.5H0V0Z"/><path d="M83.5 0V16C83.5 22.35 78.35 27.5 72 27.5H45.26C40.42 27.5 36.2 30.81 35.06 35.52L26.14 72.24C25.11 76.5 21.29 79.5 16.91 79.5H0"/></svg>
     <div className="pp-media__cover"><img src={logo} width="400" height="200" loading="lazy" alt={outlet}/><span>{tag}</span></div>
     <h3 data-proper-name=""><a {...linkTo(href)} data-arrow-host="">{title}<ArrowSlant/></a></h3>
     <p className="pp-media__time">{minutes} {t('min read','мин чтения')}</p>
@@ -58,10 +58,21 @@ export const MediaCards=({items,tag,...rest}:RowHead&{id?:string;name:string;tag
   </li>)}
 </Carousel>;
 
+/** How long a year stays before the next one comes by itself. */
+const YEAR_TIME=3500;
 export type Chapter={year:number;title:string;text:string;facts?:string[]};
 const PER_YEAR=4; // marks of the ruler for a year
 export function Timeline({id,eyebrow,chapters}:{id?:string;eyebrow:string;chapters:Chapter[]}){
   const [at,setAt]=useState(0),ruler=useRef<HTMLDivElement>(null),[held,setHeld]=useState(false);
+  // The years go by themselves, round and round, so it is clear that they can be leafed through (comment 3eb10fc7, Boris 24.12).
+  // They wait while the pointer or the keyboard focus is in the block, the ruler is dragged or the block is off screen.
+  const section=useRef<HTMLElement>(null),[busy,setBusy]=useState(false),[focused,setFocused]=useState(false),[seen,setSeen]=useState(false);
+  useEffect(()=>{const io=new IntersectionObserver(([e])=>setSeen(e.isIntersecting),{threshold:.5});io.observe(section.current!);return ()=>io.disconnect();},[]);
+  useEffect(()=>{
+    if(!seen||busy||focused||held||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    const timer=window.setTimeout(()=>setAt(i=>(i+1)%chapters.length),YEAR_TIME);
+    return ()=>clearTimeout(timer);
+  },[at,seen,busy,focused,held,chapters.length]);
   const first=chapters[0].year,marks=(chapters[chapters.length-1].year-first)*PER_YEAR,share=(year:number)=>(year-first)*PER_YEAR/marks;
   const step=(by:number)=>setAt(i=>Math.min(chapters.length-1,Math.max(0,i+by)));
   const nearest=(e:PointerEvent)=>{
@@ -72,7 +83,8 @@ export function Timeline({id,eyebrow,chapters}:{id?:string;eyebrow:string;chapte
     const by={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,Home:-chapters.length,End:chapters.length}[e.key];
     if(by){e.preventDefault();step(by);}
   };
-  return <section id={id} className="tp-section pp-timeline" aria-label={eyebrow}>
+  return <section id={id} className="tp-section pp-timeline" aria-label={eyebrow} ref={section} onPointerEnter={e=>{if(e.pointerType==='mouse')setBusy(true);}} onPointerLeave={()=>setBusy(false)}
+    onFocus={e=>setFocused(e.target.matches(':focus-visible'))} onBlur={()=>setFocused(false)}>
     <p className="tp-eyebrow">{eyebrow}</p>
     <div className="pp-timeline__chapters">
       {chapters.map(({year,title,text,facts},i)=><div key={year} className="pp-timeline__chapter" data-side={i<at?'before':i>at?'after':undefined} aria-hidden={i!==at}>

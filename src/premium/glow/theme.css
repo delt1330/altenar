@@ -86,7 +86,6 @@ html[data-altenar-glow] [data-name='markets__body'] :is(input,[data-name='countr
 /* News card layers keep their shaped silhouette. */
 html[data-altenar-glow] [data-name='news-card-slant'] :is([data-name='shape__top'],[data-name='shape__bottom']){background:rgba(0,0,0,.2)!important}
 html[data-altenar-glow] [data-name='news-card-slant'] [data-name='shape__notch'] img{filter:brightness(0);opacity:.2}
-html[data-altenar-glow] [data-name='news-card-slant'] [data-name='news-card__arrow']::before{background:#fff!important;filter:drop-shadow(0 0 1px rgba(255,255,255,.4))}
 html[data-altenar-glow] .premium-page .partner-detail p.partner-description:not(.premium-gradient):not(.premium-gradient *){color:rgba(255,255,255,.8)!important;-webkit-text-fill-color:rgba(255,255,255,.8)!important}
 html[data-altenar-glow] .premium-page [data-name='benefit-card'] p:nth-of-type(2):not(.premium-gradient):not(.premium-gradient *){color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6)!important}
 html[data-altenar-glow] [data-name='markets__body']{border:.7px solid rgba(255,255,255,.2)!important;box-sizing:border-box;box-shadow:none!important}
@@ -122,19 +121,19 @@ html[data-altenar-glow] [data-premium-split] .glow-continuous-rim{position:absol
 html[data-altenar-glow] [data-name='navbar__cta']::after{content:'';position:absolute;inset:0;border:1px solid rgba(255,255,255,.6);border-radius:inherit;pointer-events:none;mask-image:linear-gradient(105deg,rgba(0,0,0,.22) 0%,#000 22%,rgba(0,0,0,.2) 45%,rgba(0,0,0,.22) 100%);mask-size:240% 100%;animation:glow-rim-shimmer 4s linear infinite}
 @keyframes glow-rim-shimmer{from{mask-position:100% 0}to{mask-position:-100% 0}}
 
-/* Each benefit has a fixed colour field and a dot grid in the opposite corner; hover only brightens them. */
-html[data-altenar-glow] [data-name='benefit-card']{isolation:isolate}
-html[data-altenar-glow] [data-name='benefit-card']::before,html[data-altenar-glow] [data-name='benefit-card']::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;transition:opacity .35s ease}
-html[data-altenar-glow] [data-name='benefit-card']::before{opacity:.8;background:var(--benefit-glow)}
-html[data-altenar-glow] [data-name='benefit-card']::after{opacity:.22;background:radial-gradient(circle,rgba(255,255,255,.7) .6px,transparent 1.1px) 0 0/12px 12px;-webkit-mask-image:radial-gradient(58% 46% at var(--benefit-dots),#000,rgba(0,0,0,.35) 45%,transparent 78%);mask-image:radial-gradient(58% 46% at var(--benefit-dots),#000,rgba(0,0,0,.35) 45%,transparent 78%)}
-html[data-altenar-glow] [data-name='benefit-card']:nth-child(1){--benefit-glow:radial-gradient(85% 70% at 0% 100%,rgba(1,141,255,.85),rgba(1,141,255,.32) 32%,rgba(46,164,255,.1) 62%,transparent 88%);--benefit-dots:100% 0%}
-html[data-altenar-glow] [data-name='benefit-card']:nth-child(2){--benefit-glow:radial-gradient(80% 65% at 100% 8%,rgba(46,164,255,.85),rgba(46,164,255,.32) 32%,rgba(1,141,255,.1) 62%,transparent 88%);--benefit-dots:0% 45%}
-html[data-altenar-glow] [data-name='benefit-card']:nth-child(3){--benefit-glow:radial-gradient(90% 60% at 50% 108%,rgba(20,120,255,.85),rgba(20,120,255,.32) 32%,rgba(1,141,255,.1) 62%,transparent 88%);--benefit-dots:100% 0%}
-html[data-altenar-glow] [data-name='benefit-card']:nth-child(4){--benefit-glow:radial-gradient(85% 70% at 100% 100%,rgba(1,141,255,.85),rgba(1,141,255,.32) 32%,rgba(46,164,255,.1) 62%,transparent 88%);--benefit-dots:0% 42%}
-html[data-altenar-glow] [data-name='benefit-card']:nth-child(5){--benefit-glow:radial-gradient(80% 65% at 0% 0%,rgba(46,164,255,.85),rgba(46,164,255,.32) 32%,rgba(1,141,255,.1) 62%,transparent 88%);--benefit-dots:100% 48%}
-html[data-altenar-glow] [data-name='benefit-card']:nth-child(6){--benefit-glow:radial-gradient(70% 80% at 106% 50%,rgba(20,120,255,.85),rgba(20,120,255,.32) 32%,rgba(1,141,255,.1) 62%,transparent 88%);--benefit-dots:0% 45%}
-html[data-altenar-glow] [data-name='benefit-card']:nth-child(7){--benefit-glow:radial-gradient(90% 65% at 18% 104%,rgba(46,164,255,.85),rgba(46,164,255,.32) 32%,rgba(1,141,255,.1) 62%,transparent 88%);--benefit-dots:100% 0%}
-html[data-altenar-glow] [data-name='benefit-card']:is(:hover,:focus-within)::before,html[data-altenar-glow] [data-name='benefit-card']:is(:hover,:focus-within)::after{opacity:.45}
+/* Each benefit has its own colour field: it slowly swells and dims from its edge, brighter under the pointer (Boris 24.12:
+   no dot grid). */
+html[data-altenar-glow] [data-name='benefit-card']{isolation:isolate;overflow:hidden}
+html[data-altenar-glow] [data-name='benefit-card']::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:var(--benefit-glow);transform-origin:var(--benefit-from);opacity:.7;animation:benefit-glow 9s ease-in-out infinite alternate}
+@keyframes benefit-glow{from{opacity:.5;transform:none}to{opacity:.85;transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){html[data-altenar-glow] [data-name='benefit-card']::before{animation:none}}
+html[data-altenar-glow] [data-name='benefit-card']:nth-child(1){--benefit-glow:radial-gradient(85% 70% at 0% 100%,rgba(1,141,255,.85),rgba(1,141,255,.32) 32%,rgba(46,164,255,.1) 62%,transparent 88%);--benefit-from:0% 100%}
+html[data-altenar-glow] [data-name='benefit-card']:nth-child(2){--benefit-glow:radial-gradient(80% 65% at 100% 8%,rgba(46,164,255,.85),rgba(46,164,255,.32) 32%,rgba(1,141,255,.1) 62%,transparent 88%);--benefit-from:100% 8%}
+html[data-altenar-glow] [data-name='benefit-card']:nth-child(3){--benefit-glow:radial-gradient(90% 60% at 50% 108%,rgba(20,120,255,.85),rgba(20,120,255,.32) 32%,rgba(1,141,255,.1) 62%,transparent 88%);--benefit-from:50% 100%}
+html[data-altenar-glow] [data-name='benefit-card']:nth-child(4){--benefit-glow:radial-gradient(85% 70% at 100% 100%,rgba(1,141,255,.85),rgba(1,141,255,.32) 32%,rgba(46,164,255,.1) 62%,transparent 88%);--benefit-from:100% 100%}
+html[data-altenar-glow] [data-name='benefit-card']:nth-child(5){--benefit-glow:radial-gradient(80% 65% at 0% 0%,rgba(46,164,255,.85),rgba(46,164,255,.32) 32%,rgba(1,141,255,.1) 62%,transparent 88%);--benefit-from:0% 0%}
+html[data-altenar-glow] [data-name='benefit-card']:nth-child(6){--benefit-glow:radial-gradient(70% 80% at 106% 50%,rgba(20,120,255,.85),rgba(20,120,255,.32) 32%,rgba(1,141,255,.1) 62%,transparent 88%);--benefit-from:100% 50%}
+html[data-altenar-glow] [data-name='benefit-card']:nth-child(7){--benefit-glow:radial-gradient(90% 65% at 18% 104%,rgba(46,164,255,.85),rgba(46,164,255,.32) 32%,rgba(1,141,255,.1) 62%,transparent 88%);--benefit-from:18% 100%}
 
 
 /* One background shape removes the internal seams and equal-height cards stretch together. */
@@ -146,8 +145,17 @@ html[data-altenar-glow] .glow-news-outline{z-index:0}
 html[data-altenar-glow] [data-name='news-card-slant']>:not(.glow-news-outline){z-index:1}
 html[data-altenar-glow] [data-name='news-card__cover']{overflow:hidden!important}
 html[data-altenar-glow] [data-name='news-card__cover']>div[aria-hidden] img{transition:transform .5s cubic-bezier(.22,1,.36,1);transform:scale(1)}
-html[data-altenar-glow] [data-name='news-card-slant']:is(:hover,:focus-within) [data-name='news-card__cover']>div[aria-hidden] img{transform:scale(1.05)}
-html[data-altenar-glow] .premium-page [data-name='news-card__tag'] p:not(.premium-gradient):not(.premium-gradient *){color:#000!important;-webkit-text-fill-color:#000!important}
+html[data-altenar-glow] [data-name='news-card-slant']:is(:hover,:focus-within) [data-name='news-card__cover']>div[aria-hidden] img{transform:scale(1.02)}
+/* Tag over the cover: core/tag of the design system on dark glass, so it reads over any picture (Figma 8260:2860). */
+html[data-altenar-glow] [data-name='news-card__tag']{height:auto!important;padding:8px 10px!important;border-radius:8px!important;background:rgba(3,8,14,.55)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html[data-altenar-glow] .premium-page [data-name='news-card__tag'] p:not(#_){font:300 14px/20px var(--ui-mono)!important;letter-spacing:.02em!important;text-transform:uppercase;text-box:trim-both cap alphabetic;color:#fff!important;-webkit-text-fill-color:#fff!important}
+/* The card answers the pointer as a case card does: a lighter surface and a blue line (Boris 24.12: one hover). */
+html[data-altenar-glow] .glow-news-outline path{fill:var(--ui-card-bg,rgba(0,0,0,.2));stroke:var(--ui-line);transition:fill .3s ease,stroke .3s ease}
+html[data-altenar-glow] [data-name='news-card-slant']:is(:hover,:focus-within) .glow-news-outline path{fill:rgba(255,255,255,.06);stroke:var(--ui-line-hover)}
+/* The author under the title in caps (Boris 24.12). */
+html[data-altenar-glow] [data-name='news-card__body']>p:nth-of-type(2){text-transform:uppercase}
+/* Carousel progress: the part not reached yet is see-through (Figma 8260:2860). */
+html[data-altenar-glow] [data-name='pagination__dot']{background:rgba(255,255,255,.12)!important}
 
 html[data-altenar-glow] [data-name='faq-item__header']:is(:hover,:focus-visible) .faq-morph-toggle .control-morph path:first-child{stroke:rgba(255,255,255,.42)}
 @media(prefers-reduced-motion:reduce){html[data-altenar-glow] [data-premium-split] [data-name='button__plate']::after,html[data-altenar-glow] [data-name='navbar__cta']::after{animation:none}}
@@ -357,15 +365,22 @@ html[data-altenar-glow] .glow-retail.has-active-layer .glow-retail-item{opacity:
 html[data-altenar-glow] .glow-retail.has-active-layer .glow-retail-item.is-highlighted{opacity:1;filter:brightness(1.08);z-index:10}
 
 html[data-altenar-glow] .glow-retail-canvas .glow-retail-item { max-width: none !important; }
-/* Stats (Figma 8115:25142): three separate glass cards 490px high, 16px apart, 72px from the page edges; the figure and its label share one 44px size,
-   the description sits at the bottom. Border, blurred fill and the figure gradient are the ones the block already had. */
-html[data-premium][data-altenar-glow] [data-name="section-stats"]{padding-left:var(--wide-gutter);padding-right:var(--wide-gutter)}
-html[data-premium][data-altenar-glow] [data-name="section-stats"]>.premium-stats-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:none;border:0;border-radius:0;overflow:visible;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
-html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-card,html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-card+.premium-stats-card{display:flex;flex-direction:column;justify-content:space-between;height:490px;padding:40px;border:1px solid rgba(255,255,255,.16);border-radius:24px;background:rgba(0,0,0,.2);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-value{gap:0}
-html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-card .premium-metric{font-size:44px!important;line-height:1.3!important;letter-spacing:-.88px}
-html[data-premium][data-altenar-glow] .premium-stats-cards .premium-metric :is(.premium-digit,.premium-digit-track>span){height:1.3em;line-height:1.3}
-html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-value>p:not(.premium-metric){font-size:44px!important;line-height:1.3!important;letter-spacing:-.88px!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-wrap:balance}
-html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-card .premium-stats-description{margin-top:0!important;max-width:240px}
-@media(max-width:1180px){html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-card,html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-card+.premium-stats-card{height:400px;padding:32px}html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-card .premium-metric,html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-value>p:not(.premium-metric){font-size:34px!important;letter-spacing:-.68px!important}}
-@media(max-width:800px){html[data-premium][data-altenar-glow] [data-name="section-stats"]>.premium-stats-cards{grid-template-columns:minmax(0,420px)}html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-card,html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-card+.premium-stats-card{height:auto;min-height:260px;gap:48px;border-top:1px solid rgba(255,255,255,.16)}}
+/* Stats: the cards of About (.pp-value in product/company.css) with the figure in place of the icon (Boris 24.12): the
+   figure, the white title 64px under it, then the text. */
+html[data-premium][data-altenar-glow] [data-name="section-stats"]{padding:0 var(--wide-gutter) 40px}
+html[data-premium][data-altenar-glow] [data-name="section-stats"]>.premium-stats-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:none;border:0;border-radius:0;overflow:visible;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-card,html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-card+.premium-stats-card{display:flex;flex-direction:column;height:auto;min-height:320px;padding:40px;border:1px solid var(--ui-card-line,var(--ui-line));border-radius:24px;background:var(--ui-card-bg,rgba(0,0,0,.2));-webkit-backdrop-filter:var(--ui-card-blur,blur(20px));backdrop-filter:var(--ui-card-blur,blur(20px))}
+html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-value{gap:64px}
+html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-card .premium-metric{font-size:44px!important;line-height:1!important;letter-spacing:-.88px}
+html[data-premium][data-altenar-glow] .premium-page .premium-stats-cards .premium-stats-value>p:not(.premium-metric):not(#_){font-size:24px!important;line-height:31px!important;letter-spacing:-.02em!important;font-weight:500!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-wrap:balance}
+html[data-premium][data-altenar-glow] .premium-page .premium-stats-cards .premium-stats-card .premium-stats-description:not(#_){margin-top:16px!important;font-size:18px!important;line-height:24px!important;letter-spacing:-.02em!important;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6)!important}
+@media(max-width:1180px){html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-card,html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-card+.premium-stats-card{padding:32px}}
+@media(max-width:800px){html[data-premium][data-altenar-glow] [data-name="section-stats"]>.premium-stats-cards{grid-template-columns:minmax(0,420px)}html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-card,html[data-premium][data-altenar-glow] .premium-stats-cards .premium-stats-card+.premium-stats-card{min-height:0}}
+/* Partners: the open partner leads to the client cases; the arrow is the one of the case cards. */
+html[data-altenar-glow] .partner-detail{cursor:pointer}
+html[data-altenar-glow] .partner-detail .partner-logo,html[data-altenar-glow] .partner-detail .partner-description{transition:opacity .3s ease}
+html[data-altenar-glow] .partner-detail-arrow{position:relative;display:grid;place-items:center;width:51px;height:44px;padding-left:5px;box-sizing:border-box;color:#fff;background:rgba(255,255,255,.12);-webkit-mask:var(--partner-arrow) 0 0/100% 100% no-repeat;mask:var(--partner-arrow) 0 0/100% 100% no-repeat;transition:background-color .3s ease,color .3s ease;--partner-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 51 44'%3E%3Cpath d='M8.834 7.639C9.923 3.156 13.938 0 18.551 0H41C46.523 0 51 4.477 51 10V34C51 39.523 46.523 44 41 44H12.72C6.242 44 1.474 37.934 3.003 31.639Z'/%3E%3C/svg%3E")}
+html[data-altenar-glow] .partner-detail-arrow svg{transition:translate .3s cubic-bezier(.22,1,.36,1)}
+html[data-altenar-glow] .premium-page .partner-detail:is(:hover,:focus-visible) .partner-detail-arrow:not(#_){background:#f1f6fb;color:#1a2c42!important}
+html[data-altenar-glow] .partner-detail:is(:hover,:focus-visible) .partner-detail-arrow svg{translate:3px 0}
+html[data-altenar-glow] .partner-detail:focus-visible{outline:2px solid var(--ui-focus);outline-offset:12px;border-radius:12px}

@@ -5,11 +5,12 @@ import {keepBelowHeading} from './solution-tooltip';
 // Timeline progress follows section entry; no timer or automatic playback.
 const STACKED = '(max-width: 1023px)';
 export const assemblyTiming = {reveal: .8, pairStart: 1.5, pairStagger: .8, settle: .4};
-// Variant B of the solutions motion prototype (altenar-solutions-motion, #b; Boris 21.12): on desktop the stack
-// assembles in the middle of the pinned screen, as large as in its slot, while the heading and the products wait;
-// once assembled it travels as one object to its slot on the right over DOCK more viewport heights of scroll, and
-// the heading, then the products, appear (the prototype's curves). The assembly itself is unchanged.
-const DOCK = .8;
+// Desktop: variant B of the solutions motion prototype (altenar-solutions-motion, #b; Boris 24.12, its current curves).
+// The stack enters the pinned screen spread out and whole, grows while its layers close, then travels as one object to
+// its slot on the right; the heading, then the products, appear on the way. One progress over TRAVEL viewport heights of
+// scroll drives it both ways: 0-.6 the layers close, .61-1 the travel. The pin holds HOLD more after that.
+const TRAVEL = 1.58, HOLD = .24;
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const smooth = (x: number) => {x = clamp01(x); return x * x * (3 - 2 * x);};
 
@@ -92,8 +93,7 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
   const sectionStyle = container.getAttribute('style');
   const stageStyle = stage.getAttribute('style');
   const layout = () => {
-    // Keep the illustration in view for the full 2.25 viewport scrub distance.
-    container.style.height = query.matches ? '100svh' : matchMedia(STACKED).matches ? '280svh' : `${280 + DOCK * 100}svh`;
+    container.style.height = query.matches ? '100svh' : matchMedia(STACKED).matches ? '280svh' : `${100 + (TRAVEL + HOLD) * 100}svh`;
     stage.style.position = query.matches ? 'relative' : 'sticky';
     stage.style.top = '0px';
   };
@@ -105,8 +105,8 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
   let initialPositionApplied = false;
   const heading = container.querySelector<HTMLElement>('.section-heading');
   const copy = container.querySelector<HTMLElement>('.solution-copy');
-  // Where the assembled stack stands while it assembles: its visible trays centred in the screen.
-  let shift = {x: 0, y: 0};
+  // The canvas in its slot, relative to the pinned screen, and the box of its visible trays inside it.
+  let slot = {x: 0, y: 0, top: 0, bottom: 1, middle: 0, layer: 1, width: 1, height: 1};
   const opaque = (mask: ImageData | undefined, axis: 'row' | 'column', last: boolean) => {
     if (!mask) return last ? 255 : 0;
     for (let k = 0; k < 256; k++) {
@@ -118,32 +118,45 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
     }
     return last ? 255 : 0;
   };
-  const measureShift = () => {
-    if (query.matches || matchMedia(STACKED).matches) {shift = {x: 0, y: 0}; return;}
-    const moved = canvas.style.translate; canvas.style.translate = 'none';
+  const pinned = () => !query.matches && !matchMedia(STACKED).matches;
+  const measureSlot = () => {
+    if (!pinned()) return;
+    const moved = canvas.style.transform; canvas.style.transform = 'none';
     const rect = canvas.getBoundingClientRect(), screen = stage.getBoundingClientRect();
-    canvas.style.translate = moved;
-    // Leave out passing offsets of the containers (the block's first entrance rises 30px, block-reveal.ts).
-    let lift = 0, slide = 0;
-    for (let node = canvas.parentElement; node && node !== stage; node = node.parentElement) {
-      const [x = '0', y = '0'] = (getComputedStyle(node).translate || 'none').replace('none', '0 0').split(' ');
-      slide += parseFloat(x) || 0; lift += parseFloat(y) || 0;
-    }
-    const box = {left: rect.left - slide, top: rect.top - lift};
-    const first = buttons[0], last = buttons[buttons.length - 1], middle = buttons[Math.floor(buttons.length / 2)];
-    const top = box.top + first.offsetTop + first.offsetHeight * opaque(masks[0], 'row', false) / 256;
-    const bottom = box.top + last.offsetTop + last.offsetHeight * (opaque(masks[buttons.length - 1], 'row', true) + 1) / 256;
-    const left = box.left + middle.offsetLeft + middle.offsetWidth * opaque(masks[Math.floor(buttons.length / 2)], 'column', false) / 256;
-    const right = box.left + middle.offsetLeft + middle.offsetWidth * (opaque(masks[Math.floor(buttons.length / 2)], 'column', true) + 1) / 256;
-    // The menu hides while the page scrolls down, so the whole screen is the frame.
-    shift = {x: screen.left + screen.width / 2 - (left + right) / 2, y: screen.top + screen.height / 2 - (top + bottom) / 2};
+    canvas.style.transform = moved;
+    const first = buttons[0], last = buttons[buttons.length - 1], center = Math.floor(buttons.length / 2), middle = buttons[center];
+    slot = {
+      x: rect.left - screen.left, y: rect.top - screen.top,
+      top: first.offsetTop + first.offsetHeight * opaque(masks[0], 'row', false) / 256,
+      bottom: last.offsetTop + last.offsetHeight * (opaque(masks[buttons.length - 1], 'row', true) + 1) / 256,
+      middle: middle.offsetLeft + middle.offsetWidth * (opaque(masks[center], 'column', false) + opaque(masks[center], 'column', true) + 1) / 512,
+      layer: middle.offsetWidth, width: screen.width, height: screen.height,
+    };
   };
-  // dock 0: the stack in the middle, heading and products hidden; 1: the stack in its slot, everything shown.
-  const place = (dock: number) => {
-    if (query.matches || matchMedia(STACKED).matches) {release(); return;}
-    const travel = smooth(dock);
-    canvas.style.translate = travel >= 1 ? '' : `${(shift.x * (1 - travel)).toFixed(1)}px ${(shift.y * (1 - travel)).toFixed(1)}px`;
-    const head = clamp01(smooth((travel - .35) / .59) * 2.8), products = clamp01(smooth((travel - .46) / .51) * 3);
+  const draw = (progress: number) => {
+    const count = buttons.length, mid = (count - 1) / 2, compact = slot.bottom - slot.top;
+    const closing = clamp01(progress / .6), dock = smooth((progress - .61) / .39);
+    const room = slot.height * .956;
+    const open = Math.min(slot.width * .985 / slot.layer, room / (compact + (count - 1) * .121 * slot.layer));
+    const closed = Math.min(slot.width * .982 / slot.layer, room / compact);
+    const air = (room - open * compact) / (count - 1);
+    const gaps = [0];
+    for (let i = 1; i < count; i++) gaps.push(gaps[i - 1] + air * (1 - smooth((closing - Math.abs(i - count / 2) / mid * .41) / .64)));
+    const assembled = 1 - gaps[count - 1] / (air * (count - 1));
+    const scale = mix(mix(open, closed, assembled), 1, dock);
+    const height = compact * scale + gaps[count - 1];
+    const x = mix(slot.width / 2, slot.x + slot.middle, dock), y = mix(slot.height / 2, slot.y + (slot.top + slot.bottom) / 2, dock);
+    canvas.style.transformOrigin = '0 0';
+    canvas.style.transform = `translate(${(x - slot.x - scale * slot.middle).toFixed(2)}px,${(y - height / 2 - slot.y - scale * slot.top).toFixed(2)}px) scale(${scale.toFixed(4)})`;
+    buttons.forEach((button, i) => {
+      const light = Math.sin(Math.PI * clamp01((closing - .54 - Math.abs(i - mid) * .091) / .18));
+      button.style.opacity = '1';
+      button.style.transform = `translateY(${(gaps[i] / scale).toFixed(2)}px)`;
+      button.style.filter = light > .01 ? `brightness(${(1 + .15 * light).toFixed(3)})` : '';
+    });
+    // The heading waits until the stack is clear of it.
+    const clear = smooth((y - height / 2 - slot.y - slot.top) / (.2 * (slot.y + slot.top)) + 1);
+    const head = clamp01(clear * smooth((dock - .35) / .59) * 2.8), products = clamp01(smooth((dock - .46) / .51) * 3);
     container.dataset.dockText = '';
     container.style.setProperty('--dock-head', head.toFixed(3));
     container.style.setProperty('--dock-copy', products.toFixed(3));
@@ -151,7 +164,8 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
     if (copy) copy.inert = products < .36;
   };
   const release = () => {
-    canvas.style.translate = '';
+    canvas.style.transform = canvas.style.transformOrigin = '';
+    buttons.forEach(button => {button.style.filter = '';});
     delete container.dataset.dockText;
     container.style.removeProperty('--dock-head'); container.style.removeProperty('--dock-copy');
     if (heading) heading.inert = false;
@@ -228,20 +242,27 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
       context.drawImage(img, 0, 0, 256, 256); masks[i] = context.getImageData(0, 0, 256, 256);
     } catch { /* Keep the remaining layers and keyboard exploration available. */ }
   });
-  // Reveal on entry, then assemble over 2.25 viewport heights. Scroll changes only this
-  // assembly; product tabs remain click-only. Completed stacks stay assembled.
+  // Scroll drives the assembly: draw() on desktop, the timeline below 1024px, where a completed stack stays assembled.
   const update = () => {
     frame = 0;
-    if (disposed || !loaded || state === 'ready') return;
+    if (disposed || !loaded) return;
+    if (pinned()) {
+      const progress = clamp01(-container.getBoundingClientRect().top / (innerHeight * TRAVEL));
+      if (progress >= 1) {if (state !== 'ready') finish(); return;}
+      if (state === 'ready') {
+        // Scrolled back up: the stack opens again, unless another product is on show.
+        if (!root.classList.contains('is-active')) return;
+        setExpanded(false); setActive(-1); gsap.killTweensOf(buttons);
+      }
+      state = 'assembling'; root.dataset.assembly = state;
+      draw(progress);
+      return;
+    }
+    if (state === 'ready') return;
     if (query.matches) {finish(); return;}
     const top = container.getBoundingClientRect().top;
-    const stacked = matchMedia(STACKED).matches;
     // An unpinned stack scrolls past, so it assembles within one viewport of scrolling.
-    const progress = stacked
-      ? Math.max(0, Math.min(1, (innerHeight * .9 - top) / innerHeight))
-      : Math.max(0, Math.min(1, (innerHeight * .65 - top) / (innerHeight * 2.25)));
-    // The travel to the slot follows the assembly (desktop only).
-    const dock = stacked ? 1 : clamp01((innerHeight * .65 - top - innerHeight * 2.25) / (innerHeight * DOCK));
+    const progress = clamp01((innerHeight * .9 - top) / innerHeight);
     if (restoreAnimation) return;
     if (!initialPositionApplied) {
       initialPositionApplied = true;
@@ -249,7 +270,6 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
         // Replay assembly at a restored scroll position without moving the page.
         state = 'assembling';
         root.dataset.assembly = state;
-        place(dock);
         restoreAnimation = gsap.to(assembly!, {
           progress, duration: 2.4, ease: 'none',
           onComplete: () => {restoreAnimation = undefined; update();},
@@ -259,15 +279,15 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
     }
     state = 'assembling'; root.dataset.assembly = state;
     assembly?.progress(progress);
-    place(dock);
-    if (progress >= 1 && dock >= 1) finish();
+    if (progress >= 1) finish();
   };
   const schedule = () => {if (!frame) frame = requestAnimationFrame(update);};
   const resize = () => {
-    if (state !== 'ready' && loaded) {
-      assembly?.kill();
+    layout();
+    if (loaded && pinned()) measureSlot();
+    else if (state !== 'ready' && loaded) {
+      assembly?.kill(); release();
       assembly = createAssemblyTimeline(buttons, schedule, canvas);
-      measureShift();
     }
     schedule();
   };
@@ -275,8 +295,8 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
     if (disposed || state === 'ready') return;
     loaded = true;
     root.classList.add('is-assembling');
-    assembly = createAssemblyTimeline(buttons, schedule, canvas);
-    measureShift();
+    if (pinned()) measureSlot();
+    else assembly = createAssemblyTimeline(buttons, schedule, canvas);
     update();
   });
   window.addEventListener('scroll', schedule, {passive: true});

@@ -16,7 +16,7 @@ html[data-product-page] .pp-carousel__progress{width:200px;height:3px;margin-top
 html[data-product-page] .pp-carousel__progress>span{display:block;width:100%;height:100%;border-radius:inherit;background:var(--ui-accent-gradient);transform-origin:0 0}
 
 /* Value card: 432 × 416, glass with a soft light in a corner of its own. */
-html[data-product-page] .pp-value{display:flex;flex-direction:column;width:432px;max-width:calc(100vw - 2*var(--pp-gutter));min-height:416px;padding:40px;border:1px solid var(--ui-line);border-radius:24px;background:radial-gradient(420px 320px at var(--light),rgba(1,141,255,.2),transparent),rgba(0,0,0,.4)}
+html[data-product-page] .pp-value{display:flex;flex-direction:column;width:432px;max-width:calc(100vw - 2*var(--pp-gutter));min-height:416px;padding:40px;border:1px solid var(--ui-card-line);border-radius:24px;background:radial-gradient(420px 320px at var(--light),rgba(1,141,255,.2),transparent),var(--ui-card-bg);-webkit-backdrop-filter:var(--ui-card-blur);backdrop-filter:var(--ui-card-blur)}
 html[data-product-page] :is(.pp-value,.pp-media)[data-glow='0']{--light:12% 100%}
 html[data-product-page] :is(.pp-value,.pp-media)[data-glow='1']{--light:90% 0%}
 html[data-product-page] :is(.pp-value,.pp-media)[data-glow='2']{--light:60% 100%}
@@ -50,7 +50,7 @@ html[data-product-page] .tp-main .pp-timeline strong:not(#_){padding:0 .04em;fon
 html[data-product-page] .tp-main .pp-timeline h2:not(#_){margin:12px 0 16px!important;font:400 36px/39px var(--ui-sans-heading)!important;letter-spacing:-.03em!important;text-align:center!important}
 html[data-product-page] .tp-main .pp-timeline__chapter>p:not(#_){max-width:488px;margin:0;font:400 18px/24px var(--ui-sans-heading)!important;letter-spacing:-.02em!important;text-wrap:balance}
 html[data-product-page] .tp-main .pp-timeline small:not(#_){margin-top:12px;white-space:pre;font:400 14px/20px var(--ui-sans-heading)!important;letter-spacing:-.02em;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6)!important}
-html[data-product-page] .pp-timeline__bar{display:flex;align-items:center;box-sizing:border-box;width:932px;max-width:100%;padding:7px;border:1px solid var(--ui-line);border-radius:18px;background:rgba(0,0,0,.2)}
+html[data-product-page] .pp-timeline__bar{display:flex;align-items:center;box-sizing:border-box;width:932px;max-width:100%;padding:7px;border:1px solid var(--ui-card-line);border-radius:18px;background:var(--ui-card-bg)}
 html[data-product-page] .pp-timeline__ruler{position:relative;flex:1;height:44px;margin:0 8px;border-radius:12px;cursor:grab;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 html[data-product-page] .pp-timeline__ruler[data-held]{cursor:grabbing}
 html[data-product-page] .pp-timeline__ruler:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}

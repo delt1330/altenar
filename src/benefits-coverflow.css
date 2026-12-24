@@ -6,15 +6,15 @@
 .benefits-coverflow{position:relative;align-self:stretch;width:calc(100% + 2 * var(--page-gutter));margin-inline:calc(-1 * var(--page-gutter));overflow:hidden;padding-block:28px;box-sizing:border-box}
 .benefits-coverflow [data-name='benefits__track']:not(#_){position:relative;display:block;width:100%!important;height:408px;gap:0;outline:none;touch-action:pan-y;user-select:none}
 .benefits-coverflow [data-name='benefit-card']:not(#_){position:absolute;top:0;left:50%;margin:0;transform:translateX(-50%) translate3d(var(--cover-x,0px),var(--cover-y,0px),var(--cover-z,0px)) rotateY(var(--cover-tilt,0deg));transition:transform .75s cubic-bezier(.22,1,.36,1),opacity .55s ease;-webkit-backdrop-filter:none;backdrop-filter:none}
-/* Blur only where a card can lie over another one and is wholly on screen (set in benefits-coverflow.ts). A blurred card
-   seen through a blurred card, with the blurred arrow on top, flickered — so the far cards and the
-   arrows here carry no backdrop blur and no layer is ever blurred twice. */
-/* Cards without blur are opaque instead, so the card behind does not show through. */
-.benefits-coverflow [data-name='benefit-card']:not([data-cover-blur]):not(#_){background:#03080e!important}
-.benefits-coverflow [data-name='benefit-card'][data-cover-blur]:not(#_){-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+/* See-through glass as every card of the site (Boris 24.12). Blur only where a card can lie over another one and is wholly
+   on screen (set in benefits-coverflow.ts): a blurred card seen through a blurred card flickered. */
+.benefits-coverflow [data-name='benefit-card']:not(#_){background:var(--ui-card-bg,rgba(0,0,0,.2))!important;border-color:var(--ui-card-line,var(--ui-line))!important}
+.benefits-coverflow [data-name='benefit-card'][data-cover-blur]:not(#_){-webkit-backdrop-filter:var(--ui-card-blur,blur(20px));backdrop-filter:var(--ui-card-blur,blur(20px))}
 .benefits-coverflow [data-name='benefit-card']:not([data-block-reveal]):not(#_){opacity:var(--cover-fade,1)}
 .benefits-coverflow [data-name='benefit-card']:not([data-cover-offset='0']){cursor:pointer}
 .benefits-coverflow-nav{display:flex;align-items:center;justify-content:center;gap:24px;align-self:center;margin-inline:auto}
 .benefits-coverflow-nav>*:not(#_){margin:0;flex:none}
 [data-carousel='coverflow'] [data-name='pagination__progress']{transition:width .6s cubic-bezier(.22,1,.36,1)}
 @media (prefers-reduced-motion:reduce){.benefits-coverflow [data-name='benefit-card']:not(#_),[data-carousel='coverflow'] [data-name='pagination__progress']{transition:none}}
+/* Tighter than the other sections: the heading, the row and its arrows read as one block (Boris 24.12). */
+html[data-premium] [data-name='section-benefits'][data-carousel='coverflow']:not(#_){padding-block:112px 96px;gap:28px}

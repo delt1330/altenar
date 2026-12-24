@@ -72,6 +72,20 @@ export function setupCoverflow(section:HTMLElement,track:HTMLElement,controls:HT
     if(Math.abs(event.deltaX)<16||performance.now()<cooling)return;
     cooling=performance.now()+450;go(event.deltaX>0?1:-1);
   },{passive:false});
+  // Moves on by itself every 4s while on screen; waits under the pointer, during keyboard focus and in a hidden tab.
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    let seen=false,held=false,last=performance.now();
+    new IntersectionObserver(entries=>{seen=entries[entries.length-1].isIntersecting;last=performance.now();},{threshold:.5}).observe(stage);
+    const touch=()=>{last=performance.now();};
+    [track,bar?nav:controls].forEach(area=>{
+      area.addEventListener('pointerenter',()=>{held=true;});area.addEventListener('pointerleave',()=>{held=false;touch();});
+      area.addEventListener('pointerup',touch);area.addEventListener('keydown',touch);
+    });
+    window.setInterval(()=>{
+      if(!seen||held||document.hidden||section.querySelector(':focus-visible')){if(document.hidden)touch();return;}
+      if(performance.now()-last>=4000){touch();go(1);}
+    },250);
+  }
   new ResizeObserver(layout).observe(track);
   new MutationObserver(layout).observe(track,{childList:true});
   layout();

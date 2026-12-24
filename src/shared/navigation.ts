@@ -33,19 +33,19 @@ export function mountNavigation(){
   const toSolutions=()=>document.querySelector<HTMLElement>('[data-name="section-solutions"]')?.scrollIntoView({behavior:reduced(),block:'start'});
   menus.push(mountDropdown(nav,solutions,burger,stage,{order:order(solutions),id:'glow-solutions',menu:`${cards}${services}`,sub:`${sports}${services}`,onButton:toSolutions,closeOthers}));
 
-  // Products panel (Figma 9051:75377): five product cards, each with its page and, small, the illustration of that page's
-  // hero (Boris 21.12): stills of the hero scenes taken at 1440, on transparency (public/shared/mega-menu/product-*.webp).
+  // Products panel (24.12): on the left one card of the Solutions kind, Altenar Gaming Platform, with the small still of its page's
+  // hero (public/shared/mega-menu/product-agp.webp); on the right every product as a list, the platform among them.
   if(products){
-    const list:[string,string,string,string][]=[
-      ['Native Mobile App','Branded sportsbook apps for iOS and Android.',mobileAppUrl,'product-mobile.webp'],
-      ['Altenar Gaming Platform','Sportsbook, casino and player accounts in one platform.',gamingPlatformUrl,'product-agp.webp'],
-      ['Sportsbook Front-End Widgets Library','Build your front end with configurable widgets.',widgetsLibraryUrl,'product-widgets.webp'],
-      ['Sportsbook Front-End API','Build and control your own sportsbook front end.',frontEndApiUrl,'product-api.webp'],
-      ['SSBT Monitoring Software','Monitor self-service betting terminals remotely.',ssbtMonitoringUrl,'product-ssbt.webp'],
+    const list:[string,string][]=[
+      ['Native Mobile App',mobileAppUrl],
+      ['Altenar Gaming Platform',gamingPlatformUrl],
+      ['Sportsbook Front-End Widgets Library',widgetsLibraryUrl],
+      ['Sportsbook Front-End API',frontEndApiUrl],
+      ['SSBT Monitoring Software',ssbtMonitoringUrl],
     ];
-    const productCards=list.map(([title,sub,url,art])=>card('a',`href="${url}"`,title,sub,art,'See product')).join('');
-    const productLinks=list.map(([title,,url])=>url?`<a href="${url}"><span class="glow-mega-item">${title}</span></a>`:item(title)).join('');
-    menus.push(mountDropdown(nav,products,burger,stage,{order:order(products),id:'glow-products',variant:'products',menu:`<div class="glow-mega-cards">${productCards}</div>`,sub:`<div class="glow-mega-group"><div class="glow-mega-links">${productLinks}</div></div>`,onButton:()=>{},closeOthers}));
+    const productLinks=list.map(([title,url])=>`<a href="${url}"><span class="glow-mega-item">${title}</span></a>`).join('');
+    const key=`<div class="glow-mega-solutions"><div class="glow-mega-label">Key product</div><div class="glow-mega-cards">${card('a',`href="${gamingPlatformUrl}"`,'Altenar Gaming Platform','Sportsbook, casino and player accounts in one platform.','product-agp.webp','See product')}</div></div>`;
+    menus.push(mountDropdown(nav,products,burger,stage,{order:order(products),id:'glow-products',variant:'products',menu:`${key}<div class="glow-mega-group"><div class="glow-mega-label">Products</div><div class="glow-mega-links">${productLinks}</div></div>`,sub:`<div class="glow-mega-group"><div class="glow-mega-links">${productLinks}</div></div>`,onButton:()=>{},closeOthers}));
   }
 
   const longSvg='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.33 8H12.67M8 12.67L12.67 8L8 3.33" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -53,7 +53,7 @@ export function mountNavigation(){
   const longArrow=`<span class="glow-mega-arrow">${longSvg}${longSvg}</span>`;
   const group=(label:string,items:string)=>`<div class="glow-mega-group"><div class="glow-mega-label">${label}</div><div class="glow-mega-links">${items}</div></div>`;
   // Events panel: the prototype's lists (21.12) — Expos with All expos and meetings and the upcoming expos with their dates,
-  // then Altenar Events — and the next event card on the right, with no label over it (Boris, 21.12).
+  // then Altenar Events. The next event card stands on the left (24.12), with no label over it (Boris, 21.12).
   // All expos and meetings leads to the Exhibitions page (22.12), the card to the event's own page (23.12); the rest have no pages yet and only close the menu.
   if(events){
     const dated=(title:string,date:string)=>`<button type="button" class="glow-mega-dated"><span class="glow-mega-item">${title}</span><span class="glow-mega-date">${date}</span></button>`;
@@ -61,14 +61,14 @@ export function mountNavigation(){
     const expos=`<div class="glow-mega-group"><div class="glow-mega-label">Expos</div><div class="glow-mega-links"><a href="${exhibitionsUrl}"><span class="glow-mega-item">All expos and meetings</span></a></div><div class="glow-mega-label glow-mega-label--next">Upcoming</div><div class="glow-mega-links">${upcoming}</div></div>`;
     const own=group('Altenar Events',`${item('Malta Tech Talks')}${item('Malta Business Talks')}`);
     const next=`<div class="glow-mega-next"><a href="${iceBarcelonaUrl}" class="glow-mega-promo"><img src="/shared/mega-menu/next-event.webp" alt="" width="560" height="528" loading="lazy"><span class="glow-mega-promo__tag">January 2027</span><span class="glow-mega-promo__text"><span class="glow-mega-promo__title">ICE Barcelona</span><span class="glow-mega-promo__sub">Expo · Barcelona</span></span></a></div>`;
-    menus.push(mountDropdown(nav,events,burger,stage,{order:order(events),id:'glow-events',variant:'events',menu:`<div class="glow-mega-nav"><div class="glow-mega-groups">${expos}${own}</div></div>${next}`,sub:`${expos}${own}`,onButton:()=>{},closeOthers}));
+    menus.push(mountDropdown(nav,events,burger,stage,{order:order(events),id:'glow-events',variant:'events',menu:`${next}<div class="glow-mega-nav"><div class="glow-mega-groups">${expos}${own}</div></div>`,sub:`${expos}${own}`,onButton:()=>{},closeOthers}));
   }
 
-  // Company panel (prototype, variant B): the company pages, then the awards card. About Us has its page (23.12); the rest have none yet and only close the menu.
+  // Company panel (prototype, variant B): the awards card on the left (24.12), then the company pages. About Us has its page (23.12); the rest have none yet and only close the menu.
   if(company){
     const pages=`<div class="glow-mega-links"><a href="${aboutUrl}"><span class="glow-mega-item">About Us</span></a>${['Gambling Licences','Territories of Expertise','Press &amp; Media'].map(label=>item(label)).join('')}</div>`;
     const awards=`<button type="button" class="glow-mega-promo"><img src="/shared/mega-menu/awards.webp" alt="" width="640" height="857" loading="lazy"><span class="glow-mega-promo__tag">Awards 2026</span><span class="glow-mega-promo__body"><span class="glow-mega-promo__text"><span class="glow-mega-promo__title">5 industry awards this year</span><span class="glow-mega-promo__sub">Including Sportsbook Platform Provider of the Year at BEGE Awards 2026</span></span><span class="glow-mega-promo__link">See all awards${longArrow}</span></span></button>`;
-    menus.push(mountDropdown(nav,company,burger,stage,{order:order(company),id:'glow-company',variant:'company',align:'right',menu:`${pages}${awards}`,sub:`<div class="glow-mega-group">${pages}</div>`,onButton:()=>{},closeOthers}));
+    menus.push(mountDropdown(nav,company,burger,stage,{order:order(company),id:'glow-company',variant:'company',align:'right',menu:`${awards}${pages}`,sub:`<div class="glow-mega-group">${pages}</div>`,onButton:()=>{},closeOthers}));
   }
   // Pointing at another link in the bar closes an open panel, so only one link is highlighted at a time.
   const pill=mountNavPill(nav,links);

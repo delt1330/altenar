@@ -17,6 +17,10 @@
   --ui-field-hover:rgba(255,255,255,.12);
   --ui-glass:rgba(255,255,255,.12);
   --ui-glass-hover:rgba(255,255,255,.16);
+  /* The surface of every glass card on every page: the prototype's «New brands» card (comments 14898563, 7171b120; Boris 24.12). */
+  --ui-card-bg:#03080e6b;
+  --ui-card-line:#ffffff29;
+  --ui-card-blur:blur(24px);
   /* One speed for colour changes on hover. */
   --ui-hover-time:.2s;
 }
