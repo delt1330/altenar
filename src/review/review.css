@@ -42,9 +42,14 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
   box-shadow:0 0 0 1.5px #ffffff40,0 6px 18px #00000080;transition:background .15s ease,box-shadow .15s ease}
 .pins.is-on .pin{pointer-events:auto}
 @keyframes pin-in{from{opacity:0;scale:.4}}
+.pin:not(.is-accepted){z-index:1}
 .pins.is-on .pin{animation:pin-in .3s var(--ease) backwards;transform-origin:0 100%}
 .pin:hover{background:#333335}
 .pin.is-new,.pin.is-active{background:var(--blue);color:#06131f;box-shadow:0 0 0 1.5px #ffffffb3,0 6px 18px #00000080}
+/* Accepted: settled, so it steps back, under the pins still waiting; pointed at or open, it is itself again. */
+.pin.is-accepted:not(:hover,:focus-visible,.is-active){background:#a3a7ae}
+.pin.is-accepted{opacity:.55;filter:grayscale(1);transition:opacity .15s ease,filter .15s ease,background .15s ease,box-shadow .15s ease}
+.pin.is-accepted:is(:hover,:focus-visible,.is-active){opacity:1;filter:none;z-index:1}
 .pin__mark{position:absolute;right:-6px;top:-6px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;color:#0c0c0c;box-shadow:0 0 0 2px var(--surface)}
 .pin__mark svg{width:11px;height:11px}
 .pin__mark--accepted{background:var(--ok)}

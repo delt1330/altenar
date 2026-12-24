@@ -6,7 +6,7 @@
 // - Anyone with the link reads, comments and replies inside a comment's thread.
 // - Signed-in admins give a comment a status (accepted or rejected: a mark on its pin), move
 //   worked-out comments to the backlog (the `resolved` flag) and delete comments or single replies.
-// - A comment with a status leaves the page: pins and areas are only for those still waiting for one.
+// - Accepted comments stay on the page as grey see-through pins without areas; rejected ones and the backlog live only in the list.
 // - A status set in the card closes it: the comment goes to its section of the list, which opens on it.
 //   Set in the list, the comment leaves its section and the rest close the gap.
 // - The list has two tabs: this page (only when it has comments) and all pages. It opens on this page.
@@ -208,7 +208,7 @@ export function startReview(){
   // `comments` holds every page; pins use this page's threads only.
   const allRoots=()=>comments.filter(c=>!c.parent_id);
   const roots=()=>allRoots().filter(c=>c.page===page);
-  // On the page: only what waits for a decision. A comment with a status or in the backlog lives in the list.
+  // Waiting for a decision: these are counted and stand out on the page.
   const visibleRoots=()=>roots().filter(c=>!c.resolved&&!c.decision);
   const replies=(id:string)=>comments.filter(c=>c.parent_id===id);
   // One person however the name was typed: "Boris" and "boris " are the same.
@@ -523,8 +523,8 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
 
   // ---------- pins ----------
   function renderPins(){
-    const list=mode||panelOpen||openId?visibleRoots():[];
-    // Opened from the list, a settled comment gets its pin back until its card closes.
+    const list=mode||panelOpen||openId?[...roots().filter(c=>!c.resolved&&c.decision==='accepted'),...visibleRoots()]:[];
+    // Opened from the list, a rejected or backlog comment gets its pin back until its card closes.
     const open=openId?roots().find(c=>c.id===openId):null;if(open&&!list.includes(open))list.push(open);
     const keep=new Set(list.map(c=>c.id));
     [...pins.children,...areas.children].forEach(p=>{if(!keep.has((p as HTMLElement).dataset.id!)&&!p.classList.contains('is-leaving')){p.classList.add('is-leaving');play(p,{opacity:[1,0],...(p.classList.contains('pin')&&{scale:[1,.4]})},180,()=>p.remove());}});
@@ -540,7 +540,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
         pin.addEventListener('pointerleave',()=>{if(hoverId===c.id){hoverId=null;renderPreview();lightRow(null);}});
         pins.append(pin);
       }
-      pin.replaceChildren(avatar(c.author,'sm'));pin.classList.toggle('is-new',[c,...replies(c.id)].some(isUnread));
+      pin.replaceChildren(avatar(c.author,'sm'));pin.classList.toggle('is-accepted',c.decision==='accepted');pin.classList.toggle('is-new',!c.decision&&[c,...replies(c.id)].some(isUnread));
             if(c.decision){const mark=h('span',`pin__mark pin__mark--${c.decision}`);mark.innerHTML=MARK[c.decision];pin.append(mark);}
       pin.title=`${c.author} · ${when(c.created_at)}${c.decision?` · ${LABEL[c.decision]}`:''}`;
     });
@@ -779,7 +779,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     areas.querySelectorAll<HTMLElement>('.area').forEach(area=>{
       const c=comments.find(x=>x.id===area.dataset.id);if(!c)return;const b=objectOf(c);
       // The open or hovered one is drawn by the outline.
-      area.hidden=!(b.w||b.h)||openId===c.id||hoverId===c.id;
+      area.hidden=!(b.w||b.h)||!!c.decision||openId===c.id||hoverId===c.id;
       Object.assign(area.style,{transform:`translate(${Math.round(b.x)}px,${Math.round(b.y)}px)`,width:`${Math.round(b.w)}px`,height:`${Math.round(b.h)}px`});
     });
     pins.querySelectorAll<HTMLElement>('.pin').forEach(pin=>{
