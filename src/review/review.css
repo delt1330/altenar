@@ -21,6 +21,15 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
 .overlay.is-on{display:block}
 .outline{position:fixed;display:none;border:1.5px solid var(--blue);border-radius:6px;background:#339cff1f;pointer-events:none}
 .outline.is-on{display:block}
+/* A comment pointed at in the list: its object stays lit, the page around it dims (app.ts, placeSpot). */
+.spot{position:fixed;opacity:0;border-radius:10px;pointer-events:none;box-shadow:0 0 0 2px var(--blue),0 0 0 4px #ffffffb3,0 0 0 200vmax #0000008c;transition:opacity .2s ease}
+.spot.is-on{opacity:1;transition:opacity .2s ease,left .28s var(--ease),top .28s var(--ease),width .28s var(--ease),height .28s var(--ease)}
+.edge{position:fixed;left:0;top:0;display:flex;align-items:center;gap:4px;height:34px;padding:0 10px 0 12px;border-radius:11px;background:var(--blue);color:#06131f;font-weight:600;font-variant-numeric:tabular-nums;
+  box-shadow:0 0 0 1.5px #ffffffb3,0 6px 18px #00000080;opacity:0;pointer-events:none;transition:opacity .15s ease}
+.edge.is-on{opacity:1}
+.edge[data-side=up] svg{rotate:180deg}
+.edge[data-side=right] svg{rotate:-90deg}
+.edge[data-side=left] svg{rotate:90deg}
 .outline.is-point{border:0;background:none}
 .outline.is-point::before{content:'';position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px #fff}
 .outline.is-aim{background:#339cff14;transition:left .14s var(--ease),top .14s var(--ease),width .14s var(--ease),height .14s var(--ease)}
@@ -138,28 +147,42 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
   pointer-events:none;visibility:hidden;translate:calc(100% + 24px) 0;transition:translate .5s var(--ease),visibility 0s .5s}
 .panel.is-on{pointer-events:auto;visibility:visible;translate:0 0;transition-delay:0s}
 .panel__head{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 8px 20px}
+.notice__actions{display:flex;gap:2px}
 .panel__title{color:var(--ink);font-weight:600;font-size:16px}
 .tabs{display:flex;gap:2px;margin:0 12px 4px;padding:3px;border-radius:12px;background:#ffffff0d}
 .tab{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:5px;height:30px;padding:0 6px;border-radius:9px;color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap;transition:background .15s ease,color .15s ease}
 .tab:hover{color:var(--ink)}
 .tab.is-active{background:#ffffff1f;color:var(--ink)}
 .tab__n{font-size:12px;font-variant-numeric:tabular-nums;opacity:.6}
-.people{display:flex;flex-wrap:wrap;gap:4px;margin:4px 12px}
-.person{display:flex;align-items:center;gap:6px;max-width:100%;height:30px;padding:0 9px;border-radius:9px;color:var(--muted);font-size:13px;font-weight:500;transition:background .15s ease,color .15s ease}
-.person:has(.avatar){padding-left:5px}
-.person .avatar{width:20px;height:20px;font-size:10px}
-.person__name{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.person:hover{color:var(--ink)}
-.person.is-active{background:#ffffff1f;color:var(--ink)}
-.panel__list{position:relative;flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:4px 8px 12px}
-.panel__group{padding:16px 12px 6px;color:var(--muted);font-size:12px;font-weight:500}
-.panel__empty{padding:28px 12px;color:var(--muted);text-align:center}
-.panel__group+.panel__empty{padding:4px 12px 8px;text-align:left}
+.tab:only-child{flex:0 1 auto;padding:0 12px}
+.tabs:has(.tab:only-child){align-self:flex-start}
+.filter{position:relative}
+.filter.is-open{background:var(--press);color:var(--ink)}
+.filter.is-on{color:var(--ink)}
+.filter.is-on::after{content:'';position:absolute;right:4px;top:4px;width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px var(--surface)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:6px 12px 2px}
+.filters__chip{display:flex;align-items:center;gap:6px;max-width:100%;height:28px;padding:0 7px 0 10px;border-radius:8px;background:#ffffff14;color:var(--ink);font-size:13px;font-weight:500;transition:background .12s ease}
+.filters__chip:hover{background:#ffffff24}
+.filters__chip:has(.avatar){padding-left:5px}
+.filters__chip svg{flex:0 0 auto;color:var(--muted)}
+.filters__name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filters .avatar,.menu .avatar{width:20px;height:20px;font-size:10px}
+.menu{position:absolute;z-index:3;top:50px;right:12px;width:232px;max-height:calc(100% - 62px);overflow:auto;padding:6px;border-radius:14px;background:var(--raised);box-shadow:var(--shadow);transform-origin:100% 0}
+.menu__title{padding:8px 10px 4px;color:var(--muted);font-size:12px;font-weight:500}
+.menu__item{display:flex;align-items:center;gap:8px;width:100%;height:34px;padding:0 8px 0 10px;border-radius:9px;color:var(--text);text-align:left;transition:background .12s ease}
+.menu__item:hover{background:var(--hover);color:var(--ink)}
+.menu__item.is-active{color:var(--ink);font-weight:500}
+.menu__name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu__mark{display:grid;place-items:center;flex:0 0 16px;height:16px}
+.panel__list{position:relative;flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:0 8px 12px}
+.panel__group{position:sticky;top:0;z-index:2;padding:12px 12px 8px;background:var(--surface);color:var(--muted);font-size:12px;font-weight:500}
+.panel__empty{display:grid;justify-items:center;gap:6px;padding:36px 12px;color:var(--muted);text-align:center}
 .entry{position:relative;border-radius:14px;transition:background .12s ease}
 .entry.is-leaving{position:absolute;z-index:1;background:var(--raised)}
 .entry.is-landed{animation:entry-landed 1.8s ease}
 @keyframes entry-landed{0%,45%{background:#339cff33}}
-.entry:hover{background:var(--hover)}
+.panel__list>.entry:first-child{margin-top:4px}
+.entry:hover,.entry.is-lit{background:var(--hover)}
 .entry:has(.item.is-active){background:var(--press)}
 .entry .tools{padding:0 12px 8px 40px}
 .item{display:block;width:100%;text-align:left;padding:12px;border-radius:14px}

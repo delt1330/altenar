@@ -8,8 +8,11 @@
 //   worked-out comments to the backlog (the `resolved` flag) and delete comments or single replies.
 // - A status set in the card closes it: the comment goes to its section of the list, which opens on it.
 //   Set in the list, the comment leaves its section and the rest close the gap.
-// - Once a section has threads of two people, the list gets a row of names: a filter by who started the thread.
-// - Comment mode, the open list, its section and person carry over to the next page of the same tab (VIEW_KEY).
+// - The list has two tabs: this page (only when it has comments) and all pages. It opens on this page.
+//   Status and person (once two people have threads there) are in the filter menu; what is chosen shows as chips.
+// - Pointing at a comment in the list lights its object on the page; one off screen gets a marker at that edge.
+//   Pointing at a pin lights its row in the list.
+// - Comment mode, the open list, its status and person carry over to the next page of the same tab (VIEW_KEY).
 // - Motion is transform and opacity only, one short run each (Web Animations or review.css), none with reduced motion.
 // - Comments of every page are loaded: the island's badge and a notice above it
 //   show what this browser has not opened yet, the list groups them by page.
@@ -37,6 +40,7 @@ type Comment={
 };
 type Decision='accepted'|'rejected';
 type Tab='open'|Decision|'backlog';
+type Scope='page'|'all';
 type Box={x:number;y:number;w:number;h:number};
 type Draft={box:Box;anchor:string|null;rel:Box|null};
 
@@ -100,6 +104,9 @@ export function startReview(){
 
   // ---------- state ----------
   let comments:Comment[]=[];let mode=false,panelOpen=false,tab:Tab='open',who:string|null=null; // who — the person the list is narrowed to
+  // Which tab the list is on; null — not chosen yet: this page when it has something to show, else all.
+  let scope:Scope|null=null,loaded=false,menuOpen=false;
+  let peekId:string|null=null; // the comment pointed at in the list
   // The view of the page before, in this browser tab.
   const view:{mode?:boolean;panel?:boolean;tab?:Tab;who?:string|null}=(()=>{try{return JSON.parse(sessionStorage.getItem(VIEW_KEY)||'{}');}catch{return {};}})();
   function keepView(){try{sessionStorage.setItem(VIEW_KEY,JSON.stringify({mode,panel:panelOpen,tab,who}));}catch{/* private mode */}}
@@ -108,10 +115,10 @@ export function startReview(){
   const anchors=new Map<string,Element|null>();
 
   // ---------- layout ----------
-  const overlay=h('div','overlay');const areas=h('div','areas');const outline=h('div','outline');const pins=h('div','pins');
+  const overlay=h('div','overlay');const areas=h('div','areas');const outline=h('div','outline');const spot=h('div','spot');const edge=h('div','edge');const pins=h('div','pins');
   const card=h('div','card');const preview=h('div','card card--preview');
   const toolbar=h('div','toolbar');const panel=h('aside','panel');const toast=h('div','toast');const notice=h('div','notice');
-  root.append(overlay,areas,outline,pins,preview,card,notice,toolbar,panel,toast);
+  root.append(overlay,areas,outline,spot,pins,edge,preview,card,notice,toolbar,panel,toast);
   // The wheel over the tool's own surfaces scrolls them, never the page: Home's smooth scroll (Lenis) skips
   // data-lenis-prevent, and a surface with nothing left to scroll swallows the wheel instead of passing it on.
   [panel,card,notice].forEach(surface=>{
@@ -167,7 +174,7 @@ export function startReview(){
 
   // ---------- toolbar ----------
   const toolBtn=h('button','tool');toolBtn.type='button';toolBtn.title='Comment (C)';toolBtn.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20V8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H8l-4 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-  const listBtn=h('button','tool tool--count');listBtn.type='button';listBtn.title='All comments';
+  const listBtn=h('button','tool tool--count');listBtn.type='button';listBtn.title='Comments';
   // The toolbar island hides behind the left edge with only its grip showing.
   // Hover slides it out; 3 s after the pointer leaves it tucks away again,
   // unless comment work is in progress (mode, list, open thread or draft).
@@ -179,7 +186,7 @@ export function startReview(){
   toolbar.append(toolBtn,hint,listBtn,grip,badge);
   const listIcon=h('span','tool__icon');listIcon.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   toolBtn.addEventListener('click',()=>setMode(!mode));
-  listBtn.addEventListener('click',()=>{if(panelOpen)closePanel();else{hideNotice();panelOpen=true;keepView();renderPanel();sync();}});
+  listBtn.addEventListener('click',()=>{if(panelOpen)closePanel();else openPanel(null);});
   const HIDE_AFTER=3000;let hovered=false,hideTimer=0,tucked=false,leftSinceTuck=false;
   const busy=()=>mode||panelOpen||!!openId||!!draft;
   function reveal(){clearTimeout(hideTimer);hideTimer=0;if(!tucked)toolbar.classList.add('is-out');grip.title='Hide';}
@@ -412,7 +419,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   const sectionOf=(c:Comment):Tab=>c.resolved?'backlog':c.decision??'open';
   function file(c:Comment,fromList:boolean){
     if(openId===c.id)closeCard(true);
-    if(!fromList){hideNotice();panelOpen=true;tab=sectionOf(c);landed=c.id;if(who!==personOf(c))who=null;}
+    if(!fromList){hideNotice();panelOpen=true;menuOpen=false;scope='page';tab=sectionOf(c);landed=c.id;if(who!==personOf(c))who=null;}
     upsert(c);keepView();
     if(!fromList)panel.querySelector(`.entry[data-id="${c.id}"]`)?.scrollIntoView({block:'nearest'});
     landed=null;
@@ -449,8 +456,8 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
       if(!pin){
         pin=Object.assign(h('button','pin'),{type:'button' as const});pin.dataset.id=c.id;
         pin.addEventListener('click',e=>{e.stopPropagation();if(openId===c.id)closeCard();else openThread(c.id);});
-        pin.addEventListener('pointerenter',()=>{hoverId=c.id;renderPreview();});
-        pin.addEventListener('pointerleave',()=>{if(hoverId===c.id){hoverId=null;renderPreview();}});
+        pin.addEventListener('pointerenter',()=>{hoverId=c.id;renderPreview();lightRow(c.id);});
+        pin.addEventListener('pointerleave',()=>{if(hoverId===c.id){hoverId=null;renderPreview();lightRow(null);}});
         pins.append(pin);
       }
       pin.replaceChildren(h('span','pin__n',String(number(c))));pin.classList.toggle('is-new',[c,...replies(c.id)].some(isUnread));
@@ -490,24 +497,44 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
       const top=h('div','item__top');top.append(avatar(c.author,'sm'),h('span','item__meta',`${c.author}${c.parent_id?' replied':''} · ${pageLabel(r.page)} · ${ago(c.created_at)}`));
       item.append(top,h('p','item__body',c.body));item.addEventListener('click',()=>go(c));notice.append(item);
     });
-    if(list.length>3){const more=h('button','notice__more',`${list.length-3} more in the list`);more.type='button';more.addEventListener('click',()=>{hideNotice();panelOpen=true;keepView();renderPanel();sync();});notice.append(more);}
+    if(list.length>3){const more=h('button','notice__more',`${list.length-3} more in the list`);more.type='button';more.addEventListener('click',()=>openPanel('all'));notice.append(more);}
     if(popup)showNotice();
   }
 
   // ---------- panel ----------
-  function closePanel(){panelOpen=false;keepView();renderPanel();markSeen(unread());sync();}
+  const FILTER_ICON='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  const SMALL_CLOSE='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  function openPanel(at:Scope|null){hideNotice();panelOpen=true;scope=at;keepView();renderPanel();sync();}
+  function setMenu(on:boolean){menuOpen=on;renderPanel();panel.querySelector<HTMLElement>('.filter')?.focus();if(on){const m=panel.querySelector('.menu');if(m)play(m,{opacity:[0,1],scale:[.96,1],translate:['0 -4px','0 0']},180);}}
+  document.addEventListener('pointerdown',e=>{if(menuOpen&&!e.composedPath().some(n=>n instanceof HTMLElement&&n.matches('.menu,.filter')))setMenu(false);},true);
+  // Pointing at a row lights its object, pointing at a pin lights its row.
+  function peek(id:string|null){if(peekId!==id){peekId=id;sync();}}
+  const rowId=(e:Event)=>(e.target as Element).closest<HTMLElement>('.entry:not(.is-leaving)')?.dataset.id??null;
+  panel.addEventListener('pointerover',e=>peek(rowId(e)));
+  panel.addEventListener('pointerleave',()=>peek(null));
+  panel.addEventListener('focusin',e=>{if((e.target as Element).matches(':focus-visible'))peek(rowId(e));});
+  panel.addEventListener('focusout',()=>{if(!panel.matches(':hover'))peek(null);});
+  function lightRow(id:string|null){
+    panel.querySelectorAll<HTMLElement>('.entry').forEach(el=>{const on=el.dataset.id===id;el.classList.toggle('is-lit',on);if(on)el.scrollIntoView({block:'nearest',behavior:'smooth'});});
+  }
+  function closePanel(){panelOpen=false;menuOpen=false;peekId=null;keepView();renderPanel();markSeen(unread());sync();}
   let landed:string|null=null,drawn:string|null=null; // the comment that has just come to its section; the section and person on screen
   function renderPanel(){
-    const at:Tab=admin?tab:'open'; // guests see one list
-    // Admins sort the open comments by status; everyone else sees them in one list with the status on each.
-    // Counts agree with what a click shows: sections count the chosen person, people count the section on screen.
+    // Admins sort the open comments by status and see the backlog; for guests the default is every open comment.
+    const at:Tab=!admin&&tab==='backlog'?'open':tab;
     const live=allRoots().filter(c=>!c.resolved),by=(set:Comment[],p:string|null)=>p===null?set:set.filter(c=>personOf(c)===p);
+    const here=(set:Comment[])=>set.filter(c=>c.page===page);
     const sets:Record<Tab,Comment[]>={open:admin?live.filter(c=>!c.decision):live,accepted:live.filter(c=>c.decision==='accepted'),
       rejected:live.filter(c=>c.decision==='rejected'),backlog:allRoots().filter(c=>c.resolved)};
     const person=who!==null&&allRoots().some(c=>personOf(c)===who)?who:null;
-    // The names of this section, plus the chosen one even when the section has nothing of theirs.
-    const people=new Map<string,string>();allRoots().forEach(c=>{const p=personOf(c);if(!people.has(p)&&(p===person||sets[at].includes(c)))people.set(p,c.author.trim());});
-    const before=panel.querySelector<HTMLElement>('.panel__list'),scrolled=before?.scrollTop??0,shown=`${at}/${person??''}`,same=panelOpen&&drawn===shown;
+    const found=by(sets[at],person);
+    if(panelOpen&&loaded&&scope===null)scope=here(found).length?'page':'all';
+    const hasPage=scope==='page'||here(live).length>0||here(found).length>0;
+    // Every count agrees with what a click shows: it takes the other choices as they are.
+    const scoped=(set:Comment[])=>scope==='page'?here(set):set;
+    // The names on screen, plus the chosen one even when nothing of theirs is left.
+    const people=new Map<string,string>();allRoots().forEach(c=>{const p=personOf(c);if(!people.has(p)&&(p===person||scoped(sets[at]).includes(c)))people.set(p,c.author.trim());});
+    const before=panel.querySelector<HTMLElement>('.panel__list'),scrolled=before?.scrollTop??0,shown=`${scope}/${at}/${person??''}`,same=panelOpen&&drawn===shown;
     const was=new Map([...before?.querySelectorAll<HTMLElement>('.entry')??[]].map(el=>[el.dataset.id!,{el,box:el.getBoundingClientRect()}]));
     drawn=panelOpen?shown:null;panel.classList.toggle('is-on',panelOpen);panel.inert=!panelOpen;if(!panelOpen)return;
     panel.replaceChildren();
@@ -515,33 +542,58 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     const close=h('button','icon-btn');close.type='button';close.title='Close';
     close.innerHTML=CLOSE_ICON;
     close.addEventListener('click',closePanel);
+    const statuses:[Tab,string][]=[['open',admin?'New':'All open'],['accepted','Accepted'],['rejected','Rejected'],...(admin?[['backlog','Backlog'] as [Tab,string]]:[])];
+    const filtered=at!=='open'||person!==null;
+    const filter=iconBtn(`filter${filtered?' is-on':''}${menuOpen?' is-open':''}`,'Filter',FILTER_ICON,()=>setMenu(!menuOpen));
+    filter.setAttribute('aria-expanded',String(menuOpen));
     const actions=h('div','notice__actions');
-    actions.append(close);head.append(actions);panel.append(head);
-    if(admin){
-      const tabs=h('div','tabs');
-      ([['open','New'],['accepted','Accepted'],['rejected','Rejected'],['backlog','Backlog']] as const).forEach(([key,label])=>{
-        const b=h('button','tab',label);b.append(h('span','tab__n',String(by(sets[key],person).length)));b.type='button';b.classList.toggle('is-active',at===key);
-        b.addEventListener('click',()=>{tab=key;keepView();renderPanel();});tabs.append(b);
-      });panel.append(tabs);
+    actions.append(filter,close);head.append(actions);panel.append(head);
+
+    const tabs=h('div','tabs');
+    ([...(hasPage?[['page','This page']]:[]),['all','All comments']] as [Scope,string][]).forEach(([key,label])=>{
+      const b=h('button','tab',label);b.type='button';b.append(h('span','tab__n',String((key==='page'?here(found):found).length)));
+      b.classList.toggle('is-active',scope===key);b.setAttribute('aria-pressed',String(scope===key));
+      b.addEventListener('click',()=>{scope=key;renderPanel();});tabs.append(b);
+    });panel.append(tabs);
+
+    const setStatus=(key:Tab)=>{tab=key;keepView();setMenu(false);},setPerson=(key:string|null)=>{who=key;keepView();setMenu(false);};
+    if(filtered){
+      const row=h('div','filters');
+      const add=(name:string,clear:()=>void,face?:HTMLElement)=>{const b=h('button','filters__chip');b.type='button';b.title=`Clear: ${name}`;if(face)b.append(face);b.append(h('span','filters__name',name));b.insertAdjacentHTML('beforeend',SMALL_CLOSE);b.addEventListener('click',clear);row.append(b);};
+      if(at!=='open')add(statuses.find(([key])=>key===at)![1],()=>setStatus('open'));
+      if(person!==null)add(people.get(person)!,()=>setPerson(null),avatar(people.get(person)!,'sm'));
+      panel.append(row);
     }
-    if(people.size>1||person!==null){
-      const row=h('div','people');row.setAttribute('role','group');row.setAttribute('aria-label','Comments by');
-      ([[null,'Everyone'],...people] as [string|null,string][]).forEach(([key,name])=>{
-        const b=h('button','person');b.type='button';b.title=name;b.classList.toggle('is-active',person===key);b.setAttribute('aria-pressed',String(person===key));
-        if(key!==null)b.append(avatar(name,'sm'));
-        b.append(h('span','person__name',name),h('span','tab__n',String(by(sets[at],key).length)));
-        b.addEventListener('click',()=>{who=key;keepView();renderPanel();});row.append(b);
-      });panel.append(row);
+    if(menuOpen){
+      const menu=h('div','menu');
+      const option=(name:string,count:number,on:boolean,pick:()=>void,face?:HTMLElement)=>{
+        const b=h('button','menu__item');b.type='button';b.setAttribute('aria-pressed',String(on));b.classList.toggle('is-active',on);
+        const mark=h('span','menu__mark');if(on)mark.innerHTML=MARK.accepted;if(face)b.append(face);
+        b.append(h('span','menu__name',name),h('span','tab__n',String(count)),mark);b.addEventListener('click',pick);menu.append(b);
+      };
+      menu.append(h('p','menu__title','Status'));
+      statuses.forEach(([key,name])=>option(name,scoped(by(sets[key],person)).length,at===key,()=>setStatus(key)));
+      if(people.size>1||person!==null){
+        menu.append(h('p','menu__title','From'));
+        ([[null,'Everyone'],...people] as [string|null,string][]).forEach(([key,name])=>option(name,scoped(by(sets[at],key)).length,person===key,()=>setPerson(key),key===null?undefined:avatar(name,'sm')));
+      }
+      panel.append(menu);
     }
-    const items=by(sets[at],person).slice().reverse();
+
+    const items=scoped(found).slice().reverse();
     const list=h('div','panel__list');
     // This page first, then the other pages that have comments.
-    const groups=[page,...new Set(items.map(c=>c.page).filter(p=>p!==page))].filter(p=>person===null||items.some(c=>c.page===p));
-    if((at!=='open'||person!==null)&&!items.length)list.append(h('p','panel__empty','Nothing here yet.'));
-    else groups.forEach(p=>{
+    const groups=[page,...new Set(items.map(c=>c.page).filter(p=>p!==page))].filter(p=>items.some(c=>c.page===p));
+    if(!items.length&&loaded){
+      const what=at==='open'?(admin?'No new comments':'No open comments'):at==='backlog'?'Nothing in the backlog':`Nothing ${at}`;
+      const empty=h('div','panel__empty');empty.append(h('p','',`${what}${scope==='page'?' on this page':''}${person!==null?` from ${people.get(person)}`:''}.`));
+      if(scope==='page'&&found.length){const all=h('button','link',`Show all ${found.length}`);all.type='button';all.addEventListener('click',()=>{scope='all';renderPanel();});empty.append(all);}
+      else if(!filtered)empty.append(h('p','','Press C to add one.'));
+      list.append(empty);
+    }
+    groups.forEach(p=>{
      const group=items.filter(c=>c.page===p);
-     if(groups.length>1||person!==null)list.append(h('p','panel__group',p===page?`${pageLabel(p)} · this page`:pageLabel(p)));
-     if(!group.length)list.append(h('p','panel__empty',at==='open'?'No open comments on this page. Press C to add one.':'Nothing here on this page.'));
+     if(scope==='all')list.append(h('p','panel__group',p===page?`${pageLabel(p)} · this page`:pageLabel(p)));
      group.forEach(c=>{
       const item=h('button','item');item.type='button';item.classList.toggle('is-active',openId===c.id);
       item.classList.toggle('is-new',[c,...replies(c.id)].some(isUnread));
@@ -550,7 +602,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
       const n=replies(c.id).length;if(n)item.append(h('span','item__replies',`${n} ${n===1?'reply':'replies'}`));
       if(c.decision&&!admin)item.append(chip(c.decision));
       item.addEventListener('click',()=>go(c));
-      const row=h('div',landed===c.id?'entry is-landed':'entry');row.dataset.id=c.id;row.append(item);
+      const row=h('div',landed===c.id?'entry is-landed':'entry');row.dataset.id=c.id;row.classList.toggle('is-lit',hoverId===c.id);row.append(item);
       if(admin){const tools=h('div','tools');fillActions(tools,c,true);row.append(tools);}
       list.append(row);
      });
@@ -624,7 +676,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   function sync(){if(!frame)frame=requestAnimationFrame(place);}
   function place(){
     frame=0;renderToolbar();
-    const show=mode||panelOpen||!!openId;
+    const show=mode||panelOpen||!!openId,free=innerWidth-panel.offsetWidth-12; // free — where the list begins
     if(show!==shown){shown=show;renderPins();} // pins are built when comment work starts, not only when data changes
     pins.classList.toggle('is-on',show);areas.classList.toggle('is-on',show);
     areas.querySelectorAll<HTMLElement>('.area').forEach(area=>{
@@ -634,7 +686,8 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
       Object.assign(area.style,{transform:`translate(${Math.round(b.x)}px,${Math.round(b.y)}px)`,width:`${Math.round(b.w)}px`,height:`${Math.round(b.h)}px`});
     });
     pins.querySelectorAll<HTMLElement>('.pin').forEach(pin=>{
-      const c=comments.find(x=>x.id===pin.dataset.id);if(!c)return;const t=tip(areaOf(c));
+      const c=comments.find(x=>x.id===pin.dataset.id);if(!c)return;const b=areaOf(c),t=tip(b);
+      if(panelOpen&&b.x<free-PIN)t.x=Math.min(t.x,free-PIN-8); // an object that runs under the list keeps its pin in sight
       pin.style.transform=`translate(${Math.round(t.x)}px,${Math.round(t.y-PIN)}px)`;
       pin.classList.toggle('is-active',openId===c.id||hoverId===c.id);
     });
@@ -642,6 +695,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     const lit=draft?(focus&&(focus.w>4||focus.h>4)?focus:boxOf(anchors.get('draft'))??focus):(()=>{const c=comments.find(x=>x.id===(openId??hoverId));return c?objectOf(c):null;})();
     const aim=lit?null:underCursor();outline.classList.toggle('is-aim',!!aim);
     if(!drag)showOutline(lit??aim);
+    placeSpot();
     const anchorBox=focus;
     [[card,openId||draft?anchorBox:null],[preview,hoverId&&hoverId!==openId?anchorBox:null]].forEach(([el,b])=>{
       const node=el as HTMLElement,box=b as Box|null;if(!box||!node.classList.contains('is-on'))return;
@@ -654,6 +708,29 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
       node.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
     });
     if(show||draft)frame=requestAnimationFrame(place);
+  }
+
+  // The object of the comment pointed at in the list: lit while the rest of the page dims. When it is off screen
+  // or behind the list, a marker with the comment's number stands at that edge instead.
+  function placeSpot(){
+    const c=peekId&&panelOpen&&peekId!==openId&&!drag&&!draft?comments.find(x=>x.id===peekId&&x.page===page):null;
+    let b=c?objectOf(c):null;
+    // A click with no object, or on a layer the size of the screen, says nothing by its box: light the place itself.
+    if(b&&c){const at=areaOf(c),R=70;if(at.w<=4&&at.h<=4&&(b.w<=4&&b.h<=4||b.w*b.h>innerWidth*innerHeight*.5))b={x:at.x-R,y:at.y-R,w:R*2,h:R*2};}
+    const free=innerWidth-panel.offsetWidth-12,EDGE=24;
+    const side=!b?null:b.y+b.h<EDGE?'up':b.y>innerHeight-EDGE?'down':b.x>free-EDGE?'right':b.x+b.w<EDGE?'left':null;
+    const lit=b&&!side?b:null;
+    if(lit){
+      Object.assign(spot.style,{left:`${lit.x-4}px`,top:`${lit.y-4}px`,width:`${Math.min(lit.x+lit.w+4,free-12)-lit.x+4}px`,height:`${lit.h+8}px`});
+      if(!spot.classList.contains('is-on'))void spot.offsetWidth; // it appears in place and only then glides between objects
+    }
+    spot.classList.toggle('is-on',!!lit);edge.classList.toggle('is-on',!!side);
+    if(b&&side){
+      if(edge.dataset.at!==`${c!.id}${side}`){edge.dataset.at=`${c!.id}${side}`;edge.dataset.side=side;edge.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';edge.prepend(h('span','',`#${number(c!)}`));}
+      const w=edge.offsetWidth,hh=edge.offsetHeight,clamp=(v:number,max:number)=>Math.round(Math.min(Math.max(16,v),max));
+      const x=side==='right'?free-w-12:clamp(b.x+b.w/2-w/2,free-w-12),y=side==='up'?16:side==='down'?innerHeight-hh-16:clamp(b.y+b.h/2-hh/2,innerHeight-hh-16);
+      edge.style.transform=`translate(${x}px,${y}px)`;
+    }
   }
 
   // ---------- data ----------
@@ -675,7 +752,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   async function load(){
     const {data,error}=await sb.from('review_comments').select('*').order('created_at');
     if(error){flash(`Comments unavailable: ${error.message}`);return;}
-    comments=(data??[]) as Comment[];anchors.clear();render();
+    comments=(data??[]) as Comment[];loaded=true;anchors.clear();render();
     // A link from another page's notice or list: #comment=<id> opens that thread here.
     const linked=location.hash.match(/^#comment=([\w-]+)$/);
     if(linked){
@@ -696,7 +773,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     }
     if(!session){admin=false;render();return;}
     const {data}=await sb.from('review_admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
-    admin=!!data;
+    if(admin!==!!data){admin=!!data;if(!menuOpen)scope=null;} // the default list is another one now: choose the tab again
     // The admin never types a name: it comes from the account (user metadata `name`), by default Boris.
     if(admin&&!storage.get(NAME_KEY))storage.set(NAME_KEY,String(session.user.user_metadata?.name||ADMIN_NAME).slice(0,60));
     if(justSignedIn){justSignedIn=false;panelOpen=true;if(admin)flash('Signed in as admin');}render();
@@ -716,6 +793,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   document.addEventListener('keydown',e=>{
     const active=root.activeElement??document.activeElement;
     if(e.key==='Escape'){
+      if(menuOpen){setMenu(false);e.preventDefault();return;}
       if(card.classList.contains('is-on')){closeCard();e.preventDefault();return;}
       if(panelOpen&&!mode){closePanel();return;}
       if(mode){setMode(false);e.preventDefault();}
