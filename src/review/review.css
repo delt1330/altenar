@@ -129,6 +129,7 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
 .tool:hover{background:var(--hover);color:var(--ink)}
 .tool.is-active{background:var(--press);color:var(--ink)}
 .toolbar.is-mode .tool:first-child{background:var(--blue);color:#06131f}
+.toolbar.is-mode .tool:first-child kbd{background:#06131f26;color:inherit}
 .tool__icon{display:grid}
 .toolbar__hint{display:flex;align-items:center;gap:10px;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;font-size:13px;transition:max-width .4s var(--ease),opacity .2s ease,padding .4s var(--ease)}
 .toolbar.is-mode .toolbar__hint{max-width:300px;padding:0 8px 0 10px;opacity:1}

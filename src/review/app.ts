@@ -180,6 +180,7 @@ export function startReview(){
   grip.innerHTML='<span class="grip__bars"></span><svg class="grip__chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const badge=h('span','toolbar__badge');badge.hidden=true;
   const hint=h('span','toolbar__hint');hint.append(h('span','','Click an element or drag an area'),h('kbd','','Esc'));
+  toolBtn.append(h('kbd','','C'));
   toolbar.append(toolBtn,hint,listBtn,grip,badge);
   const listIcon=h('span','tool__icon');listIcon.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   toolBtn.addEventListener('click',()=>setMode(!mode));
@@ -332,7 +333,7 @@ export function startReview(){
     card.className='card';card.replaceChildren();delete card.dataset.kind;delete card.dataset.id;moved=grab=null;openId=null;draft=null;sync();
   }
 
-  function composer(placeholder:string,onSend:(text:string,name:string)=>Promise<boolean>){
+  function composer(placeholder:string,onSend:(text:string,name:string)=>Promise<boolean>,focus=true){
     const form=h('form','composer');const needName=!storage.get(NAME_KEY);
     const name=h('input','field field--name');name.placeholder='Your name';name.maxLength=60;name.autocomplete='name';
     const text=h('textarea','field field--text');text.placeholder=placeholder;text.rows=1;text.maxLength=4000;
@@ -352,7 +353,7 @@ export function startReview(){
     });
     if(needName)form.append(name);
     const row=h('div','composer__row');row.append(text,send);form.append(row);
-    queueMicrotask(()=>(needName?name:text).focus());
+    if(focus)queueMicrotask(()=>(needName?name:text).focus());
     return form;
   }
 
@@ -407,7 +408,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
       const {data,error}=await sb.from('review_comments').insert({page,parent_id:c.id,px:c.px,py:c.py,pw:0,ph:0,author,body}).select().single();
       if(error){flash(`Couldn't send: ${error.message}`);return false;}
       upsert(data as Comment);return true;
-    }));
+    },false)); // an opened thread takes no focus, so C still switches comment mode
     queueMicrotask(()=>{list.scrollTop=list.scrollHeight;});
     sync();
   }
