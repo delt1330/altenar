@@ -80,7 +80,9 @@ function play(el:Element,frames:Keyframe[]|PropertyIndexedKeyframes,duration:num
 function avatar(name:string,size='md'){const el=h('span',`avatar avatar--${size}`,initials(name));el.style.setProperty('--hue',String(hue(name)));return el;}
 /** "Who · when" of a row: a long name is cut, the date never is. */
 function meta(who:string,iso:string){const el=h('span','item__meta');el.append(h('span','item__who',who),h('span','item__when',when(iso)));return el;}
-const editable=(el:Element|null)=>!!el&&(el instanceof HTMLInputElement||el instanceof HTMLTextAreaElement||(el as HTMLElement).isContentEditable);
+// Never `instanceof` on the tool's elements: beside the page they live in the outer window, where they are of its classes.
+const isEl=(n:unknown):n is HTMLElement=>(n as Node|null)?.nodeType===1;
+const editable=(el:Element|null)=>isEl(el)&&(/^(INPUT|TEXTAREA)$/.test(el.tagName)||el.isContentEditable);
 
 // CSS path from body to the element: ids stop the walk, data-name keeps it readable.
 function cssPath(el:Element):string|null{
@@ -154,7 +156,7 @@ export function startReview(){
   [panel,card,notice].forEach(surface=>{
     surface.setAttribute('data-lenis-prevent','');
     surface.addEventListener('wheel',e=>{
-      const box=e.composedPath().find((n):n is HTMLElement=>n instanceof HTMLElement&&n.matches('.panel__list,.thread,.field--text')&&n.scrollHeight>n.clientHeight);
+      const box=e.composedPath().find((n):n is HTMLElement=>isEl(n)&&n.matches('.panel__list,.thread,.field--text')&&n.scrollHeight>n.clientHeight);
       const up=e.deltaY<0;
       if(!box||(up?box.scrollTop<=0:box.scrollTop+box.clientHeight>=box.scrollHeight-1))e.preventDefault();
     },{passive:false});
@@ -391,7 +393,7 @@ export function startReview(){
   // dropped, on the screen, until it closes or another comment opens.
   let moved:{x:number;y:number}|null=null,grab:{x:number;y:number}|null=null;
   card.addEventListener('pointerdown',e=>{
-    if(e.button!==0||e.composedPath().some(n=>n instanceof HTMLElement&&n.matches('button,.composer__row,.field,.thread,.setup')))return;
+    if(e.button!==0||e.composedPath().some(n=>isEl(n)&&n.matches('button,.composer__row,.field,.thread,.setup')))return;
     e.preventDefault();const r=card.getBoundingClientRect();grab={x:e.clientX-r.left,y:e.clientY-r.top};
     card.classList.add('is-dragging');try{card.setPointerCapture(e.pointerId);}catch{/* synthetic pointer */}
   });
@@ -582,7 +584,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   const SMALL_CLOSE='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   function openPanel(at:Scope|null){hideNotice();panelOpen=true;scope=at;keepView();renderPanel();sync();}
   function setMenu(on:boolean){menuOpen=on;renderPanel();panel.querySelector<HTMLElement>('.filter')?.focus();if(on){const m=panel.querySelector('.menu');if(m)play(m,{opacity:[0,1],scale:[.96,1],translate:['0 -4px','0 0']},180);}}
-  docs.forEach(d=>d.addEventListener('pointerdown',e=>{if(menuOpen&&!e.composedPath().some(n=>n instanceof HTMLElement&&n.matches('.menu,.filter')))setMenu(false);},{capture:true,signal:life.signal}));
+  docs.forEach(d=>d.addEventListener('pointerdown',e=>{if(menuOpen&&!e.composedPath().some(n=>isEl(n)&&n.matches('.menu,.filter')))setMenu(false);},{capture:true,signal:life.signal}));
   // Pointing at a row lights its object, pointing at a pin lights its row.
   function peek(id:string|null){if(peekId!==id){peekId=id;sync();}}
   const rowId=(e:Event)=>(e.target as Element).closest<HTMLElement>('.entry:not(.is-leaving)')?.dataset.id??null;
