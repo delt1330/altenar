@@ -352,9 +352,9 @@ export function startReview(){
   };
   const LABEL:Record<Status,string>={accepted:'Accepted',rejected:'Rejected',backlog:'Backlog'};
   const TRASH='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2m-7 0 1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  function chip(d:Status){const el=h('span',`chip chip--${d}`);el.innerHTML=MARK[d];el.append(h('span','',LABEL[d]));return el;}
+  // A status is shown once: this label where nothing can be pressed, the lit icon where it can.
+  function state(d:Status){const el=h('span',`state state--${d}`);el.innerHTML=MARK[d];el.append(h('span','',LABEL[d]));return el;}
   const BACKLOG='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v4H4zM5.5 9v10h13V9M10 13h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const RESTORE='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function iconBtn(cls:string,title:string,icon:string,run:()=>void){
     const b=h('button',`icon-btn ${cls}`);b.type='button';b.title=title;b.setAttribute('aria-label',title);b.innerHTML=icon;
     b.addEventListener('click',e=>{e.stopPropagation();run();});return b;
@@ -377,12 +377,13 @@ export function startReview(){
       const on=statusOf(c)===d;const b=iconBtn(`mark mark--${d}`,on?`${LABEL[d]} — click to clear`:d==='accepted'?'Accept':'Reject',MARK[d],()=>setDecision(c,on?null:d,fromList));
       b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));box.append(b);
     });
-    box.append(iconBtn('',c.resolved?'Restore from backlog':'Move to backlog',c.resolved?RESTORE:BACKLOG,()=>setResolved(c,!c.resolved,fromList)),iconBtn('','Delete comment',TRASH,()=>ask(c.id)));
+    const shelf=iconBtn('mark mark--backlog',c.resolved?'Restore from backlog':'Move to backlog',BACKLOG,()=>setResolved(c,!c.resolved,fromList));
+    shelf.classList.toggle('is-active',c.resolved);shelf.setAttribute('aria-pressed',String(c.resolved));
+    box.append(shelf,iconBtn('','Delete comment',TRASH,()=>ask(c.id)));
   }
-  // The row under a thread's title: the status for those who can't change it, and the database hint.
+  // The row under a thread's title: the database hint.
   function fillStatus(row:HTMLElement,c:Comment){
-    row.replaceChildren();const st=statusOf(c);row.hidden=admin?!needsSetup&&st!=='backlog':!st;
-    if(st&&(!admin||st==='backlog'))row.append(chip(st));if(!admin)return;
+    row.replaceChildren();row.hidden=!admin||!needsSetup;if(!admin)return;
     // The database has no status column yet: say so in the card and hand over the SQL.
     if(needsSetup){
       const note=h('div','setup');note.append(h('p','',"The status isn't saved: the database needs one update. Run this SQL in Supabase, then press the button again."));
@@ -497,7 +498,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     const c=comments.find(x=>x.id===id);if(!c){closeCard();return;}
     if(card.dataset.id&&card.dataset.id!==id)moved=grab=null;
     openId=id;card.className=`card card--thread is-on${grab?' is-dragging':''}`;card.dataset.kind='thread';card.dataset.id=id;card.replaceChildren();
-    const head=h('div','card__head');head.append(h('span','card__title','Comment'));
+    const head=h('div','card__head');head.append(h('span','card__title','Comment'));const st=statusOf(c);if(st&&!admin)head.append(state(st));
     const actions=h('div','card__actions');
     const tools=h('div','tools');fillActions(tools,c);actions.append(tools);
     const close=h('button','icon-btn');close.type='button';close.title='Close';
@@ -569,7 +570,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     const c=hoverId&&hoverId!==openId?comments.find(x=>x.id===hoverId):null;
     if(!c&&preview.classList.contains('is-on')&&hoverId===null)fadeOut(preview);
     preview.classList.toggle('is-on',!!c);preview.replaceChildren();if(!c)return;
-    preview.append(message(c));const st=statusOf(c);if(st)preview.append(chip(st));const n=replies(c.id).length;if(n)preview.append(h('p','card__note',`${n} ${n===1?'reply':'replies'}`));
+    preview.append(message(c));const st=statusOf(c);if(st)preview.querySelector('.msg__head')?.append(state(st));const n=replies(c.id).length;if(n)preview.append(h('p','card__note',`${n} ${n===1?'reply':'replies'}`));
     sync();
   }
 
@@ -705,7 +706,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
       const top=h('div','item__top');top.append(avatar(c.author,'sm'),meta(c.author,c.created_at));
       item.append(top,h('p','item__body',c.body));
       const n=replies(c.id).length;if(n)item.append(h('span','item__replies',`${n} ${n===1?'reply':'replies'}`));
-      const st=statusOf(c);if(st)item.append(chip(st));
+      const st=statusOf(c);if(st)top.append(state(st));
       item.addEventListener('click',()=>go(c));
       const row=h('div',landed===c.id?'entry is-landed':'entry');row.dataset.id=c.id;row.classList.toggle('is-lit',hoverId===c.id);row.classList.toggle('is-settled',!!st);row.append(item);
       if(admin){const tools=h('div','tools');fillActions(tools,c,true);row.append(tools);}

@@ -65,13 +65,13 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
 .icon-btn:active{background:var(--press)}
 .link{color:var(--text);font-weight:500}
 .link:hover{color:var(--ink)}
-.chip{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px 0 6px;border-radius:6px;font-size:12px;font-weight:500}
-.chip--accepted{background:#3fb96f24;color:#6fd397}
-.chip--rejected{background:#f0645a24;color:#ff8d84}
-.chip--backlog{background:#ffffff17;color:#c9ccd1}
+.state{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;font-size:12px;font-weight:500;color:#a8abb0}
+.state--accepted{color:#6fd397}
+.state--rejected{color:#ff8d84}
 .tools{display:flex;align-items:center;gap:2px}
 .mark svg{width:18px;height:18px}
 .mark--accepted:hover,.mark--accepted.is-active{background:#3fb96f2b;color:#6fd397}
+.mark--backlog.is-active{background:var(--press);color:var(--ink)}
 .mark--rejected:hover,.mark--rejected.is-active{background:#f0645a2b;color:#ff8d84}
 .confirm{display:flex;align-items:center;gap:10px;min-height:30px;font-size:13px}
 .confirm__yes{height:28px;padding:0 10px;border-radius:8px;background:var(--no);color:#1a0705;font-weight:600}
@@ -91,7 +91,6 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
 .card__actions{display:flex;gap:2px}
 .card__note{padding:0 16px 16px 48px;color:var(--muted);font-size:12px}
 .card--preview .card__note{padding:8px 0 0 34px}
-.card--preview .chip{margin:8px 0 0 34px}
 .status{padding:4px 16px 4px}
 .setup{padding:12px;border-radius:12px;background:#f0645a1f;color:#ffb0a9;font-size:13px}
 .setup__links{display:flex;gap:16px;margin-top:6px}
@@ -206,9 +205,18 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
 .entry .tools{padding:0 12px 8px 40px}
 .item{display:block;width:100%;text-align:left;padding:12px;border-radius:14px}
 .entry .tools+*,.entry .item:has(+.tools){padding-bottom:6px}
-.entry.is-settled :is(.item__top,.item__body,.item__replies){opacity:.5;transition:opacity .15s ease}
+/* Settled: one compact row. The status stands at its right end; the icons take that place while the row is pointed at. */
+.entry.is-settled :is(.avatar,.item__meta,.item__body,.item__replies){opacity:.5;transition:opacity .15s ease}
 .entry.is-settled .avatar{filter:grayscale(1)}
-.entry.is-settled:is(:hover,.is-lit,:has(.item.is-active)) :is(.item__top,.item__body,.item__replies){opacity:1}
+.entry.is-settled:is(:hover,.is-lit,:focus-within,:has(.item.is-active)) :is(.avatar,.item__meta,.item__body,.item__replies){opacity:1}
+.entry.is-settled .item{padding-bottom:12px}
+.entry.is-settled .item__body{-webkit-line-clamp:2}
+.entry.is-settled .tools{position:absolute;top:8px;right:8px;padding:1px;border-radius:9px;background:var(--raised);opacity:0;pointer-events:none;transition:opacity .12s ease}
+.entry.is-settled .tools .confirm{padding:0 6px 0 10px}
+.entry.is-settled:is(:hover,:focus-within,:has(.confirm)) .tools{opacity:1;pointer-events:auto}
+.entry.is-settled:has(.tools):is(:hover,:focus-within,:has(.confirm)) .state{opacity:0}
+.item__top .state,.msg__head .state{margin-left:auto}
+.card__title+.state{margin:0 auto 0 10px}
 .item__top{display:flex;align-items:center;gap:10px}
 .item__meta{display:flex;min-width:0;color:var(--muted);font-size:12px;white-space:nowrap}
 .item__who{overflow:hidden;text-overflow:ellipsis}
@@ -216,9 +224,9 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
 .item__when::before{content:'·';margin:0 5px}
 .item__body{margin:4px 0 0 34px;color:var(--text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .item__replies{display:block;margin:4px 0 0 34px;color:var(--muted);font-size:12px}
-.item .chip{margin:8px 0 0 34px}
 .item.is-new .item__meta,.item.is-new .item__body{color:var(--ink)}
 .item.is-new .item__top::after{content:'';flex:0 0 auto;width:8px;height:8px;margin-left:auto;border-radius:50%;background:var(--blue)}
+.item.is-new .item__top:has(.state)::after{margin-left:0}
 .account{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 20px 14px;border-top:1px solid var(--line);font-size:13px}
 .account__who{display:flex;align-items:center;gap:8px;color:var(--muted)}
 .account__name{color:var(--ink);font-weight:500}
