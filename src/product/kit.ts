@@ -337,7 +337,7 @@ export function mountPlatformSteps(section:HTMLElement){
  * stands. `box` gives the assembled stack's visible bounds inside the art, px. Returns whether the stack is in its slot.
  */
 function dockStack(section:HTMLElement,art:HTMLElement,pics:HTMLImageElement[],box:()=>{top:number;bottom:number;middle:number},undock:()=>void){
-  const stage=section.querySelector<HTMLElement>('.pp-accordion__stage'),head=section.querySelector<HTMLElement>('.tp-section-head'),list=section.querySelector<HTMLElement>('.pp-accordion__list'),grid=section.querySelector<HTMLElement>('.pp-accordion__grid');
+  const stage=section.querySelector<HTMLElement>('.pp-accordion__stage'),head=section.querySelector<HTMLElement>('.tp-section-head'),list=section.querySelector<HTMLElement>('.pp-steps__nav'),grid=section.querySelector<HTMLElement>('.pp-accordion__grid');
   if(!stage||!head||!list||!grid)return()=>true;
   const fits=matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)'),HEAD=56; // the heading's top on the pinned screen, px
   // The stack brings its own entrance.
@@ -388,15 +388,19 @@ function dockStack(section:HTMLElement,art:HTMLElement,pics:HTMLImageElement[],b
  * (src/premium/turnkey-stack.ts; Boris 21.12). At rest the renders lie collapsed into one block. Pointing at a render, or at
  * an item of the list beside it, spreads them ([data-spread]) and lights that render over the others, which dim ([data-hot],
  * [data-lit]); after a short pause on it the list opens that item (its own button, so React keeps the state). Leaving the
- * block collapses the stack and closes the list (Boris 21.12). Renders with a tray outline (data-tray) dock flush, side on side,
+ * block collapses the stack; the open item stays open (Boris 24.12). Renders with a tray outline (data-tray) dock flush, side on side,
  * the edges in line (Boris 21.12). A render counts where its picture is opaque (alpha masks), at its spread place, so
  * spreading never moves the target from under the pointer. Mouse and keyboard, desktop only (the stack is a desktop
  * layout, kit.css). The stack enters as on Home (dockStack); it answers the pointer once it stands in its slot.
  */
 export function mountAccordionStack(section:HTMLElement){
   const grid=section.querySelector<HTMLElement>('.pp-accordion__grid'),art=section.querySelector<HTMLElement>('.pp-accordion__art');
-  const pics=[...section.querySelectorAll<HTMLImageElement>('.pp-accordion__art img')],items=[...section.querySelectorAll<HTMLElement>('.pp-accordion__item')];
-  if(!grid||!art||!pics.length||pics.length!==items.length)return;
+  const pics=[...section.querySelectorAll<HTMLImageElement>('.pp-accordion__art img')],items=[...section.querySelectorAll<HTMLElement>('.pp-steps__item')];
+  const nav=section.querySelector<HTMLElement>('.pp-steps__nav'),bar=section.querySelector<HTMLElement>('.pp-steps__bar');
+  if(!grid||!art||!nav||!bar||!pics.length||pics.length!==items.length)return;
+  // The bar grows through the open item, as in the stepper; the items' own sizes follow every change of it.
+  const grow=()=>{const item=items.find(el=>el.dataset.active==='true');if(item)bar.style.height=`${item.offsetTop+item.offsetHeight}px`;};
+  const sizes=new ResizeObserver(grow);items.forEach(item=>sizes.observe(item));grow();
   const desktop=matchMedia('(min-width: 1024px)'),SIDE=256,PAD=48,PAUSE=120,SEAM=.001;
   const masks:(Uint8ClampedArray|undefined)[]=[];
   // Where each render stands spread, as shares of its size: x shift, scale, y shift. Without tray outlines, the CSS's even
@@ -438,14 +442,11 @@ export function mountAccordionStack(section:HTMLElement){
   };
   const choose=(index:number,now=false)=>{
     clearTimeout(timer);if(index<0)return;
-    const open=()=>{if(items[index].dataset.open!=='true')items[index].querySelector('button')?.click();};
+    const open=()=>{if(items[index].dataset.active!=='true')items[index].querySelector('button')?.click();};
     if(now)open();else timer=window.setTimeout(open,PAUSE);
   };
-  // At rest the list closes too (Accordion stack), on desktop only: below 1024px the picture follows the open item.
-  const reset=()=>{
-    clearTimeout(timer);show(-1,false);
-    if(desktop.matches&&items.some(el=>el.dataset.open==='true'))section.dispatchEvent(new Event('pp-accordion:close'));
-  };
+  // Leaving the block collapses the stack; the open item stays open, as in the stepper.
+  const reset=()=>{clearTimeout(timer);show(-1,false);};
   // The assembled stack's bounds inside the art: the first and the last opaque row of the renders, the first one's middle.
   const bounds=()=>{
     const row=(i:number,last:boolean)=>{
@@ -478,7 +479,8 @@ export function mountAccordionStack(section:HTMLElement){
     const item=items.findIndex(el=>inside(el.getBoundingClientRect(),x,y));
     const index=item>=0?item:renderAt(x,y);
     if(index>=0){if(index!==hot)choose(index);show(index,true);return;}
-    if(spread){clearTimeout(timer);show(-1,true);}
+    // Between two items of the list the last one stays lit.
+    if(spread&&!inside(nav.getBoundingClientRect(),x,y)){clearTimeout(timer);show(-1,true);}
   };
   addEventListener('pointermove',(event:PointerEvent)=>{
     if(event.pointerType==='touch'||!desktop.matches||!docked())return;

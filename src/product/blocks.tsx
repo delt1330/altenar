@@ -17,7 +17,7 @@
 //   Faq       — Home's FAQ section (layout in shared/faq.css); only the heading and questions change
 //   Event blocks (Exhibitions and the event page) live in events.tsx, small controls (Chips, Select, QuietButton…) in controls.tsx
 //   Closing   — centred heading with CTAs (no Turnkey equivalent; built from its section head)
-import React,{useEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
+import React,{useState,type CSSProperties,type ReactNode} from 'react';
 import {ButtonSplit} from '../Design';
 import {GlowFaqItem} from '../premium/glow/faq';
 import '../shared/sportsbook-feature-icons.css';
@@ -181,25 +181,31 @@ export type AccordionItem={title:string;body:string;art:string;tray?:[number,num
 /** One item open at a time (the first at the start); the picture beside the list follows the open item.
  *  stack: all the pictures show as one stack, collapsed at rest; pointing at a picture or at an item spreads them and lights
  *  that picture, and the list opens its item, as Home's Turnkey stack does (Figma, Turnkey 9910:6959; kit.css «Turnkey»,
- *  kit.ts mountAccordionStack). At rest the list is closed too, on desktop: no item open at the start, and all close when
- *  the pointer leaves the block (kit.ts sends pp-accordion:close; Boris 21.12). */
+ *  kit.ts mountAccordionStack). Leaving the block collapses the stack; the list is StepsNav, one item always open
+ *  (Boris 24.12). */
 export function Accordion({id,items,stack,...head}:Head&{id?:string;body?:string;items:AccordionItem[];stack?:boolean}){
-  const [open,setOpen]=useState(()=>stack&&matchMedia('(min-width: 1024px)').matches?-1:0);
-  const section=useRef<HTMLElement>(null);
-  useEffect(()=>{
-    const el=section.current;if(!stack||!el)return;
-    const close=()=>setOpen(-1);el.addEventListener('pp-accordion:close',close);return()=>el.removeEventListener('pp-accordion:close',close);
-  },[stack]);
-  return <section ref={section} id={id} className="tp-section pp-accordion" data-glow-weights="0.08,0.18" data-art={stack?'stack':undefined} data-entrance-own={stack?'':undefined}>
+  const [open,setOpen]=useState(0);
+  return <section id={id} className="tp-section pp-accordion" data-glow-weights="0.08,0.18" data-art={stack?'stack':undefined} data-entrance-own={stack?'':undefined}>
     <div className="pp-accordion__stage"><SectionHead {...head}/>
     <div className="pp-accordion__grid" data-entrance="">
-      <div className="pp-accordion__list" aria-label={head.eyebrow}>{items.map((item,i)=><article key={item.title} className="pp-accordion__item" data-open={i===open}>
-        <h3><button type="button" aria-expanded={i===open} onClick={()=>setOpen(i)}><span>{item.title}</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></button></h3>
-        <div className="pp-accordion__body" inert={i!==open}><div><p>{item.body}</p></div></div>
-      </article>)}</div>
+      <StepsNav steps={items} open={open} onOpen={setOpen}/>
       <div className="pp-accordion__art" aria-hidden="true">{items.map((item,i)=><img key={item.title} src={artSrc(item.art,1000,1000)} alt="" data-active={i===open} data-tray={stack&&item.tray?item.tray.join(' '):undefined} style={stack?{'--i':i,'--n':items.length} as CSSProperties:undefined}/>)}</div>
     </div></div>
   </section>;
+}
+
+/** The list that switches the picture beside it, one for every such block (Boris 24.12: as on Front-end API): a progress bar on
+ *  the left, plain titles, the open item's text under its title; one item is always open. With `open` and `onOpen` the block
+ *  keeps the state (Accordion); without, kit.ts does (mountPlatformSteps). A step can end with a link. */
+function StepsNav({steps,open,onOpen}:{steps:{title:string;body:string;link?:{label:string;href:string}}[];open?:number;onOpen?:(index:number)=>void}){
+  const current=open??0;
+  return <div className="pp-steps__nav">
+    <div className="pp-steps__track" aria-hidden="true"><span className="pp-steps__bar"/></div>
+    <ol className="pp-steps__list">{steps.map((step,i)=><li key={step.title} className="pp-steps__item" data-active={i===current}>
+      <button type="button" className="pp-steps__title" aria-expanded={i===current} onClick={onOpen&&(()=>onOpen(i))}>{step.title}</button>
+      <div className="pp-steps__body" inert={onOpen&&i!==current}><div><p>{step.body}</p>{step.link&&<a className="pp-steps__link" href={step.link.href}>{step.link.label}</a>}</div></div>
+    </li>)}</ol>
+  </div>;
 }
 
 /* ── Pinned stepper (Platform, rule 3). Markup and layout from the AGP prototype (agp-platform), behaviour in kit.ts
@@ -234,13 +240,7 @@ export function PlatformSteps({id,steps,back,device,stage,...head}:Head&{id?:str
     <div className="pp-steps__head"><SectionHead {...head}/></div>
     <div className="pp-steps__sticky"><div className="pp-steps__card">
       <div className="pp-steps__stage" data-entrance="">
-        <div className="pp-steps__nav">
-          <div className="pp-steps__track" aria-hidden="true"><span className="pp-steps__bar"/></div>
-          <ol className="pp-steps__list">{steps.map((step,i)=><li key={step.title} className="pp-steps__item" data-active={i===0}>
-            <button type="button" className="pp-steps__title" aria-expanded={i===0}>{step.title}</button>
-            <div className="pp-steps__body"><div><p>{step.body}</p>{step.link&&<a className="pp-steps__link" href={step.link.href}>{step.link.label}</a>}</div></div>
-          </li>)}</ol>
-        </div>
+        <StepsNav steps={steps}/>
         <div className="pp-steps__art" aria-hidden="true" data-demo="" data-back={back?(screen?'screen':''):undefined} data-device={device} data-stage={stage?'':undefined} style={geometry}>
           {stage?<div className="pp-steps__scene">{backNode}{panels}</div>:<>{backNode}{panels}</>}
         </div>
