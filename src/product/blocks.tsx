@@ -190,15 +190,15 @@ export function Accordion({id,items,stack,...head}:Head&{id?:string;body?:string
     const el=section.current;if(!stack||!el)return;
     const close=()=>setOpen(-1);el.addEventListener('pp-accordion:close',close);return()=>el.removeEventListener('pp-accordion:close',close);
   },[stack]);
-  return <section ref={section} id={id} className="tp-section pp-accordion" data-glow-weights="0.08,0.18" data-art={stack?'stack':undefined}>
-    <SectionHead {...head}/>
+  return <section ref={section} id={id} className="tp-section pp-accordion" data-glow-weights="0.08,0.18" data-art={stack?'stack':undefined} data-entrance-own={stack?'':undefined}>
+    <div className="pp-accordion__stage"><SectionHead {...head}/>
     <div className="pp-accordion__grid" data-entrance="">
       <div className="pp-accordion__list" aria-label={head.eyebrow}>{items.map((item,i)=><article key={item.title} className="pp-accordion__item" data-open={i===open}>
         <h3><button type="button" aria-expanded={i===open} onClick={()=>setOpen(i)}><span>{item.title}</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></button></h3>
         <div className="pp-accordion__body" inert={i!==open}><div><p>{item.body}</p></div></div>
       </article>)}</div>
       <div className="pp-accordion__art" aria-hidden="true">{items.map((item,i)=><img key={item.title} src={artSrc(item.art,1000,1000)} alt="" data-active={i===open} data-tray={stack&&item.tray?item.tray.join(' '):undefined} style={stack?{'--i':i,'--n':items.length} as CSSProperties:undefined}/>)}</div>
-    </div>
+    </div></div>
   </section>;
 }
 

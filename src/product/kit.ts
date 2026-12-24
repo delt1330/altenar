@@ -2,6 +2,7 @@
 // Turnkey section classes (tp-*, rd-*). Layout and type come from the Turnkey
 // stylesheet and src/shared; this file only wires behaviour.
 import {GLOW_COLORS} from '../shared/glow-colors';
+import {TRAVEL,HOLD,clamp01,dockFrame} from '../shared/stack-dock';
 import {softHeading,softDelays,markTitles,TITLE} from '../shared/soft-heading';
 
 type Glow={destroy():void};
@@ -330,33 +331,56 @@ export function mountPlatformSteps(section:HTMLElement){
 }
 
 /**
- * The entrance of an accordion stack in the manner of Home's Turnkey stack (src/premium/turnkey-stack.ts, its curves): the renders
- * come in spread out and close, the middle ones first, while the block scrolls up to the middle of the screen; each flashes a
- * little as it docks. Both ways, with the scroll; nothing is pinned here. Uses transform: the resting place is translate and scale.
+ * The entrance of an accordion stack, Home's Turnkey stack exactly (src/shared/stack-dock.ts; Boris 24.12): the block's stage is
+ * pinned, the renders enter spread out in the middle of the screen, close, and travel to their slot beside the list, the
+ * heading and the list appearing on the way. Both ways, with the scroll. Desktop only; with reduced motion the stack simply
+ * stands. `box` gives the assembled stack's visible bounds inside the art, px. Returns whether the stack is in its slot.
  */
-function assembleStack(art:HTMLElement,pics:HTMLImageElement[],calm:()=>boolean){
-  if(reducedMotion())return;
-  const desktop=matchMedia('(min-width: 1024px)'),clamp=(x:number)=>Math.max(0,Math.min(1,x)),smooth=(x:number)=>{x=clamp(x);return x*x*(3-2*x);};
-  const count=pics.length,mid=(count-1)/2,AIR=.13,RISE=24; // the widest gap between two renders, of their width; how far the top one may rise, px
-  let frame=0,shown=-1;
+function dockStack(section:HTMLElement,art:HTMLElement,pics:HTMLImageElement[],box:()=>{top:number;bottom:number;middle:number},undock:()=>void){
+  const stage=section.querySelector<HTMLElement>('.pp-accordion__stage'),head=section.querySelector<HTMLElement>('.tp-section-head'),list=section.querySelector<HTMLElement>('.pp-accordion__list'),grid=section.querySelector<HTMLElement>('.pp-accordion__grid');
+  if(!stage||!head||!list||!grid)return()=>true;
+  const fits=matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)'),HEAD=56; // the heading's top on the pinned screen, px
+  // The stack brings its own entrance.
+  if(fits.matches)grid.removeAttribute('data-entrance');
+  let frame=0,docked=!fits.matches,slot:Parameters<typeof dockFrame>[2]|undefined;
+  const rest=()=>{
+    docked=true;delete section.dataset.dock;head.inert=list.inert=false;
+    ['--dock-head','--dock-copy'].forEach(name=>section.style.removeProperty(name));
+    art.style.transform=art.style.transformOrigin='';pics.forEach(pic=>{pic.style.transform=pic.style.filter='';});
+  };
   const draw=()=>{
-    frame=0;
-    const box=art.getBoundingClientRect(),centre=(box.top+box.height/2)/innerHeight,progress=desktop.matches?clamp((1.15-centre)/.6):1;
-    if(progress===shown&&progress===1)return;
-    shown=progress;
-    const gaps=[0];
-    for(let i=1;i<count;i++)gaps.push(gaps[i-1]+AIR*pics[0].offsetWidth*(1-smooth((progress-Math.abs(i-count/2)/mid*.41)/.64)));
-    // The top render rises only into the gap under the lead: the rest of the spread goes down, never over the copy.
-    const lift=Math.min(gaps[count-1]/2,RISE);
+    frame=0;if(!slot)return;
+    const progress=clamp01((HEAD-section.getBoundingClientRect().top-parseFloat(getComputedStyle(section).paddingTop))/(innerHeight*TRAVEL));
+    if(progress>=1){if(!docked||section.dataset.dock==='')rest();return;}
+    if(docked){docked=false;undock();}
+    const {transform,shifts,lights,head:title,copy}=dockFrame(progress,pics.length,slot);
+    section.dataset.dock='';
+    section.style.setProperty('--dock-head',title.toFixed(3));section.style.setProperty('--dock-copy',copy.toFixed(3));
+    head.inert=title<.4;list.inert=copy<.36;
+    art.style.transformOrigin='0 0';art.style.transform=transform;
     pics.forEach((pic,i)=>{
-      const light=calm()?Math.sin(Math.PI*clamp((progress-.54-Math.abs(i-mid)*.091)/.18)):0;
-      pic.style.transform=progress<1?`translateY(${(gaps[i]-lift).toFixed(1)}px)`:'';
-      pic.style.filter=light>.01?`brightness(${(1+.15*light).toFixed(3)})`:'';
+      // The shift runs inside the render's own scale (--s).
+      pic.style.transform=`translateY(${(shifts[i]/(parseFloat(pic.style.getPropertyValue('--s'))||1)).toFixed(2)}px)`;
+      pic.style.filter=lights[i]>.01?`brightness(${(1+.15*lights[i]).toFixed(3)})`:'';
     });
   };
-  const schedule=()=>{frame||=requestAnimationFrame(draw);};
-  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);desktop.addEventListener('change',schedule);
-  draw();
+  const schedule=()=>{if(fits.matches)frame||=requestAnimationFrame(draw);};
+  const setup=()=>{
+    section.toggleAttribute('data-pinned',fits.matches);
+    if(!fits.matches){slot=undefined;section.style.removeProperty('--dock-length');rest();return;}
+    section.style.setProperty('--dock-length',`${((TRAVEL+HOLD)*innerHeight).toFixed(0)}px`);section.style.setProperty('--dock-top',`${HEAD}px`);
+    const moved=art.style.transform;art.style.transform='none';
+    const place=art.getBoundingClientRect(),origin=stage.getBoundingClientRect();
+    art.style.transform=moved;
+    // Above the contact dock, which stands over the bottom of the screen.
+    const bar=document.querySelector<HTMLElement>('.glow-contact-dock');
+    slot={x:place.left,y:place.top-origin.top+HEAD,...box(),layer:pics[0].offsetWidth,width:document.documentElement.clientWidth,height:innerHeight,band:innerHeight-(bar?innerHeight-bar.offsetTop+8:102)};
+    draw();
+  };
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',setup);fits.addEventListener('change',setup);
+  document.fonts?.ready.then(()=>requestAnimationFrame(setup));addEventListener('load',setup);
+  setup();
+  return Object.assign(()=>docked,{setup});
 }
 
 /**
@@ -367,7 +391,7 @@ function assembleStack(art:HTMLElement,pics:HTMLImageElement[],calm:()=>boolean)
  * block collapses the stack and closes the list (Boris 21.12). Renders with a tray outline (data-tray) dock flush, side on side,
  * the edges in line (Boris 21.12). A render counts where its picture is opaque (alpha masks), at its spread place, so
  * spreading never moves the target from under the pointer. Mouse and keyboard, desktop only (the stack is a desktop
- * layout, kit.css). The stack enters spread out and closes by scroll, as on Home (assembleStack; comment 5a9ffc9a, Boris 24.12).
+ * layout, kit.css). The stack enters as on Home (dockStack); it answers the pointer once it stands in its slot.
  */
 export function mountAccordionStack(section:HTMLElement){
   const grid=section.querySelector<HTMLElement>('.pp-accordion__grid'),art=section.querySelector<HTMLElement>('.pp-accordion__art');
@@ -378,7 +402,7 @@ export function mountAccordionStack(section:HTMLElement){
   // Where each render stands spread, as shares of its size: x shift, scale, y shift. Without tray outlines, the CSS's even
   // steps (--spread); with them, docked.
   const centre=(pics.length-1)/2,cssNumber=(name:string)=>parseFloat(getComputedStyle(art).getPropertyValue(name))||0;
-  const place=pics.map((_,i)=>({dx:0,scale:1,y:(i-centre)*cssNumber('--spread')}));
+  const place=pics.map((_,i)=>({dx:0,scale:1,y:(i-centre)*cssNumber('--spread'),rest:(i-centre)*cssNumber('--rest')}));
   // Docking (data-tray: the tray's left and right edge, the top of its side and its bottom at the front corner, px of the
   // render): each render scales to the first one's width and centres on it, and stands on the one above, the top of its
   // side under that one's bottom, a hair higher (SEAM) so no gap shows; spread, a --gap between each. Both stacks centre on
@@ -396,7 +420,7 @@ export function mountAccordionStack(section:HTMLElement){
     for(let i=1;i<fit.length;i++){const step=fit[i-1].bottom-fit[i].rim-SEAM;rest.push(rest[i-1]+step);open.push(open[i-1]+step+gap);}
     const mean=(list:number[])=>list.reduce((sum,v)=>sum+v,0)/list.length,restMean=mean(rest),openMean=mean(open);
     pics.forEach((pic,i)=>{
-      place[i]={dx:fit[i].dx,scale:fit[i].scale,y:open[i]-openMean};
+      place[i]={dx:fit[i].dx,scale:fit[i].scale,y:open[i]-openMean,rest:rest[i]-restMean};
       pic.style.setProperty('--dx',fit[i].dx.toFixed(5));pic.style.setProperty('--s',fit[i].scale.toFixed(5));
       pic.style.setProperty('--y',(rest[i]-restMean).toFixed(5));pic.style.setProperty('--y-open',(open[i]-openMean).toFixed(5));
     });
@@ -405,9 +429,8 @@ export function mountAccordionStack(section:HTMLElement){
     const canvas=document.createElement('canvas');canvas.width=canvas.height=SIDE;
     const context=canvas.getContext('2d',{willReadFrequently:true})!;context.drawImage(img,0,0,SIDE,SIDE);
     masks[i]=context.getImageData(0,0,SIDE,SIDE).data;
-  }).catch(()=>{}))).then(dock);
+  }).catch(()=>{}))).then(()=>{dock();docked.setup?.();});
   let hot=-1,spread=false,timer=0,pointer:{x:number;y:number}|null=null;
-  assembleStack(art,pics,()=>hot<0);
   const show=(index:number,open:boolean)=>{
     if(open!==spread){spread=open;art.toggleAttribute('data-spread',open);}
     if(index===hot)return;
@@ -423,6 +446,17 @@ export function mountAccordionStack(section:HTMLElement){
     clearTimeout(timer);show(-1,false);
     if(desktop.matches&&items.some(el=>el.dataset.open==='true'))section.dispatchEvent(new Event('pp-accordion:close'));
   };
+  // The assembled stack's bounds inside the art: the first and the last opaque row of the renders, the first one's middle.
+  const bounds=()=>{
+    const row=(i:number,last:boolean)=>{
+      const mask=masks[i];if(!mask)return last?1:0;
+      for(let k=0;k<SIDE;k++){const line=last?SIDE-1-k:k;for(let x=0;x<SIDE;x++)if(mask[(line*SIDE+x)*4+3]>80)return (line+(last?1:0))/SIDE;}
+      return last?1:0;
+    };
+    const at=(i:number,share:number)=>pics[i].offsetTop+pics[i].offsetHeight*(.5+place[i].rest+(share-.5)*place[i].scale);
+    return {top:Math.min(...pics.map((_,i)=>at(i,row(i,false)))),bottom:Math.max(...pics.map((_,i)=>at(i,row(i,true)))),middle:pics[0].offsetLeft+pics[0].offsetWidth/2};
+  };
+  const docked:(()=>boolean)&{setup?:()=>void}=dockStack(section,art,pics,bounds,reset);
   const inside=(box:DOMRect,x:number,y:number,pad=0)=>x>=box.left-pad&&x<=box.right+pad&&y>=box.top-pad&&y<=box.bottom+pad;
   // The render under a point, at its spread place: of the renders opaque there, the one whose middle is nearest, so the
   // stack reads top to bottom in even bands, as the renders stand.
@@ -447,7 +481,7 @@ export function mountAccordionStack(section:HTMLElement){
     if(spread){clearTimeout(timer);show(-1,true);}
   };
   addEventListener('pointermove',(event:PointerEvent)=>{
-    if(event.pointerType==='touch'||!desktop.matches)return;
+    if(event.pointerType==='touch'||!desktop.matches||!docked())return;
     pointer={x:event.clientX,y:event.clientY};track(pointer.x,pointer.y);
   },{passive:true});
   // Scrolling under a still pointer only collapses the stack once the block has gone from under it.
@@ -456,7 +490,7 @@ export function mountAccordionStack(section:HTMLElement){
   addEventListener('blur',reset);
   desktop.addEventListener('change',()=>{clearTimeout(timer);show(-1,false);});
   // A click on a render opens its item at once.
-  art.addEventListener('click',event=>{const index=renderAt(event.clientX,event.clientY);if(index>=0)choose(index,true);});
+  art.addEventListener('click',event=>{if(!docked())return;const index=renderAt(event.clientX,event.clientY);if(index>=0)choose(index,true);});
   // Keyboard: an item's button in focus spreads the stack and lights its render (the button opens the item itself).
   grid.addEventListener('focusin',event=>{
     if(!desktop.matches)return;

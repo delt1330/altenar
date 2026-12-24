@@ -1,18 +1,12 @@
 import {gsap} from 'gsap';
 import {keepBelowHeading} from './solution-tooltip';
+import {TRAVEL, HOLD, clamp01, dockFrame} from '../shared/stack-dock';
 
 // The seven layers contract symmetrically around Promotions & Bonuses.
 // Timeline progress follows section entry; no timer or automatic playback.
 const STACKED = '(max-width: 1023px)';
 export const assemblyTiming = {reveal: .8, pairStart: 1.5, pairStagger: .8, settle: .4};
-// Desktop: variant B of the solutions motion prototype (altenar-solutions-motion, #b; Boris 24.12, its current curves).
-// The stack enters the pinned screen spread out and whole, grows while its layers close, then travels as one object to
-// its slot on the right; the heading, then the products, appear on the way. One progress over TRAVEL viewport heights of
-// scroll drives it both ways: 0-.6 the layers close, .61-1 the travel. The pin holds HOLD more after that.
-const TRAVEL = 1.58, HOLD = .24;
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
-const smooth = (x: number) => {x = clamp01(x); return x * x * (3 - 2 * x);};
+// Desktop: the motion of src/shared/stack-dock.ts, shared with the product pages.
 
 export function createAssemblyTimeline(buttons: HTMLElement[], complete: () => void, canvas?: HTMLElement) {
   const timeline = gsap.timeline({paused: true, onComplete: complete});
@@ -134,29 +128,14 @@ export function setupTurnkeyStack(container: HTMLElement, stage: HTMLElement) {
     };
   };
   const draw = (progress: number) => {
-    const count = buttons.length, mid = (count - 1) / 2, compact = slot.bottom - slot.top;
-    const closing = clamp01(progress / .6), dock = smooth((progress - .61) / .39);
-    const room = slot.height * .956;
-    const open = Math.min(slot.width * .985 / slot.layer, room / (compact + (count - 1) * .121 * slot.layer));
-    const closed = Math.min(slot.width * .982 / slot.layer, room / compact);
-    const air = (room - open * compact) / (count - 1);
-    const gaps = [0];
-    for (let i = 1; i < count; i++) gaps.push(gaps[i - 1] + air * (1 - smooth((closing - Math.abs(i - count / 2) / mid * .41) / .64)));
-    const assembled = 1 - gaps[count - 1] / (air * (count - 1));
-    const scale = mix(mix(open, closed, assembled), 1, dock);
-    const height = compact * scale + gaps[count - 1];
-    const x = mix(slot.width / 2, slot.x + slot.middle, dock), y = mix(slot.height / 2, slot.y + (slot.top + slot.bottom) / 2, dock);
+    const {transform, shifts, lights, head, copy: products} = dockFrame(progress, buttons.length, slot);
     canvas.style.transformOrigin = '0 0';
-    canvas.style.transform = `translate(${(x - slot.x - scale * slot.middle).toFixed(2)}px,${(y - height / 2 - slot.y - scale * slot.top).toFixed(2)}px) scale(${scale.toFixed(4)})`;
+    canvas.style.transform = transform;
     buttons.forEach((button, i) => {
-      const light = Math.sin(Math.PI * clamp01((closing - .54 - Math.abs(i - mid) * .091) / .18));
       button.style.opacity = '1';
-      button.style.transform = `translateY(${(gaps[i] / scale).toFixed(2)}px)`;
-      button.style.filter = light > .01 ? `brightness(${(1 + .15 * light).toFixed(3)})` : '';
+      button.style.transform = `translateY(${shifts[i].toFixed(2)}px)`;
+      button.style.filter = lights[i] > .01 ? `brightness(${(1 + .15 * lights[i]).toFixed(3)})` : '';
     });
-    // The heading waits until the stack is clear of it.
-    const clear = smooth((y - height / 2 - slot.y - slot.top) / (.2 * (slot.y + slot.top)) + 1);
-    const head = clamp01(clear * smooth((dock - .35) / .59) * 2.8), products = clamp01(smooth((dock - .46) / .51) * 3);
     container.dataset.dockText = '';
     container.style.setProperty('--dock-head', head.toFixed(3));
     container.style.setProperty('--dock-copy', products.toFixed(3));

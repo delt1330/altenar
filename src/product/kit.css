@@ -625,6 +625,12 @@ html[data-product-page] .tp-main .tp-hero .rd-hero-line:not(#_){white-space:norm
   html[data-product-page] .pp-accordion[data-art="stack"] .pp-accordion__art[data-hot] img{opacity:.5;filter:brightness(.55) saturate(.65);transition-duration:.25s}
   html[data-product-page] .pp-accordion[data-art="stack"] .pp-accordion__art[data-hot] img[data-lit]{z-index:10;opacity:1;filter:brightness(1.08)}
   @media (prefers-reduced-motion:reduce){html[data-product-page] .pp-accordion[data-art="stack"] .pp-accordion__art img{transition:none}}
+  /* The entrance (kit.ts, dockStack; as Home's Solutions): the stage is pinned for --dock-length while the stack closes in the
+     middle and travels to its slot; the heading and the list wait, then rise into place. */
+  html[data-product-page] .pp-accordion[data-pinned] .pp-accordion__stage{position:sticky;top:var(--dock-top,56px)}
+  html[data-product-page] .pp-accordion[data-pinned]::after{content:'';display:block;height:var(--dock-length,0)}
+  html[data-product-page] .pp-accordion[data-dock] .tp-section-head{opacity:var(--dock-head,1);translate:0 calc((1 - var(--dock-head,1))*22px)}
+  html[data-product-page] .pp-accordion[data-dock] .pp-accordion__list{opacity:var(--dock-copy,1);translate:0 calc((1 - var(--dock-copy,1))*16px)}
 }
 /* Hero ecosystemGlow (page.ts option, only /Sportsbook/): the glow is blended normally. Inside main's stacking context its
    `lighten` has nothing to blend with and paints exactly as normal (measured: identical pixels outside the strip), but it
