@@ -12,6 +12,9 @@
 //   Status and person (once two people have threads there) are in the filter menu; what is chosen shows as chips.
 // - Pointing at a comment in the list lights its object on the page; one off screen gets a marker at that edge.
 //   Pointing at a pin lights its row in the list. Comments have no numbers: a pin is its author's avatar, a row has the exact time.
+// - The list floats over the page or stands beside it (`dock`). Beside it, the page runs in a frame of its own (shell.js):
+//   this script stays with the page, inside the frame, and draws the tool in the outer window. So there are two sets of
+//   pixels: the tool's (`ui` window; every Box but a draft's) and the page's; `k` is the frame's scale between them.
 // - Comment mode, the open list, its status and person carry over to the next page of the same tab (VIEW_KEY).
 // - Motion is transform and opacity only, one short run each (Web Animations or review.css), none with reduced motion.
 // - Comments of every page are loaded: the island's badge and a notice above it
@@ -41,6 +44,7 @@ type Comment={
 type Decision='accepted'|'rejected';
 type Tab='open'|Decision|'backlog';
 type Scope='page'|'all';
+type Place={path:string;at:number}; // an element and the share of it that stood in the middle of the screen
 type Box={x:number;y:number;w:number;h:number};
 type Draft={box:Box;anchor:string|null;rel:Box|null};
 
@@ -92,22 +96,50 @@ function cssPath(el:Element):string|null{
   return parts.length?(parts[0].startsWith('#')?'':'body>')+parts.join('>'):null;
 }
 
+// Inside the shell: the outer tab shows this page's address and title, the tool finds its font, links to other sites leave the frame.
+function joinShell(outer:Window){
+  outer.history.replaceState(null,'',location.href);outer.document.title=document.title;
+  const icon=document.querySelector<HTMLLinkElement>('link[rel~="icon"]');
+  if(icon&&!outer.document.querySelector('link[rel~="icon"]')){const l=outer.document.createElement('link');l.rel='icon';l.href=icon.href;outer.document.head.append(l);}
+  if(!outer.document.getElementById('review-fonts')){
+    const faces:string[]=[];
+    for(const sheet of document.styleSheets){
+      let rules:CSSRuleList;try{rules=sheet.cssRules;}catch{continue;}
+      for(const rule of rules)if(rule instanceof CSSFontFaceRule&&/inter/i.test(rule.style.getPropertyValue('font-family')))
+        faces.push(rule.cssText.replace(/url\(["']?([^"')]+)["']?\)/g,(_,u:string)=>`url("${new URL(u,sheet.href??document.baseURI).href}")`));
+    }
+    const style=outer.document.createElement('style');style.id='review-fonts';style.textContent=faces.join('\n');outer.document.head.append(style);
+  }
+  document.addEventListener('click',e=>{
+    const a=(e.target as Element|null)?.closest?.<HTMLAnchorElement>('a[href]');
+    if(a&&!a.target&&/^https?:$/.test(a.protocol)&&a.origin!==location.origin)a.target='_top';
+  },true);
+}
+
 export function startReview(){
-  if(document.getElementById('altenar-review'))return;
+  // The window the tool is drawn in, and the frame the page runs in, if any.
+  const outer=(()=>{try{return window.parent!==window&&window.parent.document.documentElement.hasAttribute('data-review-shell')?window.parent as Window&typeof globalThis:null;}catch{return null;}})();
+  const ui:Window=outer??window,frameEl=outer?.document.getElementById('altenar-review-page') as HTMLIFrameElement|null??null;
+  const previous=ui.document.getElementById('altenar-review');if(previous&&!outer)return;
+  const life=new AbortController(); // listeners on the outer window end with this page
   const page=pageKey();
   const host=document.createElement('div');host.id='altenar-review';
   const root=host.attachShadow({mode:'open'});
   const style=document.createElement('style');style.textContent=css;root.append(style);
-  document.documentElement.append(host);
+  // The page before keeps its list on screen until this one has loaded its comments.
+  if(previous)host.style.opacity='0';
+  ui.document.documentElement.append(host);
+  if(outer)joinShell(outer);
 
   // ---------- state ----------
   let comments:Comment[]=[];let mode=false,panelOpen=false,tab:Tab='open',who:string|null=null; // who — the person the list is narrowed to
   // Which tab the list is on; null — not chosen yet: this page when it has something to show, else all.
   let scope:Scope|null=null,loaded=false,menuOpen=false;
   let peekId:string|null=null; // the comment pointed at in the list
+  let dock=false,k=1,resume:Place|null=null; // resume — where to return after the reload into the shell
   // The view of the page before, in this browser tab.
-  const view:{mode?:boolean;panel?:boolean;tab?:Tab;who?:string|null}=(()=>{try{return JSON.parse(sessionStorage.getItem(VIEW_KEY)||'{}');}catch{return {};}})();
-  function keepView(){try{sessionStorage.setItem(VIEW_KEY,JSON.stringify({mode,panel:panelOpen,tab,who}));}catch{/* private mode */}}
+  const view:{mode?:boolean;panel?:boolean;tab?:Tab;who?:string|null;dock?:boolean;resume?:Place|null}=(()=>{try{return JSON.parse(sessionStorage.getItem(VIEW_KEY)||'{}');}catch{return {};}})();
+  function keepView(){try{sessionStorage.setItem(VIEW_KEY,JSON.stringify({mode,panel:panelOpen,tab,who,dock,resume}));}catch{/* private mode */}}
   let admin=false,email:string|null=null;let openId:string|null=null,hoverId:string|null=null;
   let draft:Draft|null=null;let drag:{x:number;y:number}|null=null;let signingIn=false;
   const anchors=new Map<string,Element|null>();
@@ -127,6 +159,48 @@ export function startReview(){
       if(!box||(up?box.scrollTop<=0:box.scrollTop+box.clientHeight>=box.scrollHeight-1))e.preventDefault();
     },{passive:false});
   });
+
+  const docs=[...new Set([document,ui.document])];
+  // In the shell nothing under the tool scrolls by itself: the wheel over its pins and veil goes to the page.
+  if(outer)host.addEventListener('wheel',e=>{
+    if(e.ctrlKey||e.composedPath().some(n=>n===panel||n===card||n===notice))return;
+    e.preventDefault();
+    // The page's own smooth scroll takes the wheel if it has one, otherwise the page is moved here.
+    const {deltaX,deltaY,deltaMode}=e,x=e.clientX/k,y=e.clientY/k,copy=new WheelEvent('wheel',{deltaX,deltaY,deltaMode,clientX:x,clientY:y,bubbles:true,cancelable:true});
+    (document.elementFromPoint(x,y)??document.body).dispatchEvent(copy);
+    if(!copy.defaultPrevented)window.scrollBy({top:deltaY*(deltaMode===1?16:deltaMode===2?innerHeight:1)/k,behavior:'instant'});
+  },{passive:false});
+
+  // ---------- beside the page ----------
+  const SIDE=372,ROOM=800,DESKTOP=1200; // the docked list; the narrowest window it docks in; below this width the page is scaled down, not re-laid (the site's last desktop breakpoint)
+  const docked=()=>!!frameEl&&dock&&panelOpen&&ui.innerWidth>=ROOM;
+  const listEdge=()=>docked()?ui.innerWidth-SIDE:ui.innerWidth-panel.offsetWidth-12;
+  // The page keeps its place when its width changes: the element in the middle of the screen stays there.
+  function placeNow():Place|null{
+    let el:Element|null=document.elementFromPoint(innerWidth/2,innerHeight/2);
+    while(el&&(el.getBoundingClientRect().height<8||getComputedStyle(el).position==='fixed'))el=el.parentElement;
+    if(scrollY<8||!el||el===document.body||el===document.documentElement)return null;
+    const path=cssPath(el),r=el.getBoundingClientRect();return path?{path,at:(innerHeight/2-r.top)/r.height}:null;
+  }
+  function returnTo(p:Place|null){
+    if(!p)return;let el:Element|null=null;try{el=document.querySelector(p.path);}catch{/* the page has changed */}if(!el)return;
+    const r=el.getBoundingClientRect();window.scrollTo({top:Math.max(0,scrollY+r.top+p.at*r.height-innerHeight/2),behavior:'instant'});
+  }
+  let fitted='';
+  function fit(){
+    host.classList.toggle('is-docked',docked());if(!frameEl)return;
+    const room=ui.innerWidth-(docked()?SIDE:0),width=Math.max(room,Math.min(ui.innerWidth,DESKTOP)),size=`${room}/${width}/${ui.innerHeight}`;
+    if(size===fitted)return;const first=!fitted,was=first?null:placeNow();fitted=size;k=room/width;
+    Object.assign(frameEl.style,{width:`${width}px`,height:`${ui.innerHeight/k}px`,transform:k===1?'none':`scale(${k})`});
+    // Scroll animations measure the page again a moment after a resize, so the place is set twice.
+    if(was){requestAnimationFrame(()=>returnTo(was));setTimeout(()=>returnTo(was),450);}
+    anchors.clear();sync();
+  }
+  function setDock(on:boolean){
+    dock=on;resume=on&&!frameEl?placeNow():null;keepView();
+    if(on&&!frameEl){location.reload();return;} // the shell takes over from here; floating again needs no reload
+    renderPanel();panel.querySelector<HTMLElement>('.dock')?.focus();
+  }
 
   // `comments` holds every page; pins use this page's threads only.
   const allRoots=()=>comments.filter(c=>!c.parent_id);
@@ -158,13 +232,14 @@ export function startReview(){
     if(el===undefined||(el&&!el.isConnected)){try{el=document.querySelector(c.anchor);}catch{el=null;}anchors.set(c.id,el);}
     return el;
   }
+  const scaled=(b:Box,by=k):Box=>({x:b.x*by,y:b.y*by,w:b.w*by,h:b.h*by});
   function areaOf(c:Comment):Box{
     const el=anchorOf(c);
-    if(el&&c.rx!==null){const r=el.getBoundingClientRect();if(r.width||r.height)return {x:r.left+c.rx*r.width,y:r.top+(c.ry??0)*r.height,w:(c.rw??0)*r.width,h:(c.rh??0)*r.height};}
-    return {x:c.px-scrollX,y:c.py-scrollY,w:c.pw,h:c.ph};
+    if(el&&c.rx!==null){const r=el.getBoundingClientRect();if(r.width||r.height)return scaled({x:r.left+c.rx*r.width,y:r.top+(c.ry??0)*r.height,w:(c.rw??0)*r.width,h:(c.rh??0)*r.height});}
+    return scaled({x:c.px-scrollX,y:c.py-scrollY,w:c.pw,h:c.ph});
   }
   // What the comment is about: the marked area, or for a click the clicked element itself.
-  const boxOf=(el:Element|null|undefined):Box|null=>{if(!el||!el.isConnected)return null;const r=el.getBoundingClientRect();return r.width&&r.height?{x:r.left,y:r.top,w:r.width,h:r.height}:null;};
+  const boxOf=(el:Element|null|undefined):Box|null=>{if(!el||!el.isConnected)return null;const r=el.getBoundingClientRect();return r.width&&r.height?scaled({x:r.left,y:r.top,w:r.width,h:r.height}):null;};
   const objectOf=(c:Comment):Box=>{const b=areaOf(c);return b.w>4||b.h>4?b:boxOf(anchorOf(c))??b;};
   // The pin's tail points at the bottom-right corner of the area (or the clicked point).
   const tip=(b:Box)=>({x:b.x+b.w,y:b.y+b.h});
@@ -224,7 +299,7 @@ export function startReview(){
   });
   // In comment mode the element under the cursor is outlined: a click comments on exactly that element.
   let pointer:{x:number;y:number}|null=null;
-  const under=(x:number,y:number)=>document.elementsFromPoint(x,y).find(n=>n!==host)??null;
+  const under=(x:number,y:number)=>document.elementsFromPoint(x/k,y/k).find(n=>n!==host)??null;
   function underCursor(){
     if(!mode||!pointer||drag||draft||openId||hoverId)return null;
     const el=under(pointer.x,pointer.y);return el&&el!==document.body&&el!==document.documentElement?boxOf(el):null;
@@ -246,9 +321,9 @@ export function startReview(){
     outline.classList.toggle('is-point',point||(!b.w&&!b.h));
     Object.assign(outline.style,{left:`${b.x}px`,top:`${b.y}px`,width:`${b.w}px`,height:`${b.h}px`});
   }
-  function startDraft(box:Box){
+  function startDraft(drawn:Box){
     // Anchor = smallest element that holds the whole area, so the pin follows layout changes.
-    let el=under(box.x+box.w/2,box.y+box.h/2);
+    let el=under(drawn.x+drawn.w/2,drawn.y+drawn.h/2);const box=scaled(drawn,1/k);
     while(el&&el!==document.body){const r=el.getBoundingClientRect();if(r.width>0&&r.left<=box.x+1&&r.top<=box.y+1&&r.right>=box.x+box.w-1&&r.bottom>=box.y+box.h-1)break;el=el.parentElement;}
     const anchor=el&&el!==document.body?cssPath(el):null;let rel:Box|null=null;
     if(anchor&&el){const r=el.getBoundingClientRect();rel={x:(box.x-r.left)/r.width,y:(box.y-r.top)/(r.height||1),w:box.w/r.width,h:box.h/(r.height||1)};}
@@ -258,8 +333,8 @@ export function startReview(){
   }
   function draftArea():Box|null{
     if(!draft)return null;const el=anchors.get('draft');
-    if(el&&el.isConnected&&draft.rel){const r=el.getBoundingClientRect();return {x:r.left+draft.rel.x*r.width,y:r.top+draft.rel.y*r.height,w:draft.rel.w*r.width,h:draft.rel.h*r.height};}
-    return {x:draft.box.x-scrollX,y:draft.box.y-scrollY,w:draft.box.w,h:draft.box.h};
+    if(el&&el.isConnected&&draft.rel){const r=el.getBoundingClientRect();return scaled({x:r.left+draft.rel.x*r.width,y:r.top+draft.rel.y*r.height,w:draft.rel.w*r.width,h:draft.rel.h*r.height});}
+    return scaled({x:draft.box.x-scrollX,y:draft.box.y-scrollY,w:draft.box.w,h:draft.box.h});
   }
 
   // ---------- status ----------
@@ -305,7 +380,7 @@ export function startReview(){
     if(needsSetup){
       const note=h('div','setup');note.append(h('p','',"The status isn't saved: the database needs one update. Run this SQL in Supabase, then press the button again."));
       const copy=h('button','link','Copy SQL');copy.type='button';
-      copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(SETUP_SQL);copy.textContent='Copied';}catch{flash(SETUP_SQL);}});
+      copy.addEventListener('click',async()=>{try{await ui.navigator.clipboard.writeText(SETUP_SQL);copy.textContent='Copied';}catch{flash(SETUP_SQL);}});
       const open=h('a','link','Open SQL Editor');open.href=SQL_EDITOR;open.target='_blank';open.rel='noopener';
       const links=h('div','setup__links');links.append(copy,open);note.append(links);row.append(note);
     }
@@ -326,7 +401,7 @@ export function startReview(){
   function fadeOut(el:HTMLElement,filed=false){
     const box=el.getBoundingClientRect(),copy=el.cloneNode(true) as HTMLElement;
     copy.classList.add('is-leaving');copy.inert=true;copy.style.height=`${box.height}px`;root.insertBefore(copy,el);
-    play(copy,filed?{opacity:[1,0],translate:['0 0',`${Math.round(Math.max(40,Math.min(160,(innerWidth-box.right)*.35)))}px 0`],scale:[1,.9]}:{opacity:[1,0],translate:['0 0','0 6px'],scale:[1,.97]},filed?320:180,()=>copy.remove());
+    play(copy,filed?{opacity:[1,0],translate:['0 0',`${Math.round(Math.max(40,Math.min(160,(ui.innerWidth-box.right)*.35)))}px 0`],scale:[1,.9]}:{opacity:[1,0],translate:['0 0','0 6px'],scale:[1,.97]},filed?320:180,()=>copy.remove());
   }
   function closeCard(filed=false){
     if(card.classList.contains('is-on'))fadeOut(card,filed);
@@ -479,7 +554,8 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   const CLOSE_ICON='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   function hideNotice(){clearTimeout(noticeTimer);noticeTimer=0;notice.classList.remove('is-on');}
   function showNotice(){
-    if(!notice.childElementCount)return;notice.classList.add('is-on');clearTimeout(noticeTimer);
+    if(!notice.childElementCount||panelOpen)return; // the open list already shows them
+    notice.classList.add('is-on');clearTimeout(noticeTimer);
     noticeTimer=window.setTimeout(()=>{noticeTimer=0;if(noticeHover)showNotice();else hideNotice();},NOTICE_FOR);
   }
   notice.addEventListener('pointerenter',()=>{noticeHover=true;});
@@ -501,11 +577,12 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   }
 
   // ---------- panel ----------
+  const DOCK_ICON='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Zm7 0v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
   const FILTER_ICON='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   const SMALL_CLOSE='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   function openPanel(at:Scope|null){hideNotice();panelOpen=true;scope=at;keepView();renderPanel();sync();}
   function setMenu(on:boolean){menuOpen=on;renderPanel();panel.querySelector<HTMLElement>('.filter')?.focus();if(on){const m=panel.querySelector('.menu');if(m)play(m,{opacity:[0,1],scale:[.96,1],translate:['0 -4px','0 0']},180);}}
-  document.addEventListener('pointerdown',e=>{if(menuOpen&&!e.composedPath().some(n=>n instanceof HTMLElement&&n.matches('.menu,.filter')))setMenu(false);},true);
+  docs.forEach(d=>d.addEventListener('pointerdown',e=>{if(menuOpen&&!e.composedPath().some(n=>n instanceof HTMLElement&&n.matches('.menu,.filter')))setMenu(false);},{capture:true,signal:life.signal}));
   // Pointing at a row lights its object, pointing at a pin lights its row.
   function peek(id:string|null){if(peekId!==id){peekId=id;sync();}}
   const rowId=(e:Event)=>(e.target as Element).closest<HTMLElement>('.entry:not(.is-leaving)')?.dataset.id??null;
@@ -520,6 +597,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   let landed:string|null=null,drawn:string|null=null; // the comment that has just come to its section; the section and person on screen
   function renderPanel(){
     // Admins sort the open comments by status and see the backlog; for guests the default is every open comment.
+    fit();
     const at:Tab=!admin&&tab==='backlog'?'open':tab;
     const live=allRoots().filter(c=>!c.resolved),by=(set:Comment[],p:string|null)=>p===null?set:set.filter(c=>personOf(c)===p);
     const here=(set:Comment[])=>set.filter(c=>c.page===page);
@@ -546,7 +624,10 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     const filter=iconBtn(`filter${filtered?' is-on':''}${menuOpen?' is-open':''}`,'Filter',FILTER_ICON,()=>setMenu(!menuOpen));
     filter.setAttribute('aria-expanded',String(menuOpen));
     const actions=h('div','notice__actions');
-    actions.append(filter,close);head.append(actions);panel.append(head);
+    if(ui.innerWidth>=ROOM){
+      const b=iconBtn(`dock${docked()?' is-open':''}`,docked()?'Float over the page':'Place beside the page',DOCK_ICON,()=>setDock(!docked()));
+      b.setAttribute('aria-pressed',String(docked()));actions.append(filter,b,close);
+    }else actions.append(filter,close);head.append(actions);panel.append(head);
 
     const tabs=h('div','tabs');
     ([...(hasPage?[['page','This page']]:[]),['all','All comments']] as [Scope,string][]).forEach(([key,label])=>{
@@ -631,11 +712,11 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   function focusComment(c:Comment){
     stopTravel?.();
     let tries=0,last=-1,still=0,timer=0;
-    const aim=()=>{const b=areaOf(c),max=document.documentElement.scrollHeight-innerHeight;return Math.min(max,Math.max(0,b.y+scrollY-innerHeight/2+b.h/2));};
+    const aim=()=>{const b=scaled(areaOf(c),1/k),max=document.documentElement.scrollHeight-innerHeight;return Math.min(max,Math.max(0,b.y+scrollY-innerHeight/2+b.h/2));};
     const ways=['wheel','touchstart','keydown','pointerdown'];
-    const stop=()=>{clearInterval(timer);ways.forEach(w=>removeEventListener(w,stop,true));stopTravel=null;};
+    const stop=()=>{clearInterval(timer);ways.forEach(w=>[window,ui].forEach(t=>t.removeEventListener(w,stop,true)));stopTravel=null;};
     const run=()=>{tries++;window.scrollTo({top:aim(),behavior:'smooth'});};
-    ways.forEach(w=>addEventListener(w,stop,{capture:true,passive:true}));stopTravel=stop;
+    ways.forEach(w=>[window,ui].forEach(t=>t.addEventListener(w,stop,{capture:true,passive:true})));stopTravel=stop;
     timer=window.setInterval(()=>{
       still=Math.abs(scrollY-last)<1?still+1:0;last=scrollY;if(still<2)return;
       if(Math.abs(aim()-scrollY)<24||tries>5)stop();else{still=0;run();}
@@ -686,7 +767,7 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   function sync(){if(!frame)frame=requestAnimationFrame(place);}
   function place(){
     frame=0;renderToolbar();
-    const show=mode||panelOpen||!!openId,free=innerWidth-panel.offsetWidth-12; // free — where the list begins
+    const show=mode||panelOpen||!!openId,free=listEdge(); // free — where the list begins
     if(show!==shown){shown=show;renderPins();} // pins are built when comment work starts, not only when data changes
     pins.classList.toggle('is-on',show);areas.classList.toggle('is-on',show);
     areas.querySelectorAll<HTMLElement>('.area').forEach(area=>{
@@ -711,10 +792,10 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
       const node=el as HTMLElement,box=b as Box|null;if(!box||!node.classList.contains('is-on'))return;
       const t=tip(box);const w=node.offsetWidth,hh=node.offsetHeight;
       let x=t.x+PIN+12,y=t.y-PIN;
-      const right=innerWidth-(panelOpen?panel.offsetWidth+12:0)-16; // keep cards clear of the side panel
+      const right=(panelOpen?free:ui.innerWidth)-16; // keep cards clear of the side panel
       if(x+w>right)x=Math.max(16,Math.min(t.x-w-16,right-w));
-      if(node===card&&moved){x=Math.min(Math.max(8,moved.x),innerWidth-w-8);y=moved.y;}
-      y=Math.min(Math.max(16,y),innerHeight-hh-16);
+      if(node===card&&moved){x=Math.min(Math.max(8,moved.x),ui.innerWidth-w-8);y=moved.y;}
+      y=Math.min(Math.max(16,y),ui.innerHeight-hh-16);
       node.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
     });
     if(show||draft)frame=requestAnimationFrame(place);
@@ -726,8 +807,8 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
     const c=peekId&&panelOpen&&peekId!==openId&&!drag&&!draft?comments.find(x=>x.id===peekId&&x.page===page):null;
     let b=c?objectOf(c):null;
     // A click with no object, or on a layer the size of the screen, says nothing by its box: light the place itself.
-    if(b&&c){const at=areaOf(c),R=70;if(at.w<=4&&at.h<=4&&(b.w<=4&&b.h<=4||b.w*b.h>innerWidth*innerHeight*.5))b={x:at.x-R,y:at.y-R,w:R*2,h:R*2};}
-    const free=innerWidth-panel.offsetWidth-12,EDGE=24;
+    if(b&&c){const at=areaOf(c),R=70;if(at.w<=4&&at.h<=4&&(b.w<=4&&b.h<=4||b.w*b.h>ui.innerWidth*ui.innerHeight*.5))b={x:at.x-R,y:at.y-R,w:R*2,h:R*2};}
+    const free=listEdge(),EDGE=24,innerHeight=ui.innerHeight;
     const side=!b?null:b.y+b.h<EDGE?'up':b.y>innerHeight-EDGE?'down':b.x>free-EDGE?'right':b.x+b.w<EDGE?'left':null;
     const lit=b&&!side?b:null;
     if(lit){
@@ -761,12 +842,13 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
   }
   async function load(){
     const {data,error}=await sb.from('review_comments').select('*').order('created_at');
+    previous?.remove();host.style.opacity='';
     if(error){flash(`Comments unavailable: ${error.message}`);return;}
     comments=(data??[]) as Comment[];loaded=true;anchors.clear();render();
     // A link from another page's notice or list: #comment=<id> opens that thread here.
     const linked=location.hash.match(/^#comment=([\w-]+)$/);
     if(linked){
-      history.replaceState(null,'',location.pathname+location.search);
+      [window,ui].forEach(w=>w.history.replaceState(null,'',location.pathname+location.search));
       const c=roots().find(x=>x.id===linked[1]);
       if(c)setTimeout(()=>focusComment(c),900); // the page lays out its sections first
     }
@@ -797,11 +879,14 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
       if(known&&known.body===c.body&&known.resolved===c.resolved&&(known.decision??null)===(c.decision??null))return;
       upsert(c);if(fresh&&isUnread(c))showNotice();
     }).subscribe();
-  window.addEventListener('pagehide',()=>{sb.removeChannel(channel);});
+  window.addEventListener('pagehide',()=>{
+    sb.removeChannel(channel);if(!outer)return;
+    life.abort();[overlay,areas,outline,spot,pins,edge,card,preview,notice].forEach(el=>{el.style.display='none';}); // the next page draws its own
+  });
 
   // ---------- keys ----------
-  document.addEventListener('keydown',e=>{
-    const active=root.activeElement??document.activeElement;
+  docs.forEach(d=>d.addEventListener('keydown',e=>{
+    const active=root.activeElement??d.activeElement;
     if(e.key==='Escape'){
       if(menuOpen){setMenu(false);e.preventDefault();return;}
       if(card.classList.contains('is-on')){closeCard();e.preventDefault();return;}
@@ -809,13 +894,15 @@ if(admin&&c.parent_id)head.append(confirmId===c.id?confirmRow(c):iconBtn('msg__d
       if(mode){setMode(false);e.preventDefault();}
       return;
     }
-    if((e.key==='c'||e.key==='C'||e.code==='KeyC')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!editable(active)&&!editable(document.activeElement)){
+    if((e.key==='c'||e.key==='C'||e.code==='KeyC')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!editable(active)&&!editable(e.composedPath()[0] as Element)){
       e.preventDefault();setMode(!mode);
     }
-  },true);
-  window.addEventListener('resize',()=>{anchors.clear();sync();},{passive:true});
+  },{capture:true,signal:life.signal}));
+  ui.addEventListener('resize',()=>{anchors.clear();if(panelOpen)renderPanel();else fit();sync();},{passive:true,signal:life.signal});
   window.addEventListener('scroll',sync,{passive:true});
 
-  panelOpen=!!view.panel;tab=view.tab??'open';who=view.who??null;
-  renderToolbar();if(view.mode)setMode(true);renderPanel();sync();load();refreshAdmin();
+  dock=!!view.dock;panelOpen=!!view.panel;tab=view.tab??'open';who=view.who??null;
+  // Coming from the floating list: back to the place on the page, once its sections are laid out.
+  if(view.resume)[300,1200].forEach(t=>setTimeout(()=>returnTo(view.resume!),t));
+  keepView();fit();renderToolbar();if(view.mode)setMode(true);renderPanel();sync();load();refreshAdmin();
 }

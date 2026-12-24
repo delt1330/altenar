@@ -1,10 +1,14 @@
+import {readFileSync} from 'node:fs';
 import {defineConfig} from 'vite';
 import {fileURLToPath} from 'node:url';
 
 // Режим комментариев есть на каждой странице: скрипт добавляется в любой HTML сайта сам, в коде страниц его не подключаю.
 const reviewOnEveryPage = {
   name: 'review-on-every-page',
-  transformIndexHtml: {order: 'pre', handler: () => [{tag: 'script', attrs: {type: 'module', src: '/src/review/index.ts'}, injectTo: 'body'}]},
+  transformIndexHtml: {order: 'pre', handler: () => [
+    {tag: 'script', children: readFileSync(new URL('./src/review/shell.js', import.meta.url), 'utf8').replace(/^ *\/\/.*\n/gm, ''), injectTo: 'head-prepend'},
+    {tag: 'script', attrs: {type: 'module', src: '/src/review/index.ts'}, injectTo: 'body'},
+  ]},
 };
 
 export default defineConfig({

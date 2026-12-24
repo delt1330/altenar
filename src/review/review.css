@@ -147,6 +147,9 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
 .panel{position:fixed;top:12px;right:12px;bottom:12px;display:flex;flex-direction:column;width:372px;max-width:calc(100vw - 24px);background:var(--surface);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;
   pointer-events:none;visibility:hidden;translate:calc(100% + 24px) 0;transition:translate .5s var(--ease),visibility 0s .5s}
 .panel.is-on{pointer-events:auto;visibility:visible;translate:0 0;transition-delay:0s}
+/* Beside the page: a full-height column, the page's frame ends where it begins (app.ts, fit). */
+:host(.is-docked) .panel{top:0;right:0;bottom:0;width:372px;max-width:none;border-radius:0;box-shadow:inset 1px 0 0 var(--line)}
+:host(.is-docked) .toast{left:calc((100% - 372px)/2)}
 .panel__head{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 8px 20px}
 .notice__actions{display:flex;gap:2px}
 .panel__title{color:var(--ink);font-weight:600;font-size:16px}
@@ -158,7 +161,7 @@ kbd{padding:1px 6px;border-radius:5px;background:var(--press);color:var(--text);
 .tab:only-child{flex:0 1 auto;padding:0 12px}
 .tabs:has(.tab:only-child){align-self:flex-start}
 .filter{position:relative}
-.filter.is-open{background:var(--press);color:var(--ink)}
+.filter.is-open,.dock.is-open{background:var(--press);color:var(--ink)}
 .filter.is-on{color:var(--ink)}
 .filter.is-on::after{content:'';position:absolute;right:4px;top:4px;width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px var(--surface)}
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin:6px 12px 2px}
