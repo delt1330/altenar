@@ -47,9 +47,9 @@ const ICONS={
   camera:'M4 8.2h3.5L9 6h6l1.5 2.2H20V18.5H4zM12 16a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2',
   lock:'M7 11h10v8H7zM9 11V8.3a3 3 0 0 1 6 0V11',
 };
-const Ico=({d,fill}:{d:keyof typeof ICONS;fill?:boolean})=><svg className={fill?'ph-ico ph-ico--fill':'ph-ico'} viewBox="0 0 24 24"><path d={ICONS[d]}/></svg>;
+export const Ico=({d,fill}:{d:keyof typeof ICONS;fill?:boolean})=><svg className={fill?'ph-ico ph-ico--fill':'ph-ico'} viewBox="0 0 24 24"><path d={ICONS[d]}/></svg>;
 
-type Team={name:string;a:string;b:string;cut:keyof typeof CUTS};
+export type Team={name:string;a:string;b:string;cut:keyof typeof CUTS};
 const CUTS={half:'M12 0h12v24H12z',band:'M9 0h6v24H9z',sash:'M-2 17L17-2l5 5L3 22z'};
 const SHIELD='M12 2.5l8 2.3v6.7c0 5-3.3 8.3-8 10.3-4.7-2-8-5.3-8-10.3V4.8z';
 const TEAMS={
@@ -65,12 +65,12 @@ const TEAMS={
   prague:{name:t('Prague','Прага'),a:'#c8343d',b:'#f0c24b',cut:'sash'},
 } satisfies Record<string,Team>;
 let crests=0;
-function Crest({team}:{team:Team}){
+export function Crest({team}:{team:Team}){
   const [id]=useState(()=>`ph-c${crests++}`);
   return <svg className="ph-crest" viewBox="0 0 24 24"><clipPath id={id}><path d={SHIELD}/></clipPath><g clipPath={`url(#${id})`}><path d="M0 0h24v24H0z" fill={team.a}/><path d={CUTS[team.cut]} fill={team.b}/></g></svg>;
 }
 
-const Status=({time='9:41'}:{time?:string})=><div className="ph-status"><b>{time}</b><i className="ph-status__r">
+export const Status=({time='9:41'}:{time?:string})=><div className="ph-status"><b>{time}</b><i className="ph-status__r">
   <svg viewBox="0 0 18 12"><path d="M0 8h3v4H0zM5 5.5h3V12H5zM10 3h3v9h-3zM15 0h3v12h-3z"/></svg>
   <svg viewBox="0 0 17 12"><path d="M8.5 2.4c2.3 0 4.4.9 6 2.4l1.2-1.2A10.3 10.3 0 0 0 8.5.7 10.3 10.3 0 0 0 1.3 3.6l1.2 1.2a8.6 8.6 0 0 1 6-2.4zm0 4c1.2 0 2.3.5 3.2 1.3l1.2-1.3a6.4 6.4 0 0 0-8.8 0l1.2 1.3c.9-.8 2-1.3 3.2-1.3zm2 2.6a3 3 0 0 0-4 0l2 2.2z"/></svg>
   <svg viewBox="0 0 27 13"><path d="M4 .5h16A3.5 3.5 0 0 1 23.5 4v5A3.5 3.5 0 0 1 20 12.5H4A3.5 3.5 0 0 1 .5 9V4A3.5 3.5 0 0 1 4 .5z" fill="none" stroke="currentColor" opacity=".4"/><path d="M4 2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z"/></svg>

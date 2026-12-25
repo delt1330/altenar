@@ -3,7 +3,7 @@
 //   hero               → Hero: phones (28% smaller) with themed objects behind them, mono lines on the sides, the sub line
 //   player-experience  → Tools with the phone: an HTML app screen per step (17.12; phone-player.webp has generated text);
 //                        right after the hero, as the platform block of every product (Boris 22.12)
-//   brand              → Accordion stack, as Flexible platform on the solutions (Boris 22.12): four of Home's Turnkey tiles, one per item
+//   brand              → PlatformSteps with three phones (Boris 25.12, instead of the stack of tiles): one thing in three versions per item (brand.tsx)
 //   integration        → Bento (Boris 22.12: his «Bento blocks», Dark): three tiles and the summary, each with a live panel (integration.tsx)
 //   launch             → Benefits: five cards with one compact object each (benefit-visuals.tsx; Boris 22.12, Figma Bento 10350:29174)
 //   features           → Features in light glass, four tabs (2052977568, 2052961705)
@@ -18,9 +18,10 @@ import {SiteNavbar,SiteFooter,SectionContact,SectionCases} from '../Design';
 import {t} from '../product/lang';
 import {mountProductPage,CONTACT} from '../product/page';
 import {mountMobileScene} from './hero-scene';
-import {Hero,Accordion,Bento,Tools,Benefits,Features,Faq} from '../product/blocks';
+import {Hero,PlatformSteps,Bento,Tools,Benefits,Features,Faq} from '../product/blocks';
 import {Unlock,Licences,Review,Update,Launching} from '../product/benefit-visuals';
 import {Connect,Standalone,Journey,Later} from './integration';
+import {Brands,Layouts,Languages,Markets} from './brand';
 import {ScreenBrowse,ScreenLive,ScreenPush} from './screens';
 import './experience.css';
 import '../shared/controls.css';
@@ -35,8 +36,6 @@ import '../shared/card-pattern.css';
 // Icons: the accepted ones (lab/features) and, until Boris picks, the lab's candidate for the tile.
 const ICON=(name:string)=>`/shared/feature-icons/accepted/${name}.svg`;
 const DRAFT=(name:string)=>`/shared/feature-icons/draft/mobile/${name}.svg`;
-// Home's Turnkey tiles, 1280px; tray: measured on them (src/turnkey/main.tsx).
-const TILE=(name:string)=>`/premium-media/turnkey/${name}.webp`;
 const DEMO={label:t('Book a demo','Записаться на демо'),target:CONTACT,primary:true};
 
 // Mono lines on the hero's sides: neutral demo lines (refs.md), no endpoints, intervals or figures.
@@ -90,15 +89,15 @@ function Page(){
           ]}
         />
 
-        {/* 3. Flexible platform: as on the solutions, the list beside a stack of Home's Turnkey tiles (Boris 22.12) */}
-        <Accordion
-          id="brand" stack eyebrow={t('Flexible platform','Гибкая платформа')} lead={t('Your brand.','Ваш бренд.')} accent={t('Your mobile sportsbook.','Ваш мобильный спортсбук.')}
+        {/* 3. Flexible platform: the list beside three phones, one thing in three versions per item (Boris 25.12, instead of the stack of tiles) */}
+        <PlatformSteps
+          id="brand" device="trio" stage={{w:800,h:620,back:[0,0,0],front:[800,0,0]}} eyebrow={t('Flexible platform','Гибкая платформа')} lead={t('Your brand.','Ваш бренд.')} accent={t('Your mobile sportsbook.','Ваш мобильный спортсбук.')}
           body={t('Your mobile application should give players another reason to recognise and choose your sportsbook. Customisation capabilities allow the app to be shaped around your brand identity, target audience and regional priorities.','Приложение должно выделяться и давать игроку повод выбрать именно вас. Настройте его под свой стиль, аудиторию и страну.')}
-          items={[
-            {title:t('Brand-specific design and visual styling','Фирменный дизайн и стиль'),body:t('Colours, fonts and visual style follow your brand guidelines on every screen.','Цвета, шрифты и визуальный стиль на каждом экране соответствуют вашему брендбуку.'),art:TILE('frontend-v2'),tray:[55,1249,1034,1101]},
-            {title:t('Customisable layouts and content priorities','Расположение блоков и контента'),body:t('Adapt layouts, content placement and promotional elements around your target audience and regional priorities, for a recognisable experience that reflects your positioning.','Расставьте блоки, контент и акции под свою аудиторию и страну. Приложение останется узнаваемым и будет отличаться от других.'),art:TILE('sports-content-v2'),tray:[55,1249,1034,1101]},
-            {title:t('Multilingual content','Многоязычный контент'),body:t('Offer the app in the languages your markets need.','Приложение на языках тех стран, где вы работаете.'),art:TILE('operations-v2'),tray:[54,1243,938,1096]},
-            {title:t('Market-relevant sportsbook configuration','Настройка под рынок'),body:t('Prioritise the sports, markets and features that matter in each region, in line with local preferences and your commercial objectives.','В каждой стране любят свой спорт и свои ставки. Покажите их первыми и учтите свои бизнес-цели.'),art:TILE('trading-v2'),tray:[55,1243,938,1097]},
+          steps={[
+            {title:t('Brand-specific design and visual styling','Фирменный дизайн и стиль'),body:t('Colours, fonts and visual style follow your brand guidelines on every screen.','Цвета, шрифты и визуальный стиль на каждом экране соответствуют вашему брендбуку.'),panel:<Brands/>},
+            {title:t('Customisable layouts and content priorities','Расположение блоков и контента'),body:t('Adapt layouts, content placement and promotional elements around your target audience and regional priorities, for a recognisable experience that reflects your positioning.','Расставьте блоки, контент и акции под свою аудиторию и страну. Приложение останется узнаваемым и будет отличаться от других.'),panel:<Layouts/>},
+            {title:t('Multilingual content','Многоязычный контент'),body:t('Offer the app in the languages your markets need.','Приложение на языках тех стран, где вы работаете.'),panel:<Languages/>},
+            {title:t('Market-relevant sportsbook configuration','Настройка под рынок'),body:t('Prioritise the sports, markets and features that matter in each region, in line with local preferences and your commercial objectives.','В каждой стране любят свой спорт и свои ставки. Покажите их первыми и учтите свои бизнес-цели.'),panel:<Markets/>},
           ]}
         />
 

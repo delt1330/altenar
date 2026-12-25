@@ -1,0 +1,65 @@
+/* Mobile App · «Your brand» (brand.tsx): three phones side by side, the middle one larger and in front. The trio is a container, so the phones
+   keep their proportions at any width; inside a phone everything is in cqw of its screen (.pp-screen__ui, kit.css), as in screens.css.
+   The colours are screens.css's (--g1, --g2, --t2, --acc); a brand (data-brand) changes them, the corners (--r) and the font. */
+html[data-product-page] .br-trio{container-type:inline-size;position:relative;width:100%;aspect-ratio:800/620}
+html[data-product-page] .br-phone{--w:32.6cqw;position:absolute;bottom:0;width:var(--w);aspect-ratio:419/878;border-radius:calc(var(--w)*.166);background:linear-gradient(90deg,#7d8087 0,#d9dbdf 1.1%,#8d9097 2.2%,#4c4f55 3.4% 96.6%,#8d9097 97.8%,#d9dbdf 98.9%,#7d8087 100%);box-shadow:0 calc(var(--w)*.08) calc(var(--w)*.2) #00000073}
+html[data-product-page] .br-phone:first-child{left:0}
+html[data-product-page] .br-phone:last-child{right:0}
+html[data-product-page] .br-phone:nth-child(2){--w:37cqw;z-index:1;left:31.5cqw}
+html[data-product-page] .br-phone:not(:nth-child(2)){bottom:5.2cqw}
+
+/* The trios lie on each other with the frames in the same place: the new one fades in over the old, which goes once it is covered. */
+html[data-product-page] .pp-steps__art[data-device="trio"] .pp-ui--front:not(#_){padding:0;background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transform:none;opacity:0;visibility:hidden;transition:opacity 0s .45s,visibility 0s .45s}
+html[data-product-page] .pp-steps__art[data-device="trio"] .pp-ui--front[data-active=true]:not(#_){z-index:1;opacity:1;visibility:visible;transition:opacity .45s ease}
+
+html[data-product-page] .br{--r:4cqw;--on:#fff;font-size:4.6cqw;line-height:6cqw}
+html[data-product-page] .br[data-brand=ember]{--acc:#ff8a1f;--on:#1a0d02;--g1:#241710;--g2:#38251a;--t2:#c0a797;--t3:#8c7566;--r:7cqw;background:#150c07}
+html[data-product-page] .br[data-brand=kickline]{--acc:#2457f5;--g1:#fff;--g2:#e9edf5;--t2:#5d6679;--t3:#9aa3b5;--r:3cqw;color:#0e1420;background:#f1f4f9}
+html[data-product-page] .br[data-brand=verda]{--acc:#5fd08a;--on:#04150b;--g1:#10251a;--g2:#1c3828;--t2:#9dbba9;--t3:#6c8a78;--r:1cqw;background:#081710;font-family:Georgia,'Times New Roman',serif}
+/* Georgia's figures sit at different heights: the numbers keep Inter. */
+html[data-product-page] .tp-main .br[data-brand=verda] :is(.br-odds b,.br-live__score,.br-top em,.ph-status b,.br-promo small,.ph-badge):not(#_){font-family:Inter UI,system-ui,sans-serif}
+html[data-product-page] .br[data-brand=kickline] .ph-homebar{background:#0e1420}
+html[data-product-page] .tp-main .br :is(b,em):not(#_){color:inherit;-webkit-text-fill-color:currentColor}
+html[data-product-page] .tp-main .br small:not(#_){font-size:4cqw;line-height:5.2cqw;-webkit-text-fill-color:currentColor}
+html[data-product-page] .tp-main .br .ph-badge:not(#_){color:#ff5a5f;font-size:4cqw;line-height:5.2cqw}
+
+html[data-product-page] .br-top{display:flex;align-items:center;justify-content:space-between;height:11cqw;margin:15cqw 4.5cqw 0}
+html[data-product-page] .tp-main .br-top b:not(#_){display:flex;align-items:center;gap:2.4cqw;font-size:5.8cqw;line-height:7cqw;white-space:nowrap}
+html[data-product-page] .br-top b i{width:7.4cqw;height:7.4cqw;border-radius:calc(var(--r)*.5);background:var(--acc);position:relative}
+html[data-product-page] .br-top b i::after{content:'';position:absolute;inset:27%;border-radius:50%;box-shadow:inset 0 0 0 .8cqw var(--on)}
+html[data-product-page] .br[data-brand=ember] .br-top b i::after{border-radius:50% 50% 50% 0;background:var(--on);box-shadow:none}
+html[data-product-page] .br[data-brand=verda] .br-top b i::after{border-radius:0;transform:rotate(45deg);inset:30%}
+html[data-product-page] .tp-main .br-top em:not(#_){flex:none;padding:0 3cqw;border-radius:calc(var(--r)*.6);background:var(--g2);font-size:4.2cqw;font-weight:600;line-height:8.4cqw;white-space:nowrap}
+
+html[data-product-page] .br-blocks{display:flex;flex-direction:column;gap:3.6cqw;margin:3.6cqw 4.5cqw 0}
+html[data-product-page] .br-card{border-radius:var(--r);background:var(--g1);overflow:hidden}
+html[data-product-page] .br-live{padding:3.4cqw 3.6cqw 3.6cqw}
+html[data-product-page] .br-live__row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:2cqw 0 3.2cqw}
+html[data-product-page] .br-live__row>div{display:flex;flex-direction:column;align-items:center;gap:1.4cqw;min-width:0}
+html[data-product-page] .br-live__row .ph-crest{width:9cqw;height:9cqw}
+html[data-product-page] .tp-main .br-live__row div b:not(#_){font-weight:500;white-space:nowrap}
+html[data-product-page] .tp-main .br .br-live__score:not(#_){font-size:8.4cqw;line-height:10cqw;white-space:nowrap}
+html[data-product-page] .br-odds{display:flex;gap:1.6cqw}
+html[data-product-page] .tp-main .br-odds b:not(#_){flex:1;border-radius:calc(var(--r)*.6);background:var(--g2);line-height:9.4cqw;text-align:center}
+html[data-product-page] .tp-main .br-odds b[data-on]:not(#_){background:var(--acc);color:var(--on)}
+
+html[data-product-page] .br-promo{padding:4.4cqw;border-radius:var(--r);background:var(--acc);color:var(--on)}
+html[data-product-page] .tp-main .br-promo b:not(#_){display:block;font-size:6.4cqw;line-height:7.8cqw}
+html[data-product-page] .tp-main .br .br-promo small:not(#_){display:block;margin-top:.8cqw;color:inherit;font-size:4.4cqw}
+
+html[data-product-page] .br-sports{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8cqw}
+html[data-product-page] .br-sports>div{display:flex;flex-direction:column;align-items:center;gap:1.4cqw;padding:3cqw 0 2.4cqw;border-radius:calc(var(--r)*.8);background:var(--g1);color:var(--t2)}
+html[data-product-page] .br-sports>div[data-on]{background:var(--g2);color:var(--acc)}
+html[data-product-page] .br-sports svg{width:9cqw;height:9cqw;fill:none;stroke:currentColor;stroke-width:3px;stroke-linecap:round;stroke-linejoin:round}
+html[data-product-page] .tp-main .br .br-sports small:not(#_){color:inherit;font-size:3.6cqw;line-height:4.2cqw;white-space:nowrap}
+
+html[data-product-page] .tp-main .br-next>b:not(#_){display:block;margin:0 0 2cqw;font-size:5cqw;line-height:6.4cqw}
+html[data-product-page] .br-fix{display:grid;grid-template-columns:1fr 34cqw;align-items:center;padding:2.6cqw 3.6cqw}
+html[data-product-page] .br-fix+.br-fix{box-shadow:inset 0 .3cqw var(--g2)}
+html[data-product-page] .tp-main .br-fix>div:first-child b:not(#_){display:block;font-weight:500}
+html[data-product-page] .br-tabs{position:absolute;inset:auto 0 0;z-index:4;display:flex;height:20cqw;padding:3.4cqw 3cqw 0;background:var(--g1)}
+html[data-product-page] .br-tabs>i{display:flex;flex:1;justify-content:center;color:var(--t3)}
+html[data-product-page] .br-tabs>i[data-on]{color:var(--acc)}
+html[data-product-page] .br-tabs .ph-ico{width:7cqw;height:7cqw}
+
+@media (prefers-reduced-motion:reduce){html[data-product-page] .pp-steps__art[data-device="trio"] .pp-ui--front:not(#_){transition:none}}

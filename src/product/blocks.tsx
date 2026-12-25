@@ -222,8 +222,10 @@ export type Stage={w:number;h:number;back:[number,number,number];front:[number,n
  *  device 'phone': the front panels are narrow app screens (Figma, Mobile App 18.12).
  *  device 'pair': each panel is a pair, a code card in front of the screen it builds (Figma, Front-end API: «code + screen»).
  *  device 'object': each panel is a 3D object on its own, without the glass (Retail, variant A: «с 3дшками»).
+ *  device 'trio': each panel is three phones side by side, one thing in three versions (Mobile App, Boris 25.12: brand.tsx); with
+ *  a `stage` and no back panel, so the scene scales to the screen's height.
  *  A step can end with a link (Retail: «SSBT Monitoring Software →»). */
-export function PlatformSteps({id,steps,back,device,stage,...head}:Head&{id?:string;body?:string;steps:PlatformStep[];back?:BackPanel;device?:'phone'|'pair'|'object';stage?:Stage}){
+export function PlatformSteps({id,steps,back,device,stage,...head}:Head&{id?:string;body?:string;steps:PlatformStep[];back?:BackPanel;device?:'phone'|'pair'|'object'|'trio';stage?:Stage}){
   const screen=back&&'screen' in back;
   const geometry=stage?{'--art-w':`${stage.w}px`,'--art-h':`${stage.h}px`,'--back-w':`${stage.back[0]}px`,'--back-x':`${stage.back[1]}px`,'--back-y':`${stage.back[2]}px`,'--front-w':`${stage.front[0]}px`,'--front-x':`${stage.front[1]}px`,'--front-y':`${stage.front[2]}px`} as CSSProperties:undefined;
   const backNode=back&&('screen' in back
